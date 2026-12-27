@@ -2654,7 +2654,7 @@ static int blood_artist_effect(int player, int card, event_t event){
 
 	int result = resolve_gfp_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
 
-	if( ! check_status(player, card, STATUS_INVISIBLE_FX) ){
+	if( result && ! check_status(player, card, STATUS_INVISIBLE_FX) ){
 		int num = MAX(0, BYTE0(result));
 		for (; num > 0; --num){	// so things triggering on losing or gaining life see multiple instances
 			life_sucking(player, card, 1);
@@ -2979,9 +2979,6 @@ int card_descent_into_madness(int player, int card, event_t event){
 			td1.who_chooses = i;
 			td1.illegal_abilities = 0;
 			td1.allow_cancel = 0;
-
-			int perms = count_subtype(i, TYPE_PERMANENT, -1);
-			amount = MIN(amount, perms);
 
 			int sacrifices = 0;
 			while( sacrifices < amount ){
@@ -4143,10 +4140,10 @@ int card_malicious_intent(int player, int card, event_t event){
 
 	target_definition_t td;
 	default_target_definition(player, card, &td, TYPE_CREATURE);
-	td.allowed_controller = player;
+	td.allowed_controller = ANYBODY;
 	td.preferred_controller = player;
 
-	return targeted_aura_custom_prompt(player, card, event, &td, "Select target creature you control");
+	return targeted_aura_custom_prompt(player, card, event, &td, "Select target creature.");
 }
 
 int card_malignus(int player, int card, event_t event){

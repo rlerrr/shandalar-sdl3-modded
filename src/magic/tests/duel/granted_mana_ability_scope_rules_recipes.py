@@ -186,7 +186,7 @@ class GrantMatrix(_PilotBoard):
    self.add('tapper','Scepter of Dominance' if c==4727 and k=='source_tapped' else 'Icy Manipulator',q,'battlefield')
    if k in ('recipient_tapped','recipient_fresh','repeat_denied') and c in (8559,13311,3725,7364):self.add('tapper2','Icy Manipulator',q,'battlefield')
   if k=='repeat_untap':self.add('untap','Twiddle',q,'hand')
-  if k=='recipient_lignify' and c in (8559,13311,7364) or k=='auto_payment' and c in (8559,13311,3725,7364):self.add('tapper','Icy Manipulator',q,'battlefield')
+  if k=='recipient_lignify' and c in (8559,13311,3725,7364) or k=='auto_payment' and c in (8559,13311,3725,7364):self.add('tapper','Icy Manipulator',q,'battlefield')
   if k in ('type_added','type_removed','type_restore','provider_type_removed','snake_type_removed','snake_type_restored','snake_type_added','type_added_other','auto_payment_other'):self.add('typechanger','Amoeboid Changeling',q,'battlefield')
   if k in ('type_removed','type_restore') and c in (8559,13311,3725,7364) or k=='snake_only':
    self.add('tapper','Icy Manipulator',q,'battlefield')
@@ -336,8 +336,11 @@ class GrantMatrix(_PilotBoard):
   if k in ('humility','humility_restore','lignify','lignify_restore','recipient_lignify','snake_lignify','snake_humility'):
    self.blank_target('subject' if k=='recipient_lignify' else 'own_snake' if k=='snake_lignify' else 'source')
    if k.endswith('restore'):self.cast_paid('restore',targets=('blank',));self.settle();self.move('restore','graveyard');self.move('blank','graveyard');self.humility=False;self.blanked.clear();self.done()
-   elif c==7076 or k=='recipient_lignify' and c in (8559,13311,7364):
-    if k=='recipient_lignify':self.tap_named('source')
+   elif c==7076 or k=='recipient_lignify' and c in (8559,13311,3725,7364):
+    if k=='recipient_lignify':
+     # Isolate the blanked creature by tapping the other possible mana source.
+     self.tap_named('source')
+     if c==3725:self.grant_action(expected=False);self.done()
     self.probe();return
    elif k not in ('snake_lignify',):self.fork_action(expected=self.grant_allowed(),positive=self.grant_allowed());return
   if k=='snake_counter':self.cast_paid('layer',targets=('own_snake',));self.settle();self.move('layer','graveyard');self.plus['own_snake']=1;self.done()
@@ -368,7 +371,7 @@ class GrantMatrix(_PilotBoard):
    if p==0:
     self.emit('choose_mana_source','subject' if c==7076 else 'source')
     if c!=7076:self.emit('choose_target',self.recipient,player=p)
-   elif c==4727:self.emit('choose_target',self.recipient,player=p)
+   elif c in (4727,8559,13311,3725,7364):self.emit('choose_target',self.recipient,player=p)
    self.emit('cast','payment',value=1);col,n=self.grant_output();self.wallet[p][col]+=n;self.wallet[p]=self.pay_from_pool(p,self.cost('payment'))[0];self.move('payment','stack')
    if c==8484:self.move(self.recipient,'graveyard')
    else:self.tapped[self.recipient]=1

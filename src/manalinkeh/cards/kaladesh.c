@@ -77,8 +77,8 @@ int vehicle(int player, int card, event_t event, int crew)
 		int tot_pow = 0;
 		int i;
 		for(i=0; i<active_cards_count[player]; i++){
-			if( in_play(player, i) && is_what(player, i, TYPE_CREATURE) && ! is_tapped(player, i) && can_crew(player, i) ){
-				tot_pow += get_power(player, i);
+			if( i != card && in_play(player, i) && is_what(player, i, TYPE_CREATURE) && ! is_tapped(player, i) && can_crew(player, i) ){
+				tot_pow += MAX(0, get_power(player, i));
 				if( tot_pow >= crew ){
 					return 1;
 				}
@@ -93,43 +93,47 @@ int vehicle(int player, int card, event_t event, int crew)
 		td.illegal_abilities = 0;
 		td.illegal_state = TARGET_STATE_TAPPED;
 		td.extra = target_predicate_extra(this_creature_can_crew_a_vehicle);
-		td.special = TARGET_SPECIAL_EXTRA_FUNCTION;
+		td.special = TARGET_SPECIAL_EXTRA_FUNCTION | TARGET_SPECIAL_NOT_ME;
 
 		int sel_pow = 0;
 		int targs = 0;
 
-		while( sel_pow < crew ){
-				char buffer[100];
-				scnprintf(buffer, 100, "Select a creature for Crew with power %d or more.", crew-sel_pow);
-				if( new_pick_target(&td, buffer, targs, GS_LITERAL_PROMPT) ){
-					state_untargettable(instance->targets[targs].player, instance->targets[targs].card, 1);
-					sel_pow += get_power(instance->targets[targs].player, instance->targets[targs].card);
-					targs++;
-				}
-				else{
-					break;
-				}
+		// Crew is a cost. Store the chosen pilots locally so any number can be tapped.
+		target_t pilots[active_cards_count[player]];
+		while( targs < active_cards_count[player] && can_target(&td) ){
+			if( sel_pow >= crew && do_dialog(player, player, card, -1, -1, " Finish crewing\n Tap another creature", 0) != 1 ){
+				break;
+			}
+			char buffer[100];
+			scnprintf(buffer, 100, "Select another creature to crew (power needed: %d).", MAX(0, crew-sel_pow));
+			if( ! new_pick_target(&td, buffer, 0, GS_LITERAL_PROMPT) ){
+				break;
+			}
+			target_t pilot = instance->targets[0];
+			pilots[targs++] = pilot;
+			state_untargettable(pilot.player, pilot.card, 1);
+			sel_pow += get_power(pilot.player, pilot.card);
 		}
 
 		int i;
 		for(i=0; i<targs; i++){
-			state_untargettable(instance->targets[i].player, instance->targets[i].card, 0);
+			state_untargettable(pilots[i].player, pilots[i].card, 0);
 			if( sel_pow >= crew ){
-				tap_card(instance->targets[i].player, instance->targets[i].card);
-				int csvid = get_id(instance->targets[i].player, instance->targets[i].card);
+				tap_card(pilots[i].player, pilots[i].card);
+				int csvid = get_id(pilots[i].player, pilots[i].card);
 				switch( csvid ){
 						case CARD_ID_GEARSHIFT_ACE:
-							pump_ability_until_eot(instance->targets[i].player, instance->targets[i].card, player, card,
+							pump_ability_until_eot(pilots[i].player, pilots[i].card, player, card,
 													0, 0, KEYWORD_FIRST_STRIKE, 0);
 							break;
 
 						case CARD_ID_SPEEDWAY_FANATIC:
-							pump_ability_until_eot(instance->targets[i].player, instance->targets[i].card, player, card,
+							pump_ability_until_eot(pilots[i].player, pilots[i].card, player, card,
 													0, 0, 0, SP_KEYWORD_HASTE);
 							break;
 
 						case CARD_ID_VETERAN_MOTORIST:
-							pump_until_eot_merge_previous(instance->targets[i].player, instance->targets[i].card, player, card, 1, 1);
+							pump_until_eot_merge_previous(pilots[i].player, pilots[i].card, player, card, 1, 1);
 							break;
 
 						default:
@@ -6360,6 +6364,11 @@ int card_cultivators_caravan(int player, int card, event_t event){
 }
 
 static int re_enable_abilities_at_eot(int player, int card, event_t event){
+
+	card_instance_t* target = get_card_instance(player, card);
+	if( event == EVENT_ABILITIES && target->damage_target_player >= 0 && affect_me(target->damage_target_player, target->damage_target_card) ){
+		disable_all_activated_abilities(target->damage_target_player, target->damage_target_card, ALL_AB_DISABLE);
+	}
 
 	if( event == EVENT_CLEANUP ){
 		card_instance_t *instance = get_card_instance(player, card);

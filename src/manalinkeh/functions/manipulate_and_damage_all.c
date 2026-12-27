@@ -175,10 +175,11 @@ int action_on_target(int player, int card, unsigned int target_number, actions_t
   return action_on_card(player, card, instance->targets[target_number].player, instance->targets[target_number].card, raw_action);
 }
 
-int new_manipulate_all(int player, int card, int t_player, test_definition_t* this_test, actions_t raw_action)
+static int manipulate_all_impl(int player, int card, int t_player, test_definition_t* this_test, actions_t raw_action, int count_destroyed)
 {
 	int result = 0;
-	int marked[2][100];
+	int marked[2][151];
+	card_instance_t* tracker = NULL;
 	int mc[2] = {0, 0};
 
 	// First step: mark the cards which passes the test.
@@ -193,6 +194,10 @@ int new_manipulate_all(int player, int card, int t_player, test_definition_t* th
 					&& new_make_test_in_play(p, c, -1, this_test)
 					&& (this_test->not_me == 0 || !(player == p && c == card))
 				  ){
+					// Death triggers inspect kill_code before the second pass applies the action.
+					if( (raw_action == ACT_KILL_DESTROY || raw_action == ACT_KILL_BURY)
+						&& check_for_special_ability(p, c, SP_KEYWORD_INDESTRUCTIBLE) )
+						continue;
 					marked[p][mc[p]] = c;
 					mc[p]++;
 					if( raw_action <= ACT_KILL_EXILE || raw_action == ACT_KILL_STATE_BASED_ACTION ){
@@ -238,6 +243,9 @@ int new_manipulate_all(int player, int card, int t_player, test_definition_t* th
 						remove_until_eot_grouped(player, card, p, marked[p][c], &exile_group);
 						++result;
 					} else {
+						if( count_destroyed ){
+							tracker = legacy_permanents_destroyed_this_way_accumulate(player, card, tracker, p, marked[p][c]);
+						}
 						result += action_on_card_impl(player, card, p, marked[p][c], action, counter_type, counter_num);
 					}
 				}
@@ -246,6 +254,18 @@ int new_manipulate_all(int player, int card, int t_player, test_definition_t* th
 	}
 
 	return result;
+}
+
+int new_manipulate_all(int player, int card, int t_player, test_definition_t* this_test, actions_t raw_action)
+{
+	return manipulate_all_impl(player, card, t_player, this_test, raw_action, 0);
+}
+
+void destroy_all_and_count(int player, int card, int t_player, type_t types)
+{
+	test_definition_t test;
+	default_test_definition(&test, types);
+	manipulate_all_impl(player, card, t_player, &test, ACT_KILL_DESTROY, 1);
 }
 
 int manipulate_all(int player, int card, int t_player, int type, int flag1, int subtype, int flag2, int color, int flag3, int id, int flag4, int cc, int flag5, actions_t action){

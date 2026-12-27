@@ -35,7 +35,7 @@ OPS |= {"assert_matching_permanents", "bind_permanent_copy", "bind_hand_copy", "
 OPS |= {"record_library", "assert_scry_result"}
 OPS |= {"observe_search_filters", "assert_offered_legal_card"}
 OPS.add("assert_offered_selection_required")
-OPS |= {"cast_response", "activate_response", "resolve_response", "reset_death_history"}
+OPS |= {"can_cast_response", "cast_response", "activate_response", "resolve_response", "reset_death_history"}
 OPS.add("resolve_duel_result")
 OPS.add("announce_spell")
 OPS |= {"can_activate_graveyard", "require_can_activate_graveyard", "activate_graveyard", "prepare_graveyard_abilities"}
@@ -86,7 +86,7 @@ TOKEN_PROPERTIES = {"token", "color", "artifact"} | {"subtype_"+n for n in (
 REF_OPS = {"choose_regeneration", "choose_target", "choose_damage_target", "choose_trigger", "can_activate", "activate", "can_cast", "require_can_cast", "cast", "remove_from_combat", "destroy", "attack", "block", "assert_card", "require_card", "assert_card_name"}
 REF_OPS |= {"can_activate_hand", "require_can_activate_hand", "activate_hand", "require_can_activate", "can_target_creature"}
 REF_OPS.add("probe_activation_target")
-REF_OPS.update(("cast_response", "activate_response"))
+REF_OPS.update(("can_cast_response", "cast_response", "activate_response"))
 REF_OPS.add("announce_spell")
 REF_OPS.add("choose_target_if_offered")
 REF_OPS.update(("choose_x_if_offered", "assert_spell_target_count", "require_spell_target_count"))
@@ -130,7 +130,7 @@ def validate_granted_legacy_action(step, registered_csvids):
             or type(step.get('value')) is not int or step['value'] not in (0, 1)):
         raise ValueError('granted legacy actions require a named recipient, registered source ID and boolean receipt')
 
-LINKED_LEGACY_ACTIONS = {"can_activate_linked_legacy", "activate_linked_legacy"}
+LINKED_LEGACY_ACTIONS = {"can_activate_linked_legacy", "activate_linked_legacy", "choose_linked_regeneration"}
 OPS |= LINKED_LEGACY_ACTIONS
 REF_OPS |= LINKED_LEGACY_ACTIONS
 

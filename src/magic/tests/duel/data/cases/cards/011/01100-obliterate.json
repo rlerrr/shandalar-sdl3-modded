@@ -337,17 +337,21 @@
           "value": 1
         },
         {
-          "op": "can_cast",
+          "op": "can_cast_response",
           "ref": "response",
           "value": 1
         },
         {
-          "op": "cast",
+          "op": "cast_response",
           "ref": "response",
           "value": 1
         },
         {
-          "op": "resolve"
+          "op": "assert_stack",
+          "value": 2
+        },
+        {
+          "op": "resolve_response"
         },
         {
           "op": "assert_card",

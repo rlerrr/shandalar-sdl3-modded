@@ -142,7 +142,6 @@ class Board(ResourceBoard):
     if o['zone']=='hand' and o['player']==self.owner:
      if 'Land' in self.oracle[o['name']]['type_line']:self.move(r,'battlefield');self.tapped[r]='enters tapped' in self.oracle[o['name']]['oracle_text']
      else:
-      if self.owner==0 and m not in ('mixed','no_lands','put_not_play'):self.emit('choose_zone_card',player=0,value=self.rows[o['name']]['csvid'])
       self.move(r,'graveyard')
   elif c==WHISPERWOOD and own:new=self.manifest()
   elif c==VEIL and own and not self.loyalty_used[self.owner]:self.life[self.owner]-=2
@@ -295,17 +294,7 @@ class Board(ResourceBoard):
   if m=='source_removed':self.paid('removal',target='source');self.move('source','graveyard');self.state()
   self.end()
  def manabond(self):
-  if self.owner==0 and self.mode=='empty':
-   # The subject is available in the explicit test collection. Its native
-   # callback nevertheless consults Standstill's unrelated challenge level.
-   # Observe the actual funded casting boundary; do not claim unreachable EOT.
-   self.prepare();self.emit('set_budget',value=1000000)
-   for p in (0,1):self.fund(p,ZERO)
-   self.emit('present_ai_dialogs',value=1);self.emit('turn',player=self.owner);self.emit('assert_card_available',index=self.csvid,value=1);self.fund(self.owner,self.cost('source'));self.emit('can_cast',ref='source',value=1);self.emit('cast',ref='source',value=1);self.emit('assert_stack',value=1);self.pools[self.owner]=list(ZERO);self.objects['source']['zone']='pending';self.observe('source','in_hand',0);self.state();return
-  if self.owner==0 and self.mode in ('mixed','lands_only','no_lands','decline','opponent_end','put_not_play'):
-   # Existing collection API, explicitly scoped workaround for rider tests.
-   # This changes neither Manabond's printed rules nor the source callback.
-   self.emit('set_card_available',index=5716,value=1);self.emit('assert_card_available',index=5716,value=1)
+  if self.owner==0:self.emit('assert_card_available',index=self.csvid,value=1)
   if not self.start():return
   self.end()
   if self.mode=='opponent_end':self.emit('activate',ref='bell',value=1);self.tapped['bell']=True;self.resolve();self.draw(0);self.draw(1);self.state();self.end()

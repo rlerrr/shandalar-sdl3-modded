@@ -1399,34 +1399,19 @@ int card_isao_enlightned_bushi(int player, int card, event_t event){
 	}
 
 	target_definition_t td;
-	default_target_definition(player, card, &td, TYPE_CREATURE);
-	td.preferred_controller = player;
+	regeneration_target_definition(player, card, &td, TYPE_CREATURE);
 	td.required_subtype = SUBTYPE_SAMURAI;
-	td.required_state = TARGET_STATE_DESTROYED;
-	if( player == AI ){
-		td.special = TARGET_SPECIAL_REGENERATION;
+
+	if( event == EVENT_RESOLVE_ACTIVATION ){
+		card_instance_t* instance = get_card_instance(player, card);
+		if( valid_target(&td) ){
+			regenerate_or_shield(player, card, instance->targets[0].player, instance->targets[0].card);
+		}
+		return 0;
 	}
 
-	card_instance_t *instance = get_card_instance(player, card);
-
-	if( land_can_be_played & LCBP_REGENERATION ){
-		if( event == EVENT_CAN_ACTIVATE ){
-			if( generic_activated_ability(player, card, event, GAA_CAN_TARGET, MANACOST_X(2), 0, &td, NULL) ){
-				return 0x63;
-			}
-		}
-		if( event == EVENT_ACTIVATE ){
-			return generic_activated_ability(player, card, event, GAA_CAN_TARGET | GAA_LITERAL_PROMPT, MANACOST_X(2), 0,
-											&td, "Select target Samurai to regenerate.");
-		}
-		if( event == EVENT_RESOLVE_ACTIVATION ){
-			if( valid_target(&td) && can_regenerate(instance->targets[0].player, instance->targets[0].card) ){
-				regenerate_target(instance->targets[0].player, instance->targets[0].card);
-			}
-		}
-	}
-
-	return 0;
+	return generic_activated_ability(player, card, event, GAA_CAN_TARGET | regeneration_mode() | GAA_LITERAL_PROMPT,
+										MANACOST_X(2), 0, &td, "Select target Samurai to regenerate.");
 }
 
 int card_iwamori_the_open_fist(int player, int card, event_t event){
@@ -3032,8 +3017,8 @@ int card_threads_of_disloyalty(int player, int card, event_t event){
 	Enchant creature with converted mana cost 2 or less
 	You control enchanted creature. */
 
-	// Checking if the CMC varies becoming > 2 (EX: we've stolen a face-down card, which was later turned face-up)
-	if( in_play(player, card) ){
+	// Type recalculation temporarily exposes the printed mana value of face-down creatures.
+	if( event == EVENT_STATIC_EFFECTS && in_play(player, card) ){
 		card_instance_t* instance = get_card_instance(player, card);
 		if( instance->damage_target_player > -1 ){
 			if( get_cmc(instance->damage_target_player, instance->damage_target_card) > 2 ){
@@ -3042,7 +3027,8 @@ int card_threads_of_disloyalty(int player, int card, event_t event){
 		}
 	}
 
-	if( ! IS_AURA_EVENT(player, card, event) ){
+	if( ! IS_AURA_EVENT(player, card, event) && event != EVENT_LEAVES_PLAY_ABILITY
+		&& !(event == EVENT_TRIGGER && trigger_condition == TRIGGER_LEAVE_PLAY) ){
 		return 0;
 	}
 

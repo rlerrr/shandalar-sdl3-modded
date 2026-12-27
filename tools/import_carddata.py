@@ -72,14 +72,22 @@ def override_handler(overrides, csvid, name, address, handler):
 
 
 def current_activated_ability_flags(csvid, extra):
-    # Urborg gains a mana ability from its own Swamp subtype effect.
-    if csvid == 8870:
+    # Rasputin removes dream counters for mana. Urborg gains a Swamp mana ability.
+    if csvid in (762, 8870):
         return extra | 0x1000  # EA_MANA_SOURCE; keep its other activation flags.
     # CR 605.1a: these abilities draw as part of their effect, so they use
     # the stack and cannot be offered as sources during mana payment.
     if csvid in (4962, 5529, 5622, 5692, 5700, 5721):
         return (extra & ~0x11000) | 0x1  # Remove mana flags; EA_ACT_ABILITY.
     return extra
+
+
+def current_activation_phases(csvid, phases):
+    # The upper nibble allows the response scanner to ask for activations
+    # on the opponent's turn, including the destruction response window.
+    if csvid in (597, 1760, 8591, 9260, 9610):
+        return phases | 0xf0
+    return phases
 
 
 def generate(source_dir):
@@ -132,7 +140,7 @@ def generate(source_dir):
                   str(number(row[23])), str(number(row[24])),
                   str(bits(row, 25, 8) | overrides.get(csvid, {}).get("new_field_or", 0)), str(number(row[33])), handler,
                   f"0x{bits(row, 35, 32):08x}u", f"0x{extra_abilities:08x}u",
-                  str(number(row[99]) & 255), str(bits(row, 100, 8)),
+                  str(number(row[99]) & 255), str(current_activation_phases(csvid, bits(row, 100, 8))),
                   # Byte 0x43 is padding; ct2exe writes the signed engine rating
                   # at 0x44. Manalink's AI Base Value belongs to Cards.dat instead.
                   str(expansion), "0", str(number(row[109]))]

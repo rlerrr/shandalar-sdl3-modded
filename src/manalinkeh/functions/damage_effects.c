@@ -45,7 +45,10 @@ void damage_effects(int player, int card, event_t event){
 		  ){
 			if( damage->damage_target_card != -1 ){
 
-				if( mode & MODE_FREEZE_WHEN_DAMAGE ){
+				// The Sniper can also freeze with its activated damage ability.
+				if( (mode & MODE_FREEZE_WHEN_DAMAGE) &&
+					(csvid == CARD_ID_MATSU_TRIBE_SNIPER || csvid == CARD_ID_KUMANO_MASTER_YAMABUSHI ||
+					 (damage->token_status & (STATUS_COMBAT_DAMAGE | STATUS_FIRST_STRIKE_DAMAGE))) ){
 					if( in_play(damage->damage_target_player, damage->damage_target_card) ){
 						if( instance->targets[1].player < 2  ){
 							instance->targets[1].player = 2;
@@ -671,9 +674,9 @@ int effect_damage(int player, int card, event_t event)
 			{
 			  int card_added = generate_reserved_token_by_id(player, CARD_ID_SPECIAL_EFFECT);//128
 			  card_instance_t *legacy = get_card_instance(player, card_added);
-			  legacy->targets[2].player = 128;
-			  legacy->targets[3].player = damaged_player;
-			  legacy->targets[2].card = CARD_ID_AURELIAS_FURY;
+			  legacy->targets[0].card = SE_END_AT_EOT;
+			  legacy->targets[0].player = damaged_player;
+			  legacy->targets[1].card = CARD_ID_AURELIAS_FURY;
 			  create_card_name_legacy(player, card_added, CARD_ID_AURELIAS_FURY);
 			}
 		}

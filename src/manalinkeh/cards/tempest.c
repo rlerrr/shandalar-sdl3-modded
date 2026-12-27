@@ -829,32 +829,18 @@ int card_broken_fall(int player, int card, event_t event){
 	}
 
 	target_definition_t td;
-	default_target_definition(player, card, &td, TYPE_CREATURE );
-	td.preferred_controller = player;
-	td.required_state = TARGET_STATE_DESTROYED;
-	if( player == AI ){
-		td.special = TARGET_SPECIAL_REGENERATION;
-	}
-
-	if( event == EVENT_CAN_ACTIVATE && ( land_can_be_played & LCBP_REGENERATION ) ){
-		if( generic_activated_ability(player, card, event, GAA_CAN_TARGET | GAA_BOUNCE_ME, MANACOST0, 0, &td, NULL) ){
-			return 99;
-		}
-	}
-
-	if( event == EVENT_ACTIVATE ){
-		return generic_activated_ability(player, card, event, GAA_CAN_TARGET | GAA_BOUNCE_ME | GAA_LITERAL_PROMPT, MANACOST0, 0,
-										&td, "Select target creature to regenerate.");
-	}
+	regeneration_target_definition(player, card, &td, TYPE_CREATURE);
 
 	if( event == EVENT_RESOLVE_ACTIVATION ){
-		card_instance_t *instance = get_card_instance(player, card);
-		if( valid_target(&td) && can_be_regenerated(instance->targets[0].player, instance->targets[0].card) ){
-			regenerate_target( instance->targets[0].player, instance->targets[0].card );
+		card_instance_t* instance = get_card_instance(player, card);
+		if( valid_target(&td) ){
+			regenerate_or_shield(player, card, instance->targets[0].player, instance->targets[0].card);
 		}
+		return 0;
 	}
 
-	return 0;
+	return generic_activated_ability(player, card, event, GAA_CAN_TARGET | regeneration_mode() | GAA_BOUNCE_ME | GAA_LITERAL_PROMPT,
+										MANACOST0, 0, &td, "Select target creature to regenerate.");
 }
 
 int card_capsize(int player, int card, event_t event){
@@ -3142,7 +3128,7 @@ int card_legacys_allure(int player, int card, event_t event){
 	target_definition_t td;
 	default_target_definition(player, card, &td, TYPE_CREATURE);
 	td.preferred_controller = 1-player;
-	td.allowed_controller = 1-player;
+	td.allowed_controller = ANYBODY;
 	td.power_requirement = count_counters(player, card, COUNTER_TREASURE) | TARGET_PT_LESSER_OR_EQUAL;
 
 	if(event == EVENT_RESOLVE_ACTIVATION ){
@@ -4147,7 +4133,8 @@ int card_rolling_thunder(int player, int card, event_t event){
 				}
 		}
 		if( ! trgs ){
-			spell_fizzled = 1;
+			// X may be zero, with no targets to divide damage among.
+			instance->info_slot = 0;
 			return 0;
 		}
 		int i;

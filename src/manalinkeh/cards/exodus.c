@@ -1029,8 +1029,6 @@ int card_manabond(int player, int card, event_t event){
 	Enchantment
 	At the beginning of your end step, you may reveal your hand and put all land cards from it onto the battlefield. If you do, discard your hand. */
 
-	if( ! is_unlocked(player, card, event, 13) ){ return 0; }
-
 	if( eot_trigger_mode(player, card, event, player, RESOLVE_TRIGGER_AI(player)) ){
 		reveal_target_player_hand(player);
 		CYCLE_ALL_CARDS(p, c, 	{
@@ -1039,6 +1037,11 @@ int card_manabond(int player, int card, event_t event){
 									}
 								};
 		);
+		for( int c = active_cards_count[player]-1; c >= 0; --c ){
+			if( in_hand(player, c) ){
+				discard_card(player, c);
+			}
+		}
 	}
 
 	return global_enchantment(player, card, event);

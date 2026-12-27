@@ -1760,8 +1760,8 @@ static int skip_draw_legacy(int player, int card, event_t event){
 
 	int p = instance->targets[0].player;
 
-	if( p > -1 && current_turn == p && event == EVENT_DRAW_PHASE ){
-		event_result-=99;
+	if( p > -1 && current_turn == p && event == EVENT_CHECK_SKIP_DRAW_STEP ){
+		event_result = 1;
 		kill_card(player, card, KILL_EXILE);
 	}
 	return 0;
@@ -1772,8 +1772,10 @@ static int effect_gargoyle(int player, int card, event_t event){
 	if( eot_trigger(player, card, event) ){
 		card_instance_t *instance= get_card_instance(player, card);
 		int owner = instance->targets[0].player;
-		int id = instance->targets[0].card;
-		seek_grave_for_id_to_reanimate(owner, card, owner, id, REANIMATE_DEFAULT);
+		int position = find_in_graveyard_by_source(owner, instance->targets[0].card, -1);
+		if( position >= 0 ){
+			reanimate_permanent(player, card, owner, position, REANIMATE_UNDER_OWNER_CONTROL);
+		}
 		kill_card(player, card, KILL_EXILE);
 	}
 
@@ -1783,14 +1785,15 @@ static int effect_gargoyle(int player, int card, event_t event){
 int ivory_gargoyle_impl(int player, int card, event_t event, int x, int b, int u, int g, int r, int w){
 
 	if( this_dies_trigger(player, card, event, RESOLVE_TRIGGER_MANDATORY) ){
-		card_instance_t* inst = get_card_instance(player, card);
-		int p = inst->parent_controller, c = inst->parent_card;
-		int legacy = create_legacy_effect(player, card, &effect_gargoyle);
-		get_card_instance(player, legacy)->targets[0].player = get_owner(p, c);
-		get_card_instance(player, legacy)->targets[0].card = get_id(p, c);
+		int owner, position;
+		if( find_in_owners_graveyard(player, card, &owner, &position) ){
+			int legacy = create_legacy_effect(player, card, &effect_gargoyle);
+			get_card_instance(player, legacy)->targets[0].player = owner;
+			get_card_instance(player, legacy)->targets[0].card = graveyard_source[owner][position];
+		}
 
 		int legacy2 = create_legacy_effect(player, card, &skip_draw_legacy);
-		get_card_instance(player, legacy2)->targets[0].player = p;
+		get_card_instance(player, legacy2)->targets[0].player = player;
 	}
 
 	if( event == EVENT_RESOLVE_ACTIVATION ){

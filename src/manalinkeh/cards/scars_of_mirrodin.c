@@ -1156,16 +1156,9 @@ int card_ezuri_renegade_leader(int player, int card, event_t event){
 	}
 
 	target_definition_t td;
-	default_target_definition(player, card, &td, TYPE_CREATURE);
-	td.preferred_controller = player;
+	regeneration_target_definition(player, card, &td, TYPE_CREATURE);
 	td.required_subtype = SUBTYPE_ELF;
-	td.required_state = TARGET_STATE_DESTROYED;
-	if( IS_AI(player) ){
-		td.special = TARGET_SPECIAL_REGENERATION | TARGET_SPECIAL_NOT_ME;
-	}
-	else{
-		td.special = TARGET_SPECIAL_NOT_ME;
-	}
+	td.special |= TARGET_SPECIAL_NOT_ME;
 
 	card_instance_t *instance = get_card_instance(player, card);
 
@@ -1174,18 +1167,22 @@ int card_ezuri_renegade_leader(int player, int card, event_t event){
 		CHOICE_OVERRUN
 	};
 
-	if( event == EVENT_CAN_ACTIVATE ){
-		if( land_can_be_played & LCBP_REGENERATION ){
-			if( generic_activated_ability(player, card, event, GAA_CAN_TARGET, MANACOST_G(1), 0, &td, NULL) ){
-				return 99;
-			}
+	if( event == EVENT_CAN_ACTIVATE || event == EVENT_ACTIVATE ){
+		int regen = generic_activated_ability(player, card, EVENT_CAN_ACTIVATE, GAA_CAN_TARGET | regeneration_mode(),
+											 MANACOST_G(1), 0, &td, NULL);
+		int overrun = !regeneration_mode() &&
+			generic_activated_ability(player, card, EVENT_CAN_ACTIVATE, 0, MANACOST_XG(2, 3), 0, NULL, NULL);
+		if( event == EVENT_CAN_ACTIVATE ){
+			return regen ? regen : overrun;
 		}
-		return generic_activated_ability(player, card, event, 0, MANACOST_XG(2, 3), 0, NULL, NULL);
-	}
-
-	if( event == EVENT_ACTIVATE  ){
 		instance->number_of_targets = 0;
-		if( land_can_be_played & LCBP_REGENERATION ){
+		int choice = regen && overrun ? do_dialog(player, player, card, -1, -1,
+			" Regenerate another Elf\n Pump Elves\n Cancel", 1) : (regen ? 0 : 1);
+		if( choice < 0 || choice > 1 ){
+			spell_fizzled = 1;
+			return 0;
+		}
+		if( choice == 0 ){
 			instance->info_slot = CHOICE_REGENERATION;
 			return generic_activated_ability(player, card, event, GAA_CAN_TARGET | GAA_LITERAL_PROMPT, MANACOST_G(1), 0,
 											&td, "Select another target Elf to regenerate.");
@@ -1195,10 +1192,8 @@ int card_ezuri_renegade_leader(int player, int card, event_t event){
 	}
 
 	if( event == EVENT_RESOLVE_ACTIVATION ){
-		if( instance->info_slot == CHOICE_REGENERATION && valid_target(&td) &&
-			can_be_regenerated(instance->targets[0].player, instance->targets[0].card) )
-		{
-			regenerate_target(instance->targets[0].player, instance->targets[0].card);
+		if( instance->info_slot == CHOICE_REGENERATION && valid_target(&td) ){
+			regenerate_or_shield(player, card, instance->targets[0].player, instance->targets[0].card);
 		}
 		if( instance->info_slot == CHOICE_OVERRUN ){
 			pump_subtype_until_eot(instance->parent_controller, instance->parent_card, player, SUBTYPE_ELF, 3, 3, KEYWORD_TRAMPLE, 0);
@@ -2439,34 +2434,18 @@ int card_asceticism(int player, int card, event_t event){
 	}
 
 	target_definition_t td;
-	default_target_definition(player, card, &td, TYPE_CREATURE );
-	td.preferred_controller = player;
-	td.required_state = TARGET_STATE_DESTROYED;
-	if( player == AI ){
-		td.special = TARGET_SPECIAL_REGENERATION;
-	}
-
-	card_instance_t *instance= get_card_instance(player, card);
-
-	if( event == EVENT_CAN_ACTIVATE ){
-		if( land_can_be_played & LCBP_REGENERATION ){
-			if( generic_activated_ability(player, card, event, GAA_CAN_TARGET, MANACOST_XG(1, 1), 0, &td, NULL) ){
-				return 99;
-			}
-		}
-	}
-
-	if( event == EVENT_ACTIVATE ){
-		return generic_activated_ability(player, card, event, GAA_CAN_TARGET, MANACOST_XG(1, 1), 0, &td, "TARGET_CREATURE");
-	}
+	regeneration_target_definition(player, card, &td, TYPE_CREATURE);
 
 	if( event == EVENT_RESOLVE_ACTIVATION ){
-		if( valid_target(&td) && can_be_regenerated(instance->targets[0].player, instance->targets[0].card) ){
-			regenerate_target( instance->targets[0].player, instance->targets[0].card );
+		card_instance_t* instance = get_card_instance(player, card);
+		if( valid_target(&td) ){
+			regenerate_or_shield(player, card, instance->targets[0].player, instance->targets[0].card);
 		}
+		return 0;
 	}
 
-	return 0;
+	return generic_activated_ability(player, card, event, GAA_CAN_TARGET | regeneration_mode(),
+										MANACOST_XG(1, 1), 0, &td, "TARGET_CREATURE");
 }
 
 int card_assault_strobe(int player, int card, event_t event){

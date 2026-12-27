@@ -94,7 +94,7 @@ int card_abundant_maw(int player, int card, event_t event)
 
 	modify_casting_cost_for_emerge(player, card, event, MANACOST_XB(6,1));
 
-	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
+	if( event == EVENT_CAST_SPELL && affect_me(player, card) && !check_special_flags(player, card, SF_NOT_CAST) ){
 		if( ! is_token(player, card) ){
 			if( ! played_for_free(player, card) && get_card_instance(player, card)->info_slot == 1 ){
 				if( ! pay_cost_for_emerge(player, card, event, MANACOST_XB(6,1)) ){
@@ -123,7 +123,7 @@ int card_decimator_of_the_provinces(int player, int card, event_t event)
 
 	haste(player, card, event);
 
-	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
+	if( event == EVENT_CAST_SPELL && affect_me(player, card) && !check_special_flags(player, card, SF_NOT_CAST) ){
 		if( ! is_token(player, card) ){
 			if( ! played_for_free(player, card) && get_card_instance(player, card)->info_slot == 1 ){
 				if( ! pay_cost_for_emerge(player, card, event, MANACOST_XG(6,3)) ){
@@ -150,7 +150,7 @@ int card_distended_mindbender(int player, int card, event_t event)
 
 	modify_casting_cost_for_emerge(player, card, event, MANACOST_XB(5,2));
 
-	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
+	if( event == EVENT_CAST_SPELL && affect_me(player, card) && !check_special_flags(player, card, SF_NOT_CAST) ){
 		if( ! is_token(player, card) ){
 			if( ! played_for_free(player, card) && get_card_instance(player, card)->info_slot == 1 ){
 				if( ! pay_cost_for_emerge(player, card, event, MANACOST_XB(5,2)) ){
@@ -205,7 +205,7 @@ int card_drownyard_behemoth(int player, int card, event_t event)
 
 	modify_casting_cost_for_emerge(player, card, event, MANACOST_XU(7,1));
 
-	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
+	if( event == EVENT_CAST_SPELL && affect_me(player, card) && !check_special_flags(player, card, SF_NOT_CAST) ){
 		if( ! is_token(player, card) ){
 			if( ! played_for_free(player, card) && get_card_instance(player, card)->info_slot == 1 ){
 				if( ! pay_cost_for_emerge(player, card, event, MANACOST_XU(7,1)) ){
@@ -242,7 +242,7 @@ int card_elder_deep_fiend(int player, int card, event_t event)
 
 	modify_casting_cost_for_emerge(player, card, event, MANACOST_XU(5, 2));
 
-	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
+	if( event == EVENT_CAST_SPELL && affect_me(player, card) && !check_special_flags(player, card, SF_NOT_CAST) ){
 		if( ! is_token(player, card) ){
 			if( ! played_for_free(player, card) && get_card_instance(player, card)->info_slot == 1 ){
 				if( ! pay_cost_for_emerge(player, card, event, MANACOST_XU(5, 2)) ){
@@ -308,9 +308,7 @@ int card_it_of_the_horrid_swarm(int player, int card, event_t event)
 	 * When you cast ~, put two 1/1 |Sgreen Insect creature tokens onto the battlefield. */
 	modify_casting_cost_for_emerge(player, card, event, MANACOST_XG(6,1));
 
-	haste(player, card, event);
-
-	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
+	if( event == EVENT_CAST_SPELL && affect_me(player, card) && !check_special_flags(player, card, SF_NOT_CAST) ){
 		if( ! is_token(player, card) ){
 			if( ! played_for_free(player, card) && get_card_instance(player, card)->info_slot == 1 ){
 				if( ! pay_cost_for_emerge(player, card, event, MANACOST_XG(6,1)) ){
@@ -321,7 +319,6 @@ int card_it_of_the_horrid_swarm(int player, int card, event_t event)
 				token_generation_t token;
 				default_token_definition(player, card, CARD_ID_INSECT, &token);
 				token.pow = token.tou = 1;
-				token.key_plus = KEYWORD_FLYING;
 				token.color_forced = COLOR_TEST_GREEN;
 				token.qty = 2;
 				generate_token(&token);
@@ -341,7 +338,7 @@ int card_lashweed_lurker(int player, int card, event_t event)
 
 	modify_casting_cost_for_emerge(player, card, event, MANACOST_XGU(5, 1, 1));
 
-	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
+	if( event == EVENT_CAST_SPELL && affect_me(player, card) && !check_special_flags(player, card, SF_NOT_CAST) ){
 		if( ! is_token(player, card) ){
 			if( ! played_for_free(player, card) && get_card_instance(player, card)->info_slot == 1 ){
 				if( ! pay_cost_for_emerge(player, card, event, MANACOST_XGU(5, 1, 1)) ){
@@ -376,7 +373,7 @@ int card_mockery_of_nature(int player, int card, event_t event)
 
 	modify_casting_cost_for_emerge(player, card, event, MANACOST_XG(7, 1));
 
-	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
+	if( event == EVENT_CAST_SPELL && affect_me(player, card) && !check_special_flags(player, card, SF_NOT_CAST) ){
 		if( ! is_token(player, card) ){
 			if( ! played_for_free(player, card) && get_card_instance(player, card)->info_slot == 1 ){
 				if( ! pay_cost_for_emerge(player, card, event, MANACOST_XG(7, 1)) ){
@@ -410,7 +407,7 @@ int card_vexing_scuttler(int player, int card, event_t event)
 
 	modify_casting_cost_for_emerge(player, card, event, MANACOST_XU(6, 1));
 
-	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
+	if( event == EVENT_CAST_SPELL && affect_me(player, card) && !check_special_flags(player, card, SF_NOT_CAST) ){
 		if( ! is_token(player, card) ){
 			if( ! played_for_free(player, card) && get_card_instance(player, card)->info_slot == 1 ){
 				if( ! pay_cost_for_emerge(player, card, event, MANACOST_XU(6, 1)) ){
@@ -440,7 +437,7 @@ int card_wretched_gryff(int player, int card, event_t event)
 
 	modify_casting_cost_for_emerge(player, card, event, MANACOST_XU(5, 1));
 
-	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
+	if( event == EVENT_CAST_SPELL && affect_me(player, card) && !check_special_flags(player, card, SF_NOT_CAST) ){
 		if( ! is_token(player, card) ){
 			if( ! played_for_free(player, card) && get_card_instance(player, card)->info_slot == 1 ){
 				if( ! pay_cost_for_emerge(player, card, event, MANACOST_XU(5, 1)) ){

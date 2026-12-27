@@ -58,10 +58,15 @@ class MovementContracts(unittest.TestCase):
   for i,s in enumerate(b.steps):
    if s[0]=='cast' and s[1].startswith('deck_'):
     bind=next(j for j in range(i-1,-1,-1) if b.steps[j][0]=='bind_hand_copy' and b.steps[j][1]==s[1]);self.assertLess(bind,i);self.assertEqual(b.steps[bind][4],1)
- def test_human_manabond_workaround_is_scoped_and_actual(self):
-  for mode in ('mixed','lands_only','no_lands','decline','opponent_end'):
-   b=self.board(m.MANABOND,mode);self.assertTrue(any(s[0]=='set_card_available' and s[7]==5716 and s[5]==1 for s in b.steps));self.assertTrue(any(s[0]=='assert_card_available' and s[7]==5716 and s[5]==1 for s in b.steps));self.assertTrue(any(s[0]=='advance_turn' for s in b.steps))
-  b=self.board(m.MANABOND,'empty');ops=[s[0] for s in b.steps];self.assertNotIn('set_card_available',ops);self.assertNotIn('require_can_cast',ops);self.assertNotIn('advance_turn',ops);self.assertIn('can_cast',ops);self.assertIn('cast',ops);self.assertEqual(b.objects['source']['zone'],'pending');self.assertTrue(any(s[0]=='assert_card_available' and s[7]==m.MANABOND and s[5]==1 for s in b.steps))
+ def test_human_manabond_cast_and_end_step_without_collection_override(self):
+  for mode in ('mixed','lands_only','no_lands','decline','opponent_end','empty'):
+   b=self.board(m.MANABOND,mode)
+   ops=[s[0] for s in b.steps]
+   self.assertNotIn('set_card_available',ops)
+   self.assertIn('cast',ops)
+   self.assertIn('advance_turn',ops)
+   self.assertEqual(b.objects['source']['zone'],'battlefield')
+   self.assertTrue(any(s[0]=='assert_card_available' and s[7]==m.MANABOND and s[5]==1 for s in b.steps))
  def test_discard_entire_single_nonland_hand_needs_no_selector_hint(self):
   for mode in ('mixed','no_lands'):
    b=self.board(m.MANABOND,mode);self.assertFalse(any(s[0]=='choose_zone_card' for s in b.steps));self.assertEqual(b.objects['nonland']['zone'],'graveyard');self.assertTrue(any(s[0]=='assert_zone_multiplicity' and s[6]==3 and s[7]==145 and s[5]==1 for s in b.steps));self.assertTrue(any(s[0]=='choose_trigger_source' for s in b.steps))

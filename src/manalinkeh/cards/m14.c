@@ -2413,27 +2413,22 @@ int card_primeval_bounty(int player, int card, event_t event){
 // rumbling baloth --> vanilla
 
 static int savage_summonings_effect(int player, int card, event_t event){
-
-	if( event == EVENT_CAST_SPELL && ! affect_me(player, card) && affected_card_controller == player ){
-		if( is_what(affected_card_controller, affected_card, TYPE_CREATURE) ){
-			state_untargettable(affected_card_controller, affected_card, 1);
-		}
+	card_instance_t* instance = get_card_instance(player, card);
+	// Remember only the next spell. Other creatures may enter in response.
+	if( event == EVENT_CAST_SPELL && instance->targets[0].card == -1 &&
+		affected_card_controller == player && is_what(player, affected_card, TYPE_CREATURE) ){
+		instance->targets[0].card = affected_card;
+		cannot_be_countered(player, affected_card, event);
 	}
 
-	if( trigger_condition == TRIGGER_COMES_INTO_PLAY && affect_me( player, card ) &&
-		reason_for_trigger_controller == affected_card_controller )
-	{
-		if( is_what(trigger_cause_controller, trigger_cause, TYPE_CREATURE) &&
-			check_state(trigger_cause_controller, trigger_cause, STATE_CANNOT_TARGET) )
-		{
-			if(event == EVENT_TRIGGER){
-				event_result |= RESOLVE_TRIGGER_MANDATORY;
-			}
-			else if(event == EVENT_RESOLVE_TRIGGER){
-					state_untargettable(trigger_cause_controller, trigger_cause, 0);
-					add_1_1_counter(player, card, trigger_cause_controller, trigger_cause);
-					kill_card(player, card, KILL_EXILE);
-			}
+	if( trigger_condition == TRIGGER_COMES_INTO_PLAY && affect_me(player, card) &&
+		reason_for_trigger_controller == player && trigger_cause_controller == player &&
+		trigger_cause == instance->targets[0].card && is_what(player, trigger_cause, TYPE_CREATURE) ){
+		if( event == EVENT_TRIGGER ){
+			event_result |= RESOLVE_TRIGGER_MANDATORY;
+		} else if( event == EVENT_RESOLVE_TRIGGER ){
+			add_1_1_counter(player, card, player, trigger_cause);
+			kill_card(player, card, KILL_EXILE);
 		}
 	}
 

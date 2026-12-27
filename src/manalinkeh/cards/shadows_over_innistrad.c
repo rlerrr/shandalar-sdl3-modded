@@ -4986,7 +4986,7 @@ int card_vessel_of_volatility(int player, int card, event_t event){
 		card_instance_t *instance = get_card_instance(player, card);
 		if( instance->targets[0].player != 66 ){
 			if( can_produce_mana(player, card) && can_sacrifice_this_as_cost(player, card) ){
-				return has_mana_for_activated_ability(player, card, MANACOST_XR(1, 1));
+				return has_mana_for_mana_ability(player, card, MANACOST_XR(1, 1));
 			}
 		}
 	}
@@ -4995,7 +4995,7 @@ int card_vessel_of_volatility(int player, int card, event_t event){
 		card_instance_t *instance = get_card_instance(player, card);
 		if( instance->targets[0].player != 66 ){
 			if( can_produce_mana(player, card) && can_sacrifice_this_as_cost(player, card) &&
-				has_mana_for_activated_ability(player, card, MANACOST_XR(1, 1)) )
+				has_mana_for_mana_ability(player, card, MANACOST_XR(1, 1)) )
 			{
 				declare_mana_available(player, COLOR_RED, 4);
 			}
@@ -5005,7 +5005,7 @@ int card_vessel_of_volatility(int player, int card, event_t event){
 	if( event == EVENT_ACTIVATE ){
 		card_instance_t *instance = get_card_instance(player, card);
 		instance->targets[0].player = 66;
-		generic_activated_ability(player, card, event, GAA_SACRIFICE_ME, MANACOST_XR(1, 1), 0, NULL, NULL);
+		generic_activated_ability(player, card, event, GAA_MANA_ABILITY | GAA_SACRIFICE_ME, MANACOST_XR(1, 1), 0, NULL, NULL);
 		instance->targets[0].player = 0;
 		if( spell_fizzled != 1 ){
 			produce_mana(player, COLOR_RED, 4);

@@ -207,8 +207,15 @@ class CrewScene(Scene):
         if self.mode=='activation_replay':
             self.replay = len(self.steps)
         if available:
-            for ref in plan:
+            for index,ref in enumerate(plan):
+                if self.mode=='overcrew' and index:
+                    self.emit('choose_dialog',player=self.owner,value=1)
                 self.emit('choose_target',ref=ref,player=self.owner)
+            if not cancel and any(ref!='source' and ref not in plan and e['zone']=='battlefield'
+                                  and e['controller']==self.owner and not e['tapped']
+                                  and 'Creature' in self.oracle[e['name']]['type_line']
+                                  for ref,e in self.entities.items()):
+                self.emit('choose_dialog',player=self.owner,value=0)
             if cancel:
                 self.emit('choose_cancel_target',player=self.owner)
         paid = available and not cancel

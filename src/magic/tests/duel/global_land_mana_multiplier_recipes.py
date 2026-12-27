@@ -180,10 +180,7 @@ class _World(_AttackResourceWorld):
         if name == 'Savannah':
             self.emit('choose_color', player=player, value=COLORS['W'])
         if extra:
-            # The foreign mixed-output case observes the wallet even if the
-            # implementation presents its color selector to the other seat.
-            chooser = player if player == self.owner else -1
-            self.emit('choose_color', player=chooser, value=COLORS[extra])
+            self.emit('choose_color', player=player, value=COLORS[extra])
         self.emit('activate', ref=ref, value=1)
         self._credit(ref, extra)
         self.resource_receipts(stack)

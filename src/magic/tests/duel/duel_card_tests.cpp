@@ -170,6 +170,7 @@ class BehaviorTest:public testing::Test {
     else if(op=="choose_mana")duel_test_decision(DUEL_CHOICE_MANA,s.player,-3,s.color);
     else if(op=="choose_cancel_mana")duel_test_decision(DUEL_CHOICE_MANA,s.player,-2,-1);
     else if(op=="choose_priority"){if(ref.player>=0 && ref.card>=0)duel_test_priority_decision(ref);else duel_test_decision(DUEL_CHOICE_PRIORITY,s.player,s.value,-1);}
+    else if(op=="choose_linked_regeneration")duel_test_linked_regeneration_decision(ref,s.player,s.index,s.value);
     else if(op=="choose_regeneration")duel_test_regeneration_decision(ref);
     else if(op=="choose_trigger")duel_test_decision(DUEL_CHOICE_PRIORITY,s.player,-3,duel_test_inspect(ref).csvid);
     else if(op=="choose_trigger_source")duel_test_source_trigger_decision(s.player,ref);
@@ -208,6 +209,7 @@ class BehaviorTest:public testing::Test {
     }
     else if(op=="cast")EXPECT_EQ(!!duel_test_cast(ref),s.value);
     else if(op=="play_land")EXPECT_EQ(!!duel_test_play_land(ref),s.value);
+    else if(op=="can_cast_response")EXPECT_EQ(!!duel_test_can_cast_response(ref),s.value);
     else if(op=="cast_response")EXPECT_EQ(!!duel_test_cast_response(ref),s.value);
     else if(op=="activate_response")EXPECT_EQ(!!duel_test_activate_response(ref),s.value);
     else if(op=="announce_spell")EXPECT_TRUE(duel_test_announce_spell(ref));

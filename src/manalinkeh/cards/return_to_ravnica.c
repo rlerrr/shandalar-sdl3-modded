@@ -1126,7 +1126,7 @@ int card_faerie_impostor(int player, int card, event_t event){
 		default_target_definition(player, card, &td, TYPE_CREATURE);
 		td.allowed_controller = td.preferred_controller = player;
 		td.illegal_abilities = 0;
-		td.allow_cancel = 0;
+		td.allow_cancel = 1;
 
 		card_instance_t *instance = get_card_instance(player, card);
 
@@ -1137,10 +1137,10 @@ int card_faerie_impostor(int player, int card, event_t event){
 			sac = 0;
 			instance->number_of_targets = 0;
 		}
+		state_untargettable(player, card, 0);
 		if( sac == 1 ){
 			kill_card(player, card, KILL_SACRIFICE);
 		}
-		state_untargettable(player, card, 0);
 	}
 	return 0;
 }
@@ -2308,9 +2308,9 @@ int card_underworld_connections(int player, int card, event_t event){
 	target_definition_t td;
 	default_target_definition(player, card, &td, TYPE_LAND);
 	td.preferred_controller = player;
-	td.allowed_controller = player;
+	td.allowed_controller = ANYBODY;
 
-	return targeted_aura_custom_prompt(player, card, event, &td, "Select target land you control.");
+	return targeted_aura_custom_prompt(player, card, event, &td, "Select target land.");
 }
 
 int card_zanikev_locust(int player, int card, event_t event){
@@ -2751,9 +2751,9 @@ int card_racecourse_fury(int player, int card, event_t event){
 		target_definition_t td;
 		default_target_definition(player, card, &td, TYPE_LAND);
 		td.preferred_controller = player;
-		td.allowed_controller = player;
+		td.allowed_controller = ANYBODY;
 
-		return targeted_aura_custom_prompt(player, card, event, &td, "Select target land you control.");
+		return targeted_aura_custom_prompt(player, card, event, &td, "Select target land.");
 	}
 
 	return 0;
@@ -5467,7 +5467,9 @@ int card_righteous_autority(int player, int card, event_t event){
 		}
 	}
 
-	return generic_aura(player, card, event, player, hand_count[player], hand_count[player], 0, 0, 0, 0, 0);
+	int controller = get_card_instance(player, card)->damage_target_player;
+	int bonus = controller >= 0 ? hand_count[controller] : 0;
+	return generic_aura(player, card, event, player, bonus, bonus, 0, 0, 0, 0, 0);
 }
 
 // Risen sanctuary --> Serra Angel
@@ -5825,15 +5827,11 @@ int card_slaughter_games(int player, int card, event_t event){
 
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
 		ai_modifier += 48;
-		state_untargettable(player, card, 1);
+		cannot_be_countered(player, card, event);
 		generic_spell(player, card, event, GS_CAN_ONLY_TARGET_OPPONENT, &td, NULL, 1, NULL);
-		if( spell_fizzled == 1 ){
-			state_untargettable(player, card, 0);
-		}
 	}
 
 	if( event == EVENT_RESOLVE_SPELL ){
-		state_untargettable(player, card, 0);
 		if( valid_target(&td) ){
 			int csvid = -1;
 			test_definition_t test;
@@ -6007,7 +6005,7 @@ int card_treasured_find(int player, int card, event_t event){
 		if( selected > -1 ){
 			from_grave_to_hand(player, selected, TUTOR_HAND);
 		}
-		kill_card(player, card, KILL_EXILE);
+		kill_card(player, card, selected > -1 ? KILL_EXILE : KILL_DESTROY);
 	}
 
 	return generic_spell(player, card, event, GS_GRAVE_RECYCLER, NULL, NULL, 1, &test);

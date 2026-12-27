@@ -1578,9 +1578,9 @@ int card_caustic_tar(int player, int card, event_t event){
 	target_definition_t td;
 	default_target_definition(player, card, &td, TYPE_LAND);
 	td.preferred_controller = player;
-	td.allowed_controller = player;
+	td.allowed_controller = ANYBODY;
 
-	return targeted_aura_custom_prompt(player, card, event, &td, "Select target land you control.");
+	return targeted_aura_custom_prompt(player, card, event, &td, "Select target land.");
 }
 
 int card_cease_fire(int player, int card, event_t event){

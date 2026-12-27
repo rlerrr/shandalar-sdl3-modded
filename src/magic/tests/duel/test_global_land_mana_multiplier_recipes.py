@@ -90,7 +90,7 @@ class GlobalLandManaMultiplierRecipesTest(unittest.TestCase):
                                             ('opponent_mixed', 1 - owner, 'R')]:
                 c = self.case('Mana Flare', f'{scenario}_{owner}')
                 self.assertEqual(self.matching(c, 'choose_color'),
-                                 [dict(op='choose_color', player=owner if player == owner else -1,
+                                 [dict(op='choose_color', player=player,
                                        value=COLORS[color])])
                 self.assertEqual(self.wallet(c, player),
                                  [0, 0, 0, 1 + (color == 'G'), 1 + (color == 'R'), 0])

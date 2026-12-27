@@ -2455,15 +2455,27 @@ int card_entrails_feaster(int player, int card, event_t event){
 	upkeep_trigger_ability(player, card, event, player);
 
 	if( event == EVENT_UPKEEP_TRIGGER_ABILITY ){
-		int tp = 1;
-		char msg[100] = "Select a creature card to exile.";
-		test_definition_t this_test;
-		new_default_test_definition(&this_test, TYPE_CREATURE, msg);
-		if( new_global_tutor(player, player, TUTOR_FROM_GRAVE, TUTOR_RFG, 0, AI_MIN_VALUE, &this_test) > -1){
-			add_1_1_counter(player, card, player, card);
-			tp = 0;
+		test_definition_t test;
+		new_default_test_definition(&test, TYPE_CREATURE, "Select a creature card to exile.");
+		int grave = player;
+		if( new_special_count_grave(1-player, &test) ){
+			if( new_special_count_grave(player, &test) ){
+				target_definition_t td;
+				base_target_definition(player, card, &td, 0);
+				td.zone = TARGET_ZONE_PLAYERS;
+				target_t choice;
+				load_text(0, "TARGET_GRAVEYARD");
+				grave = select_target(player, card-1000, &td, text_lines[0], &choice) ? choice.player : -1;
+			}
+			else{
+				grave = 1-player;
+			}
 		}
-		if( tp ){
+		if( grave >= 0 && new_global_tutor(player, grave, TUTOR_FROM_GRAVE, TUTOR_RFG, 0,
+										 grave == player ? AI_MIN_VALUE : AI_MAX_VALUE, &test) >= 0 ){
+			add_1_1_counter(player, card, player, card);
+		}
+		else{
 			tap_card(player, card);
 		}
 	}
@@ -5889,7 +5901,10 @@ int card_undead_gladiator(int player, int card, event_t event){
 	 * Cycling |1|B */
 
 	if( IS_AI(player) ){
-		if( event == EVENT_GRAVEYARD_ABILITY_UPKEEP && hand_count[player] > 0 && has_mana_multi(player, 1, 1, 0, 0, 0, 0) ){
+		if( event == EVENT_GRAVEYARD_ABILITY_UPKEEP ){
+			if( hand_count[player] <= 0 || !has_mana_multi(player, MANACOST_XB(1, 1)) ){
+				return -2; // Leave the graveyard unchanged.
+			}
 			card_instance_t *instance = get_card_instance( player, card );
 			int choice = do_dialog(player, player, card, -1, -1," Return Undead Gladiator to hand\n Pass", 0);
 			if( choice == 0 ){
@@ -6455,6 +6470,20 @@ static int words_draw_replacement(int player, int card, event_t event){
 				}
 			} else if( effect->targets[1].card == CARD_ID_WORDS_OF_WASTE ){
 				discard(1-player, 0, player);
+			} else if( effect->targets[1].card == CARD_ID_WORDS_OF_WILDING ){
+				generate_token_by_id(player, card, CARD_ID_BEAR);
+			} else if( effect->targets[1].card == CARD_ID_WORDS_OF_WIND ){
+				APNAP(p, {
+					target_definition_t td;
+					default_target_definition(player, card, &td, TYPE_PERMANENT);
+					td.allowed_controller = td.preferred_controller = td.who_chooses = p;
+					td.illegal_abilities = 0;
+					td.allow_cancel = 0;
+					if( can_target(&td) && pick_target(&td, "TARGET_PERMANENT") ){
+						bounce_permanent(effect->targets[0].player, effect->targets[0].card);
+					}
+					effect->number_of_targets = 0;
+				});
 			} else {
 				gain_life(player, 5);
 			}
@@ -6511,68 +6540,11 @@ int card_words_of_waste(int player, int card, event_t event){
 }
 
 int card_words_of_wilding(int player, int card, event_t event){
-	/* Words of Wilding	|2|G
-	 * Enchantment
-	 * |1: The next time you would draw a card this turn, put a 2/2 |Sgreen Bear creature token onto the battlefield instead. */
-
-	if( trigger_condition == TRIGGER_REPLACE_CARD_DRAW && affect_me(player, card) && reason_for_trigger_controller == player &&
-		! suppress_draw && CAN_ACTIVATE(player, card, MANACOST_X(1))// Worded as an activated ability that causes a delayed triggered ability
-	  ){
-		if(event == EVENT_TRIGGER){
-			int trig_mode = RESOLVE_TRIGGER_OPTIONAL;
-			if( IS_AI(player) ){
-				trig_mode = hand_count[player] >= 5 ? RESOLVE_TRIGGER_MANDATORY : 0;
-			}
-			event_result |= trig_mode;
-		}
-		else if( event == EVENT_RESOLVE_TRIGGER &&
-				charge_mana_for_activated_ability_while_resolving(player, card, EVENT_RESOLVE_ACTIVATION, MANACOST_X(1)) )
-		{
-				generate_token_by_id(player, card, CARD_ID_BEAR);
-				suppress_draw = 1;
-		}
-	}
-	return global_enchantment(player, card, event);
+	return words_activation(player, card, event, CARD_ID_WORDS_OF_WILDING);
 }
 
 int card_words_of_wind(int player, int card, event_t event){
-	/* Words of Wind	|2|U
-	 * Enchantment
-	 * |1: The next time you would draw a card this turn, each player returns a permanent he or she controls to its owner's hand instead. */
-
-	if( trigger_condition == TRIGGER_REPLACE_CARD_DRAW && affect_me(player, card) && reason_for_trigger_controller == player &&
-		! suppress_draw && CAN_ACTIVATE(player, card, MANACOST_X(1))// Worded as an activated ability that causes a delayed triggered ability
-	  ){
-		if(event == EVENT_TRIGGER){
-			int trig_mode = RESOLVE_TRIGGER_OPTIONAL;
-			if( IS_AI(player) ){
-				trig_mode = hand_count[player] >= 5 ? RESOLVE_TRIGGER_MANDATORY : 0;
-			}
-			event_result |= trig_mode;
-		}
-		else if( event == EVENT_RESOLVE_TRIGGER &&
-				charge_mana_for_activated_ability_while_resolving(player, card, EVENT_RESOLVE_ACTIVATION, MANACOST_X(1)) )
-		{
-			card_instance_t *instance = get_card_instance(player, card);
-			APNAP(p, {
-						target_definition_t td;
-						default_target_definition(player, card, &td, TYPE_PERMANENT);
-						td.allowed_controller = p;
-						td.preferred_controller = p;
-						td.who_chooses = p;
-						td.allow_cancel = 0;
-
-						if( can_target(&td) && pick_target(&td, "TARGET_PERMANENT") ){
-							bounce_permanent(instance->targets[0].player, instance->targets[0].card);
-						}
-						instance->number_of_targets = 0;
-					}
-			);
-
-			suppress_draw = 1;
-		}
-	}
-	return global_enchantment(player, card, event);
+	return words_activation(player, card, event, CARD_ID_WORDS_OF_WIND);
 }
 
 int card_words_of_worship(int player, int card, event_t event){

@@ -539,6 +539,10 @@ void resolve_combat_damage(int player)
   defending_player = 1 - player;
   played_damage_sound = 0;
 
+  // Damage from declaring blockers must settle before first-strike assignment.
+  process_damage_prevention(player);
+  regenerate_or_graveyard_triggers();
+
   for (damage_step = 0; damage_step < 2; damage_step++)
   {
     if (damage_step != 0)

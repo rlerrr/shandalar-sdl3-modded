@@ -2594,7 +2594,7 @@ int card_pyromancers_swath(int player, int card, event_t event){
 	 * If an instant or sorcery source you control would deal damage to a permanent or player, it deals that much damage plus 2 to that permanent or player instead.
 	 * At the beginning of each end step, discard your hand. */
 	card_instance_t* damage = damage_being_dealt(event);
-	if (damage && (damage->targets[3].player & TYPE_SPELL)){
+	if (damage && damage->damage_source_player == player && (damage->targets[3].player & TYPE_SPELL)){
 		damage->info_slot += 2;
 	}
 
@@ -3664,7 +3664,8 @@ int card_take_possession(int player, int card, event_t event){
 	Enchant permanent
 	You control enchanted permanent. */
 
-	if( ! IS_AURA_EVENT(player, card, event) ){
+	if( ! IS_AURA_EVENT(player, card, event) && event != EVENT_LEAVES_PLAY_ABILITY
+		&& !(event == EVENT_TRIGGER && trigger_condition == TRIGGER_LEAVE_PLAY) ){
 		return 0;
 	}
 
@@ -3960,8 +3961,8 @@ int card_virulent_sliver(int player, int card, event_t event){
 
 	if( ! is_humiliated(player, card, AL_STATIC) ){
 		if( event == EVENT_DEAL_DAMAGE ){
-			card_instance_t *damage= get_card_instance( affected_card_controller, affected_card);
-			if( damage->internal_card_id == damage_card && damage->info_slot > 0){
+			card_instance_t *damage = combat_damage_being_dealt(event);
+			if( damage ){
 				if( damage->damage_target_card == -1 && ! damage_is_to_planeswalker(damage) &&
 					has_subtype(damage->damage_source_player, damage->damage_source_card, SUBTYPE_SLIVER) &&
 					!is_humiliated(damage->damage_source_player, damage->damage_source_card, AL_TRIG) )

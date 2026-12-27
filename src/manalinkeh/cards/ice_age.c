@@ -93,6 +93,10 @@ static int count_snow_landtype(int player, subtype_t subt)
 // We need to be able to reliably interpret declare_mana_available() and declare_mana_available_hex()'s results in order to fix.
 int has_snow_mana(int player, int snow, int cless)
 {
+  // Floating mana can pay the generic part without tapping another source.
+  cless -= mana_pool[player][COLOR_ANY];
+  if (snow <= 0 && cless <= 0)
+    return 1;
   card_instance_t* instance;
   int c;
   for (c = 0; c < active_cards_count[player]; ++c)
@@ -2247,7 +2251,8 @@ int card_conquer(int player, int card, event_t event){
 	 * Enchant land
 	 * You control enchanted land. */
 
-	if( ! IS_AURA_EVENT(player, card, event) )
+	if( ! IS_AURA_EVENT(player, card, event) && event != EVENT_LEAVES_PLAY_ABILITY
+		&& !(event == EVENT_TRIGGER && trigger_condition == TRIGGER_LEAVE_PLAY) )
 		return 0;
 
 	target_definition_t td;
@@ -7186,7 +7191,7 @@ int card_natures_lore(int player, int card, event_t event){
 
 static int effect_necropotence(int player, int card, event_t event)
 {
-  if (event == EVENT_MAX_HAND_SIZE && current_turn == player)
+  if (eot_trigger_mode(player, card, event, player, RESOLVE_TRIGGER_MANDATORY))
 	{
 	  card_instance_t *instance = get_card_instance(player, card);
 	  add_card_to_hand(player, instance->targets[0].card);
@@ -7623,7 +7628,7 @@ int card_orcish_lumberjack(int player, int card, event_t event){
 	 * Creature - Orc 1/1
 	 * |T, Sacrifice |Ha Forest: Add three mana in any combination of |R and/or |G to your mana pool. */
 
-	if( ! IS_GAA_EVENT(event) ){
+	if( ! IS_GAA_EVENT(event) && event != EVENT_COUNT_MANA ){
 		return 0;
 	}
 
@@ -7632,8 +7637,14 @@ int card_orcish_lumberjack(int player, int card, event_t event){
 	test.subtype = get_hacked_subtype(player, card, SUBTYPE_FOREST);
 	scnprintf(test.message, 100, "%s", get_hacked_land_text(player, card, "Select a %s to sacrifice", SUBTYPE_FOREST));
 
-	if( event == EVENT_CAN_ACTIVATE && can_produce_mana(player, card) && ! is_tapped(player, card) && ! is_sick(player, card) ){
-		return new_can_sacrifice_as_cost(player, card, &test);
+	if( event == EVENT_CAN_ACTIVATE || (event == EVENT_COUNT_MANA && affect_me(player, card)) ){
+		int available = CAN_TAP_FOR_MANA(player, card) && new_can_sacrifice_as_cost(player, card, &test);
+		if( event == EVENT_CAN_ACTIVATE ){
+			return available;
+		}
+		if( available ){
+			declare_mana_available_any_combination_of_colors(player, COLOR_TEST_RED | COLOR_TEST_GREEN, 3);
+		}
 	}
 
 	if( event == EVENT_ACTIVATE){
@@ -8985,7 +8996,7 @@ int card_spoils_of_evil(int player, int card, event_t event){
 	 * For each artifact or creature card in target opponent's graveyard, add |1 to your mana pool and you gain 1 life. */
 
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) && player == AI ){
-		int amount = count_graveyard_by_type(player, TYPE_CREATURE | TYPE_ARTIFACT);
+		int amount = count_graveyard_by_type(1-player, TYPE_CREATURE | TYPE_ARTIFACT);
 		if( amount && life[player] < 6 ){
 			ai_modifier += 50;
 		}
@@ -8998,13 +9009,15 @@ int card_spoils_of_evil(int player, int card, event_t event){
 	}
 
 	if( event == EVENT_RESOLVE_SPELL){
-		int amount = count_graveyard_by_type(1-player, TYPE_CREATURE | TYPE_ARTIFACT);
-		produce_mana(player, COLOR_COLORLESS, amount);
-		gain_life(player, amount);
+		if( opponent_is_valid_target(player, card) ){
+			int amount = count_graveyard_by_type(1-player, TYPE_CREATURE | TYPE_ARTIFACT);
+			produce_mana(player, COLOR_COLORLESS, amount);
+			gain_life(player, amount);
+		}
 		kill_card(player, card, KILL_DESTROY);
 	}
 
-	return generic_spell(player, card, event, 0, NULL, NULL, 0, NULL);
+	return generic_spell(player, card, event, GS_CAN_ONLY_TARGET_OPPONENT, NULL, NULL, 1, NULL);
 }
 
 int card_spoils_of_war(int player, int card, event_t event){
@@ -9425,7 +9438,7 @@ int card_time_bomb(int player, int card, event_t event)
 
 	}
     if (event == EVENT_RESOLVE_ACTIVATION){
-		new_damage_all(player, card, ANYBODY, instance->info_slot, NDA_PLAYER_TOO, NULL);
+		new_damage_all(player, card, ANYBODY, instance->info_slot, NDA_ALL_CREATURES | NDA_PLAYER_TOO, NULL);
     }
 
 	return generic_activated_ability(player, card, event, GAA_UNTAPPED|GAA_SACRIFICE_ME, MANACOST_X(1), 0, NULL, NULL);
@@ -10021,6 +10034,7 @@ int card_wiitigo(int player, int card, event_t event){
 
 	if( event == EVENT_UPKEEP_TRIGGER_ABILITY ){
 		if( instance->targets[1].player == 66 ){
+			instance->targets[1].player = 0;
 			add_1_1_counter(player, card, player, card);
 		}
 		else{

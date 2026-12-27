@@ -3100,7 +3100,7 @@ int card_touch_of_moonglove(int player, int card, event_t event){
 
 	target_definition_t td;
 	default_target_definition(player, card, &td, TYPE_CREATURE);
-	td.preferred_controller = player;
+	td.allowed_controller = td.preferred_controller = player;
 
 	card_instance_t *instance = get_card_instance( player, card);
 
@@ -4941,7 +4941,7 @@ int card_alhammarrets_archive(int player, int card, event_t event)
 
 	check_legend_rule(player, card, event);
 
-	if( xtrigger_condition() == XTRIGGER_REPLACE_GAIN_LIFE && affect_me(player, card) && reason_for_trigger_controller == player && trigger_cause_controller == player && life_gained > 0 && !is_humiliated(player, card, AL_TRIG) )
+	if( event == EVENT_TRIGGER && xtrigger_condition() == XTRIGGER_REPLACE_GAIN_LIFE && affect_me(player, card) && reason_for_trigger_controller == player && trigger_cause_controller == player && life_gained > 0 && !is_humiliated(player, card, AL_TRIG) )
 		life_gained *= 2;
 
 	if( in_play(player, card) && ! is_humiliated(player, card, AL_STATIC) ){

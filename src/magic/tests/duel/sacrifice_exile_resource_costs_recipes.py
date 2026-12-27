@@ -181,7 +181,7 @@ class ExpandedBoard(_PilotBoard):
   if not ordinary and not fallback:self.move('fodder','graveyard')
   self.emit('assert_stack',value=0);self.done()
  def pyramid_one(self,color=4,*,short=False,request_three=False):
-  p=self.owner;fund=1 if short else 3 if request_three else 2;self.wallet[p]=[fund,0,0,0,0,0];self.fund(p,self.wallet[p]);intent=p==0 or short or self.mode=='tax'
+  p=self.owner;fund=1 if short else 3 if request_three else 2;self.wallet[p]=[fund,0,0,0,0,0];self.fund(p,self.wallet[p]);intent=p==0 or short
   if intent:self.emit('choose_activation_mode','source',player=p,prop='Get 3 mana' if request_three else 'Get 1 Mana',color=color,value=0)
   self.emit('choose_color',player=p,value=color);self.emit('activate','source',value=0 if short else 1)
   if intent:self.emit('require_activation_mode',value=0)

@@ -30,20 +30,24 @@ class SacrificePaymentContracts(unittest.TestCase):
   for c,fee in ((m.AKKI,[3,0,0,0,1,0]),(m.MOON,[4,0,1,0,0,0]),(m.NEZUMI,[4,1,0,0,0,0])):self.assertEqual(self.board(c).alternative(),fee)
  def test_real_paid_sacrifice_pending_and_entry(self):
   for c in set(m.SOURCES)-m.FOLLOWERS:
-   if c==m.LURKER:continue
    b=self.board(c);self.assertEqual(b.objects['payer']['zone'],'graveyard');self.assertEqual(b.objects['source']['zone'],'battlefield');self.assertEqual(b.pools,[list(m.ZERO),list(m.ZERO)]);self.assertTrue(any(s[0]=='cast' and s[1]=='source' and s[5]==1 for s in b.steps));self.assertTrue(any(s[0]=='choose_target' and s[1]=='payer' for s in b.steps));self.assertTrue(any(s[0]=='assert_card' and s[1]=='source' and s[3]=='in_hand' and s[5]==0 for s in b.steps));self.assertTrue(any(s[0]=='assert_zone_multiplicity' and s[4]==0 and s[6]==0 and s[7]==c and s[5]==1 for s in b.steps));self.assertFalse({s[0] for s in b.steps}&{'set_life','add_counter','set_tapped','set_x_value','bind_internal_effect'})
  def test_replay_and_legal_main_turn(self):
   for c in set(m.SOURCES)-m.FOLLOWERS:
-   if c==m.LURKER:continue
    b=self.board(c);self.assertEqual(b.steps[0][0],'capture');self.assertEqual(b.steps[-1][0],'assert_recorded_state');self.assertTrue(any(s[0]=='turn' and s[4]==0 for s in b.steps));self.assertEqual(sum(s[0]=='cast' and s[1]=='source' for s in b.steps),2)
  def test_independent_cast_rewards_and_owner_library_top(self):
   b=self.board(m.MAW);self.assertEqual(b.life,[23,17]);b=self.board(m.DECIMATOR);self.assertEqual(b.boost,{'companion':2});self.assertEqual(b.toughness_boost,{'companion':2});self.assertNotIn('source',b.boost)
   b=self.board(m.MINDBENDER);self.assertEqual(self.oracle['Divination']['cmc'],3);self.assertEqual(self.oracle['Hill Giant']['cmc'],4);self.assertTrue(all(b.objects[r]['zone']=='graveyard' for r in ('low','high')));self.assertEqual(b.objects['land']['zone'],'hand')
-  b=m.Board(m.LURKER,self.names[m.LURKER],'alternate',0,self.rows,self.oracle);b.run();self.assertEqual(b.library[1][0],'target');self.assertEqual(b.objects['target']['player'],b.true_owner['target']);self.assertEqual(b.shuffles,[0,0]) # Explicit held full-intent model, not executed prefix.
+  b=m.Board(m.LURKER,self.names[m.LURKER],'alternate',0,self.rows,self.oracle);b.run();self.assertEqual(b.library[1][0],'target');self.assertEqual(b.objects['target']['player'],b.true_owner['target']);self.assertEqual(b.shuffles,[0,0])
  def test_real_low_BF_witness_opens_native_menu_without_rewriting_hand(self):
   b=self.board(m.MINDBENDER);self.assertEqual(b.objects['foe_low'],dict(name='Grizzly Bears',player=1,zone='battlefield'));self.assertEqual(self.oracle['Grizzly Bears']['cmc'],2);self.assertEqual(b.objects['low']['name'],'Divination');self.assertEqual(b.objects['high']['name'],'Hill Giant');self.assertTrue(all(b.objects[r]['zone']=='graveyard' for r in ('low','high')))
- def test_Lurker_reached_admission_does_not_claim_unexecuted_effect(self):
-  b=self.board(m.LURKER);self.assertEqual(b.steps[-2][0:2],('cast','source'));self.assertEqual(b.steps[-2][5],1);self.assertEqual(b.steps[-1],('require_card','source','','in_hand',0,0,0,0,0));self.assertEqual(b.alternative(),[1,0,1,1,0,0]);self.assertEqual(b.objects['payer']['zone'],'battlefield');self.assertEqual(b.objects['target']['zone'],'battlefield');self.assertFalse(any(s[0] in ('choose_dialog','choose_target','announce_spell','resolve','record_state','restore') for s in b.steps))
+ def test_Lurker_emerge_and_replay(self):
+  b=self.board(m.LURKER)
+  self.assertEqual(b.alternative(),[1,0,1,1,0,0])
+  self.assertEqual(b.objects['payer']['zone'],'graveyard')
+  self.assertEqual(b.library[1][0],'target')
+  self.assertEqual(b.objects['source']['zone'],'battlefield')
+  self.assertEqual(b.steps[-1][0],'assert_recorded_state')
+
 if __name__=='__main__':unittest.main()
 
 class FullPilotContracts(unittest.TestCase):
@@ -101,9 +105,9 @@ class FixtureRevisionContracts(unittest.TestCase):
    else:self.assertFalse(any('Land' not in self.oracle[n]['type_line'] and float(self.oracle[n]['cmc'])<=3 for n in hand))
  def test_foreign_Rat_has_same_cost_without_setup_ETB_discard(self):
   b=self.board(m.NEZUMI,'foe_payer');self.assertEqual(b.objects['payer']['name'],'Nezumi Cutthroat');self.assertEqual(self.oracle['Nezumi Cutthroat']['mana_cost'],self.oracle['Ravenous Rats']['mana_cost']);self.assertNotIn('enters',self.oracle['Nezumi Cutthroat']['oracle_text']);self.assertEqual(b.objects['source']['zone'],'hand')
- def test_regeneration_intent_follows_actual_Bolt_target_and_spurious_hand_choices_are_contingent(self):
+ def test_regeneration_follows_bolt_target_and_reanimation_skips_hand_choices(self):
   b=self.board(m.NEZUMI,'regeneration');target=next(i for i,s in enumerate(b.steps) if s[0]=='choose_target' and s[1]=='victim');regen=next(i for i,s in enumerate(b.steps) if s[0]=='choose_regeneration');cast=next(i for i,s in enumerate(b.steps) if s[0]=='cast' and s[1]=='action');self.assertLess(target,regen);self.assertLess(regen,cast)
-  b=self.board(m.MINDBENDER,'put_not_cast');self.assertEqual(sum(s[0]=='choose_optional_zone' for s in b.steps),2);self.assertTrue(all(b.objects[r]['zone']=='hand' for r in ('low','high')))
+  b=self.board(m.MINDBENDER,'put_not_cast');self.assertEqual(sum(s[0]=='choose_optional_zone' for s in b.steps),0);self.assertTrue(all(b.objects[r]['zone']=='hand' for r in ('low','high')))
 
 
 class ReleasedFollowerContracts(unittest.TestCase):

@@ -141,10 +141,10 @@ class DeathValueTriggerTests(unittest.TestCase):
             harvester = self.case('Harvester of Souls', f'simultaneous_{owner}')['steps']
             self.assertTrue(self.has(harvester, op='assert_zone', player=owner, zone='library', value=25))
 
-    def test_optional_decline_retains_oracle_expectation_even_when_handler_is_mandatory(self):
+    def test_optional_decline_preserves_life(self):
         steps = self.case('Deathgreeter', 'decline_0')['steps']
         self.assertTrue(self.has(steps, op='destroy', ref='victim'))
-        self.assertFalse(any(s['op'] in ('choose_trigger', 'choose_dialog') for s in steps))
+        self.assertTrue(self.has(steps, op='choose_dialog', player=0, value=1))
         self.assertTrue(self.has(steps, op='assert_life', player=0, value=20))
         for owner in (0, 1):
             steps = self.case('Harvester of Souls', f'own_death_{owner}')['steps']

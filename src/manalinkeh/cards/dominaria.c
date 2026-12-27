@@ -1459,6 +1459,11 @@ int card_jayas_immolating_inferno(int player, int card, event_t event){
 		return 0;
 	}
 
+	if( event == EVENT_CAN_CAST && !check_battlefield_for_subtype(player, TYPE_CREATURE, SUBTYPE_LEGEND)
+		&& !check_battlefield_for_subtype(player, TARGET_TYPE_PLANESWALKER, -1) ){
+		return 0;
+	}
+
 	target_definition_t td;
 	default_target_definition(player, card, &td, TYPE_CREATURE|TARGET_TYPE_PLANESWALKER);
 	td.zone = TARGET_ZONE_CREATURE_OR_PLAYER;

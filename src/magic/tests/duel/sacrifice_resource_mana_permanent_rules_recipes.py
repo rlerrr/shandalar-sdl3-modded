@@ -524,7 +524,7 @@ class SacrificeMatrix(HybridMatrix):
   if not ok:self.emit('activate','source',value=0);self.emit('assert_stack',value=0);self.emit('assert_choices_consumed');self.done();return False
   after,clicks=self.pay_from_pool(p,fee);conditional=k in ('damping','conditional_cost_control') and p==0 and c in (7078,5057,2059,6389)
   if conditional:
-   prompt='Select an artifact to sacrifice.' if c==7078 else 'Select a creature to sacrifice.' if c==5057 else 'Select a Forest to sacrifice' if c==2059 else 'Select a Forest to sacrifice.'
+   prompt='Select an artifact to sacrifice.' if c==7078 else 'Select a creature to sacrifice.' if c==5057 else 'Select a Forest to sacrifice'
    self.emit('choose_target_if_offered',cost,player=p,prop=prompt,value=self.rows[self.objects[cost]['name']]['csvid'])
   elif p==0 and c in (7078,5057,2059,6389):self.emit('choose_target',cost,player=p)
   auto=p==1 and c in FLEX and k in ('damping','auto_palette_control');self.auto_palette=auto
@@ -648,6 +648,11 @@ class PaymentMatrix(SacrificeMatrix):
   if self.current!=p:self.next_turn()
   if c in WOODS and not self.payment_tapped:self.tap_payment_fuel()
   fee=[0,0,0,0,1,0] if c==1423 else self.base_fee();self.fund(p,fee);x=1 if c==1423 else sum(self.output())-1
+  # Pay the fixed red symbol before Blaze asks for X.
+  if c==1805:self.emit('choose_dialog',player=p,value=0)
+  if c in WOODS:
+   # The first mana is automatically assigned to red.
+   for _ in range(2):self.emit('choose_color',player=p,value=4)
   self.emit('choose_x_if_offered','mana_spell',player=p,prop='Choose X',value=x,index=self.rows['Blaze']['csvid']);self.emit('choose_player',player=p,value=q)
   self.emit('seal_conditional_choice')
   self.emit('cast','mana_spell',value=1);self.emit('finish_conditional_choice',value=-1)

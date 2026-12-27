@@ -139,7 +139,8 @@ class VehicleCrewCombatTests(unittest.TestCase):
             case = self.case(SCHOONER,variant)
             seq = case['steps']
             at = next(i for i,s in enumerate(seq) if s['op']=='activate')
-            self.assertEqual([(s['ref'],s['player']) for s in seq[at-2:at]],[('pilot_0',actor),('pilot_1',actor)])
+            self.assertEqual([(s['ref'],s['player']) for s in seq[at-3:at:2]],[('pilot_0',actor),('pilot_1',actor)])
+            self.assertEqual(seq[at-2],dict(op='choose_dialog',player=actor,value=1))
             self.assertEqual(seq[at+1],dict(op='assert_unused_choices',value=0))
             stop = next(i for i,s in enumerate(seq[at:],at) if s['op']=='resolve')
             for ref in ('pilot_0','pilot_1'):

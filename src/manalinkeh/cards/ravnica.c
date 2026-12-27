@@ -1998,24 +1998,11 @@ int card_dimir_house_guard(int player, int card, event_t event)
 
   fear(player, card, event);
 
-  if (IS_ACTIVATING(event) && (land_can_be_played & LCBP_REGENERATION))
-	{
-	  card_instance_t* instance = get_card_instance(player, card);
-
-	  test_definition_t test;
-	  new_default_test_definition(&test, TYPE_CREATURE, "");
-	  if (IS_AI(player))
-		test.not_me = 1;
-
-	  if (event == EVENT_CAN_ACTIVATE && CAN_ACTIVATE0(player, card) && new_can_sacrifice_as_cost(player, card, &test))
-		return can_regenerate(player, card);
-
-	  if (event == EVENT_ACTIVATE && charge_mana_for_activated_ability(player, card, MANACOST0))
-		new_sacrifice(player, card, player, SAC_AS_COST, &test);
-
-	  if (event == EVENT_RESOLVE_ACTIVATION && can_regenerate(instance->parent_controller, instance->parent_card))
-		regenerate_target(instance->parent_controller, instance->parent_card);
-	}
+  if (IS_ACTIVATING(event)){
+	test_definition_t test;
+	new_default_test_definition(&test, TYPE_CREATURE, "Select a creature to sacrifice.");
+	return regeneration_with_sacrifice(player, card, event, MANACOST0, &test);
+  }
 
   return transmute(player, card, event, MANACOST_XB(1,2), 4);
 }
@@ -2196,7 +2183,8 @@ int card_dream_leash(int player, int card, event_t event){
 	You can't choose an untapped permanent as ~'s target as you cast ~.
 	You control enchanted permanent.
 	*/
-	if( ! IS_AURA_EVENT(player, card, event) ){
+	if( ! IS_AURA_EVENT(player, card, event) && event != EVENT_LEAVES_PLAY_ABILITY
+		&& !(event == EVENT_TRIGGER && trigger_condition == TRIGGER_LEAVE_PLAY) ){
 		return 0;
 	}
 
@@ -6313,20 +6301,22 @@ int card_strands_of_undeath(int player, int card, event_t event)
 	}
 
 	// |B: Regenerate enchanted creature.
-	if( get_card_instance(player, card)->damage_target_player > -1 && IS_GAA_EVENT(event) ){
-		card_instance_t *instance = get_card_instance(player, card);
+	if( IS_GAA_EVENT(event) ){
+		card_instance_t* instance = get_card_instance(player, card);
 		int p = instance->damage_target_player;
 		int c = instance->damage_target_card;
-		if( event == EVENT_RESOLVE_ACTIVATION ){
-			if( can_be_regenerated(p, c) ){
-				regenerate_target(p, c);
-			}
+		if( p < 0 || c < 0 || !in_play(p, c) ){
+			return 0;
 		}
-		if (event == EVENT_CAN_ACTIVATE && (p < 0 || !(land_can_be_played & LCBP_REGENERATION)
-		                                                              || !can_be_regenerated(p, c)))
-		    return 0;
-
-	  return generic_activated_ability(player, card, event, 0, MANACOST_B(1), 0, NULL, NULL) ? 99 : 0;
+		if( event == EVENT_RESOLVE_ACTIVATION ){
+			regenerate_or_shield(player, card, p, c);
+			return 0;
+		}
+		if( regeneration_mode() && !can_be_regenerated(p, c) ){
+			return 0;
+		}
+		int result = generic_activated_ability(player, card, event, 0, MANACOST_B(1), 0, NULL, NULL);
+		return event == EVENT_CAN_ACTIVATE && result && regeneration_mode() ? 99 : result;
 	}
 
 	if( ! IS_AURA_EVENT(player, card, event) ){

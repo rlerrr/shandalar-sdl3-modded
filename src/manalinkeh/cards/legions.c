@@ -1101,26 +1101,8 @@ int card_goblin_clearcutter(int player, int card, event_t event){
 	Creature - Goblin 3/3
 	|T, Sacrifice |Ha Forest: Add three mana in any combination of |R and/or |G to your mana pool. */
 
-	test_definition_t test;
-	new_default_test_definition(&test, TYPE_LAND, get_hacked_land_text(player, card, "Select a %s to sacrifice.", SUBTYPE_FOREST));
-	test.subtype = get_hacked_subtype(player, card, SUBTYPE_FOREST);
-
-	if( event == EVENT_CAN_ACTIVATE && mana_producer(player, card, event) ){
-		return new_can_sacrifice_as_cost(player, card, &test);
-	}
-
-	if(event == EVENT_ACTIVATE ){
-		ai_modifier -= 36;
-		if( new_sacrifice(player, card, player, SAC_AS_COST, &test) ){
-			add_state(player, card, STATE_TAPPED);
-			produce_mana_tapped_any_combination_of_colors(player, card, COLOR_TEST_RED|COLOR_TEST_GREEN, 3, NULL);
-		}
-		else{
-			spell_fizzled = 1;
-		}
-	}
-
-	return 0;
+	extern int card_orcish_lumberjack(int, int, event_t);
+	return card_orcish_lumberjack(player, card, event);
 }
 
 int card_goblin_goon(int player, int card, event_t event){

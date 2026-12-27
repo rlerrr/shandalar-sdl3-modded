@@ -3995,7 +3995,7 @@ int card_orochi_leafcaller(int player, int card, event_t event){
 
 	if( event == EVENT_CAN_ACTIVATE ){
 		if( can_produce_mana(player, card) ){
-			return has_mana_for_activated_ability(player, card, MANACOST_G(1));
+			return has_mana_for_mana_ability(player, card, MANACOST_G(1));
 		}
 	}
 
@@ -4005,7 +4005,7 @@ int card_orochi_leafcaller(int player, int card, event_t event){
 			cancel = 1;
 			return 0;
 		}
-		charge_mana_for_activated_ability(player, card, MANACOST_G(1));
+		charge_mana_for_mana_ability(player, card, MANACOST_G(1));
 		if (cancel == 1){
 			return 0;
 		}

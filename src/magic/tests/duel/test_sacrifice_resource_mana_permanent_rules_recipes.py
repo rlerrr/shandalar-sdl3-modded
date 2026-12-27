@@ -91,9 +91,18 @@ class Guards(unittest.TestCase):
   for b in self.matrix_boards():
    if b.csvid==7078 and b.mode in m.HUMAN_IRONWORKS:self.assertEqual(b.owner,0);self.assertEqual(b.objects['fuel']['zone'],'graveyard');self.assertEqual(b.objects['source']['zone'],'battlefield')
 
- def test_matrix_required_spell_payment_does_not_assume_ai_palette(self):
+ def test_matrix_required_spell_payment_spends_all_generated_mana(self):
   for b in self.matrix_boards():
-   if m.payment_mode(b.csvid,b.mode,b.owner):self.assertFalse(b.auto_palette);self.assertEqual(b.objects['mana_spell']['zone'],'graveyard');self.assertEqual(b.wallet[b.owner],list(m.ZERO));self.assertTrue(any(s[0]=='choose_x_if_offered' and s[1]=='mana_spell' for s in b.steps));self.assertFalse(any(s[0]=='choose_color' for s in b.steps))
+   if not m.payment_mode(b.csvid,b.mode,b.owner):continue
+   self.assertFalse(b.auto_palette)
+   self.assertEqual(b.objects['mana_spell']['zone'],'graveyard')
+   self.assertEqual(b.wallet[b.owner],list(m.ZERO))
+   x=next(i for i,s in enumerate(b.steps) if s[0]=='choose_x_if_offered' and s[1]=='mana_spell')
+   # The fixed red symbol reserves one mana. Lumberjack and Clearcutter
+   # offer the two remaining colors before X, and use both to pay it.
+   colors=[i for i,s in enumerate(b.steps) if s[0]=='choose_color']
+   self.assertEqual(len(colors),2 if b.csvid in m.WOODS else 0)
+   self.assertTrue(all(i<x for i in colors))
  def test_matrix_modifiers_do_not_tax_or_block_mana_abilities(self):
   for b in self.matrix_boards():
    if b.mode in ('suppression','damping'):self.assertEqual(b.activation_fee(),b.base_fee());self.assertEqual(sum(b.wallet[b.owner]),0 if m.payment_mode(b.csvid,b.mode,b.owner) else sum(b.output())+(2 if b.mode=='suppression' else 0));self.assertTrue(any(s[0] in ('activate','cast') and s[1] in ('source','mana_spell') and s[5]==1 for s in b.steps))

@@ -890,16 +890,7 @@ int card_gatherer_of_graces(int player, int card, event_t event){
 	new_default_test_definition(&test, TYPE_ENCHANTMENT, "Select an Aura to sacrifice.");
 	test.subtype = SUBTYPE_AURA;
 
-	if( event == EVENT_RESOLVE_ACTIVATION ){
-		card_instance_t* instance = get_card_instance(player, card);
-		int pp = instance->parent_controller, pc = instance->parent_card;
-		if (in_play(pp, pc) && can_regenerate(pp, pc)){
-			regenerate_target(pp, pc);
-		}
-	}
-
-	return generic_activated_ability_with_sacrifice_as_cost(player, card, event, GAA_REGENERATION, MANACOST0, 0, NULL, NULL,
-															0, &test, 0);
+	return regeneration_with_sacrifice(player, card, event, MANACOST0, &test);
 }
 
 int card_gelectrode(int player, int card, event_t event){
@@ -3829,14 +3820,11 @@ int card_wreak_havok(int player, int card, event_t event){
 	}
 
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
-		return generic_spell(player, card, event, GS_CAN_TARGET | GS_LITERAL_PROMPT, &td, "Select target creature or land.", 1, NULL);
-		if( spell_fizzled != 1 ){
-			state_untargettable(player, card, 1);
-		}
+		cannot_be_countered(player, card, event);
+		return generic_spell(player, card, event, GS_CAN_TARGET | GS_LITERAL_PROMPT, &td, "Select target artifact or land.", 1, NULL);
 	}
 
 	if( event == EVENT_RESOLVE_SPELL ){
-		state_untargettable(player, card, 0);
 		if( valid_target(&td) ){
 			kill_card(instance->targets[0].player, instance->targets[0].card, KILL_DESTROY);
 		}

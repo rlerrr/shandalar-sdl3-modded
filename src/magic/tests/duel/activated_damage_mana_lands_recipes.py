@@ -479,7 +479,7 @@ class Board(PilotBoard):
    if m in ('hand_nonempty','no_creature','no_snow'):
     # Global mana permission is legal even when the selected damage mode is unavailable.
     self.fund(p,ZERO);self.emit('require_can_activate',ref='source',value=1);self.state();return
-   target='victim' if m=='creature' else 'walker' if m=='planeswalker' else False if c in (GORGE,RUINS) else None
+   target='victim' if c==MOUTH or m=='creature' else 'walker' if m=='planeswalker' else False if c in (GORGE,RUINS) else None
    def costs():
     if c==MOUTH:self.emit('choose_target',ref='snow',player=p)
     if c in (NECROPOLIS,EDGE,RUINS) and p==0:self.emit('choose_target',ref='cost' if c==NECROPOLIS else 'source',player=p)

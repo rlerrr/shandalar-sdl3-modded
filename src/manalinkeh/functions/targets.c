@@ -1909,6 +1909,19 @@ int can_target(target_definition_t *td)
   return result;
 }
 
+// For the first of two distinct targets that must share a controller.
+int restrict_to_controllers_with_pair(int player, int card, target_definition_t *td)
+{
+  target_definition_t check = *td;
+  check.allowed_controller = check.preferred_controller = 0;
+  int first = target_available(player, card, &check) >= 2;
+  check.allowed_controller = check.preferred_controller = 1;
+  int second = target_available(player, card, &check) >= 2;
+  if (first != second)
+    td->allowed_controller = td->preferred_controller = first ? 0 : 1;
+  return first || second;
+}
+
 int target_available(int player, int card, target_definition_t *td)
 {
   int count = 0;

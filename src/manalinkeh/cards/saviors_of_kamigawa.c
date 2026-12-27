@@ -3247,6 +3247,7 @@ int card_sekki_seasons_guide(int player, int card, event_t event){
 				kill_card(BYTE2(sacs[i]), BYTE3(sacs[i]), KILL_SACRIFICE);
 			}
 		}
+		return sc == 8 ? GAPAID_REMOVE : 0;
 	}
 
 	if( event == EVENT_PREVENT_DAMAGE && ! is_humiliated(player, card, AL_STATIC) ){
@@ -3750,7 +3751,7 @@ int card_yuki_onna(int player, int card, event_t event){
 	When ~ enters the battlefield, destroy target artifact.
 	Whenever you cast a Spirit or Arcane spell, you may return ~ to its owner's hand. */
 
-	sp_ability_trigger(player, event, RESOLVE_TRIGGER_AI(player), TYPE_CREATURE, NULL, player, card);	
+	arcane_spirit_spell_trigger(player, card, event, RESOLVE_TRIGGER_AI(player));
 
 	if( event == EVENT_SP_ABILITY ){ 
 		bounce_permanent(player, card);

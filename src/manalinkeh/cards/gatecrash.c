@@ -327,7 +327,7 @@ int card_debtors_pulpit(int player, int card, event_t event){
 	target_definition_t td;
 	default_target_definition(player, card, &td, TYPE_LAND);
 	td.preferred_controller = player;
-	td.allowed_controller = player;
+	td.allowed_controller = ANYBODY;
 
 	return targeted_aura(player, card, event, &td, "TARGET_LAND");
 }
@@ -2805,7 +2805,7 @@ int card_tin_street_market(int player, int card, event_t event){
 	target_definition_t td;
 	default_target_definition(player, card, &td, TYPE_LAND);
 	td.preferred_controller = player;
-	td.allowed_controller = player;
+	td.allowed_controller = ANYBODY;
 
 	return targeted_aura(player, card, event, &td, "TARGET_LAND");
 }
@@ -2969,7 +2969,7 @@ int card_forced_adaption(int player, int card, event_t event){
 	if( in_play(player, card) && get_card_instance(player, card)->damage_target_player > -1 && ! is_humiliated(player, card, AL_TRIG) ){
 		card_instance_t *instance = get_card_instance(player, card);
 
-		upkeep_trigger_ability(player, card, event, instance->damage_target_player);
+		upkeep_trigger_ability(player, card, event, player);
 
 		if( event == EVENT_UPKEEP_TRIGGER_ABILITY ){
 			add_1_1_counter(player, card, instance->damage_target_player, instance->damage_target_card);
@@ -6341,21 +6341,21 @@ int card_bioshift(int player, int card, event_t event){
 	card_instance_t *instance = get_card_instance( player, card );
 
 	if( event == EVENT_CAN_CAST ){
-		return generic_spell(player, card, event, GS_CAN_TARGET, &td, NULL, 1, NULL);
+		return restrict_to_controllers_with_pair(player, card, &td);
 	}
 
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
 		if( hybrid_casting(player, card, 0) ){
+			restrict_to_controllers_with_pair(player, card, &td);
 			instance->number_of_targets = 0;
 			if( pick_target(&td, "TARGET_CREATURE") ){
 				if( ! count_1_1_counters(instance->targets[0].player, instance->targets[0].card) ){
 					ai_modifier -= 25;
 				}
-				target_definition_t td1;
-				default_target_definition(player, card, &td1, TYPE_CREATURE);
-				td.allowed_controller = instance->targets[0].player;
-				td.preferred_controller = instance->targets[0].player;
-				new_pick_target(&td1, "TARGET_CREATURE", 1, 1);
+				td.allowed_controller = td.preferred_controller = instance->targets[0].player;
+				state_untargettable(instance->targets[0].player, instance->targets[0].card, 1);
+				new_pick_target(&td, "TARGET_CREATURE", 1, 1);
+				state_untargettable(instance->targets[0].player, instance->targets[0].card, 0);
 			}
 		}
 		else{
@@ -6365,8 +6365,6 @@ int card_bioshift(int player, int card, event_t event){
 
 	if( event == EVENT_RESOLVE_SPELL ){
 		if( validate_target(player, card, &td, 0) ){
-			target_definition_t td1;
-			default_target_definition(player, card, &td1, TYPE_CREATURE);
 			td.allowed_controller = instance->targets[0].player;
 			td.preferred_controller = instance->targets[0].player;
 			if( validate_target(player, card, &td, 1) ){

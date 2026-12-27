@@ -275,8 +275,9 @@ class FollowerScene(_PilotScene):
   if cid==LAMP:
    window=list(self.zones[p]['library'])[:3];self.choose(window[0],player=p)
    for r in window[1:]:self.move(r,'library')
-   if len(window)>2:self.unordered[p]=set(range(len(self.zones[p]['library'])-len(window)+1,len(self.zones[p]['library'])))
    self.direct_draw(p)
+   # The draw shifts the randomly ordered bottom cards one position toward the top.
+   if len(window)>2:self.unordered[p]=set(range(len(self.zones[p]['library'])-len(window)+1,len(self.zones[p]['library'])))
   elif cid==WILDING:self.add('bear','Bear',p,'battlefield');self.setup[:]=[s for s in self.setup if s[0]!='bear']
   else:
    for q,r in ((p,'own_return'),(self.foe,'other_return')):self.emit('choose_target',r,player=q);self.transfer(r,'hand',self.owners[r])

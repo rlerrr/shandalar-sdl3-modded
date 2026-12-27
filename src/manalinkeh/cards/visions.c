@@ -85,8 +85,8 @@ int card_anvil_of_bagardan(int player, int card, event_t event){
 		return 0;
 	}
 
-	if( event == EVENT_DRAW_PHASE && !is_humiliated(player, card, AL_TRIG) ){
-		event_result++;
+	if( event == EVENT_AFTER_TURN_DRAW && !is_humiliated(player, card, AL_TRIG) ){
+		draw_cards(current_turn, 1);
 		discard(current_turn, 0, player);
 	}
 
@@ -3325,7 +3325,7 @@ int card_teferis_puzzle_box(int player, int card, event_t event){
 	 * At the beginning of each player's draw step, that player puts the cards in his or her hand on the bottom of his or her library in any order, then draws
 	 * 		that many cards. */
 
-	if( event == EVENT_DRAW_PHASE && in_play(player, card) && ! is_humiliated(player, card, AL_TRIG) ){
+	if( event == EVENT_AFTER_TURN_DRAW && in_play(player, card) && ! is_humiliated(player, card, AL_TRIG) ){
 		teferis_puzzle_box_effect(player, card, current_turn);
 	}
 

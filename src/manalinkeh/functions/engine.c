@@ -3384,14 +3384,17 @@ void format_manacost_into_global_allpurpose_buffer(int ignored, int* mana_cost_a
 int autotap_mana_source(int player, int card)
 {
   card_instance_t* inst = get_card_instance(player, card);
-  if (inst->state & STATE_TAPPED)
-    return 0;
-
-  if ((inst->state & STATE_SUMMONSICK_NOTAP) && is_what(player, card, TYPE_CREATURE))
-	return 0;
-
   int old_land_can_be_played = land_can_be_played;
   land_can_be_played |= LCBP_CHARGING_MANA;
+
+  // Some mana abilities tap a different permanent or have no tap cost.
+  // Let the handler check the actual cost while restricted to mana abilities.
+  if ((inst->state & (STATE_TAPPED | STATE_SUMMONSICK_NOTAP)) &&
+      !dispatch_event_to_single_card(player, card, EVENT_CAN_ACTIVATE, 1 - player, -1))
+  {
+    land_can_be_played = old_land_can_be_played;
+    return 0;
+  }
 
   int old_pay_mana[8], old_x_value, old_max_x_value;
 
@@ -3886,6 +3889,7 @@ int untap_phase(int player)
 			}
 		  if (instance->internal_card_id == LEGACY_EFFECT_CUSTOM &&
             instance->info_slot == (intptr_t)target_player_skips_untap &&
+            instance->targets[0].card == SKIP_UNTAP_MARKER &&
             instance->targets[0].player == player && !skip)
 			{
 			  kill_card(p, c, KILL_EXILE);

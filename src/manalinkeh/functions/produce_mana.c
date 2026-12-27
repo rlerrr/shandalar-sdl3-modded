@@ -1022,7 +1022,7 @@ void produce_mana_of_any_type_tapped_for(int player, int card, int amount){
 						cards_ptr[cards_at_7c7000[get_card_instance(player, card)->internal_card_id]->id]->full_name,
 						cards_ptr[cards_at_7c7000[get_card_instance(affected_card_controller, affected_card)->internal_card_id]->id]->full_name);
 
-				produce_mana_any_combination_of_colors(player, colors, amount, prompt);
+				produce_mana_any_combination_of_colors(affected_card_controller, colors, amount, prompt);
 				if (cancel == 1){
 					// Too late to cancel tapping the card, so have to produce the mana; but let cancel propagate through, so as to cancel further autotapping
 					produce_mana(affected_card_controller, first_found, amount);
@@ -1434,6 +1434,21 @@ int sac_land_tapped(int player, int card, event_t event, int base_color, int col
   return sac_land(player, card, event, base_color, color1, color2);
 }
 
+static const char* granted_mana_source(int chooser, int player, int card, int source_player, int source_card){
+	return can_produce_mana(player, card) ? NULL : "Mana abilities disabled.";
+}
+
+static int count_granted_mana_sources(int player, type_t type, int subtype){
+	int count = 0;
+	for( int c = active_cards_count[player]-1; c >= 0; --c ){
+		if( in_play(player, c) && is_what(player, c, type) && CAN_TAP_FOR_MANA(player, c)
+			&& (subtype <= 0 || has_subtype(player, c, subtype)) ){
+			++count;
+		}
+	}
+	return count;
+}
+
 /* Implements "X you control have 'T: Add Y to your mana pool.'", where Y is a specific color and amount of mana.  Set subtype to -1 if just checking for a
  * type, as usual. (Example: Sachi, Daughter of Seshiro - X is Shamans, and Y is |G|G.) */
 // A reasonable next step is to implement permanents_anyone_controls_can_tap_for_mana(), using a scheme similar to Iff-Biff Efreet.
@@ -1445,7 +1460,7 @@ int permanents_you_control_can_tap_for_mana(int player, int card, event_t event,
     return 0;
 
   if (event == EVENT_CAN_ACTIVATE){
-		return check_for_untapped_nonsick_subtype(player, type, subtype);
+		return count_granted_mana_sources(player, type, subtype) > 0;
 	}
 
 	if (event == EVENT_ACTIVATE ){
@@ -1456,6 +1471,8 @@ int permanents_you_control_can_tap_for_mana(int player, int card, event_t event,
 		td.preferred_controller = player;
 		td.illegal_state = TARGET_STATE_TAPPED | TARGET_STATE_SUMMONSICK_NOTAP;
     td.illegal_abilities = 0;
+		td.special = TARGET_SPECIAL_EXTRA_FUNCTION;
+		td.extra = target_predicate_extra(granted_mana_source);
 		if (subtype > 0){
 			td.required_subtype = subtype;
 		}
@@ -1476,7 +1493,7 @@ int permanents_you_control_can_tap_for_mana(int player, int card, event_t event,
 
 	if (event == EVENT_COUNT_MANA && affect_me(player, card)){
 		// This is inaccurate when one of the tappable permanents can itself produce mana, since it will declare mana too.  There's no good solution.
-		int count = amount * count_untapped_nonsick_subtype(player, type, subtype);
+		int count = amount * count_granted_mana_sources(player, type, subtype);
 		if (count > 0){
 			declare_mana_available(player, color, count);
 		}
@@ -1494,7 +1511,7 @@ int permanents_you_control_can_tap_for_mana_all_one_color(int player, int card, 
   }
   if (event == EVENT_CAN_ACTIVATE)
   {
-    return check_for_untapped_nonsick_subtype(player, type, subtype);
+    return count_granted_mana_sources(player, type, subtype) > 0;
 	}
 
 	if (event == EVENT_ACTIVATE ){
@@ -1505,6 +1522,8 @@ int permanents_you_control_can_tap_for_mana_all_one_color(int player, int card, 
 		td.preferred_controller = player;
 		td.illegal_state = TARGET_STATE_TAPPED | TARGET_STATE_SUMMONSICK_NOTAP;
     td.illegal_abilities = 0;
+		td.special = TARGET_SPECIAL_EXTRA_FUNCTION;
+		td.extra = target_predicate_extra(granted_mana_source);
 		if (subtype > 0){
 			td.required_subtype = subtype;
 		}
@@ -1526,7 +1545,7 @@ int permanents_you_control_can_tap_for_mana_all_one_color(int player, int card, 
 	if (event == EVENT_COUNT_MANA && affect_me(player, card)){
 		/* As with permanents_you_control_can_tap_for_mana() above, this is inaccurate when one of the tappable permanents can itself produce mana, since it
 		 * will declare mana too.  There's no good solution. */
-		int count = count_untapped_nonsick_subtype(player, type, subtype) * num_mana;
+		int count = count_granted_mana_sources(player, type, subtype) * num_mana;
 		declare_mana_available_any_combination_of_colors(player, available, count);
 	}
 

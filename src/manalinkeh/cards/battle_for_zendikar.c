@@ -4891,8 +4891,9 @@ static int omnath_death_trigger(int player, int card, event_t event)
 		  count_for_gfp_ability(player, card, event, player, 0, &test);
 
 		}
-	  else
+	  else if (!affect_me(inst->damage_source_player, inst->damage_source_card))
 		{
+		  // Omnath already included its own death in the transferred count.
 		  count_for_gfp_ability(player, card, event, player, 0, &test);
 		}
 	}

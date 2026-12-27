@@ -21,7 +21,7 @@ sys.path.insert(0,str(DUEL))
 import generate_cases as gen
 from case_archive import CaseArchiveReader, CaseArchiveWriter
 
-LINKED = ('can_activate_linked_legacy','activate_linked_legacy')
+LINKED = ('can_activate_linked_legacy','activate_linked_legacy','choose_linked_regeneration')
 ATTACHED = ('can_activate_granted_legacy','activate_granted_legacy')
 FIELDS = {'op','ref','player','index','value'}
 

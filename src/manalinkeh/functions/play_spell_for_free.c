@@ -490,10 +490,11 @@ int compute_and_check_casting_cost(int player, int unused, int card)
       }
 
   card_data_t *cd = &cards_data[iid];
-  // The legacy cost column omits Undaunted on some Commander cards.
+  // The legacy cost column omits self-cost modifiers on some Undaunted and Emerge cards.
   if ((cd->new_field & 1) || cd->id == CARD_ID_DIVERGENT_TRANSFORMATIONS ||
       cd->id == CARD_ID_COASTAL_BREACH || cd->id == CARD_ID_CURTAINS_CALL ||
-      cd->id == CARD_ID_SEEDS_OF_RENEWAL || cd->id == CARD_ID_SUBLIME_EXHALATION)
+      cd->id == CARD_ID_SEEDS_OF_RENEWAL || cd->id == CARD_ID_SUBLIME_EXHALATION ||
+      cd->id == CARD_ID_IT_OF_THE_HORRID_SWARM || cd->id == CARD_ID_LASHWEED_LURKER)
     call_card_fn(cd->code_pointer, instance, player, card, EVENT_MODIFY_COST);
 
   card_ptr_t *cp = cards_ptr[cd->id];
@@ -930,6 +931,10 @@ int card_special_effect(int player, int card, event_t event ){
 			}
 		}
 		if( event == EVENT_MODIFY_COST_GLOBAL ){
+			if( instance->targets[1].card == CARD_ID_AURELIAS_FURY && affected_card_controller == instance->targets[0].player
+				&& !is_what(affected_card_controller, affected_card, TYPE_CREATURE | TYPE_LAND) ){
+				infinite_casting_cost();
+			}
 			if( (flags & SE_CSVID_CANT_BE_PLAYED) || (flags & SE_TYPE_CANT_BE_PLAYED) ){
 				if( affected_card_controller == instance->targets[0].player || instance->targets[0].player == ANYBODY ){
 					if( flags & SE_CSVID_CANT_BE_PLAYED ){

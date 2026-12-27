@@ -1002,6 +1002,9 @@ int reveal_x_and_choose_a_card_type(int player, int card, int to_reveal, int sel
 int target_must_block_me(int player, int card, int t_player, int t_card, int mode);
 int freeze_when_damage(int player, int card, event_t event);
 int subtype_deals_damage(int player, int card, event_t event, int, int, int);
+// Linkers can fold identical no-op legacy handlers to one address.
+// Identify the skip effect explicitly in targets[0].card as well.
+#define SKIP_UNTAP_MARKER 0x554e5441
 int target_player_skips_next_untap(int player, int card, int);
 int bushido(int player, int card, event_t event, int);
 void splice_onto_arcane(int player, int card);
@@ -2803,6 +2806,7 @@ int real_target_available(int *return_count, int test_damage_target_or_source, i
                                int illegal_state);
 int can_target(target_definition_t *td);
 int target_available(int player, int card, target_definition_t *td);
+int restrict_to_controllers_with_pair(int player, int card, target_definition_t *td);
 int would_validate_arbitrary_target(target_definition_t *td, int tgt_player,
                                          int tgt_card);
 int validate_arbitrary_target(target_definition_t *td, int tgt_player, int tgt_card);
@@ -3117,6 +3121,9 @@ int equipment_granting_activated_ability(int player, int card, event_t event,
                                               int cless, int black, int blue, int green, int red,
                                               int white, uint32_t variable_costs,
                                               target_definition_t *td, const char *prompt);
+// Mana abilities still receive applicable reductions, but ignore Suppression Field.
+int has_mana_for_mana_ability(int player, int card, int cless, int black, int blue, int green, int red, int white);
+int charge_mana_for_mana_ability(int player, int card, int cless, int black, int blue, int green, int red, int white);
 int has_mana_for_activated_ability(int player, int card, int cless, int black, int blue,
                                         int green, int red, int white);
 int charge_mana_for_activated_ability(int player, int card, int cless, int black, int blue,
@@ -3261,6 +3268,8 @@ int get_updated_counters_number(int player, int card, counter_t type, int number
 int receive_network_packet(int player, int packet_type);
 int send_network_packet(int player, int packet_type);
 int action_on_card(int player, int card, int t_player, int t_card, actions_t raw_action);
+// Sends EVENT_RESOLVE_GENERAL_EFFECT with the destruction totals after regeneration.
+void destroy_all_and_count(int player, int card, int t_player, type_t types);
 int new_manipulate_all(int player, int card, int t_player, test_definition_t *this_test,
                             actions_t raw_action);
 int manipulate_all(int player, int card, int t_player, int type, int flag1, int subtype,

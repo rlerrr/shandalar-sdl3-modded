@@ -29,7 +29,7 @@
         },
         "keywords": [],
         "presentation": {
-          "optional": "none",
+          "optional": "gain_dialog",
           "target": "implicit"
         }
       },

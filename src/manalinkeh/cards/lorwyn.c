@@ -1,4 +1,5 @@
 #include "manalink.h"
+#include "optional_death_damage.h"
 #ifdef MANALINKEH_STATIC
 #include "magic/src/duel_host.h"
 #endif
@@ -1242,22 +1243,10 @@ static int boggart_shenanigans_effect(int player, int card, event_t event){
 		}
 	}
 
-	int result = resolve_gfp_ability(player, card, event, RESOLVE_TRIGGER_AI(player));
+	int result = resolve_gfp_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
 
 	if( result && ! check_status(player, card, STATUS_INVISIBLE_FX) ){
-		int amount = BYTE0(result);
-
-		target_definition_t td;
-		default_target_definition(player, card, &td, TYPE_CREATURE);
-		td.zone = TARGET_ZONE_PLAYERS;
-		card_instance_t *instance = get_card_instance(player, card);
-		while( amount ){
-				if( new_pick_target(&td, "TARGET_PLAYER", 1, 0) ){
-					damage_player(instance->targets[1].player, 1, player, card);
-				}
-				instance->number_of_targets = 1;
-				amount--;
-		}
+		optional_death_damage(player, card, BYTE0(result), 1);
 		kill_card(player, card, KILL_EXILE);
 	}
 
@@ -1307,21 +1296,9 @@ int card_boggart_shenanigans(int player, int card, event_t event){
 	}
 
 	if( get_card_instance(player, card)->kill_code <= 0 ){
-		int result = resolve_gfp_ability(player, card, event, RESOLVE_TRIGGER_AI(player));
+		int result = resolve_gfp_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
 		if( result ){
-			int amount = BYTE0(result);
-
-			target_definition_t td;
-			default_target_definition(player, card, &td, TARGET_TYPE_PLANESWALKER);
-			td.zone = TARGET_ZONE_CREATURE_OR_PLAYER;
-			card_instance_t *instance = get_card_instance(player, card);
-			while( amount ){
-					if( new_pick_target(&td, "TARGET_PLAYER_OR_PLANESWALKER", 0, 0) ){
-						damage_target0(player, card, 1);
-					}
-					instance->number_of_targets = 1;
-					amount--;
-			}
+			optional_death_damage(player, card, BYTE0(result), 0);
 		}
 	}
 

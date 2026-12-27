@@ -2555,11 +2555,9 @@ void tax_attack(int player, int card, event_t event){
 	}
 }
 
-/* This doesn't actually skip the step, it just reduces number of
-   draws by 99.  Should be good enough 99& of the time. */
 int skip_your_draw_step(int player, event_t event){
-	if(event == EVENT_DRAW_PHASE && player==current_turn){
-		event_result-=99;
+	if(event == EVENT_CHECK_SKIP_DRAW_STEP && player == current_turn){
+		event_result = 1;
 	}
 	return 1;
 }
@@ -6525,7 +6523,7 @@ int target_player_skips_next_untap(int player, int card, int t_player ){
 	int legacy = create_legacy_effect(player, card, &target_player_skips_untap);
 	card_instance_t *instance = get_card_instance(player, legacy);
 	instance->targets[0].player = t_player;
-	instance->targets[0].card = 1;
+	instance->targets[0].card = SKIP_UNTAP_MARKER;
 	return legacy;
 }
 
@@ -12383,7 +12381,7 @@ int cannot_attack(int player, int card, event_t event){
 	return 0;
 }
 
-int get_cost_mod_for_activated_abilities(int player, int card, int orig_cost, int black, int blue, int green, int red, int white){
+static int get_cost_mod_for_activated_abilities_impl(int player, int card, int orig_cost, int black, int blue, int green, int red, int white, int mana_ability){
 	// uses "targets[17].card" as storage
 	// bit 12-15 --> -1 colorless mana (min 1) x bit set
 	// bit 16-19 --> -2 colorless mana (min 1) x bit set
@@ -12397,7 +12395,8 @@ int get_cost_mod_for_activated_abilities(int player, int card, int orig_cost, in
 	}
 	if( instance->targets[17].card > (1<<11) ){
 		int i;
-		for(i=20; i<24; i++){
+		// The +2 slots are set by Suppression Field, which exempts mana abilities.
+		for(i=20; !mana_ability && i<24; i++){
 			if( instance->targets[17].card & (1<<i) ){
 				result+=2;
 			}
@@ -12435,6 +12434,10 @@ int get_cost_mod_for_activated_abilities(int player, int card, int orig_cost, in
 		return orig_cost;
 	}
 	return result;
+}
+
+int get_cost_mod_for_activated_abilities(int player, int card, int orig_cost, int black, int blue, int green, int red, int white){
+	return get_cost_mod_for_activated_abilities_impl(player, card, orig_cost, black, blue, green, red, white, 0);
 }
 
 int generic_shade_amt_can_pump(int player, int card, int pump, int life_to_pay, int cless, int black, int blue, int green, int red, int white, int limit)
@@ -13075,12 +13078,12 @@ int declare_attackers_trigger_test(int player, int card, event_t event, declare_
 
 /* Attacker/keyword helpers. */
 
-int charge_mana_for_activated_ability(int player, int card, int cless, int black, int blue, int green, int red, int white){
+static int charge_mana_for_activated_ability_impl(int player, int card, int cless, int black, int blue, int green, int red, int white, int mana_ability){
 	if( check_special_flags2(player, card, SF2_MYCOSYNTH_LATTICE) ){
 		cless+=(black+blue+green+red+white);
 		black = blue = green = red = white = 0;
 	}
-	int c1 = get_cost_mod_for_activated_abilities(player, card, cless, black, blue, green, red, white);
+	int c1 = get_cost_mod_for_activated_abilities_impl(player, card, cless, black, blue, green, red, white, mana_ability);
 	if( check_special_flags2(player, card, SF2_CELESTIAL_DAWN) ){
 		white+=(black+blue+green+red);
 		black = blue = green = red = 0;
@@ -13106,6 +13109,14 @@ int charge_mana_for_activated_ability(int player, int card, int cless, int black
 	return 0;
 }
 
+int charge_mana_for_activated_ability(int player, int card, int cless, int black, int blue, int green, int red, int white){
+	return charge_mana_for_activated_ability_impl(player, card, cless, black, blue, green, red, white, 0);
+}
+
+int charge_mana_for_mana_ability(int player, int card, int cless, int black, int blue, int green, int red, int white){
+	return charge_mana_for_activated_ability_impl(player, card, cless, black, blue, green, red, white, 1);
+}
+
 int charge_mana_for_activated_ability_while_resolving(int player, int card, event_t event, int colorless, int black, int blue, int green, int red, int white)
 {
   if (event == EVENT_UPKEEP_TRIGGER_ABILITY)
@@ -13117,13 +13128,13 @@ int charge_mana_for_activated_ability_while_resolving(int player, int card, even
   return result;
 }
 
-int has_mana_for_activated_ability(int player, int card, int cless, int black, int blue, int green, int red, int white){
+static int has_mana_for_activated_ability_impl(int player, int card, int cless, int black, int blue, int green, int red, int white, int mana_ability){
 	// This will break if any of these are -1 to indicate {X}
 	if( check_special_flags2(player, card, SF2_MYCOSYNTH_LATTICE) ){
 		cless+=(black+blue+green+red+white);
 		black = blue = green = red = white = 0;
 	}
-	int c1 = get_cost_mod_for_activated_abilities(player, card, cless, black, blue, green, red, white);
+	int c1 = get_cost_mod_for_activated_abilities_impl(player, card, cless, black, blue, green, red, white, mana_ability);
 	if( check_special_flags2(player, card, SF2_CELESTIAL_DAWN) ){
 		white+=(black+blue+green+red);
 		black = blue = green = red = 0;
@@ -13135,6 +13146,14 @@ int has_mana_for_activated_ability(int player, int card, int cless, int black, i
 		return 1;
 	}
 	return 0;
+}
+
+int has_mana_for_activated_ability(int player, int card, int cless, int black, int blue, int green, int red, int white){
+	return has_mana_for_activated_ability_impl(player, card, cless, black, blue, green, red, white, 0);
+}
+
+int has_mana_for_mana_ability(int player, int card, int cless, int black, int blue, int green, int red, int white){
+	return has_mana_for_activated_ability_impl(player, card, cless, black, blue, green, red, white, 1);
 }
 
 int counterspell_validate(int player, int card, target_definition_t* td /*optional*/, int target_num){
@@ -13503,8 +13522,8 @@ static int granted_generic_activated_ability_impl(int granting_player, int grant
       {
         cless = 0;
       }
-      result = has_mana_for_activated_ability(granted_to_player, granted_to_card, cless, black,
-                                              blue, green, red, white);
+      result = has_mana_for_activated_ability_impl(granted_to_player, granted_to_card, cless, black,
+                                              blue, green, red, white, mode & GAA_MANA_ABILITY);
     }
     else
     {
@@ -13552,8 +13571,8 @@ static int granted_generic_activated_ability_impl(int granting_player, int grant
     {
       result = cless;
     }
-    result = charge_mana_for_activated_ability(granted_to_player, granted_to_card, result, black,
-                                               blue, green, red, white);
+    result = charge_mana_for_activated_ability_impl(granted_to_player, granted_to_card, result, black,
+                                               blue, green, red, white, mode & GAA_MANA_ABILITY);
     if ((mode & 0x200000U) == 0)
     {
       tapped_for_mana_color = -1;
@@ -14949,7 +14968,7 @@ int generic_activated_ability_with_target_in_grave(int player, int card, event_t
 			for(i=0; i<ANYBODY; i++){
 				if( i == target_grave || target_grave == ANYBODY ){
 					if( ! graveyard_has_shroud(i) ){
-						if( (type && count_graveyard_by_type(player, type) >= test->qty) ||
+						if( (type && count_graveyard_by_type(i, type) >= (test ? test->qty : 1)) ||
 							(test != NULL && new_special_count_grave(i, test) >= test->qty) )
 						{
 							good = 1;
@@ -17199,7 +17218,7 @@ card_instance_t* legacy_permanents_destroyed_this_way_accumulate(int src_player,
 
   if (previous_effect == NULL)
 	previous_effect = get_card_instance(src_player, create_legacy_effect(src_player, src_card, fx_permanents_destroyed_this_way_accumulate));
-  else if (previous_effect->number_of_targets == 18)
+  else if (previous_effect->number_of_targets == 10) // targets[10] holds the per-controller totals
     {
       SET_BYTE1(previous_effect->eot_toughness) |= 1;
       previous_effect = get_card_instance(src_player, create_legacy_effect(src_player, src_card, fx_permanents_destroyed_this_way_accumulate));

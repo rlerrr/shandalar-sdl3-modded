@@ -1941,27 +1941,29 @@ int card_eater_of_hope(int player, int card, event_t event)
 
   card_instance_t* instance = get_card_instance(player, card);
 
-  if (event == EVENT_CAN_ACTIVATE && can_use_activated_abilities(player, card))
+  if (event == EVENT_CAN_ACTIVATE || event == EVENT_ACTIVATE)
 	{
-	  if (land_can_be_played & LCBP_REGENERATION)
-		return (can_regenerate(player, card) && has_mana_for_activated_ability(player, card, MANACOST_B(1))
-				&& new_can_sacrifice_as_cost(player, card, &test)) ? 99 : 0;
-	  else
-		{
-		  test.qty = 2;
-		  return can_target(&td) && has_mana_for_activated_ability(player, card, MANACOST_XB(2,1)) && new_can_sacrifice_as_cost(player, card, &test);
-		}
-	}
+	  int regen = regeneration_with_sacrifice(player, card, EVENT_CAN_ACTIVATE, MANACOST_B(1), &test);
+	  test.qty = 2;
+	  int destroy = !regeneration_mode() && can_use_activated_abilities(player, card) && can_target(&td)
+					&& has_mana_for_activated_ability(player, card, MANACOST_XB(2,1))
+					&& new_can_sacrifice_as_cost(player, card, &test);
+	  test.qty = 1;
+	  if (event == EVENT_CAN_ACTIVATE)
+		return regen ? regen : destroy;
 
-  if (event == EVENT_ACTIVATE)
-	{
 	  instance->info_slot = 0;
-	  if (land_can_be_played & LCBP_REGENERATION)
+	  int choice = regen && destroy ? do_dialog(player, player, card, -1, -1,
+		  " Regenerate\n Destroy target creature\n Cancel", 1) : (regen ? 0 : 1);
+	  if (choice < 0 || choice > 1)
 		{
-		  if (charge_mana_for_activated_ability(player, card, MANACOST_B(1)) && new_sacrifice(player, card, player, 0, &test))
-			instance->info_slot = 1;
-
-		  instance->number_of_targets = 0;
+		  spell_fizzled = 1;
+		  return 0;
+		}
+	  if (choice == 0)
+		{
+		  instance->info_slot = 1;
+		  return regeneration_with_sacrifice(player, card, event, MANACOST_B(1), &test);
 		}
 	  else
 		{
@@ -1981,7 +1983,7 @@ int card_eater_of_hope(int player, int card, event_t event)
   if (event == EVENT_RESOLVE_ACTIVATION)
 	{
 	  if (instance->info_slot == 1)
-		regenerate_target(instance->parent_controller, instance->parent_card);
+		return regeneration(player, card, event, MANACOST_B(1));
 	  if (instance->info_slot == 2 && valid_target(&td))
 		kill_card(instance->targets[0].player, instance->targets[0].card, KILL_DESTROY);
 	}

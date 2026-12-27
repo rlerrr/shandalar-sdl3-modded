@@ -316,6 +316,8 @@ typedef enum
 	/* Synchronous query: affected card is a pending spell; active grants OR 1. */
 	EVENT_CHECK_COUNTER_IMMUNITY = 0x6600,
 	EVENT_CAN_PLAY_LAND = 0x6700, // Global permission query: affected card is the proposed land; nonzero forbids it.
+	EVENT_AFTER_TURN_DRAW = 0x6800, // After the normal draw, before priority.
+	EVENT_CHECK_SKIP_DRAW_STEP = 0x6900, // Nonzero skips the step and its triggers.
 } event_t;
 
 /* Trigger conditions */

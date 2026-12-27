@@ -15,6 +15,7 @@
 #include <string.h>
 #include "duel_handler_bindings.inc"
 #include "manalinkeh/subtypes.h"
+#include "manalinkeh/zone_actions.h"
 extern int manalinkeh_get_color(int, int);
 extern unsigned int manalinkeh_get_type(int, int);
 extern int manalinkeh_has_subtype(int, int, subtype_t);
@@ -41,6 +42,7 @@ extern int manalinkeh_finalize_activation(int, int);
 extern int activate(int, int, int), put_card_on_stack(int, int, int), resolve_top_card_on_stack(void);
 extern void reset_duel_globals(void), cleanup_phase(unsigned int);
 extern int reset_timestamp_players(void);
+extern void begin_end_step(unsigned int);
 extern int end_turn_phase(unsigned int);
 extern int TENTATIVE_start_turn(int);
 extern int init_turn(int), check_duel_finished(void);
@@ -98,7 +100,7 @@ DUEL_GLOBAL(cant_be_responded_to)
 
 typedef struct {
   DuelChoiceKind kind;
-  int player, value, card, damage_recipient, regeneration_window;
+  int player, value, card, damage_recipient, regeneration_window, decline_regeneration;
   int source_trigger, optional_target, target_by_csvid, spell_response;
   uint32_t source_stamp;
   char linked_zone_prompt[128], linked_empty_notice[128];
@@ -553,6 +555,13 @@ static int choose(void *context, const DuelChoiceRequest *request, DuelChoiceAns
       } else legal = !!get_card_response_action_type(request->player, d->value);
     }
     if (!legal) { answer->value=-2; answer->card=-1; return 1; }
+    if (d->decline_regeneration) {
+      /* A decline counts only if the requested grant was actually offered. */
+      ++decision_cursor;
+      answer->value=-2;
+      answer->card=-1;
+      return 1;
+    }
   }
   if (request->kind == DUEL_CHOICE_COLOR &&
       (d->value < 0 || d->value > 6 || !(request->count & (1u << d->value))))
@@ -1092,6 +1101,13 @@ static DuelTestRef linked_activated_legacy(DuelTestRef provider, int actor, int 
   return effect;
 }
 
+void duel_test_linked_regeneration_decision(DuelTestRef provider, int actor, int link_slot, int activate) {
+  DuelTestRef effect = linked_activated_legacy(provider, actor, link_slot);
+  if (effect.card < 0) duel_host_fail("missing linked regeneration ability");
+  duel_test_regeneration_decision(effect);
+  decisions[decision_count - 1].decline_regeneration = !activate;
+}
+
 int duel_test_can_activate_linked_legacy(DuelTestRef provider, int actor, int link_slot) {
   DuelTestRef effect = linked_activated_legacy(provider, actor, link_slot);
   return effect.card >= 0 && duel_test_can_activate(effect);
@@ -1194,7 +1210,6 @@ extern int manalinkeh_call_card_function(int, int, event_t);
 extern void manalinkeh_obliterate_card_and_recycle(int, int);
 extern int manalinkeh_check_card_for_rules_engine(int);
 extern void manalinkeh_update_rules_engine(int);
-extern int grafdiggers_cages(int, type_t, tutor_from_t);
 extern player_bits_t player_bits[2];
 void duel_test_prepare_graveyard_abilities(void) {
   if (g_stack_size) duel_host_fail("prepare_graveyard_abilities requires an empty stack");
@@ -1211,11 +1226,6 @@ static int graveyard_ability_iid(DuelTestRef source) {
       source.card >= duel_test_zone_count(source.player, DUEL_ZONE_GRAVEYARD)) return -1;
   int id = global_graveyard_slots[source.player][source.card];
   if (id < 0 || id >= g_card_count) return -1;
-  /* These categories enter the real RulesEngine graveyard menu. */
-  int category = global_cards_data[id].cc[2];
-  if (!(category == 9 || category == 10 || category == 17 || category == 21 ||
-        category == 23 || category == 24 || category == 25 || category == 27 ||
-        global_cards_data[id].id == CARD_ID_VISCERA_DRAGGER)) return -1;
   return id;
 }
 static const int graveyard_activation_modes = GA_BASIC | GA_UNEARTH | GA_RETURN_TO_HAND | GA_RETURN_TO_PLAY | GA_PUT_ON_TOP_OF_DECK;
@@ -1228,27 +1238,9 @@ static int graveyard_ability_modes(DuelTestRef source) {
   if (getenv("DUEL_TEST_TRACE")) fprintf(stderr,"GY_PROBE proxy=%d,%d info=%x\n",proxy.player,proxy.card,proxy.card>=0?global_card_instances[proxy.player][proxy.card].info_slot:0);
   if (proxy.card < 0) return 0;
   DuelTestSnapshot* saved = duel_test_capture();
-  int fake = manalinkeh_add_card_to_hand(source.player, id);
-  if (fake < 0) duel_host_fail("graveyard ability probe allocation failed");
-  global_card_instances[source.player][fake].state |= STATE_INVISIBLE;
-  --g_duel_summary.hand_counts[source.player];
-  g_land_can_be_played |= LCBP_ACTIVATING_FROM_HAND;
-  int available = manalinkeh_call_card_function(source.player, fake, EVENT_GRAVEYARD_ABILITY);
-  manalinkeh_obliterate_card_and_recycle(source.player, fake);
+  int available = manalinkeh_graveyard_action_modes(source.player, source.card);
   int proxy_available = duel_test_can_activate(proxy);
   int modes = available & (graveyard_activation_modes | GA_PLAYABLE_FROM_GRAVE);
-  /* Match the real menu's creature-return restriction, even if another card
-     makes the same shared RulesEngine proxy available. */
-  if ((modes & GA_UNEARTH) &&
-      (!(global_cards_data[id].type & TYPE_CREATURE) ||
-       grafdiggers_cages(source.player, TYPE_CREATURE, TUTOR_FROM_GRAVE)))
-    modes &= ~GA_UNEARTH;
-  if ((modes & GA_RETURN_TO_PLAY) &&
-      grafdiggers_cages(source.player, global_cards_data[id].type, TUTOR_FROM_GRAVE))
-    modes &= ~GA_RETURN_TO_PLAY;
-  if ((modes & GA_PLAYABLE_FROM_GRAVE) &&
-      grafdiggers_cages(source.player, global_cards_data[id].type, TUTOR_FROM_GRAVE))
-    modes &= ~GA_PLAYABLE_FROM_GRAVE;
   int result = proxy_available ? modes : 0;
   if (getenv("DUEL_TEST_TRACE")) fprintf(stderr,"GY_PROBE available=%x proxy_available=%x\n",available,proxy_available);
   duel_test_restore(saved);
@@ -1491,7 +1483,14 @@ static void resolve_test_response(int top_only) {
 }
 void duel_test_resolve_response(void) { resolve_test_response(0); }
 void duel_test_resolve_top_response(void) { resolve_test_response(1); }
-void duel_test_cleanup(void) { invalidate_phase_preparation(); g_current_phase=PHASE_CLEANUP; cleanup_phase(g_current_turn); end_turn_phase(g_current_turn); }
+void duel_test_cleanup(void)
+{
+  invalidate_phase_preparation();
+  begin_end_step(g_current_turn);
+  g_current_phase = PHASE_CLEANUP;
+  cleanup_phase(g_current_turn);
+  end_turn_phase(g_current_turn);
+}
 void duel_test_remove_from_combat(DuelTestRef r) {
   manalinkeh_remove_from_combat(r.player, r.card);
   manalinkeh_recalculate_all_cards_in_play();
@@ -2071,7 +2070,12 @@ static int choose_conditional_root(const DuelChoiceRequest *request, DuelChoiceA
   Decision *d=&decisions[decision_cursor];
   if (request->kind!=d->kind || request->player!=d->player || !request->prompt ||
       strcmp(request->prompt,conditional_intent.prompt))
-    duel_host_fail("conditional choice request fingerprint does not match");
+  {
+    char message[512];
+    snprintf(message,sizeof(message),"conditional choice request fingerprint does not match: expected kind=%d player=%d prompt=%s, got kind=%d player=%d prompt=%s",
+             d->kind,d->player,conditional_intent.prompt,request->kind,request->player,request->prompt ? request->prompt : "(none)");
+    duel_host_fail(message);
+  }
   if (request->kind==DUEL_CHOICE_DIALOG) {
     if (request->source_csvid!=conditional_intent.csvid)
       duel_host_fail("conditional dialog source identity does not match");

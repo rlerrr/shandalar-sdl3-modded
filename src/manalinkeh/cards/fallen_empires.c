@@ -574,7 +574,7 @@ int card_icatian_moneychanger(int player, int card, event_t event){
 		gain_life(player, count_counters(player, card, COUNTER_CREDIT) );
 	}
 
-	return generic_activated_ability(player, card, event, GAA_SACRIFICE_ME | GAA_ONLY_ON_UPKEEP, MANACOST0, 0, NULL, NULL);
+	return generic_activated_ability(player, card, event, GAA_SACRIFICE_ME | GAA_ONLY_ON_UPKEEP | GAA_IN_YOUR_TURN, MANACOST0, 0, NULL, NULL);
 }
 
 int card_icatian_priest(int player, int card, event_t event){
@@ -1120,7 +1120,7 @@ int card_tidal_influence(int player, int card, event_t event){
 	 * As long as there are exactly three tide counters on ~, all |Sblue creatures get +2/+0.
 	 * Whenever there are four tide counters on ~, remove all tide counters from it. */
 
-	if( event == EVENT_CAN_CAST && count_cards_by_id(player, get_id(player, card)) > 0 ){
+	if( event == EVENT_CAN_CAST && check_battlefield_for_id(ANYBODY, get_id(player, card)) ){
 		return 0;
 	}
 
@@ -1338,7 +1338,7 @@ int card_basal_thrull(int player, int card, event_t event){
 	|T, Sacrifice ~: Add |B|B to your mana pool. */
 
 	if( event == EVENT_CAN_ACTIVATE ){
-		return generic_activated_ability(player, card, event, GAA_UNTAPPED | GAA_SACRIFICE_ME, MANACOST0, 0, NULL, NULL) && can_produce_mana(player, card);
+		return generic_activated_ability(player, card, event, GAA_MANA_ABILITY | GAA_UNTAPPED | GAA_SACRIFICE_ME, MANACOST0, 0, NULL, NULL) && can_produce_mana(player, card);
 	}
 
 	if( event == EVENT_ACTIVATE ){
@@ -1347,7 +1347,7 @@ int card_basal_thrull(int player, int card, event_t event){
 	}
 
 	if( event == EVENT_COUNT_MANA ){
-		if( generic_activated_ability(player, card, EVENT_CAN_ACTIVATE, GAA_UNTAPPED | GAA_SACRIFICE_ME, MANACOST0, 0, NULL, NULL) && can_produce_mana(player, card) ){
+		if( generic_activated_ability(player, card, EVENT_CAN_ACTIVATE, GAA_MANA_ABILITY | GAA_UNTAPPED | GAA_SACRIFICE_ME, MANACOST0, 0, NULL, NULL) && can_produce_mana(player, card) ){
 			declare_mana_available(player, COLOR_BLACK, 2);
 		}
 	}
@@ -1412,8 +1412,8 @@ int card_ebon_praetor(int player, int card, event_t event){
 
 	card_instance_t *instance = get_card_instance(player, card);
 
-	if( event == EVENT_CAN_ACTIVATE ){
-		return generic_activated_ability(player, card, event, GAA_ONLY_ON_UPKEEP | GAA_ONCE_PER_TURN | GAA_SACRIFICE_CREATURE, MANACOST0, 0,
+	if( event == EVENT_CAN_ACTIVATE || event == EVENT_CLEANUP ){
+		return generic_activated_ability(player, card, event, GAA_ONLY_ON_UPKEEP | GAA_IN_YOUR_TURN | GAA_ONCE_PER_TURN | GAA_SACRIFICE_CREATURE, MANACOST0, 0,
 										NULL, NULL);
 	}
 
@@ -3382,8 +3382,16 @@ int card_implements_of_sacrifice(int player, int card, event_t event){
 	Artifact
 	|1, |T, Sacrifice ~: Add two mana of any one color to your mana pool. */
 
-	if( event == EVENT_CAN_ACTIVATE ){
-		return generic_activated_ability(player, card, event, GAA_UNTAPPED | GAA_SACRIFICE_ME, MANACOST_X(1), 0, NULL, NULL);
+	if( event == EVENT_CAN_ACTIVATE || (event == EVENT_COUNT_MANA && affect_me(player, card)) ){
+		int available = generic_activated_ability(player, card, EVENT_CAN_ACTIVATE,
+			GAA_MANA_ABILITY | GAA_UNTAPPED | GAA_SACRIFICE_ME, MANACOST_X(1), 0, NULL, NULL);
+		if( event == EVENT_CAN_ACTIVATE ){
+			return available;
+		}
+		if( available ){
+			declare_mana_available_hex(player, COLOR_TEST_ANY_COLORED, 2);
+			declare_mana_available(player, COLOR_COLORLESS, -1);
+		}
 	}
 	if( event == EVENT_ACTIVATE ){
 		ai_modifier -= 36;

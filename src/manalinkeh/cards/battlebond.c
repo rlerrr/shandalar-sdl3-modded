@@ -866,6 +866,7 @@ int card_regna_the_redeemer(int player, int card, event_t event){
 		token_generation_t token;
 		default_token_definition(player, card, CARD_ID_WARRIOR, &token);
 		token.qty = 2;
+		token.color_forced = COLOR_TEST_WHITE;
 		generate_token(&token);
 	}
 

@@ -204,8 +204,6 @@ class TokenLandfallBoard(LandfallBoard):
 
     def reward_choices(self, board):
         if self.effect == 'cobra':
-            if self.owner == 0 and self.mode != 'mandatory':
-                board.emit('choose_trigger_source', player=self.owner, ref='source')
             board.emit('choose_color', player=self.owner, value=2 if self.mode == 'blue' else 4)
         elif self.effect == 'stonewaker' and self.owner == 0 and self.mode not in ('unfunded', 'decline'):
             board.emit('choose_trigger_source', player=self.owner, ref='source')

@@ -54,7 +54,7 @@ class Board:
         self.wallet = [ZERO, ZERO]
         self.life = [20, 20]
         self.add('source', record['name'], actor, 'hand')
-        self.host = self.foe if mode == 'foreign' else actor
+        self.host = self.foe if mode == 'foreign' or (mode == 'proactive' and csvid == DEBT) else actor
         host_name = 'Goblin Tinkerer' if mode == 'zero_toughness' else 'Serra Angel'
         self.add('host', host_name, self.host, 'battlefield')
         if csvid == WRAP and mode == 'mass':
@@ -148,19 +148,37 @@ class Board:
         self.cast('shock', 'host')
         self.intact(damage=2)
 
+    def activate_shield(self):
+        self.emit('can_activate', 'source', value=1)
+        if self.csvid == FALL:
+            self.emit('choose_target', 'host', player=self.actor)
+        self.emit('activate', 'source', value=1)
+        self.wallet[self.actor] = ZERO
+        if self.csvid == FALL:
+            self.move('source', 'hand')
+        self.emit('assert_stack', value=1)
+        self.emit('resolve')
+        self.intact()
+        self.receipt()
+        self.destroy()
+        self.intact(tapped=1)
+
     def legacy_instant(self):
         self.fund(self.actor, self.fee('source'))
         if self.mode == 'proactive':
             self.emit('can_cast', 'source', value=1)
+            self.cast(target='host')
             self.intact()
-            return
-        if 'shock' in self.cards:
-            self.wounded()
-        self.emit('choose_priority', 'source', player=self.actor)
-        self.emit('choose_target', 'host', player=self.actor)
-        self.destroy()
-        self.wallet[self.actor] = ZERO
-        self.move('source', 'graveyard')
+            self.receipt()
+            self.destroy()
+        else:
+            if 'shock' in self.cards:
+                self.wounded()
+            self.emit('choose_priority', 'source', player=self.actor)
+            self.emit('choose_target', 'host', player=self.actor)
+            self.destroy()
+            self.wallet[self.actor] = ZERO
+            self.move('source', 'graveyard')
         if self.csvid == DEBT and self.host != self.actor:
             self.move('host', 'battlefield', controller=self.actor)
             self.receipt()
@@ -223,7 +241,7 @@ class Board:
         if self.mode != 'short':
             self.fund(self.actor, GREEN)
         if self.mode == 'proactive':
-            self.emit('can_activate', 'source', value=1)
+            self.activate_shield()
         elif self.mode == 'short':
             self.destroy(destination='graveyard')
             self.move('source', 'graveyard')
@@ -328,7 +346,7 @@ class FollowOn(Board):
         self.receipt()
         if self.mode == 'proactive':
             self.fund(self.actor, BLACK)
-            self.emit('can_activate', 'source', value=1)
+            self.activate_shield()
         else:
             self.fund(self.actor, BLACK)
             self.emit('choose_regeneration', 'source')
@@ -399,8 +417,7 @@ class FollowOn(Board):
     def fall(self):
         self.cast(destination='battlefield')
         if self.mode == 'proactive':
-            self.emit('can_activate', 'source', value=1)
-            self.intact()
+            self.activate_shield()
             return
         for repetition in range(2 if self.mode == 'recast' else 1):
             if repetition:
@@ -481,12 +498,7 @@ def expand(name, csvid, declaration, model, selected, registry, oracle):
     if registry[name]['csvid'] != csvid or model['csvid'] != csvid or set(selected) - set(variants(model)):
         raise ValueError('Exact regeneration primary and variants required')
     legacy = {
-        MENDING: 'Modern proactive shield resolution is unobserved where the engine denies the legal cast.',
-        DEBT: 'Modern proactive shield resolution is unobserved where the engine denies the legal cast.',
-        AURA: 'Modern proactive shield resolution is unobserved where the engine denies the legal activation.',
-        STRANDS: 'Modern proactive shield resolution is unobserved where the engine denies the legal activation.',
         CHARM: 'The engine disables the printed proactive regeneration mode. The legacy destruction response exercises the same printed recipients.',
-        FALL: 'Modern proactive shield resolution is unobserved where the engine denies the legal activation.',
     }
     cases = []
     factory = FollowOn if csvid in FOLLOWERS else Board

@@ -1576,7 +1576,7 @@ int card_lavalanche(int player, int card, event_t event){
 	card_instance_t *instance = get_card_instance(player, card);
 
 	if(event == EVENT_RESOLVE_SPELL){
-		if( instance->info_slot > 0 ){
+		if( instance->info_slot > 0 && valid_target(&td) ){
 			damage_target0(player, card, instance->info_slot);
 			new_damage_all(player, card, instance->targets[0].player, instance->info_slot, NDA_ALL_CREATURES, NULL);
 		}
@@ -1976,7 +1976,7 @@ static int mycoid_shepherd_effect(int player, int card, event_t event){
 					int c = instance->damage_target_card;
 					if( affect_me(p, c) ){
 						//Will trigger also if this is not a creature or its power is less than 5 when it goes into the graveyard;
-						 if( ! is_what(p, c, TYPE_CREATURE) || !new_make_test_in_play(player, card, 0, &this_test) ){
+						 if( ! is_what(p, c, TYPE_CREATURE) || !new_make_test_in_play(p, c, 0, &this_test) ){
 							count_for_gfp_ability(player, card, event, player, TYPE_PERMANENT, NULL);
 						}
 						instance->damage_target_player = instance->damage_target_card = -1;

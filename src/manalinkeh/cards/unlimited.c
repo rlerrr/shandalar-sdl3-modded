@@ -636,7 +636,7 @@ int card_aspect_of_the_wolf(int player, int card, event_t event){
 		int c = instance->damage_target_card;
 		int total = count_subtype(player, TYPE_LAND, get_hacked_subtype(player, card, SUBTYPE_FOREST));
 		if( event == EVENT_POWER && affect_me(p, c) ){
-			event_result += (total-1)/2;
+			event_result += total / 2;
 		}
 		if( event == EVENT_TOUGHNESS && affect_me(p, c) ){
 			event_result += (total+1)/2;
@@ -5417,27 +5417,25 @@ int card_regeneration(int player, int card, event_t event){
 	|G: Regenerate enchanted creature. (The next time that creature would be destroyed this turn, it isn't.
 	Instead tap it, remove all damage from it, and remove it from combat.) */
 
-	if( get_card_instance(player, card)->damage_target_player > -1 && ! is_humiliated(player, card, AL_NM_NL_ACT) && in_play(player, card) ){
-		if ( IS_GAA_EVENT(event) ){
-			card_instance_t* instance = get_card_instance(player, card);
-	        int p = instance->damage_target_player;
-		    int c = instance->damage_target_card;
-
-	        if( event == EVENT_RESOLVE_ACTIVATION ){
-		        if( can_be_regenerated(p, c) ){
-			        regenerate_target(p, c);
-		        }
-	        }
-
-		    if (event == EVENT_CAN_ACTIVATE && (p < 0 || !(land_can_be_played & LCBP_REGENERATION)
-		                                                              || !can_be_regenerated(p, c)))
-		        return 0;
-
-	      return generic_activated_ability(player, card, event, 0, MANACOST_G(1), 0, NULL, NULL) ? 99 : 0;
+	if( IS_GAA_EVENT(event) ){
+		card_instance_t* instance = get_card_instance(player, card);
+		int p = instance->damage_target_player;
+		int c = instance->damage_target_card;
+		if( p < 0 || c < 0 || !in_play(p, c) ){
+			return 0;
 		}
-    }
+		if( event == EVENT_RESOLVE_ACTIVATION ){
+			regenerate_or_shield(player, card, p, c);
+			return 0;
+		}
+		if( regeneration_mode() && !can_be_regenerated(p, c) ){
+			return 0;
+		}
+		int result = generic_activated_ability(player, card, event, 0, MANACOST_G(1), 0, NULL, NULL);
+		return event == EVENT_CAN_ACTIVATE && result && regeneration_mode() ? 99 : result;
+	}
 
-    if( ! IS_AURA_EVENT(player, card, event) ){
+	if( ! IS_AURA_EVENT(player, card, event) ){
 	    return 0;
 	}
 
@@ -5957,7 +5955,7 @@ static int effect_sirens_call(int player, int card, event_t event)
   // 0x4a22d0
   all_must_attack_if_able(player, event, -1);
 
-	if (event == EVENT_CLEANUP || (event == EVENT_SHOULD_AI_PLAY && affect_me(player, card))){
+	if (eot_trigger(player, card, event) || (event == EVENT_SHOULD_AI_PLAY && affect_me(player, card))){
 	  /* Ruling: 10/4/2004 It will require creatures with Haste to attack since they are able, but it won't destroy them if they don't for some reason.
 	   * Not implementable, since haste removes summoning sickness without a trace.  (Instill Energy keeps track of whether it removes summoning sickness, in
 	   * case the aura is removed.) */
@@ -6169,6 +6167,7 @@ static int soul_net_effect(int player, int card, event_t event){
 				gain_life(player, 1);
 			}
 		}
+		kill_card(player, card, KILL_EXILE);
 	}
 
 	if( event == EVENT_CLEANUP && ! check_status(player, card, STATUS_INVISIBLE_FX) ){
@@ -7162,10 +7161,9 @@ int card_wrath_of_god(int player, int card, event_t event){
 
 static const char* zombie_to_regenerate(int who_chooses, int player, int card, int unused_source_player, int unused_source_card)
 {
-	if(	can_use_activated_abilities(player, card) ){
-		if( who_chooses == HUMAN || (who_chooses == AI && can_regenerate(player, card)) ){
-			return NULL;
-		}
+	if( can_use_activated_abilities(player, card) && has_mana_for_activated_ability(player, card, MANACOST_B(1))
+		&& (!regeneration_mode() || can_be_regenerated(player, card)) ){
+		return NULL;
 	}
 	return "this Zombie cannot regenerate.";
 }
@@ -7188,25 +7186,22 @@ int zombie_master_shared_ability(int player, int card, event_t event){
 		}
 
 		target_definition_t td;
-		default_target_definition(player, card, &td, TYPE_CREATURE);
-		td.required_state = TARGET_STATE_DESTROYED;
-		td.preferred_controller = player;
+		regeneration_target_definition(player, card, &td, TYPE_PERMANENT);
+		td.allowed_controller = player;
 		td.required_subtype = SUBTYPE_ZOMBIE;
 		td.extra = target_predicate_extra(zombie_to_regenerate);
-		td.special = TARGET_SPECIAL_EXTRA_FUNCTION;
+		td.special |= TARGET_SPECIAL_EXTRA_FUNCTION;
 		td.illegal_abilities = 0;
 
 		if( event == EVENT_CAN_ACTIVATE ){
-			if( land_can_be_played & LCBP_REGENERATION ){
-				int pp, cc;
-				for(pp = 0; pp<2; pp++){
-					for(cc=0; cc < active_cards_count[pp]; cc++){
-						if( !(pp == p && cc == c) && in_play(pp, cc) && is_what(pp, cc, TYPE_PERMANENT) && has_subtype(pp, cc, SUBTYPE_ZOMBIE) ){
-							int result = granted_generic_activated_ability(player, card, pp, cc, event, GAA_REGENERATION, MANACOST_B(1), 0, NULL, NULL);
-							if( result ){
-								return result;
-							}
-						}
+			// Each player has a separate legacy for their own Zombies.
+			for(int cc = 0; cc < active_cards_count[player]; ++cc){
+				if( !(player == p && cc == c) && in_play(player, cc) && is_what(player, cc, TYPE_PERMANENT)
+					&& has_subtype(player, cc, SUBTYPE_ZOMBIE) ){
+					int result = granted_generic_activated_ability(player, card, player, cc, event, regeneration_mode(),
+																MANACOST_B(1), 0, NULL, NULL);
+					if( result ){
+						return result;
 					}
 				}
 			}
@@ -7226,10 +7221,8 @@ int zombie_master_shared_ability(int player, int card, event_t event){
 			state_untargettable(p, c, 0);
 		}
 
-		if( event == EVENT_RESOLVE_ACTIVATION && validate_target(player, card, &td, 0) &&
-			can_regenerate(instance->targets[0].player, instance->targets[0].card)
-		  ){
-			regenerate_target(instance->targets[0].player, instance->targets[0].card);
+		if( event == EVENT_RESOLVE_ACTIVATION && in_play(instance->targets[0].player, instance->targets[0].card) ){
+			regenerate_or_shield(player, card, instance->targets[0].player, instance->targets[0].card);
 		}
 	}
 

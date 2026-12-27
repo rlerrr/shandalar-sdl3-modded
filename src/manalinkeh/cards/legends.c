@@ -1227,7 +1227,7 @@ static int brine_hag_effect(int player, int card, event_t event){
 		card_instance_t *instance = get_card_instance(player, card);
 		if( in_play(affected_card_controller, affected_card) ){
 			int kill_code = get_card_instance(affected_card_controller, affected_card)->kill_code;
-			if( kill_code ){
+			if( kill_code && kill_code != KILL_EXILE ){
 				if( instance->damage_target_player > -1 ){
 					int p = instance->damage_target_player;
 					int c = instance->damage_target_card;
@@ -1255,7 +1255,7 @@ static int brine_hag_effect(int player, int card, event_t event){
 			int amount = BYTE0(result);
 			int i;
 			for(i=1; i<amount; i++){
-				int leg = real_set_pt(player, card, instance->targets[i].player, instance->targets[i].card, 2, 0, 0);
+				int leg = real_set_pt(player, card, instance->targets[i].player, instance->targets[i].card, 0, 2, 0);
 				add_status(player, leg, STATUS_INVISIBLE_FX);
 			}
 			kill_card(player, card, KILL_EXILE);
@@ -1270,7 +1270,7 @@ static int brine_hag_effect(int player, int card, event_t event){
 				damage->damage_target_card == instance->damage_target_card &&
 				is_what(damage->damage_source_player, damage->damage_source_card, TYPE_CREATURE) )
 			{
-				if( instance->targets[11].player < 0 ){
+				if( instance->targets[11].player <= 0 ){
 					instance->targets[11].player = 0;
 					SET_BYTE0(instance->targets[11].player) = 1;
 				}
@@ -1416,6 +1416,10 @@ int card_chains_of_mephistopheles(int player, int card, event_t event){
 
 	card_instance_t *instance = get_card_instance(player, card);
 
+	if( event == EVENT_DRAW_PHASE ){
+		instance->targets[8+current_turn].player = 0;
+	}
+
 	if( ! is_humiliated(player, card, AL_TRIG) ){
 		if( trigger_condition == TRIGGER_REPLACE_CARD_DRAW && affect_me(player, card) && instance->targets[1].player != 66 && !suppress_draw ){
 			if( event == EVENT_TRIGGER){
@@ -1426,7 +1430,8 @@ int card_chains_of_mephistopheles(int player, int card, event_t event){
 						instance->targets[8+reason_for_trigger_controller].player = 0;
 					}
 					instance->targets[8+reason_for_trigger_controller].player++;
-					if( instance->targets[8+reason_for_trigger_controller].player > 1 ){
+					if( current_phase != PHASE_DRAW || reason_for_trigger_controller != current_turn
+						|| instance->targets[8+reason_for_trigger_controller].player > 1 ){
 						if( hand_count[reason_for_trigger_controller] > 0 ){
 							discard(reason_for_trigger_controller, 0, player);
 							instance->targets[1].player = 66;
@@ -6410,6 +6415,7 @@ int card_rasputin_dreamweaver(int player, int card, event_t event){
 		if( BYTE0(instance->info_slot) == CHOICE_MANA ){
 			remove_counter(player, card, player, card, COUNTER_DREAM);
 			produce_mana(player, COLOR_COLORLESS, 1);
+			tapped_for_mana_color = -2;
 		}
 		if( BYTE0(instance->info_slot) == CHOICE_PREVENT_DAMAGE ){
 			return generic_activated_ability(player, card, event, GAA_DAMAGE_PREVENTION | GAA_CAN_TARGET, MANACOST0,

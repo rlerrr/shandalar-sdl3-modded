@@ -2286,18 +2286,16 @@ int card_kayas_wrath(int player, int card, event_t event){
 	Sorcery
 	Destroy all creatures. You gain life equal to the number of creatures you controlled that were destroyed this way.
 	*/
+	if( event == EVENT_RESOLVE_GENERAL_EFFECT ){
+		int counts = get_card_instance(player, card)->targets[10].player;
+		gain_life(player, player == 0 ? LOWORD(counts) : HIWORD(counts));
+		return 0;
+	}
+
 	if( !IS_GS_EVENT(player, card, event) )
 		return 0;
 	if( event == EVENT_RESOLVE_SPELL ){
-		int amt = 0;
-		test_definition_t test;
-		default_test_definition(&test, TYPE_CREATURE);
-		APNAP(p, {
-					int x = new_manipulate_all(player, card, p, &test, ACT_KILL_DESTROY);
-					if( p == player )
-						amt += x;
-		};);
-		gain_life(player, amt);
+		destroy_all_and_count(player, card, ANYBODY, TYPE_CREATURE);
 		kill_card(player, card, KILL_DESTROY);
 	}
 	return basic_spell(player, card, event);

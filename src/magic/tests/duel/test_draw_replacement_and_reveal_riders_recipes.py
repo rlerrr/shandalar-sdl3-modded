@@ -96,6 +96,8 @@ class FollowerContract(unittest.TestCase):
    b=self.scene(cid);a=next(i for i,s in enumerate(b.steps) if s[0]=='require_can_activate');self.assertEqual(b.steps[a][5],1);self.assertTrue(any(s[0]=='activate' for s in b.steps[a+1:]));self.assertFalse(any(s[0]=='choose_x' for s in b.steps[:a]));self.assertTrue(any(s[0]=='assert_mana' for s in b.steps[a:]));self.assertIn('guard',' '.join(m.GAPS[cid]))
  def test_lamp_x_three_tap_and_actual_draw(self):
   b=self.scene(m.LAMP);self.assertTrue(b.tapped);self.assertEqual([s[5] for s in b.steps if s[0]=='choose_x'],[3,3]);self.assertEqual([b.cards[r][0] for r in b.zones[0]['hand']],['Forest']);self.assertEqual(b.cards['source'][2],'battlefield')
+  size=len(b.zones[0]['library'])
+  self.assertEqual(b.unordered[0],{size-2,size-1})
  def test_weirding_real_nondrawer_life_and_owner_grave(self):
   b=self.scene(m.WEIRDING);self.assertEqual(b.drawer,1);self.assertEqual(b.life,[18,20]);self.assertFalse(b.zones[1]['hand']);self.assertEqual([b.cards[r][0] for r in b.zones[1]['graveyard']],['Hill Giant','Divination','Reach Through Mists']);self.assertEqual([s[4] for s in b.steps if s[0]=='choose_dialog'],[0,0])
  def test_rowen_basic_first_actual_extra_card(self):

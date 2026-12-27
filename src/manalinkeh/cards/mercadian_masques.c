@@ -2532,9 +2532,15 @@ static int liability_effect(int player, int card, event_t event ){
 					if( affect_me(p, c) ){
 						instance->damage_target_player = instance->damage_target_card = -1;
 						remove_status(player, card, STATUS_INVISIBLE_FX);
+						// Retire the detached watcher after this batch even if Liability was exiled.
+						if( instance->targets[11].player < 0 ){
+							instance->targets[11].player = 0;
+						}
+						SET_BYTE2(instance->targets[11].player) = 1;
 					}
 				}
-				count_for_gfp_ability_and_store_values(player, card, event, ANYBODY, TYPE_PERMANENT, NULL, GFPC_TRACK_OWNER, 0);
+				if( ! is_token(affected_card_controller, affected_card) )
+					count_for_gfp_ability_and_store_values(player, card, event, ANYBODY, TYPE_PERMANENT, NULL, GFPC_TRACK_OWNER, 0);
 			}
 		}
 	}

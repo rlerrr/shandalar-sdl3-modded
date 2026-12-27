@@ -941,9 +941,9 @@
       "dead_legacy_selector": false
     },
     "Boggart Shenanigans": {
-      "optional_outer": "ai",
-      "live_source_selector": true,
-      "dead_legacy_selector": true
+      "optional_outer": "mandatory",
+      "live_source_selector": false,
+      "dead_legacy_selector": false
     },
     "Magnetic Mine": {
       "optional_outer": "mandatory",

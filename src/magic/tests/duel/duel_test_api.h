@@ -53,6 +53,7 @@ void duel_test_target_csvid_decision(int chooser, int target_player, int csvid);
 /* Select an engine-created pending damage packet by its actual recipient. */
 void duel_test_damage_decision(int player, DuelTestRef recipient);
 /* Activate only in the legacy destruction window; pass earlier responses. */
+void duel_test_linked_regeneration_decision(DuelTestRef provider, int actor, int link_slot, int activate);
 void duel_test_regeneration_decision(DuelTestRef source);
 int duel_test_offered_count(void);
 int duel_test_offered_selection_required(void);

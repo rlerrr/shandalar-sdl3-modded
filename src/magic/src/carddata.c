@@ -17007,7 +17007,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Clearwater Goblet", 7027, 64, -1, 1, { 0, 5, 0 }, 0, 0, 1, 0, manalinkeh_card_clearwater_goblet, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 1787: Clearwater Goblet */
   { 0, "Cleaver Riot", 12552, 8, -1, 16, { 1, 4, 0 }, 0, 0, 0, 0, manalinkeh_card_cleaver_riot, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 1788: Cleaver Riot */
   { 0, "Clergy en-Vec", 3103, 2, -1, 32, { 1, 1, 0 }, 1, 1, 0, 0, manalinkeh_card_samite_healer, 0x00000000u, 0x00000005u, 0, 248, 0, 0, 0 }, /* 1789: Clergy en-Vec */
-  { 0, "Clergy of the Holy Nimbus", 597, 2, -1, 32, { 1, 0, 0 }, 1, 1, 0, 0, manalinkeh_card_clergy_of_the_holy_nimbus, 0x00000200u, 0x00000001u, 0, 8, 0, 0, 0 }, /* 1790: Clergy of the Holy Nimbus */
+  { 0, "Clergy of the Holy Nimbus", 597, 2, -1, 32, { 1, 0, 0 }, 1, 1, 0, 0, manalinkeh_card_clergy_of_the_holy_nimbus, 0x00000200u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 1790: Clergy of the Holy Nimbus */
   { 0, "Cleric", 18710, 2, -1, 34, { 0, 0, 0 }, 1, 1, 0, 0, manalinkeh_card_cleric_token, 0x00000000u, 0x00000001u, 0, 104, 0, 0, 0 }, /* 1791: Cleric */
   { 0, "Clever Impersonator", 14243, 2, -1, 4, { 2, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_clever_impersonator, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 1792: Clever Impersonator */
   { 0, "Clickslither", 6351, 2, -1, 16, { 3, 1, 0 }, 3, 3, 0, 0, manalinkeh_card_clickslither, 0x00000000u, 0x00000019u, 0, 65, 0, 0, 0 }, /* 1793: Clickslither */
@@ -17630,7 +17630,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Delay", 8915, 32, -1, 4, { 1, 1, 1 }, 0, 0, 0, 0, manalinkeh_card_delay, 0x00000000u, 0x00002000u, 0, 15, 0, 0, 0 }, /* 2410: Delay */
   { 0, "Delaying Shield", 5535, 4, -1, 32, { 1, 3, 0 }, 0, 0, 0, 0, manalinkeh_card_delaying_shield, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 2411: Delaying Shield */
   { 0, "Delif's Cone", 1759, 64, -1, 1, { 0, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_delifs_cone, 0x00000000u, 0x00000001u, 0, 57, 0, 0, 0 }, /* 2412: Delif's Cone */
-  { 0, "Delif's Cube", 1760, 64, -1, 1, { 0, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_delifs_cube, 0x00000000u, 0x00000001u, 0, 9, 0, 0, 0 }, /* 2413: Delif's Cube */
+  { 0, "Delif's Cube", 1760, 64, -1, 1, { 0, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_delifs_cube, 0x00000000u, 0x00000001u, 0, 249, 0, 0, 0 }, /* 2413: Delif's Cube */
   { 0, "Delirium Skeins", 8195, 8, -1, 2, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_delirium_skeins, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 2414: Delirium Skeins */
   { 0, "Delraich", 4453, 2, -1, 2, { 1, 6, 1 }, 6, 6, 1, 0, manalinkeh_card_delraich, 0x00000080u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 2415: Delraich */
   { 0, "Delusions of Mediocrity", 3984, 4, -1, 4, { 1, 3, 0 }, 0, 0, 0, 0, manalinkeh_card_delusion_of_mediocrity, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 2416: Delusions of Mediocrity */
@@ -20537,7 +20537,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Knight of Obligation", 12989, 2, -1, 32, { 1, 3, 0 }, 2, 4, 0, 0, manalinkeh_card_knight_of_obligation, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 5317: Knight of Obligation */
   { 0, "Knight of Stromgald", 1564, 2, -1, 2, { 2, 0, 0 }, 2, 1, 0, 0, manalinkeh_card_order_of_the_ebon_hand, 0x00008000u, 0x00000009u, 0, 88, 0, 0, 1 }, /* 5318: Knight of Stromgald */
   { 0, "Knight of Sursi", 8955, 2, -1, 32, { 1, 3, 1 }, 2, 2, 1, 0, manalinkeh_card_knight_of_sursi, 0x00000020u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 5319: Knight of Sursi */
-  { 0, "Knight of the Holy Nimbus", 8591, 2, -1, 32, { 2, 0, 0 }, 2, 2, 0, 0, manalinkeh_card_knight_of_the_holy_nimbus, 0x00000200u, 0x00000001u, 0, 8, 0, 0, 0 }, /* 5320: Knight of the Holy Nimbus */
+  { 0, "Knight of the Holy Nimbus", 8591, 2, -1, 32, { 2, 0, 0 }, 2, 2, 0, 0, manalinkeh_card_knight_of_the_holy_nimbus, 0x00000200u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 5320: Knight of the Holy Nimbus */
   { 0, "Knight of the Mists", 2735, 2, -1, 4, { 1, 2, 1 }, 2, 2, 1, 0, manalinkeh_card_knight_of_the_mists, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 5321: Knight of the Mists */
   { 0, "Knight of the Reliquary", 10162, 2, -1, 40, { 2, 1, 0 }, 2, 2, 0, 0, manalinkeh_card_knight_of_the_reliquary, 0x00000000u, 0x00000001u, 0, 72, 0, 0, 0 }, /* 5322: Knight of the Reliquary */
   { 0, "Knight of the White Orchid", 10001, 2, -1, 32, { 2, 0, 0 }, 2, 2, 0, 0, manalinkeh_card_knight_of_the_white_orchid, 0x00000100u, 0x00000000u, 0, 8, 0, 0, 1 }, /* 5323: Knight of the White Orchid */
@@ -21563,7 +21563,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Mosquito Guard", 9389, 2, -1, 32, { 1, 0, 4 }, 1, 1, 0, 0, manalinkeh_card_mosquito_guard, 0x00000100u, 0x00000000u, 0, 72, 0, 0, 0 }, /* 6343: Mosquito Guard */
   { 0, "Moss Diamond", 2547, 64, -1, 8, { 0, 2, 0 }, 0, 0, 0, 0, manalinkeh_plain_mana_producer_tapped, 0x00000000u, 0x00001000u, 0, 248, 0, 0, 1 }, /* 6344: Moss Diamond */
   { 0, "Moss Monster", 728, 2, -1, 8, { 2, 3, 0 }, 3, 6, 0, 0, card_dummy, 0x00000000u, 0x00000000u, 0, 8, 16, 0, -1 }, /* 6345: Moss Monster */
-  { 0, "Mossbridge Troll", 9610, 2, -1, 8, { 2, 5, 0 }, 5, 5, 0, 0, manalinkeh_card_mossbridge_troll, 0x00000200u, 0x00000001u, 0, 72, 0, 0, 0 }, /* 6346: Mossbridge Troll */
+  { 0, "Mossbridge Troll", 9610, 2, -1, 8, { 2, 5, 0 }, 5, 5, 0, 0, manalinkeh_card_mossbridge_troll, 0x00000200u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 6346: Mossbridge Troll */
   { 0, "Mossfire Egg", 5622, 64, -1, 24, { 0, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_mossfire_egg, 0x00000000u, 0x00000001u, 0, 249, 0, 0, 0 }, /* 6347: Mossfire Egg */
   { 0, "Mossfire Valley", 5623, 1, -1, 24, { 0, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_mossfire_valley, 0x00000000u, 0x00001000u, 0, 9, 0, 0, 0 }, /* 6348: Mossfire Valley */
   { 0, "Mosstodon", 10017, 2, 10, 8, { 1, 4, 0 }, 5, 3, 0, 0, manalinkeh_card_mosstodon, 0x00000000u, 0x00000001u, 0, 65, 0, 0, 0 }, /* 6349: Mosstodon */
@@ -22890,7 +22890,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Rapid Fire", 761, 16, -1, 32, { 1, 3, 0 }, 0, 0, 0, 0, manalinkeh_card_rapid_fire, 0x00000000u, 0x00000000u, 0, 4, 0, 0, 0 }, /* 7670: Rapid Fire */
   { 0, "Rapid Hybridization", 13034, 16, -1, 4, { 1, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_rapid_hybridization, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 7671: Rapid Hybridization */
   { 0, "Rashida Scalebane", 2575, 2, 14, 32, { 2, 3, 0 }, 3, 4, 0, 0, manalinkeh_card_rashida_scalebane, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 2 }, /* 7672: Rashida Scalebane */
-  { 0, "Rasputin Dreamweaver", 762, 2, 14, 36, { 2, 4, 0 }, 4, 1, 0, 0, manalinkeh_card_rasputin_dreamweaver, 0x00000000u, 0x00000015u, 0, 249, 0, 0, 1 }, /* 7673: Rasputin Dreamweaver */
+  { 0, "Rasputin Dreamweaver", 762, 2, 14, 36, { 2, 4, 0 }, 4, 1, 0, 0, manalinkeh_card_rasputin_dreamweaver, 0x00000000u, 0x00001015u, 0, 249, 0, 0, 1 }, /* 7673: Rasputin Dreamweaver */
   { 0, "Rat", 18806, 2, -1, 2, { 0, 0, 0 }, 1, 1, 0, 0, manalinkeh_card_rhino_token, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 1 }, /* 7674: Rat */
   { 0, "Ratcatcher", 8273, 2, -1, 2, { 2, 4, 0 }, 4, 4, 0, 0, manalinkeh_card_ratcatcher, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 7675: Ratcatcher */
   { 0, "Ratchet Bomb", 11342, 64, -1, 1, { 0, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_ratchet_bomb, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 2 }, /* 7676: Ratchet Bomb */
@@ -24022,7 +24022,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Skarrg Guildmage", 13062, 2, -1, 24, { 2, 0, 0 }, 2, 2, 0, 0, manalinkeh_card_skarrg_guildmage, 0x00000000u, 0x00000001u, 0, 120, 0, 0, 0 }, /* 8802: Skarrg Guildmage */
   { 0, "Skarrg, the Rage Pits", 8130, 1, -1, 1, { 0, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_skarrg_the_rage_pit, 0x00000000u, 0x00001001u, 0, 65, 0, 0, 0 }, /* 8803: Skarrg, the Rage Pits */
   { 0, "Skarrgan Pit-Skulk", 8132, 2, -1, 8, { 1, 0, 13 }, 1, 1, 0, 0, manalinkeh_card_skarrgan_pit_skulk, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 8804: Skarrgan Pit-Skulk */
-  { 0, "Skeletal Changeling", 9260, 2, -1, 2, { 1, 1, 0 }, 1, 1, 0, 0, manalinkeh_card_skeletal_changeling, 0x00080200u, 0x00000001u, 0, 72, 0, 0, 0 }, /* 8805: Skeletal Changeling */
+  { 0, "Skeletal Changeling", 9260, 2, -1, 2, { 1, 1, 0 }, 1, 1, 0, 0, manalinkeh_card_skeletal_changeling, 0x00080200u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 8805: Skeletal Changeling */
   { 0, "Skeletal Crocodile", 2833, 2, -1, 2, { 1, 3, 0 }, 5, 1, 0, 0, card_dummy, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 8806: Skeletal Crocodile */
   { 0, "Skeletal Grimace", 12074, 4, -1, 2, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_skeletal_grimace, 0x00000000u, 0x00000001u, 0, 241, 0, 0, 1 }, /* 8807: Skeletal Grimace */
   { 0, "Skeletal Scrying", 5698, 16, -1, 2, { 1, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_skeletal_scrying, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 8808: Skeletal Scrying */

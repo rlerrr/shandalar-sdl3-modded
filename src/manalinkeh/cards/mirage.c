@@ -1718,22 +1718,17 @@ int card_discordant_spirit(int player, int card, event_t event){
 		to you this turn.
 	At the beginning of your end step, remove all +1/+1 counters from ~.
 	*/
-	if( current_turn != player ){
-		check_damage_test(ANYBODY, -1, event, DDBM_MUST_DAMAGE_TRIGGERING_PLAYER | DDBM_MUST_DAMAGE_PLAYER | DDBM_REPORT_DAMAGE_DEALT,
-							player, card, 0, NULL);
-		if( resolve_damage_trigger(player, card, event, DDBM_MUST_DAMAGE_TRIGGERING_PLAYER | DDBM_MUST_DAMAGE_PLAYER |
-									DDBM_REPORT_DAMAGE_DEALT, player, card) )
-		{
-			int amount = get_card_instance(player, card)->targets[16].player;
-			get_card_instance(player, card)->targets[16].player = 0;
-			add_1_1_counters(player, card, player, card, amount);
+	if( eot_trigger(player, card, event) ){
+		if( current_turn == player ){
+			remove_all_counters(player, card, player, card, COUNTER_P1_P1);
+		}
+		else{
+			int amount = get_trap_condition(player, TRAP_DAMAGE_TAKEN);
+			if( amount > 0 ){
+				add_1_1_counters(player, card, player, card, amount);
+			}
 		}
 	}
-
-	if( current_turn == player && eot_trigger(player, card, event) ){
-		remove_all_counters(player, card, player, card, COUNTER_P1_P1);
-	}
-
 	return 0;
 }
 
@@ -2272,8 +2267,8 @@ int card_floodgate(int player, int card, event_t event){
 	When ~ has flying, sacrifice it.
 	When ~ leaves the battlefield, it deals damage equal to half the number of |H1Islands you control, rounded down, to each non|Sblue creature without flying.*/
 
-	if( event == EVENT_ABILITIES && affect_me(player, card) && in_play(player, card) && ! is_humiliated(player, card, AL_STATIC) ){
-		if( event_result & KEYWORD_FLYING ){
+	if( event == EVENT_STATIC_EFFECTS && affect_me(player, card) && in_play(player, card) && ! is_humiliated(player, card, AL_STATIC) ){
+		if( check_for_ability(player, card, KEYWORD_FLYING) ){
 			kill_card(player, card, KILL_SACRIFICE);
 		}
 	}
@@ -5604,34 +5599,21 @@ int card_village_elder(int player, int card, event_t event){
     card_instance_t *instance = get_card_instance(player, card);
 
 	target_definition_t td;
-	default_target_definition(player, card, &td, TYPE_CREATURE);
-	td.preferred_controller = player;
-	td.required_state = TARGET_STATE_DESTROYED;
-	if( player == AI ){
-		td.special = TARGET_SPECIAL_REGENERATION;
-	}
+	regeneration_target_definition(player, card, &td, TYPE_CREATURE);
 
 	test_definition_t test;
 	new_default_test_definition(&test, TYPE_PERMANENT, get_hacked_land_text(player, card, "Select %a card.", SUBTYPE_FOREST));
 	test.subtype = get_hacked_subtype(player, card, SUBTYPE_FOREST);
 
-	if( event == EVENT_CAN_ACTIVATE ){
-		if( land_can_be_played & LCBP_REGENERATION ){
-			if( generic_activated_ability_with_sacrifice_as_cost(player, card, event, GAA_CAN_TARGET | GAA_UNTAPPED, MANACOST_G(1), 0,
-																&td, "TARGET_CREATURE", 0, &test, 0) )
-			{
-				return 99;
-			}
+	if( event == EVENT_RESOLVE_ACTIVATION ){
+		if( valid_target(&td) ){
+			regenerate_or_shield(player, card, instance->targets[0].player, instance->targets[0].card);
 		}
 		return 0;
 	}
 
-	if( event == EVENT_RESOLVE_ACTIVATION ){
-		return regenerate_target( instance->targets[0].player, instance->targets[0].card );
-	}
-
-	return generic_activated_ability_with_sacrifice_as_cost(player, card, event, GAA_CAN_TARGET | GAA_UNTAPPED, MANACOST_G(1), 0,
-															&td, "TARGET_CREATURE", 0, &test, 0);
+	return generic_activated_ability_with_sacrifice_as_cost(player, card, event,
+		GAA_CAN_TARGET | GAA_UNTAPPED | regeneration_mode(), MANACOST_G(1), 0, &td, "TARGET_CREATURE", 0, &test, 0);
 }
 
 int card_vitalizing_cascade(int player, int card, event_t event)

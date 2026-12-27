@@ -762,22 +762,20 @@ int card_baron_sengir(int player, int card, event_t event){
 	}
 
 	target_definition_t td;
-	default_target_definition(player, card, &td, TYPE_CREATURE);
-	td.preferred_controller = player;
-	td.required_state = TARGET_STATE_DESTROYED;
+	regeneration_target_definition(player, card, &td, TYPE_CREATURE);
 	td.required_subtype = SUBTYPE_VAMPIRE;
-	td.special = TARGET_SPECIAL_NOT_ME | (player == AI ? TARGET_SPECIAL_REGENERATION : 0);
-
-	card_instance_t *instance = get_card_instance(player, card);
+	td.special |= TARGET_SPECIAL_NOT_ME;
 
 	if( event == EVENT_RESOLVE_ACTIVATION ){
-		if( valid_target(&td) && can_be_regenerated(instance->targets[0].player, instance->targets[0].card) ){
-			regenerate_target(instance->targets[0].player, instance->targets[0].card);
+		card_instance_t* instance = get_card_instance(player, card);
+		if( valid_target(&td) ){
+			regenerate_or_shield(player, card, instance->targets[0].player, instance->targets[0].card);
 		}
+		return 0;
 	}
 
-	return generic_activated_ability(player, card, event, GAA_UNTAPPED | GAA_CAN_TARGET | GAA_REGENERATION | GAA_LITERAL_PROMPT, MANACOST0,
-									0, &td, "Select target Vampire to regenerate.");
+	return generic_activated_ability(player, card, event, GAA_CAN_TARGET | regeneration_mode() | GAA_UNTAPPED | GAA_LITERAL_PROMPT,
+										MANACOST0, 0, &td, "Select target Vampire to regenerate.");
 }
 
 int card_beast_walkers(int player, int card, event_t event)
@@ -1595,40 +1593,21 @@ int card_ghost_hounds(int player, int card, event_t event)
 	return 0;
 }
 
-static int giant_albatross_legacy(int player, int card, event_t event){
-
-	if( event == EVENT_GRAVEYARD_FROM_PLAY ){
-		card_instance_t *instance = get_card_instance(player, card);
-		if( affect_me(instance->targets[0].player, instance->targets[0].card) &&
-			is_this_dying(instance->targets[0].player, instance->targets[0].card) &&
-			!check_for_death_trigger_removal(instance->targets[0].player, instance->targets[0].card))
-		{
-			instance->targets[11].player = 1;
-		}
-	}
-
-	if( resolve_gfp_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY) ){
-		card_instance_t *instance = get_card_instance(player, card);
-		int choice = 1;
-		if( can_pay_life(instance->damage_target_player, 2) ){
-			choice = DIALOG(player, card, event, DLG_RANDOM, DLG_NO_STORAGE, DLG_NO_CANCEL, DLG_WHO_CHOOSES(instance->damage_target_player),
-							"Bury this creature", 1, life[player] <= 6 ? 10 : 1,
-							"Pay 2 life", life[player] > 6 ? 10 : 1);
-		}
-		if( choice == 1 ){
-			kill_card(instance->damage_target_player, instance->damage_target_card, KILL_BURY);
-		}
-		if( choice == 2 ){
-			lose_life(instance->damage_target_player, 2);
-		}
-		kill_card(player, card, KILL_EXILE);
-	}
-
+// A marker follows each creature that damaged this Albatross until it leaves or the turn ends.
+static int giant_albatross_marker(int player, int card, event_t event){
 	if( event == EVENT_CLEANUP ){
 		kill_card(player, card, KILL_EXILE);
 	}
-
 	return 0;
+}
+
+static card_instance_t* albatross_marker(int player, int card, uint32_t victim){
+	card_instance_t* marker = in_play(player, card);
+	if( marker && is_what(player, card, TYPE_EFFECT) && marker->info_slot_fn == giant_albatross_marker
+		&& (uint32_t)marker->targets[1].card == victim ){
+		return marker;
+	}
+	return NULL;
 }
 
 int card_giant_albatross(int player, int card, event_t event)
@@ -1639,37 +1618,51 @@ int card_giant_albatross(int player, int card, event_t event)
 	 * When ~ dies, you may pay |1|U. If you do, for each creature that dealt damage to ~ this turn, destroy that creature unless
 		its controller pays 2 life. A creature destroyed this way can't be regenerated. */
 
+	card_instance_t* instance = get_card_instance(player, card);
 	if( event == EVENT_DEAL_DAMAGE ){
-		card_instance_t *instance = get_card_instance(player, card);
-		card_instance_t *damage= get_card_instance( affected_card_controller, affected_card);
-		if( damage->internal_card_id == damage_card ){
-			if( damage->damage_target_card == card && damage->damage_target_player == player && damage->info_slot > 0 ){
-				if( instance->info_slot < 0 ){
-					instance->info_slot = 0;
+		card_instance_t* damage = damage_being_dealt(event);
+		if( damage && damage->damage_target_player == player && damage->damage_target_card == card ){
+			int p = damage->damage_source_player, c = damage->damage_source_card;
+			if( c >= 0 && in_play(p, c) && is_what(p, c, TYPE_CREATURE) ){
+				for( int i = 0; i < active_cards_count[player]; ++i ){
+					card_instance_t* marker = albatross_marker(player, i, instance->timestamp);
+					if( marker && marker->damage_target_player == p && marker->damage_target_card == c ){
+						return 0;
+					}
 				}
-				if( instance->info_slot < 10 ){
-					instance->targets[instance->info_slot].player = damage->damage_source_player;
-					instance->targets[instance->info_slot].card = damage->damage_source_card;
-					instance->info_slot++;
+				int marker = create_targetted_legacy_effect(player, card, giant_albatross_marker, p, c);
+				if( marker >= 0 ){
+					get_card_instance(player, marker)->targets[1].card = instance->timestamp;
+					add_status(player, marker, STATUS_INVISIBLE_FX);
+					// this_dies_trigger copies targets to the resolving ability.
+					instance->targets[1].card = instance->timestamp;
+					instance->targets[1].player = 1;
 				}
 			}
 		}
 	}
-
-	if( get_card_instance(player, card)->info_slot > 0 && trigger_condition == TRIGGER_DEAL_DAMAGE && affect_me(player, card) &&
-		reason_for_trigger_controller == player )
-	{
-		card_instance_t *instance = get_card_instance(player, card);
-		int i;
-		for(i=0; i<instance->info_slot; i++){
-			int legacy = create_targetted_legacy_effect(player, card, &giant_albatross_legacy,
-														instance->targets[i].player, instance->targets[i].card);
-			card_instance_t *leg = get_card_instance(player, legacy);
-			leg->targets[0].player = player;
-			leg->targets[0].card = card;
-			leg->number_of_targets = 1;
+	if( event == EVENT_CLEANUP ){
+		instance->targets[1].player = 0;
+	}
+	if( instance->targets[1].player == 1 && this_dies_trigger(player, card, event, RESOLVE_TRIGGER_MANDATORY)
+		&& has_mana_multi(player, MANACOST_XU(1,1))
+		&& do_dialog(player, player, card, -1, -1, " Pay 1U\n Pass", 0) == 0 ){
+		charge_mana_multi(player, MANACOST_XU(1,1));
+		if( spell_fizzled ){
+			return 0;
 		}
-		instance->info_slot = 0;
+		for( int i = active_cards_count[player]-1; i >= 0; --i ){
+			card_instance_t* marker = albatross_marker(player, i, instance->targets[1].card);
+			if( !marker || marker->damage_target_player < 0 ){
+				continue;
+			}
+			int p = marker->damage_target_player, c = marker->damage_target_card;
+			if( can_pay_life(p, 2) && do_dialog(p, player, card, p, c, " Bury this creature\n Pay 2 life", life[p] > 6) == 1 ){
+				lose_life(p, 2);
+			} else {
+				kill_card(p, c, KILL_BURY);
+			}
+		}
 	}
 
 	if (event == EVENT_CHANGE_TYPE && affect_me(player, card) && !is_humiliated(player, card, AL_TRIG))

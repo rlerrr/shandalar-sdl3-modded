@@ -359,7 +359,7 @@ int card_hour_of_revelation(int player, int card, event_t event){
 	 * Destroy all nonland permanents. */
 
 	if (event == EVENT_MODIFY_COST )
-		if( count_subtype(ANYBODY, TYPE_ARTIFACT | TYPE_CREATURE | TYPE_ENCHANTMENT | TARGET_TYPE_PLANESWALKER, -1) > 9 )
+		if( count_subtype(ANYBODY, TYPE_PERMANENT, -1) - count_subtype(ANYBODY, TYPE_LAND, -1) >= 10 )
 			COST_COLORLESS -= 3;
 
 	if( ! IS_GS_EVENT(player, card, event) ){

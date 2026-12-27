@@ -5754,10 +5754,10 @@ int card_pyramid_of_the_pantheon(int player, int card, event_t event){
 		return 0;
 	}
 	if(	event == EVENT_CAN_ACTIVATE ){
-		if( generic_activated_ability(player, card, event, GAA_UNTAPPED, MANACOST_X(2), 0, NULL, NULL) ){
+		if( generic_activated_ability(player, card, event, GAA_MANA_ABILITY | GAA_UNTAPPED, MANACOST_X(2), 0, NULL, NULL) ){
 		    return artifact_mana_all_one_color(player, card, event, 1, 0);
 		}
-		if( count_counters(player, card, COUNTER_BRICK) >= 3 && generic_activated_ability(player, card, event, GAA_UNTAPPED, MANACOST0, 0, NULL, NULL) ){
+		if( count_counters(player, card, COUNTER_BRICK) >= 3 && generic_activated_ability(player, card, event, GAA_MANA_ABILITY | GAA_UNTAPPED, MANACOST0, 0, NULL, NULL) ){
 		    return artifact_mana_all_one_color(player, card, event, 3, 0);
 		}
 	}
@@ -5768,9 +5768,9 @@ int card_pyramid_of_the_pantheon(int player, int card, event_t event){
 	};
     card_instance_t *instance = get_card_instance(player, card);
 	if( event == EVENT_ACTIVATE ){
-		int can_add_counter = generic_activated_ability(player, card, EVENT_CAN_ACTIVATE, GAA_UNTAPPED, MANACOST_X(3), 0, NULL, NULL);
+		int can_add_counter = generic_activated_ability(player, card, EVENT_CAN_ACTIVATE, GAA_MANA_ABILITY | GAA_UNTAPPED, MANACOST_X(2), 0, NULL, NULL);
 		int has_3_counter = count_counters(player, card, COUNTER_BRICK) >= 3 &&
-		                      generic_activated_ability(player, card, EVENT_CAN_ACTIVATE, GAA_UNTAPPED, MANACOST0, 0, NULL, NULL);
+		                      generic_activated_ability(player, card, EVENT_CAN_ACTIVATE, GAA_MANA_ABILITY | GAA_UNTAPPED, MANACOST0, 0, NULL, NULL);
 		int choice = CHOICE_1MANA;
 		instance->info_slot = choice;
 		if( ! paying_mana() && has_3_counter ){
@@ -5784,13 +5784,13 @@ int card_pyramid_of_the_pantheon(int player, int card, event_t event){
 		}
 
 		if( choice == CHOICE_1MANA ){
-			if( generic_activated_ability(player, card, event, GAA_UNTAPPED, MANACOST_X(2), 0, NULL, NULL) ){
+			if( generic_activated_ability(player, card, event, GAA_MANA_ABILITY | GAA_UNTAPPED, MANACOST_X(2), 0, NULL, NULL) ){
 				add_counter(player, card, player, card, COUNTER_BRICK);
 			    return artifact_mana_all_one_color(player, card, event, 1, 0);
 			}
 		}
 		if( choice == CHOICE_3MANA ){
-			if( count_counters(player, card, COUNTER_BRICK) >= 3 && generic_activated_ability(player, card, event, GAA_UNTAPPED, MANACOST0, 0, NULL, NULL) ){
+			if( count_counters(player, card, COUNTER_BRICK) >= 3 && generic_activated_ability(player, card, event, GAA_MANA_ABILITY | GAA_UNTAPPED, MANACOST0, 0, NULL, NULL) ){
                 return artifact_mana_all_one_color(player, card, event, 3, 0);
 			}
 		}
@@ -5884,7 +5884,7 @@ int card_cascading_cataracts(int player, int card, event_t event){
 	};
 
 	if( event == EVENT_CAN_ACTIVATE ){
-		if( generic_activated_ability(player, card, event, GAA_UNTAPPED, MANACOST_X(6), 0, NULL, NULL) ){
+		if( generic_activated_ability(player, card, event, GAA_MANA_ABILITY | GAA_UNTAPPED, MANACOST_X(6), 0, NULL, NULL) ){
 			return mana_producer(player, card, event);
 		}
 		return mana_producer(player, card, event);
@@ -5908,7 +5908,7 @@ int card_cascading_cataracts(int player, int card, event_t event){
 		}
 		if( choice == CHOICE_5MANA ){
 			add_state(player, card, STATE_TAPPED);
-			if( charge_mana_for_activated_ability(player, card, MANACOST_X(5)) ){
+			if( charge_mana_for_mana_ability(player, card, MANACOST_X(5)) ){
 			    produce_mana_any_combination_of_colors(player, COLOR_TEST_ANY_COLORED, 5, NULL);
 		    }
 			else{
