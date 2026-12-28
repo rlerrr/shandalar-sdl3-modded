@@ -184,7 +184,7 @@ jobs:
           ./build-macos.sh
           mkdir Shandalar
           for app in Shandalar.app "Magic Duel.app"; do
-            lipo -verify_arch arm64 x86_64 "$app/Contents/MacOS/"*-bin
+            lipo "$app/Contents/MacOS/"*-bin -verify_arch arm64 x86_64
             codesign --verify --deep "$app"
             mv "$app" Shandalar/
           done

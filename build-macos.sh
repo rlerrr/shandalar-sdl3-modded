@@ -24,7 +24,7 @@ for arg in "$@"; do
   esac
 done
 
-for command in cmake ninja clang python3 sips; do
+for command in cmake ninja clang python3 sips lipo codesign; do
   if ! command -v "$command" >/dev/null 2>&1; then
     echo "Missing required command: $command (brew install cmake ninja; xcode-select --install)" >&2
     exit 1
@@ -48,16 +48,31 @@ cmake_args=(
   -DSHANDALAR_BUILD_DECK=OFF
   -DSHANDALAR_BUILD_TESTS=OFF
 )
-if [[ -n ${SHANDALAR_MACOS_ARCH:-} ]]; then
-  cmake_args+=(-DCMAKE_OSX_ARCHITECTURES="$SHANDALAR_MACOS_ARCH")
-fi
-cmake -S "$repo_dir" -B "$build_dir" -G Ninja "${cmake_args[@]}"
-cmake --build "$build_dir" --parallel --target shandalar_app magic-duel_app
+# libwebp probes SIMD across every configured architecture at once. Mixing
+# arm64 and Intel makes it disable SSE2, which breaks the x86_64 SDK headers.
+IFS=';' read -r -a archs <<< "${SHANDALAR_MACOS_ARCH:-$(uname -m)}"
+for arch in "${archs[@]}"; do
+  case "$arch" in
+    arm64|x86_64) ;;
+    *) echo "Unsupported macOS architecture: $arch" >&2; exit 2 ;;
+  esac
+  cmake -S "$repo_dir" -B "$build_dir/$arch" -G Ninja "${cmake_args[@]}" \
+    -DCMAKE_OSX_ARCHITECTURES="$arch"
+  cmake --build "$build_dir/$arch" --parallel --target shandalar_app magic-duel_app
+done
 
 for app_name in "Shandalar" "Magic Duel"; do
   output_app="$repo_dir/$app_name.app"
   rm -rf -- "$output_app"
-  cp -R "$build_dir/src/shandalar/$app_name.app" "$output_app"
+  cp -R "$build_dir/${archs[0]}/src/shandalar/$app_name.app" "$output_app"
+  binary="Contents/MacOS/${app_name// /}-bin"
+  if (( ${#archs[@]} > 1 )); then
+    slices=()
+    for arch in "${archs[@]}"; do
+      slices+=("$build_dir/$arch/src/shandalar/$app_name.app/$binary")
+    done
+    lipo -create "${slices[@]}" -output "$output_app/$binary"
+  fi
   if (( bundle_assets )); then
     # -c makes APFS copy-on-write clones, so bundling uses no extra disk space.
     mkdir -p "$output_app/Contents/Resources/assets"
@@ -65,6 +80,7 @@ for app_name in "Shandalar" "Magic Duel"; do
       cp -R "$asset_dir/." "$output_app/Contents/Resources/assets/"
   fi
   # Unsigned local builds still need an ad-hoc signature to run on Apple Silicon.
-  codesign --force --deep --sign - "$output_app" >/dev/null 2>&1 || true
-  echo "Built: $output_app ($(lipo -archs "$output_app/Contents/MacOS/"*-bin))"
+  codesign --force --sign - "$output_app/$binary"
+  codesign --force --sign - "$output_app"
+  echo "Built: $output_app ($(lipo -archs "$output_app/$binary"))"
 done
