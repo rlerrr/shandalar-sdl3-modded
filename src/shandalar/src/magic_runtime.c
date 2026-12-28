@@ -10,6 +10,7 @@
 #include "cardartlib-modded/printing_art.h"
 #include "card_pool.h"
 #include "deckdll/src/deckdll.h"
+#include "deckdll/src/drm.h"
 #include "drawcardlib/Drawcardlib.h"
 #include "drawcardlib/src/pic.h"
 #include "facemaker/src/facemaker_types.h"
@@ -62,6 +63,15 @@ void Cardartlib_initialize_for_shandalar(card_data_t *cards_data, card_ptr_t *ca
 void DrawCardModded_SetDisplayedCards(card_instance_t (*cards)[151]);
 void DrawCardModded_SetInternalIdLookup(int (*lookup)(int));
 int CardTypeFromID(int csvid);
+/* deckdll-modded (C++); the callbacks are optional and passed as NULL. */
+void Deckdll_initialize_for_shandalar_sa(const card_ptr_t *raw_cards, int available_slots,
+                                         char *card_coded_bits, void *check_card_count,
+                                         void *is_valid_card, void *colors_match,
+                                         void *check_colors_inout_edited_deck,
+                                         int cardsowned_size, void *deck,
+                                         const card_data_t *raw_cards_data,
+                                         int (*internal_card_id_from_csvid)(int),
+                                         void *minimum_deck_size, void *draw_manastripes);
 
 void shandalar_initialize_modded_card_database(void)
 {
@@ -78,6 +88,11 @@ void shandalar_initialize_modded_card_database(void)
   DrawCardModded_SetInternalIdLookup(CardTypeFromID);
   CardArtSetPrintingResolver(shandalar_card_pool_printing);
   Cardartlib_initialize_for_shandalar(global_cards_data, global_raw_cards_storage);
+  /* The deck builder would otherwise load Cards.dat itself, which only
+   * works with 32-bit pointers; give it the database converted above. */
+  Deckdll_initialize_for_shandalar_sa(global_raw_cards_storage, global_available_slots,
+                                      card_coded, NULL, NULL, NULL, NULL, 500, NULL,
+                                      global_cards_data, CardTypeFromID, NULL, NULL);
 }
 
 int CardIDFromType(unsigned int type);
@@ -145,6 +160,14 @@ void DrawTextAt(FacemakerWindowBounds *window, int color, int x, int y, char *fo
 
 int is_card_available_in_installed_expansion(unsigned int card_id)
 {
+  /* Magic Duel accepts every card Manalink codes, not only the original
+   * game's (this also lets saved duels with newer cards load). Cards the
+   * picker hides, such as the Rules Engine and avatars, are in every duel
+   * that uses them. */
+  if (CardArtHidden((int)card_id))
+    return 1;
+  if (g_drm_database_cards_available && IsCardAvailable((csvid_t)card_id, 0))
+    return 1;
   if (HasExpansion(1) != 0 && is_card_available_in_expansion(card_id, 0) != 0)
     return 1;
   if (HasExpansion(2) != 0 && is_card_available_in_expansion(card_id, 1) != 0)

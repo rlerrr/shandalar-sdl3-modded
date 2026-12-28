@@ -39,6 +39,7 @@ int copy_cached_exile_cards_and_get_count(void *cards, int player);
 card_id_t get_displayed_card_id(int player, int card);
 unsigned int get_displayed_card_ui_flags(int player, int card);
 void get_displayed_card_attachment(int *player_and_card, int player, int card);
+int displayed_card_is_attachment(int player, int card, int card_id);
 int find_battlefield_card_window(HWND hwnd, int *player_and_card, int *unused, HWND *child_hwnd);
 int get_battlefield_card_stagger_offset(HWND hwnd);
 void reset_battlefield_layout_positions(HWND hwnd);
@@ -117,6 +118,10 @@ char g_territory_menu_submenu_text[0x38];
 // GLOBAL: MAGIC 0x006ab50c
 // GLOBAL: SHANDALAR 0x0060315c
 HMENU g_territory_submenu;
+#ifdef SHANDALAR_MOBILE
+/* The cheats have a submenu on a phone, so the menu fits the screen. */
+static HMENU g_territory_cheat_submenu;
+#endif
 // GLOBAL: MAGIC 0x006ab618
 // GLOBAL: SHANDALAR 0x00603268
 char g_territory_menu_action_2_to_5_text[0x78];
@@ -470,6 +475,9 @@ int register_MAGICGAME_TerritoryClass(LPCSTR class_name)
   strcpy(g_territory_menu_submenu_text, g_text_lines[0x17]);
   strcpy(g_territory_menu_action_25_text, g_text_lines[0x18]);
   g_territory_submenu = CreatePopupMenu();
+#ifdef SHANDALAR_MOBILE
+  g_territory_cheat_submenu = CreatePopupMenu();
+#endif
   AppendMenuA(g_territory_submenu, MF_STRING, 0x6c, g_territory_menu_action_25_text);
   load_text_with_tab_escapes("MP_UISTRINGS.TXT", "SKIPFULLCARD");
   strcpy(g_territory_menu_skip_full_card_text[0], g_text_lines[0]);
@@ -492,6 +500,10 @@ void destroy_MAGICGAME_TerritoryClass(LPCSTR class_name)
   {
     DestroyMenu(g_territory_submenu);
   }
+#ifdef SHANDALAR_MOBILE
+  DestroyMenu(g_territory_cheat_submenu);
+  g_territory_cheat_submenu = (HMENU)0;
+#endif
   g_territory_popup_menu = (HMENU)0;
   g_territory_submenu = (HMENU)0;
 }
@@ -791,9 +803,7 @@ LRESULT CALLBACK wndproc_MAGICGAME_TerritoryClass(HWND hwnd, UINT msg, WPARAM wp
       displayed_card_id = get_displayed_card_id(displayed_player_and_card[0], displayed_player_and_card[1]);
       get_displayed_card_attachment(attached_player_and_card, displayed_player_and_card[0], displayed_player_and_card[1]);
       if ((get_displayed_card_ui_flags(displayed_player_and_card[0], displayed_player_and_card[1]) & 0x10) != 0 &&
-          (displayed_card_id >= g_damage_display_internal_card_id ||
-           (global_raw_cards_storage[displayed_card_id].card_type == 2 &&
-            global_raw_cards_storage[displayed_card_id].subtype != 0xd3)))
+          displayed_card_is_attachment(displayed_player_and_card[0], displayed_player_and_card[1], displayed_card_id))
       {
         if (find_battlefield_card_window(hwnd, attached_player_and_card, NULL, &attached_window_400) != 0)
         {
@@ -1302,7 +1312,16 @@ LRESULT CALLBACK wndproc_MAGICGAME_TerritoryClass(HWND hwnd, UINT msg, WPARAM wp
     if (g_duel_cheats_state != 0)
     {
       AppendMenuA(g_territory_popup_menu, MF_SEPARATOR, 0, NULL);
+#ifdef SHANDALAR_MOBILE
+      while (GetMenuItemCount(g_territory_cheat_submenu) > 0)
+      {
+        RemoveMenu(g_territory_cheat_submenu, 0, MF_BYPOSITION);
+      }
+      AppendMenuA(g_territory_popup_menu, MF_POPUP, (UINT_PTR)g_territory_cheat_submenu, "Debug");
+      g_territory_debug_menu_b = g_territory_cheat_submenu;
+#else
       g_territory_debug_menu_b = g_territory_popup_menu;
+#endif
       AppendMenuA(g_territory_debug_menu_b, MF_STRING,
                   territory_player == 0 ? 0x26b : 0x26c,
                   territory_player == 0 ? "Put a specific card IN PLAY for you"

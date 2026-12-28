@@ -233,6 +233,9 @@ typedef struct tagMINMAXINFO {
 #define GWL_ID (-12)
 #define GWL_STYLE (-16)
 #define GWL_EXSTYLE (-20)
+#ifndef WS_EX_CLIENTEDGE
+#define WS_EX_CLIENTEDGE 0x00000200L
+#endif
 #define GWL_USERDATA (-21)
 #define GCL_HBRBACKGROUND (-10)
 #define DWL_MSGRESULT 0
@@ -286,6 +289,9 @@ typedef struct tagMINMAXINFO {
 #define WM_CTLCOLORBTN 0x0135
 #define WM_CTLCOLORLISTBOX 0x0134
 #define WM_CTLCOLORSTATIC 0x0138
+#ifndef WM_CTLCOLORDLG
+#define WM_CTLCOLORDLG 0x0136
+#endif
 #define WM_NCCREATE 0x0081
 #define WM_NCDESTROY 0x0082
 #define WM_COMMAND 0x0111
@@ -339,6 +345,9 @@ typedef struct tagMINMAXINFO {
 #define PM_REMOVE 0x0001
 
 #define BM_SETCHECK 0x00f1
+#ifndef BM_SETSTYLE
+#define BM_SETSTYLE 0x00f4
+#endif
 #define BM_GETCHECK 0x00f0
 #define BST_UNCHECKED 0
 #define BST_CHECKED 1
@@ -346,6 +355,7 @@ typedef struct tagMINMAXINFO {
 #define LBN_SELCHANGE 1
 #define LBN_DBLCLK 2
 #define CBN_SELCHANGE 1
+#define EN_KILLFOCUS 0x0200
 #define EN_CHANGE 0x0300
 
 #define EM_LIMITTEXT 0x00c5
@@ -486,6 +496,12 @@ typedef struct tagMINMAXINFO {
 #define BS_AUTOCHECKBOX 0x00000003L
 #define BS_GROUPBOX 0x00000007L
 #define BS_AUTORADIOBUTTON 0x00000009L
+#ifndef BS_RADIOBUTTON
+#define BS_RADIOBUTTON 0x00000004L
+#endif
+#ifndef BS_LEFTTEXT
+#define BS_LEFTTEXT 0x00000020L
+#endif
 #define BS_DEFPUSHBUTTON 0x00000001L
 #define BS_TYPEMASK 0x0000000fL
 #define SS_LEFT 0x00000000L
@@ -496,6 +512,8 @@ typedef struct tagMINMAXINFO {
 #define SS_TYPEMASK 0x0000001fL
 #define SS_NOPREFIX 0x00000080L
 #define SS_CENTERIMAGE 0x00000200L
+#define SS_NOTIFY 0x00000100L
+#define STN_CLICKED 0
 #define CBS_DROPDOWNLIST 0x0003L
 #define CBS_SORT 0x0100L
 #define ES_MULTILINE 0x0004L
@@ -622,6 +640,9 @@ HDC BeginPaint(HWND window, PAINTSTRUCT *paint);
 BOOL EndPaint(HWND window, const PAINTSTRUCT *paint);
 HDC GetWindowDC(HWND window);
 HWND GetDesktopWindow(void);
+/* The virtual screen (GetSystemMetrics SM_CXSCREEN/SM_CYSCREEN); 1024x768
+ * unless a host sets another size before creating windows. */
+void shandalar_win32_set_desktop_size(int width, int height);
 HWND FindWindowA(LPCSTR class_name, LPCSTR window_name);
 HWND FindWindowExA(HWND parent, HWND child_after, LPCSTR class_name, LPCSTR window_name);
 BOOL GetCursorPos(POINT *point);
@@ -675,6 +696,16 @@ COLORREF GetSysColor(int index);
 INT_PTR DialogBoxParamA(HINSTANCE instance, LPCSTR template_name, HWND parent,
                         DLGPROC dialog_proc, LPARAM init_param);
 BOOL EndDialog(HWND dialog, INT_PTR result);
+HWND CreateDialogParamA(HINSTANCE instance, LPCSTR template_name, HWND parent,
+                        DLGPROC dialog_proc, LPARAM init_param);
+HWND CreateDialogIndirectParamA(HINSTANCE instance, LPCDLGTEMPLATE templ, HWND parent,
+                                DLGPROC dialog_proc, LPARAM init_param);
+#define CreateDialogParam CreateDialogParamA
+BOOL IsDialogMessageA(HWND dialog, MSG *message);
+#define IsDialogMessage IsDialogMessageA
+/* Register an in-memory DIALOG resource, by name or MAKEINTRESOURCE ordinal,
+ * for DialogBoxParamA and CreateDialogParamA. */
+BOOL shandalar_win32_register_dialog_template(LPCSTR template_name, const DLGTEMPLATE *templ);
 HWND shandalar_win32_active_dialog(void);
 LRESULT SendDlgItemMessageA(HWND dialog, int id, UINT message, WPARAM wparam, LPARAM lparam);
 #define SendDlgItemMessage SendDlgItemMessageA
@@ -735,6 +766,8 @@ UINT GetDriveTypeA(LPCSTR root_path_name);
 UINT GetWindowsDirectoryA(LPSTR buffer, UINT size);
 UINT SetSystemPaletteUse(HDC dc, UINT use);
 BOOL GetSaveFileNameA(OPENFILENAMEA *open_file);
+/* Replaces the fixed face.pic answer with a real dialog. */
+void shandalar_win32_set_save_file_dialog(BOOL (*dialog)(OPENFILENAMEA *));
 DWORD FormatMessageA(DWORD flags, LPCVOID source, DWORD message_id, DWORD language_id,
                      LPSTR buffer, DWORD size, va_list *arguments);
 UINT timeBeginPeriod(UINT period);
@@ -752,6 +785,12 @@ void shandalar_win32_set_system_drag_endpoint(int x, int y);
 void shandalar_win32_clear_system_drag_endpoint(void);
 void shandalar_win32_set_system_drag_origin(int x, int y, int dead_zone);
 void shandalar_win32_set_cursor_position(int x, int y);
+/* Hosts tell when the left button goes down and up, wherever the pointer is:
+ * a window being moved stops following it then, even if another window, or
+ * none, gets the button-up. */
+void shandalar_win32_set_left_button(int down);
+/* Whether the message still waits to be handled. Any window if NULL. */
+int shandalar_win32_message_queued(HWND window, UINT message);
 void shandalar_win32_runtime_tick(void);
 void shandalar_win32_runtime_reset(void);
 void shandalar_win32_mm_timers_tick(void);
@@ -759,6 +798,8 @@ void shandalar_win32_mm_timers_reset(void);
 LRESULT shandalar_control_message(HWND window, UINT message, WPARAM wparam,
                                  LPARAM lparam, BOOL *handled);
 void shandalar_controls_reset(void);
+/* Every window, keeping the classes: some are only ever registered once. */
+void shandalar_win32_destroy_windows(void);
 void shandalar_win32_reset(void);
 HDC shandalar_window_backing_dc(HWND window);
 uint64_t shandalar_window_content_revision(HWND window);

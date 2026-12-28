@@ -11,6 +11,8 @@
 #include "magic/src/global_strings.h"
 #include "magic/src/shared_startup.h"
 
+int manalinkeh_option_hand_size(void);
+
 extern int g_showlist_smallcard_width;
 extern int g_showlist_smallcard_height;
 extern int g_duel_selected_card_window;
@@ -231,8 +233,16 @@ void resize_duel_hand_window(HWND hwnd)
   HBITMAP background_bitmap;
   int window_height;
   int bottom_margin;
+  int card_step;
 
   max_visible_cards = 8;
+  if (g_duel_manalink_rules && manalinkeh_option_hand_size() > 0)
+    max_visible_cards = manalinkeh_option_hand_size(); /* "HandSize" */
+  card_step = g_duel_selected_card_window;
+#ifdef SHANDALAR_MOBILE
+  /* Show enough of each card to put a finger on it. */
+  card_step = max(card_step, (g_showlist_smallcard_height * 24) / 100);
+#endif
   card_count = GetWindowLongA(hwnd, g_hand_card_count_long_offset);
   card_windows = (HWND *)GetWindowLongPtrA(hwnd, g_hand_card_windows_long_offset);
   art_width = GetWindowLongA(hwnd, g_hand_art_width_long_offset);
@@ -244,6 +254,14 @@ void resize_duel_hand_window(HWND hwnd)
   calculate_hand_art_offsets(g_showlist_smallcard_width, g_showlist_smallcard_height,
                              art_width, art_title_height, art_side_width, art_bottom_height,
                              &title_height, &bottom_margin, &side_margin, &edge_width);
+  if (max_visible_cards > 8 && card_step > 0)
+  {
+    /* More than usual only as far as the screen has room. */
+    const int fit = (GetSystemMetrics(SM_CYSCREEN) - bottom_margin - title_height -
+                     g_showlist_smallcard_height) / card_step + 1;
+    if (max_visible_cards > fit)
+      max_visible_cards = fit > 8 ? fit : 8;
+  }
 
   if (g_duel_full_card_window_hwnd == hwnd ||
       (g_duel_life_window_hwnd == hwnd && g_duel_surface_reset_state != 0))
@@ -257,7 +275,7 @@ void resize_duel_hand_window(HWND hwnd)
     }
     else
     {
-      window_height = (visible_count - 1) * g_duel_selected_card_window + bottom_margin +
+      window_height = (visible_count - 1) * card_step + bottom_margin +
                       title_height + g_showlist_smallcard_height;
     }
 
@@ -289,7 +307,7 @@ void resize_duel_hand_window(HWND hwnd)
         {
           card_index--;
         }
-        card_y -= g_duel_selected_card_window;
+        card_y -= card_step;
       }
       for (loop_index = visible_count; card_count > loop_index; loop_index++)
       {
@@ -308,6 +326,32 @@ void resize_duel_hand_window(HWND hwnd)
     UpdateWindow(hwnd);
     SetWindowPos(hwnd, (HWND)0, 0, 0, window_width, window_height,
                  SWP_NOMOVE | SWP_NOZORDER);
+#ifdef SHANDALAR_MOBILE
+    {
+      /* On the screen, and beside the lands, which line the board's right
+       * edge: with big cards the hand would cover them. */
+      const int land_left =
+          GetSystemMetrics(SM_CXSCREEN) - 10 - g_showlist_smallcard_width - 6;
+      RECT hand_rect;
+      POINT hand_position;
+      GetWindowRect(hwnd, &hand_rect);
+      hand_position.x = hand_rect.left;
+      hand_position.y = hand_rect.top;
+      if (hand_rect.bottom > GetSystemMetrics(SM_CYSCREEN))
+        hand_position.y = max(0, GetSystemMetrics(SM_CYSCREEN) - window_height);
+      if (hand_rect.right > land_left)
+        hand_position.x = max(0, land_left - window_width);
+      if (hand_position.x != hand_rect.left || hand_position.y != hand_rect.top)
+      {
+        if ((GetWindowLongA(hwnd, GWL_STYLE) & WS_CHILD) != 0)
+        {
+          ScreenToClient(GetParent(hwnd), &hand_position);
+        }
+        SetWindowPos(hwnd, (HWND)0, hand_position.x, hand_position.y, 0, 0,
+                     SWP_NOSIZE | SWP_NOZORDER);
+      }
+    }
+#endif
   }
   else
   {

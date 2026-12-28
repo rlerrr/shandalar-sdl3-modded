@@ -510,9 +510,22 @@ void shandalar_win32_mm_timers_reset(void)
   g_next_mm_timer_id = 1;
 }
 
+static BOOL (*g_save_file_dialog)(OPENFILENAMEA *);
+
+void shandalar_win32_set_save_file_dialog(BOOL (*dialog)(OPENFILENAMEA *))
+{
+  g_save_file_dialog = dialog;
+}
+
 BOOL GetSaveFileNameA(OPENFILENAMEA *open_file)
 {
   if (!open_file || !open_file->lpstrFile || open_file->nMaxFile == 0)
+    return FALSE;
+  if (g_save_file_dialog)
+    return g_save_file_dialog(open_file);
+  /* Without a dialog only the face maker has a fixed name to save to; a saved
+   * duel must not overwrite the player's face. */
+  if (open_file->lpstrDefExt && SDL_strcasecmp(open_file->lpstrDefExt, "pic") != 0)
     return FALSE;
   if (open_file->lpstrFile[0] == '\0' || open_file->lpstrFile[0] == '*')
     SDL_strlcpy(open_file->lpstrFile, "face.pic", open_file->nMaxFile);
@@ -577,7 +590,14 @@ BOOL WritePrivateProfileStringA(LPCSTR section, LPCSTR key, LPCSTR value, LPCSTR
 #endif
   SDL_snprintf(temp_path, sizeof(temp_path), "%s.tmp", path);
   input = fopen(path, "rb");
+#ifndef _WIN32
+  {
+    char absolute[2048];
+    output = SDL_IOFromFile(shandalar_sdl_path(temp_path, absolute, sizeof(absolute)), "wb");
+  }
+#else
   output = SDL_IOFromFile(temp_path, "wb");
+#endif
   if (!output) {
     if (input)
       fclose(input);

@@ -43,6 +43,7 @@ extern int g_showlist_smallcard_width;
 extern int g_showlist_smallcard_height;
 extern int global_available_slots;
 extern card_ptr_t global_raw_cards_storage[];
+int displayed_card_is_attachment(int player, int card, int card_id);
 extern CRITICAL_SECTION g_card_render_lock;
 void checked_DeleteDC_DeleteObject(HDC dc, HGDIOBJ obj);
 void set_duel_prompt_context(HWND hwnd, char *prompt, unsigned int mode);
@@ -273,6 +274,13 @@ int g_duel_window_userdata_snapshot_offset = 0xc;
 // GLOBAL: SHANDALAR 0x0094d638
 int g_duel_selected_card_window;
 
+/* The prompt with the Done button. */
+#ifdef SHANDALAR_MOBILE
+#define PROMPT_HEIGHT_PERCENT 14
+#else
+#define PROMPT_HEIGHT_PERCENT 9
+#endif
+
 // GLOBAL: MAGIC 0x00789710
 // GLOBAL: SHANDALAR 0x007a04a0
 int g_phase_display_refresh_requested;
@@ -405,16 +413,12 @@ void notify_duel_action(int player, unsigned int value)
               SendMessageA(g_duel_full_card_window_hwnd, 0x40b, (WPARAM)action_player_and_card, 0);
               SendMessageA(g_duel_life_window_hwnd, 0x40b, (WPARAM)action_player_and_card, 0);
               if (((card_flags & 0x10) != 0) &&
-                  ((g_damage_display_internal_card_id <= card_id ||
-                    ((global_raw_cards_storage[card_id].card_type == 2 &&
-                      (global_raw_cards_storage[card_id].subtype != 0xd3))))))
+                  displayed_card_is_attachment(player_index, card_index, card_id))
               {
                 get_displayed_card_attachment(attached_player_and_card, player_index, card_index);
                 while (((get_displayed_card_ui_flags(attached_player_and_card[0], attached_player_and_card[1]) & 0x10) != 0 &&
                         ((card_id = get_displayed_card_id(attached_player_and_card[0], attached_player_and_card[1])) != -1)) &&
-                       (g_damage_display_internal_card_id <= card_id ||
-                        ((global_raw_cards_storage[card_id].card_type == 2 &&
-                          (global_raw_cards_storage[card_id].subtype != 0xd3)))))
+                       displayed_card_is_attachment(attached_player_and_card[0], attached_player_and_card[1], card_id))
                 {
                   get_displayed_card_attachment(attached_player_and_card, attached_player_and_card[0], attached_player_and_card[1]);
                 }
@@ -617,6 +621,18 @@ unsigned int get_displayed_card_ui_flags(int player, int card)
   }
   LeaveCriticalSection(&g_duel_render_lock);
   return result;
+}
+
+int __stdcall manalinkeh_is_displayed_as_attached(int player, int card);
+
+/* Whether a card is drawn on the one it points at: an aura or a damage mark.
+ * Manalink's Magic.exe asks ManalinkEh, which adds equipment. */
+int displayed_card_is_attachment(int player, int card, int card_id)
+{
+  return g_damage_display_internal_card_id <= card_id ||
+         (global_raw_cards_storage[card_id].card_type == 2 &&
+          global_raw_cards_storage[card_id].subtype != 0xd3) ||
+         (g_duel_manalink_rules && manalinkeh_is_displayed_as_attached(player, card));
 }
 
 // FUNCTION: MAGIC 0x00448bc6
@@ -981,6 +997,11 @@ void layout_duel_child_windows(HWND hwnd, int layout)
     client_width = rect.right;
     client_height = rect.bottom;
     preview_width = client_width / 4;
+#ifdef SHANDALAR_MOBILE
+    /* A screen wider than 16:9 (a phone's whole width) gives the extra room
+     * to the board, not to the card column. */
+    preview_width = min(preview_width, client_height * 16 / 9 / 4);
+#endif
     preview_height = client_height / 2;
     preview_left = rect.left;
     preview_top = rect.top + (client_height - preview_height) / 2;
@@ -1032,7 +1053,7 @@ void layout_duel_child_windows(HWND hwnd, int layout)
     bottom_half_y = rect.bottom - bottom_battlefield_height;
     right_column_y = rect.top;
     right_column_width = player_battlefield_width;
-    chat_height = (bottom_battlefield_height * 9) / 100;
+    chat_height = (bottom_battlefield_height * PROMPT_HEIGHT_PERCENT) / 100;
     right_column_x = prompt_x;
     chat_y = bottom_half_y - chat_height / 2;
     center_column_width = player_battlefield_width;
@@ -1142,7 +1163,7 @@ void layout_duel_child_windows(HWND hwnd, int layout)
     prompt_x = right_battlefield_x;
     player_battlefield_width = (client_width - left_phasebar_width) - divider_width;
     right_column_width = player_battlefield_width;
-    chat_height = (bottom_battlefield_height * 9) / 100;
+    chat_height = (bottom_battlefield_height * PROMPT_HEIGHT_PERCENT) / 100;
     right_column_x = prompt_x;
     chat_y = bottom_half_y - chat_height / 2;
     center_column_width = player_battlefield_width;
@@ -3063,6 +3084,11 @@ LRESULT CALLBACK wndproc_MAGICGAME_MainClass(HWND hwnd, UINT msg, WPARAM wparam,
   case WM_CLOSE:
     g_life[0] = 0;
     g_duel_main_window_closing = 1;
+#ifdef SHANDALAR
+    /* The modal loop waits in GetMessageA and only then looks at the flag:
+     * wake it, or conceding takes effect at the next click. */
+    PostMessageA(hwnd, WM_NULL, 0, 0);
+#endif
     return 0;
 
   case WM_COMMAND:
@@ -3116,6 +3142,15 @@ LRESULT CALLBACK wndproc_MAGICGAME_MainClass(HWND hwnd, UINT msg, WPARAM wparam,
       else
       {
         g_duel_cheats_state = 1;
+      }
+      if (g_duel_manalink_debug_menu != 0)
+      {
+        // Manalink: F12 always toggles, except during network play
+        if ((g_duel_network_flags & 2) != 0)
+        {
+          g_duel_cheats_state = 0;
+        }
+        break;
       }
 #ifndef _DEBUG
       // Immediately disables debug menu normally
@@ -3388,10 +3423,10 @@ LRESULT CALLBACK wndproc_MAGICGAME_MainClass(HWND hwnd, UINT msg, WPARAM wparam,
     g_display_color_depth = (int)wparam;
     EnterCriticalSection(&g_card_render_lock);
     checked_DeleteDC_DeleteObject(g_shared_offscreen_dc, g_shared_offscreen_bitmap);
-    if (CreateOffscreen32bppDibSection(GetSystemMetrics(SM_CXSCREEN), GetSystemMetrics(SM_CYSCREEN),
+    if (CreateOffscreenDibSectionScaled(GetSystemMetrics(SM_CXSCREEN), GetSystemMetrics(SM_CYSCREEN),
                                        &g_shared_offscreen_dc, &g_duel_backbuffer_bmi,
                                        &g_shared_offscreen_bitmap, &g_shared_offscreen_prev_object,
-                                       &g_shared_offscreen_bits) == 0)
+                                       &g_shared_offscreen_bits, SHANDALAR_WINDOW_SCALE) == 0)
     {
       MessageBoxA(hwnd, g_default_duel_prompt_text, gs_magic_the_gathering_title_00789460, MB_ICONEXCLAMATION);
       ShowWindow(hwnd, SW_HIDE);

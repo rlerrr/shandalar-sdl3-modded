@@ -1,5 +1,12 @@
 cmake_minimum_required(VERSION 3.24 FATAL_ERROR)
 
+if(CMAKE_HOST_APPLE AND NOT CMAKE_OSX_DEPLOYMENT_TARGET)
+  # Must be set before project(). macOS 11 is the first release for Apple
+  # Silicon. Builds for the host CPU by default; pass
+  # -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64" for a universal binary.
+  set(CMAKE_OSX_DEPLOYMENT_TARGET "11.0" CACHE STRING "Minimum macOS version" FORCE)
+endif()
+
 project(shandalar_sdl3 LANGUAGES C CXX)
 
 if(WIN32 AND NOT EMSCRIPTEN)
@@ -15,6 +22,25 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
+if(ANDROID OR IOS)
+  # Phones and tablets: touch instead of a mouse, dialogs of their own.
+  add_compile_definitions(SHANDALAR_MOBILE)
+endif()
+
+if(ANDROID)
+  # The decompiled sources rely on x86's signed char; ARM Android's is not.
+  add_compile_options(-fsigned-char)
+  # The NDK makes this an error; the originals print text resources this way.
+  add_compile_options(-Wno-error=format-security)
+  # Assertion messages name source files; leave out the build machine's folders.
+  add_compile_options("-ffile-prefix-map=${CMAKE_SOURCE_DIR}/=")
+  # The games are shared libraries here. Their Win32 shim has names such as
+  # SetFocus and CreateFileA, which must not meet those of system libraries.
+  set(CMAKE_POSITION_INDEPENDENT_CODE ON)
+  set(CMAKE_C_VISIBILITY_PRESET hidden)
+  set(CMAKE_CXX_VISIBILITY_PRESET hidden)
+endif()
 
 if(EMSCRIPTEN)
   # Emscripten's libc strlcpy reads past the terminator in word-sized
@@ -94,8 +120,21 @@ if(SHANDALAR_BUILD_TESTS)
   enable_testing()
 endif()
 
-set(SDL_SHARED OFF CACHE BOOL "" FORCE)
-set(SDL_STATIC ON CACHE BOOL "" FORCE)
+if(IOS)
+  # Only the game is an app; libraries' tools (libwebp's webpmux) stay plain
+  # programs that nothing builds.
+  set(CMAKE_MACOSX_BUNDLE OFF)
+  set(CMAKE_XCODE_ATTRIBUTE_ONLY_ACTIVE_ARCH NO)
+endif()
+
+if(ANDROID)
+  # SDL's Java classes load libSDL3.so.
+  set(SDL_SHARED ON CACHE BOOL "" FORCE)
+  set(SDL_STATIC OFF CACHE BOOL "" FORCE)
+else()
+  set(SDL_SHARED OFF CACHE BOOL "" FORCE)
+  set(SDL_STATIC ON CACHE BOOL "" FORCE)
+endif()
 set(SDL_TEST_LIBRARY OFF CACHE BOOL "" FORCE)
 set(SDL_TESTS OFF CACHE BOOL "" FORCE)
 set(SDL_EXAMPLES OFF CACHE BOOL "" FORCE)

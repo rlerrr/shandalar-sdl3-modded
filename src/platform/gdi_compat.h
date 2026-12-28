@@ -408,6 +408,7 @@ COLORREF GetTextColor(HDC dc);
 COLORREF SetBkColor(HDC dc, COLORREF color);
 COLORREF GetBkColor(HDC dc);
 int SetBkMode(HDC dc, int mode);
+int GetBkMode(HDC dc);
 int SetROP2(HDC dc, int mode);
 BOOL TextOutA(HDC dc, int x, int y, LPCSTR text, int length);
 BOOL ExtTextOutA(HDC dc, int x, int y, UINT options, const RECT *rect,
@@ -493,11 +494,26 @@ void LeaveCriticalSection(CRITICAL_SECTION *section);
 
 void shandalar_set_screen_dc(HDC dc);
 HDC shandalar_create_screen_dc(int width, int height);
+/* Window contents and the bitmaps drawn for them can be kept at a multiple
+ * of the game's pixels, so text and cards are drawn as sharp as the screen
+ * is. Everything the game sees stays in its own pixels. 1 (the default)
+ * changes nothing. */
+void shandalar_gdi_set_window_scale(int scale);
+int shandalar_gdi_window_scale(void);
+HDC shandalar_create_window_dc(int width, int height);
+/* A DIB section of width x height game pixels, stored at `scale`: its bits
+ * hold width*scale x height*scale pixels. */
+HBITMAP shandalar_create_scaled_dib_section(const BITMAPINFO *info, void **bits, int scale);
+int shandalar_bitmap_scale(HBITMAP bitmap);
+/* The DC's bitmap in real pixels, for shandalar_dc_copy_rgba. */
+BOOL shandalar_dc_pixel_size(HDC dc, int *width, int *height);
 void shandalar_destroy_screen_dc(HDC dc);
 void shandalar_dc_set_device_origin(HDC dc, int x, int y);
 const void *shandalar_dc_pixels(HDC dc, int *pitch);
 BOOL shandalar_dc_copy_rgba(HDC dc, uint32_t *pixels, int pitch_bytes);
 COLORREF shandalar_dc_resolve_color(HDC dc, COLORREF color);
+/* A solid brush's color; FALSE for NULL_BRUSH or anything not a brush. */
+BOOL shandalar_brush_color(HGDIOBJ brush, COLORREF *color);
 BOOL shandalar_dc_blit_argb8888(HDC dc, const uint32_t *pixels,
                                 int pitch_bytes, int width, int height);
 BOOL shandalar_dc_blit_bgra32(HDC dc, int dst_x, int dst_y,
@@ -509,6 +525,8 @@ BOOL shandalar_dc_blit_bgra32(HDC dc, int dst_x, int dst_y,
                               BYTE alpha);
 void shandalar_set_default_font_root(const char *root);
 const char *shandalar_default_font_root(void);
+/* The game TTF (in the font root) that stands in for a Windows face name. */
+const char *shandalar_font_file_for_face(const char *face, int bold, int italic);
 double shandalar_set_font_device_scale(double scale);
 
 #ifdef __cplusplus

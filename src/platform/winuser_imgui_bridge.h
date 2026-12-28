@@ -23,6 +23,21 @@ void shandalar_win32_imgui_set_menu_sprite(const void *encoded_sprite,
                                             const unsigned char *palette_bgra);
 void shandalar_win32_imgui_register_territory_menu(HWND territory);
 void shandalar_win32_imgui_unregister_territory_menu(HWND territory);
+/* Draw standard controls (buttons, check boxes, edits, combo boxes, list
+ * boxes, up-down) as classic Windows controls, colored through the parent's
+ * WM_CTLCOLOR* replies, instead of ImGui widgets. Off by default. */
+void shandalar_win32_imgui_set_classic_controls(int enabled);
+/* Nonzero while a combo box's drop-down list was open in the last frame:
+ * Enter then closes the list rather than pressing the dialog's default
+ * button. */
+int shandalar_win32_imgui_combo_list_open(void);
+#ifdef SHANDALAR_MOBILE
+/* A finger starts dragging at x, y. Nonzero if a menu or scrolling list there
+ * takes the drag: move it with _drag_by and send no button. */
+int shandalar_win32_imgui_finger_drag_begin(float x, float y, int vertical);
+/* Scrolls it by the finger's movement; zero when it can go no further. */
+int shandalar_win32_imgui_finger_drag_by(float dy);
+#endif
 
 #ifdef __cplusplus
 }

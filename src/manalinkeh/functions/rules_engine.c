@@ -5,6 +5,7 @@
 #include "../graveyard_deaths.h"
 #include "../zone_actions.h"
 #include "platform/file_io.h"
+#include "platform/user_settings.h"
 
 static void increase_trap_condition_impl(int player, int trap, int val, int add);
 
@@ -177,42 +178,20 @@ static int check_deck_legality(void){
 	return card_added;
 }
 
-void read_settings(void)
+/* One line of config.txt, or of the player's own settings: 1 if it is known,
+ * blank or a comment. */
+static int parse_setting_line(const char *p)
 {
-  // Only read config once
-  if (settings[SETTING_SETTING_FILE_READ] == 0)
+  // skip whitespace
+  while (*p == ' ' || *p == '\t' || *p == '\n' || *p == '\r')
+    ++p;
+  switch (*p)
   {
-    settings[SETTING_SETTING_FILE_READ] = 1;
-
-    // Default values
-    settings[SETTING_ABILITY_ICON_FILE] = (intptr_t)("Abilities.pic");
-    settings[SETTING_ABILITY_ICON_MAX] = 26;
-    settings[SETTING_HAND_SIZE] = 8;
-    settings[SETTING_MIN_PICS_TO_RANDOMIZE] = 15;
-    settings[SETTING_RULES_ENGINE] = 1;
-    settings[SETTING_OPPONENT_SKILL] = 3;
-
-    // if the config file exists, then read in the config settings
-    char buffer[200];
-    SDL_IOStream *file = shandalar_open_file_io("config.txt", "r");
-    if (file != NULL)
-    {
-      settings[SETTING_SETTING_FILE_READ] = 2;
-      while (shandalar_io_gets(buffer, 200, file))
-      {
-        const char *p;
-        // skip whitespace
-        for (p = buffer; *p && (*p == ' ' || *p == '\t' || *p == '\n' || *p == '\r'); ++p)
-        {
-        }
-
-        switch (*p)
-        {
 #define CFG(str, settingnum)                                                                       \
   if (_strnicmp(p, str ":", strlen(str ":")) == 0)                                               \
   {                                                                                                \
     settings[settingnum] = atoi(p + strlen(str ":"));                                              \
-    continue;                                                                                      \
+    return 1;                                                                                      \
   }
 #define CFGSTR(str, settingnum)                                                                    \
   if (_strnicmp(p, str ":", strlen(str ":")) == 0)                                               \
@@ -228,13 +207,13 @@ void read_settings(void)
       --r;                                                                                         \
     }                                                                                              \
     if (*dup)                                                                                      \
-      settings[settingnum] = (intptr_t)dup;                                                             \
-    continue;                                                                                      \
+      settings[settingnum] = (intptr_t)dup;                                                        \
+    return 1;                                                                                      \
   }
         case '/':
         case 0:
           // Ignore blank lines and lines starting with /
-          continue;
+          return 1;
         case 'a':
         case 'A':
           CFGSTR("AbilityIconFile", SETTING_ABILITY_ICON_FILE);
@@ -301,13 +280,99 @@ void read_settings(void)
           CFG("VerifyHandCount", SETTING_VERIFY_HAND_COUNT);
           break;
 #undef CFG
-        }
-        popup("config.txt", "Unknown line in config.txt: \"%s\"", buffer);
+#undef CFGSTR
+  }
+  return 0;
+}
+
+void read_settings(void)
+{
+  // Only read config once
+  if (settings[SETTING_SETTING_FILE_READ] == 0)
+  {
+    settings[SETTING_SETTING_FILE_READ] = 1;
+
+    // Default values
+    settings[SETTING_ABILITY_ICON_FILE] = (intptr_t)("Abilities.pic");
+    settings[SETTING_ABILITY_ICON_MAX] = 26;
+    settings[SETTING_HAND_SIZE] = 8;
+    settings[SETTING_MIN_PICS_TO_RANDOMIZE] = 15;
+    settings[SETTING_RULES_ENGINE] = 1;
+    settings[SETTING_OPPONENT_SKILL] = 3;
+
+    // if the config file exists, then read in the config settings
+    char buffer[200];
+    SDL_IOStream *file = shandalar_open_file_io("config.txt", "r");
+    if (file != NULL)
+    {
+      settings[SETTING_SETTING_FILE_READ] = 2;
+      while (shandalar_io_gets(buffer, 200, file))
+      {
+        if (!parse_setting_line(buffer))
+          popup("config.txt", "Unknown line in config.txt: \"%s\"", buffer);
       }
       shandalar_io_close(file);
     }
+    /* The player's own choices from the settings screen win. Keys the
+     * engine does not know belong to the host. */
+    for (int i = 0; i < shandalar_user_settings_count(); ++i)
+    {
+      char line[300];
+      snprintf(line, sizeof(line), "%s:%s", shandalar_user_settings_key(i),
+               shandalar_user_settings_value(i));
+      parse_setting_line(line);
+    }
     opponent_skill = settings[SETTING_OPPONENT_SKILL];
   }
+}
+
+/* One "Key:value" from the settings screen, at once (for what a duel in
+ * progress can take, like the card size). */
+void manalinkeh_apply_setting_line(const char *line)
+{
+  read_settings();
+  parse_setting_line(line);
+}
+
+/* "Debug" in config.txt or on the settings screen asks for the duel's debug
+ * menu; challenge mode turns it off. */
+int manalinkeh_debug_menu_wanted(void)
+{
+  read_settings();
+  return settings[SETTING_DEBUG] && !settings[SETTING_CHALLENGE_MODE] && !get_challenge();
+}
+
+/* Options Magic Duel's engine asks for (see g_duel_manalink_rules). */
+int manalinkeh_option_quick_start(void)
+{
+  read_settings();
+  return get_setting(SETTING_QUICK_START);
+}
+
+int manalinkeh_option_hand_size(void)
+{
+  read_settings();
+  return get_setting(SETTING_HAND_SIZE);
+}
+
+int manalinkeh_option_opponent_skill(void)
+{
+  read_settings();
+  return get_setting(SETTING_OPPONENT_SKILL);
+}
+
+int manalinkeh_option_unlimited_mana(void)
+{
+  read_settings();
+  return get_setting(SETTING_UNLIMITED_MANA) == 1;
+}
+
+/* After the settings screen changed something: read everything again, as at
+ * the start. Only between duels; a duel adjusts some settings for itself. */
+void manalinkeh_reload_settings(void)
+{
+  memset(settings, 0, sizeof(settings));
+  read_settings();
 }
 
 static void read_and_adjust_settings(void){
@@ -373,6 +438,9 @@ int get_card_image_number(int csvid, int player, int card)
   // This surely belongs somewhere else.  But so do settings.
 
   if (__builtin_expect(csvid < 0 || player < 0 || card < 0, 0))
+	return 0;
+
+  if (csvid >= 0xffff || !cards_ptr[csvid])	// a freed card type
 	return 0;
 
   int num_pics = cards_ptr[csvid]->num_pics;
@@ -3024,6 +3092,12 @@ void game_startup(void){
 	}
 	vanguard_check();
 
+	// These options act through the Rules Engine card, which the decks alone may not call for.
+	if( get_setting(SETTING_AUTO_MILL) || get_setting(SETTING_CRIPPLE_AI) || get_setting(SETTING_CHECK_DECK_LEGALITY) ||
+		get_setting(SETTING_UNLIMITED_MANA) || get_setting(SETTING_AUTO_HASTE) || get_setting(SETTING_VERIFY_HAND_COUNT) ){
+		re_infos |= REF_LEYLINES;
+	}
+
 	if (get_setting(SETTING_RULES_ENGINE) == 0){
 		return;
 	}
@@ -3673,9 +3747,15 @@ void duel_rules_initialize_headless(void) {
 /* SDL host helper retained during the 2022 migration. */
 void duel_rules_snapshot_restore(const void *source) {
   const unsigned char *p=source;
+  /* SETTING_ABILITY_ICON_FILE holds a string pointer. One from a save game
+   * belongs to the process that wrote it: keep this process's own. */
+  intptr_t ability_icon_file;
+  read_settings();
+  ability_icon_file = settings[SETTING_ABILITY_ICON_FILE];
 #define FIELD(v) memcpy(&v,p,sizeof(v)); p+=sizeof(v);
   DUEL_RULE_STATE(FIELD)
 #undef FIELD
+  settings[SETTING_ABILITY_ICON_FILE] = ability_icon_file;
 }
 
 /* SDL host helper retained during the 2022 migration. */

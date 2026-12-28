@@ -4,7 +4,7 @@
 #include <stdarg.h>
 #include "magic/src/duel_host.h"
 
-#ifndef __EMSCRIPTEN__
+#if defined(_WIN32)
 #include <windows.h>
 
 #ifndef CaptureStackBackTrace
@@ -13,9 +13,19 @@ unsigned short WINAPI RtlCaptureStackBackTrace(DWORD FramesToSkip, DWORD FramesT
                                              void **BackTrace, DWORD *BackTraceHash);
 #  define CaptureStackBackTrace RtlCaptureStackBackTrace
 #endif
+#elif defined(__ANDROID__)
+/* libc's backtrace() needs Android 13. */
+#define CaptureStackBackTrace(skip, count, frames, hash) ((void)(frames), 0)
+#elif !defined(__EMSCRIPTEN__)
+/* macOS and Linux: libc's backtrace() replaces the Win32 capture call. */
+#include <execinfo.h>
+#define CaptureStackBackTrace(skip, count, frames, hash) backtrace((frames), (count))
 #endif
 
 void popup(const char* title, const char* fmt, ...);
+#ifdef SHANDALAR_MOBILE
+void shandalar_report_note(const char *text);
+#endif
 
 void
 show_backtrace(const char* title, const char* header)
@@ -25,6 +35,12 @@ show_backtrace(const char* title, const char* header)
     fflush(stderr);
     abort();
   }
+#ifdef SHANDALAR_MOBILE
+  char note[300];
+  snprintf(note, sizeof(note), "%s: %s", title, header);
+  shandalar_report_note(note); /* goes into the next problem report */
+  return;
+#endif
 #ifndef __EMSCRIPTEN__
   void *frames[100];
 
@@ -44,8 +60,10 @@ show_backtrace(const char* title, const char* header)
 #endif
 
   FILE* f = fopen("dump.dmp", "w");
-  fprintf(f, "%s\n%s", title, buf);
-  fclose(f);
+  if (f) {
+    fprintf(f, "%s\n%s", title, buf);
+    fclose(f);
+  }
 
   p += sprintf(p, "\n"
 			   "This information has been included in a file\n"

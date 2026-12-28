@@ -79,6 +79,11 @@ int discard_phase(unsigned int player, int phase_mode);
 void begin_end_step(unsigned int player);
 void cleanup_phase(unsigned int player);
 int restore_duel_turn_resume_state(void);
+void manalinkeh_pregame(void);
+void manalinkeh_game_startup(void);
+int manalinkeh_option_quick_start(void);
+int manalinkeh_option_opponent_skill(void);
+
 int upkeep_phase(unsigned int player);
 int end_turn_phase(unsigned int player);
 int ai_decision_phase(unsigned int player, int *next_state, int *phase_mode, int *phase_value);
@@ -128,6 +133,10 @@ int g_reveal_all_world_info;
 // GLOBAL: MAGIC 0x00743098
 // GLOBAL: SHANDALAR 0x00748430
 int g_ai_response_state;
+
+#ifdef SHANDALAR
+extern OPENFILENAMEA g_duel_save_game_openfilename;
+#endif
 
 // GLOBAL: MAGIC 0x0091c0ec
 // GLOBAL: SHANDALAR 0x0093022c
@@ -585,7 +594,9 @@ int TENTATIVE_start_turn(int player)
     return 1;
   }
   extern unsigned short cards_drawn_this_turn[2];
+  extern int lands_played; /* Manalink's counter, cleared here by the exe */
   cards_drawn_this_turn[0] = cards_drawn_this_turn[1] = 0;
+  lands_played = 0;
   reset_recorded_actions();
   g_current_phase = PHASE_START;
   update_phase_display(player, g_current_phase);
@@ -1617,8 +1628,11 @@ int ai_decision_phase(unsigned int player, int *next_state, int *phase_mode, int
     g_ai_search_force_pass = 0;
     *phase_value = g_ai_search_force_pass;
     g_recorded_action_cursor = *phase_value;
+    /* Manalink's AI searches as long as "OpponentSkill" says. */
+    const int search_skill = g_duel_manalink_rules ? manalinkeh_option_opponent_skill()
+                                                 : (int)g_shandalar_difficulty;
     if ((g_ai_search_time_limit / 2 < get_ai_search_elapsed_time()) &&
-        ((((g_shandalar_difficulty + 1) * 5) * 5 <= g_ai_search_try_count) ||
+        ((((search_skill + 1) * 5) * 5 <= g_ai_search_try_count) ||
          (((g_ai_search_flags & 4) == 0 ? 0xc8 : 0x32) < get_ai_search_elapsed_time())) &&
         ((g_reveal_all_world_info == 0) || (g_ai_search_try_count > 0x32)))
     {
@@ -2034,6 +2048,7 @@ int play_duel(int player, int creature_type)
   int library_count;              // ebp - 0x60
   int quantity;                   // ebp - 0x5c
   int loop_5c;                    // ebp - 0x58
+  char *save_path;
   int packet_card;                // ebp - 0x54
   int loop_player;                // ebp - 0x50
   int shandalar_deck_minimums[6]; // ebp - 0x4c
@@ -2578,16 +2593,22 @@ int play_duel(int player, int creature_type)
           global_library[loop_player][loop_5c] = -1;
         }
       }
-      run_duel_coin_flip_dialogs(&starting_player,
-                                 &mulligan_accepted,
-                                 starting_player,
-                                 random_starting_player,
-                                 global_ante_cards[1][0],
-                                 global_ante_cards[0][0],
-                                 ante_info,
-                                 ante_result,
-                                 redraw_result,
-                                 &shandalar_deck_minimums[5]);
+      mulligan_accepted = 0;
+      shandalar_deck_minimums[5] = 0;
+      /* Manalink's "QuickStart": no coin toss, play or draw, or mulligan. */
+      if (!g_duel_manalink_rules || !manalinkeh_option_quick_start())
+      {
+        run_duel_coin_flip_dialogs(&starting_player,
+                                   &mulligan_accepted,
+                                   starting_player,
+                                   random_starting_player,
+                                   global_ante_cards[1][0],
+                                   global_ante_cards[0][0],
+                                   ante_info,
+                                   ante_result,
+                                   redraw_result,
+                                   &shandalar_deck_minimums[5]);
+      }
       if (mulligan_accepted != 0)
       {
         perform_player_mulligan(0, g_selected_wizard_color);
@@ -2662,26 +2683,40 @@ idk:
 #ifdef SHANDALAR
   ShowMouseCursorNested();
 #endif
+#ifdef SHANDALAR
+  /* In Magic.exe the pointer is this field of the save dialog's structure. */
+  save_path = g_duel_save_game_openfilename.lpstrFile;
+#else
+  save_path = g_duel_prompt_text_pointer;
+#endif
   if (g_duel_ai_mode_state == -10 && 0 < g_duel_run_mode)
   {
     if (g_duel_run_mode == 1)
     {
-      load_duel_run_mode_1_save(g_duel_prompt_text_pointer);
+      load_duel_run_mode_1_save(save_path);
     }
     else if (g_duel_run_mode == 2)
     {
-      load_duel_run_mode_2_save(g_duel_prompt_text_pointer);
+      load_duel_run_mode_2_save(save_path);
     }
     else if (g_duel_run_mode == 3)
     {
-      load_duel_run_mode_3_save(g_duel_prompt_text_pointer);
+#ifdef MODERN_FIXES
+      /* The tournament resumed from this save already; loading it again for
+       * the duel must not make later saves write this old copy of it. */
+      void *tournament = g_savegame_data_pointer;
+      load_duel_run_mode_3_save(save_path);
+      g_savegame_data_pointer = tournament;
+#else
+      load_duel_run_mode_3_save(save_path);
+#endif
     }
     TENTATIVE_reassess_all_cards(0, 0xff);
     next_player = g_current_player;
   }
   else if (g_duel_ai_mode_state == -10)
   {
-    load_gametype0(g_duel_prompt_text_pointer);
+    load_gametype0(save_path);
     TENTATIVE_reassess_all_cards(0, 0xff);
     next_player = g_current_player;
   }
@@ -2701,6 +2736,13 @@ idk:
   {
     g_first_turn_draw_pending = 1;
     next_player = starting_player;
+    if (g_duel_manalink_rules)
+    {
+      /* A new game, hands dealt: avatars, companions and the settings, then
+       * the Rules Engine card, as Manalink does before the first turn. */
+      manalinkeh_pregame();
+      manalinkeh_game_startup();
+    }
   }
 
 #ifndef SHANDALAR

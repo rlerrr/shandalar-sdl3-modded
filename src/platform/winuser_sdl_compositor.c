@@ -18,8 +18,23 @@ typedef struct WindowTexture {
 } WindowTexture;
 
 static SDL_Renderer *g_renderer;
+
+/* The game draws in pixels at its own size, and a screen seldom has a whole
+ * multiple of them: smooth scaling blurs, nearest makes some pixels twice
+ * as wide as others. Pixel art scaling keeps the edges crisp and even.
+ * SHANDALAR_SCALE_MODE=nearest|linear|pixelart chooses. */
+SDL_ScaleMode shandalar_win32_picture_scale_mode(void)
+{
+  const char *mode = SDL_getenv("SHANDALAR_SCALE_MODE");
+  if (mode && SDL_strcasecmp(mode, "nearest") == 0)
+    return SDL_SCALEMODE_NEAREST;
+  if (mode && SDL_strcasecmp(mode, "linear") == 0)
+    return SDL_SCALEMODE_LINEAR;
+  return SDL_SCALEMODE_PIXELART;
+}
 static WindowTexture *g_textures;
 static WPARAM g_mouse_buttons;
+static HWND g_left_down_window; /* got the last button-down */
 
 typedef struct CardListDragState {
   HWND initial_target;
@@ -86,6 +101,8 @@ static SDL_Texture *update_window_texture(HWND window, int *out_width,
   WindowTexture *entry;
   int width;
   int height;
+  int pixel_width;
+  int pixel_height;
   uint64_t content_revision;
 
   if (!window || !IsWindowVisible(window) || is_parent_drawn_control(window) ||
@@ -98,15 +115,17 @@ static SDL_Texture *update_window_texture(HWND window, int *out_width,
   if (width <= 0 || height <= 0)
     return NULL;
   dc = shandalar_window_backing_dc(window);
-  if (!dc)
+  if (!dc || !shandalar_dc_pixel_size(dc, &pixel_width, &pixel_height))
     return NULL;
 
   UpdateWindow(window);
+  /* The window may have been made finer than its size: its real pixels. */
+  shandalar_dc_pixel_size(dc, &pixel_width, &pixel_height);
   content_revision = shandalar_window_content_revision(window);
   entry = find_texture(window);
   if (!entry)
     return NULL;
-  if (entry->texture && entry->width == width && entry->height == height &&
+  if (entry->texture && entry->width == pixel_width && entry->height == pixel_height &&
       entry->content_revision == content_revision) {
     if (out_width)
       *out_width = width;
@@ -114,24 +133,26 @@ static SDL_Texture *update_window_texture(HWND window, int *out_width,
       *out_height = height;
     return entry->texture;
   }
-  if (!entry->texture || entry->width != width || entry->height != height) {
+  if (!entry->texture || entry->width != pixel_width || entry->height != pixel_height) {
     SDL_DestroyTexture(entry->texture);
     free(entry->pixels);
     entry->texture = SDL_CreateTexture(g_renderer, SDL_PIXELFORMAT_ARGB8888,
                                        SDL_TEXTUREACCESS_STREAMING,
-                                       width, height);
-    entry->pixels = (uint32_t *)malloc((size_t)width * (size_t)height *
+                                       pixel_width, pixel_height);
+    if (entry->texture)
+      SDL_SetTextureScaleMode(entry->texture, shandalar_win32_picture_scale_mode());
+    entry->pixels = (uint32_t *)malloc((size_t)pixel_width * (size_t)pixel_height *
                                        sizeof(*entry->pixels));
-    entry->width = width;
-    entry->height = height;
+    entry->width = pixel_width;
+    entry->height = pixel_height;
   }
   if (!entry->texture || !entry->pixels)
     return NULL;
   if (!shandalar_dc_copy_rgba(dc, entry->pixels,
-                              width * (int)sizeof(*entry->pixels)))
+                              pixel_width * (int)sizeof(*entry->pixels)))
     return NULL;
   SDL_UpdateTexture(entry->texture, NULL, entry->pixels,
-                    width * (int)sizeof(*entry->pixels));
+                    pixel_width * (int)sizeof(*entry->pixels));
   entry->content_revision = content_revision;
   if (out_width)
     *out_width = width;
@@ -463,6 +484,137 @@ static int continue_card_list_drag(const SDL_Event *event, POINT screen)
   return 1;
 }
 
+static struct {
+  HWND window;
+  int bar;
+  float step;
+  float rest; /* movement not yet worth a step */
+} g_touch_scroll;
+
+static int can_scroll(HWND window, int bar)
+{
+  int minimum;
+  int maximum;
+  return (GetWindowLongA(window, GWL_STYLE) & (bar == SB_VERT ? WS_VSCROLL : WS_HSCROLL)) &&
+         GetScrollRange(window, bar, &minimum, &maximum) && maximum > minimum;
+}
+
+/* A screen drawn over the game (the settings) takes the mouse and fingers. */
+static int g_overlay_input;
+
+void shandalar_win32_set_overlay_input(int owns_input)
+{
+  g_overlay_input = owns_input;
+}
+
+TouchDragKind shandalar_win32_touch_drag_kind(float x, float y, float dx, float dy)
+{
+  const int bar = SDL_fabsf(dx) > SDL_fabsf(dy) ? SB_HORZ : SB_VERT;
+  POINT point = {(LONG)x, (LONG)y};
+  HWND window = WindowFromPoint(point);
+  HWND modal = shandalar_win32_active_dialog();
+  if (g_overlay_input || !window || window == GetDesktopWindow() || GetCapture() ||
+      shandalar_win32_active_popup(NULL, NULL, NULL) ||
+      (modal && !is_descendant_or_self(window, modal)) ||
+      shandalar_win32_is_builtin_control(window) ||
+      point_in_rendered_scrollbar(window, point) || point_in_rendered_caption(window, point))
+    return TOUCH_DRAG_BUTTON;
+  if (window_class_is(window, "MAGICGAME_CardClass") && GetParent(window) &&
+      window_class_is(GetParent(window), "MAGICGAME_HandClass"))
+    return TOUCH_DRAG_HOVER;
+  for (; window && window != GetDesktopWindow(); window = GetParent(window))
+    if (can_scroll(window, bar)) {
+      g_touch_scroll.window = window;
+      g_touch_scroll.bar = bar;
+      g_touch_scroll.step =
+          SDL_max(1.0f, (float)SendMessageA(window, WM_SHANDALAR_QUERY_SCROLL_STEP, 0, 0));
+      g_touch_scroll.rest = 0.0f;
+      return TOUCH_DRAG_SCROLL;
+    }
+  return TOUCH_DRAG_BUTTON;
+}
+
+int shandalar_win32_touch_scroll_by(float dx, float dy)
+{
+  int minimum;
+  int maximum;
+  int steps;
+  int old;
+  int position;
+  if (!IsWindow(g_touch_scroll.window) ||
+      !GetScrollRange(g_touch_scroll.window, g_touch_scroll.bar, &minimum, &maximum))
+    return 0;
+  g_touch_scroll.rest -= g_touch_scroll.bar == SB_HORZ ? dx : dy;
+  steps = (int)(g_touch_scroll.rest / g_touch_scroll.step);
+  if (steps == 0)
+    return 1;
+  g_touch_scroll.rest -= (float)steps * g_touch_scroll.step;
+  old = GetScrollPos(g_touch_scroll.window, g_touch_scroll.bar);
+  position = SDL_clamp(old + steps, minimum, maximum);
+  if (position == old)
+    return 0;
+  SendMessageA(g_touch_scroll.window, g_touch_scroll.bar == SB_HORZ ? WM_HSCROLL : WM_VSCROLL,
+               MAKEWPARAM(SB_THUMBPOSITION, position), 0);
+  return 1;
+}
+
+static int is_group_box(HWND window)
+{
+  return window_class_is(window, "BUTTON") &&
+         (GetWindowLongA(window, GWL_STYLE) & 0xfL) == BS_GROUPBOX;
+}
+
+/* Static text that takes clicks (SS_NOTIFY). */
+static int is_clickable_text(HWND window)
+{
+  return window_class_is(window, "STATIC") &&
+         (GetWindowLongA(window, GWL_STYLE) & SS_NOTIFY) != 0;
+}
+
+void shandalar_win32_touch_snap(float *x, float *y)
+{
+  const float reach = 24.0f;
+  float nearest = reach * reach;
+  POINT point = {(LONG)*x, (LONG)*y};
+  HWND window = WindowFromPoint(point);
+  HWND child;
+  float snapped_x = *x;
+  float snapped_y = *y;
+  if (g_overlay_input || !window || window == GetDesktopWindow() ||
+      shandalar_win32_active_popup(NULL, NULL, NULL))
+    return; /* beside the picture */
+  if (is_clickable_text(window))
+    return;
+  if (window_class_is(window, "STATIC") || is_group_box(window))
+    window = GetParent(window);
+  else if (shandalar_win32_is_builtin_control(window))
+    return;
+  for (child = window ? GetWindow(window, GW_CHILD) : NULL; child;
+       child = GetWindow(child, GW_HWNDNEXT)) {
+    RECT rect;
+    float near_x;
+    float near_y;
+    float distance;
+    if (!IsWindowVisible(child) || !IsWindowEnabled(child) || !GetWindowRect(child, &rect) ||
+        !(window_class_is(child, "BUTTON") || window_class_is(child, "COMBOBOX") ||
+          window_class_is(child, "msctls_updown32") || is_clickable_text(child)) ||
+        is_group_box(child))
+      continue;
+    if (window_class_is(child, "COMBOBOX")) /* the rest is room for its list */
+      rect.bottom = SDL_min(rect.bottom, rect.top + 24);
+    near_x = SDL_clamp(*x, (float)rect.left + 2.0f, (float)rect.right - 3.0f);
+    near_y = SDL_clamp(*y, (float)rect.top + 2.0f, (float)rect.bottom - 3.0f);
+    distance = (near_x - *x) * (near_x - *x) + (near_y - *y) * (near_y - *y);
+    if (distance < nearest) {
+      nearest = distance;
+      snapped_x = near_x;
+      snapped_y = near_y;
+    }
+  }
+  *x = snapped_x;
+  *y = snapped_y;
+}
+
 int shandalar_win32_sdl_compositor_process_event(SDL_Renderer *renderer,
                                                   const SDL_Event *event)
 {
@@ -490,26 +642,34 @@ int shandalar_win32_sdl_compositor_process_event(SDL_Renderer *renderer,
   screen.x = (LONG)x;
   screen.y = (LONG)y;
   shandalar_win32_set_cursor_position(screen.x, screen.y);
+  if (event->type == SDL_EVENT_MOUSE_BUTTON_DOWN || event->type == SDL_EVENT_MOUSE_BUTTON_UP) {
+    const WPARAM button = event->button.button == SDL_BUTTON_LEFT    ? MK_LBUTTON
+                          : event->button.button == SDL_BUTTON_RIGHT ? MK_RBUTTON
+                                                                     : 0;
+    if (event->type == SDL_EVENT_MOUSE_BUTTON_DOWN)
+      g_mouse_buttons |= button;
+    else
+      g_mouse_buttons &= ~button;
+    shandalar_win32_set_left_button((g_mouse_buttons & MK_LBUTTON) != 0);
+  }
+  if (g_overlay_input)
+    return 1;
   if (continue_card_list_drag(event, screen))
     return 1;
   /*
-   * ImGui owns mouse input while it is displaying a Win32 popup menu.  Keep
-   * our button-state bookkeeping current, but do not route the same event to
-   * the legacy window underneath the menu.
+   * ImGui owns mouse input while it is displaying a Win32 popup menu.  Do not
+   * route the same event to the legacy window underneath the menu.
    */
-  if (shandalar_win32_active_popup(NULL, NULL, NULL)) {
-    if (event->type == SDL_EVENT_MOUSE_BUTTON_DOWN ||
-        event->type == SDL_EVENT_MOUSE_BUTTON_UP) {
-      WPARAM button = event->button.button == SDL_BUTTON_LEFT ? MK_LBUTTON :
-                      event->button.button == SDL_BUTTON_RIGHT ? MK_RBUTTON : 0;
-      if (event->type == SDL_EVENT_MOUSE_BUTTON_DOWN)
-        g_mouse_buttons |= button;
-      else
-        g_mouse_buttons &= ~button;
-    }
+  if (shandalar_win32_active_popup(NULL, NULL, NULL))
     return 1;
-  }
   target = GetCapture();
+  /* A window that has yet to handle its button-down could not capture the
+   * mouse in time; what follows is still meant for it. */
+  if (!target && event->type != SDL_EVENT_MOUSE_BUTTON_DOWN && IsWindow(g_left_down_window) &&
+      (shandalar_win32_message_queued(g_left_down_window, WM_LBUTTONDOWN) ||
+       shandalar_win32_message_queued(g_left_down_window, WM_LBUTTONDBLCLK) ||
+       shandalar_win32_message_queued(g_left_down_window, WM_NCLBUTTONDOWN)))
+    target = g_left_down_window;
   target_has_capture = target != NULL;
   if (!target)
     target = WindowFromPoint(screen);
@@ -522,33 +682,14 @@ int shandalar_win32_sdl_compositor_process_event(SDL_Renderer *renderer,
     force_captured_release =
         target_has_capture && event->type == SDL_EVENT_MOUSE_BUTTON_UP;
     if (!force_captured_release) {
-      if (event->type == SDL_EVENT_MOUSE_BUTTON_DOWN ||
-          event->type == SDL_EVENT_MOUSE_BUTTON_UP) {
-        WPARAM button = event->button.button == SDL_BUTTON_LEFT ? MK_LBUTTON :
-                        event->button.button == SDL_BUTTON_RIGHT ? MK_RBUTTON : 0;
-        if (event->type == SDL_EVENT_MOUSE_BUTTON_DOWN)
-          g_mouse_buttons |= button;
-        else
-          g_mouse_buttons &= ~button;
-      }
       BringWindowToTop(modal);
       return 1;
     }
   }
   if (!force_captured_release &&
       (point_in_rendered_scrollbar(target, screen) ||
-       point_in_rendered_caption(target, screen))) {
-    if (event->type == SDL_EVENT_MOUSE_BUTTON_DOWN ||
-        event->type == SDL_EVENT_MOUSE_BUTTON_UP) {
-      WPARAM button = event->button.button == SDL_BUTTON_LEFT ? MK_LBUTTON :
-                      event->button.button == SDL_BUTTON_RIGHT ? MK_RBUTTON : 0;
-      if (event->type == SDL_EVENT_MOUSE_BUTTON_DOWN)
-        g_mouse_buttons |= button;
-      else
-        g_mouse_buttons &= ~button;
-    }
+       point_in_rendered_caption(target, screen)))
     return 0;
-  }
   if (!force_captured_release &&
       event->type == SDL_EVENT_MOUSE_BUTTON_DOWN &&
       event->button.button == SDL_BUTTON_LEFT) {
@@ -572,6 +713,7 @@ int shandalar_win32_sdl_compositor_process_event(SDL_Renderer *renderer,
     if (hit != HTCLIENT && hit != HTNOWHERE) {
       if (event->button.button == SDL_BUTTON_LEFT) {
         g_mouse_buttons |= MK_LBUTTON;
+        g_left_down_window = target;
         PostMessageA(target, WM_NCLBUTTONDOWN, (WPARAM)hit,
                      MAKELPARAM(screen.x, screen.y));
         return 1;
@@ -638,6 +780,8 @@ int shandalar_win32_sdl_compositor_process_event(SDL_Renderer *renderer,
   } else {
     return 0;
   }
+  if (message == WM_LBUTTONDOWN || message == WM_LBUTTONDBLCLK)
+    g_left_down_window = target;
   PostMessageA(target, message, g_mouse_buttons, local);
   return 1;
 }

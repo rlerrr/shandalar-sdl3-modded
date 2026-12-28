@@ -109,6 +109,20 @@ DUEL_ENGINE_EXTERN CRITICAL_SECTION g_duel_render_lock;
 // GLOBAL: SHANDALAR 0x007a81a4
 DUEL_ENGINE_EXTERN int g_duel_cheats_state;
 
+/* Manalink's debug menu rules, set by hosts that run Manalink's Magic.exe
+ * shell (Magic Duel): F12 toggles the debug menu without the expansion check
+ * (off only in network games), and cards in play offer "Toggle summoning
+ * sickness". */
+DUEL_ENGINE_EXTERN int g_duel_manalink_debug_menu;
+
+/* Set by Magic Duel: draw cards in play with ManalinkEh's routines, as
+ * Manalink's Magic.exe does (counters of every kind, Manalink's overlays). */
+DUEL_ENGINE_EXTERN int g_duel_manalink_card_drawing;
+
+/* Set by Magic Duel: run the start-of-game steps and follow the options that
+ * Manalink's Magic.exe hands to ManalinkEh (manalinkeh/ManalinkEh.asm). */
+DUEL_ENGINE_EXTERN int g_duel_manalink_rules;
+
 // GLOBAL: MAGIC 0x007a7d20
 // GLOBAL: SHANDALAR 0x007beab0
 DUEL_ENGINE_EXTERN int g_duel_surface_reset_state;

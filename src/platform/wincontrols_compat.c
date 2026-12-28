@@ -1,4 +1,5 @@
 #include "platform/winuser_compat.h"
+#include "platform/file_io.h"
 
 #include <errno.h>
 #include <limits.h>
@@ -223,6 +224,16 @@ LRESULT shandalar_control_message(HWND window, UINT message, WPARAM wparam,
       *handled = TRUE;
       return state->check;
     }
+    if (message == BM_SETSTYLE) {
+      /* The low word is the button style (BS_*); the rest is kept. */
+      LONG window_style = GetWindowLongA(window, GWL_STYLE);
+      *handled = TRUE;
+      SetWindowLongA(window, GWL_STYLE,
+                     (window_style & ~0xffffL) | (LONG)(wparam & 0xffff));
+      if (lparam)
+        InvalidateRect(window, NULL, TRUE);
+      return 0;
+    }
     return 0;
   }
   if (SDL_strcasecmp(class_name, "EDIT") == 0 && message == EM_LIMITTEXT) {
@@ -231,6 +242,11 @@ LRESULT shandalar_control_message(HWND window, UINT message, WPARAM wparam,
     return 0;
   }
   if (!is_list && !is_combo)
+    return 0;
+  /* A list box ignores combo-box messages (CB_*, 0x140-0x15f) as on
+   * Windows; Magic.exe's deck lists send CB_ADDSTRING to GetDlgItem(hwnd, 0),
+   * which is its temporary LB_DIR list box. */
+  if (is_list && message >= 0x0140 && message <= 0x015f)
     return 0;
 
   state = get_state(window, TRUE);
@@ -275,6 +291,27 @@ LRESULT shandalar_control_message(HWND window, UINT message, WPARAM wparam,
   case CB_GETCURSEL:
     *handled = TRUE;
     return state->current;
+  case LB_SELECTSTRING:
+  case CB_SELECTSTRING: {
+    /* The next item after wparam (-1: from the first) that begins with the
+     * text, wrapping around; without one the selection stays. */
+    const char *prefix = (const char *)lparam;
+    const size_t length = prefix ? strlen(prefix) : 0;
+    const int start = (int)wparam;
+    size_t i;
+    *handled = TRUE;
+    if (!prefix)
+      return -1;
+    for (i = 0; i < state->count; ++i) {
+      const size_t index =
+          (size_t)((start < 0 ? 0 : start + 1) + (int)i) % state->count;
+      if (SDL_strncasecmp(state->items[index].text, prefix, length) == 0) {
+        state->current = (int)index;
+        return state->current;
+      }
+    }
+    return -1;
+  }
   case LB_GETSEL:
     *handled = TRUE;
     return valid_index(state, wparam) ? state->items[wparam].selected : -1;
@@ -321,9 +358,34 @@ LRESULT shandalar_control_message(HWND window, UINT message, WPARAM wparam,
     state->current = valid_index(state, wparam) ? (int)wparam : -1;
     return 0;
   case LB_SETITEMHEIGHT:
-  case LB_DIR:
     *handled = TRUE;
     return 0;
+  case LB_DIR:
+  case CB_DIR:
+    {
+      /* Files matching the wildcard in lparam (asset folder and mod ZIP),
+       * by name without the directory, like the Win32 controls. Directory
+       * and drive entries (DDL_* flags in wparam) are not listed. */
+      ShandalarFileList files;
+      BOOL sorted = (is_list && (GetWindowLongA(window, GWL_STYLE) & LBS_SORT)) ||
+                    (is_combo && (GetWindowLongA(window, GWL_STYLE) & CBS_SORT));
+      LRESULT last = -1;
+      size_t i;
+      *handled = TRUE;
+      if (!lparam || !shandalar_list_files((LPCSTR)lparam, &files))
+        return -1; /* LB_ERR */
+      for (i = 0; i < files.count; ++i) {
+        const char *name = files.names[i];
+        const char *slash = SDL_strrchr(name, '/');
+        const char *backslash = SDL_strrchr(name, '\\');
+        if (slash || backslash)
+          name = (slash > backslash ? slash : backslash) + 1;
+        last = insert_item(state, sorted ? sorted_insert_index(state, name)
+                                         : (int)state->count, name);
+      }
+      shandalar_free_file_list(&files);
+      return last;
+    }
   default:
     return 0;
   }
