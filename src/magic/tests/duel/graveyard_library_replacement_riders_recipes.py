@@ -19,7 +19,7 @@ GAPS={c:[
  'Reveal visibility and arbitrary AI choices are not inferred from final library contents. No runtime/input failure may become a Known.'
  ] for c in CONTROLS}
 GAPS[LENG]+=['This pilot accepts the real discard trigger to put one effect-discarded card on top. No-maximum-hand retention and cost-versus-effect distinctions remain mandatory.']
-GAPS[PULMONIC]+=['The source has no printed library option in this implementation. The pilot checks only the choice-independent invariant that a destroyed Sliver cannot return to hand. It does not assert an unselected top/decline branch. Flying, all Slivers, owner-relative library choice and replacement timing remain explicit obligations.']
+GAPS[PULMONIC]+=['The source and opposing Sliver choose the library. The friendly sibling declines.']
 GAPS[PROGENITUS]+=['Fling sacrifice is an additional cost and does not target the sacrificed creature; protection from everything is preserved. Combat, protection and other graveyard origins remain matrix obligations.']
 GAPS[BLIGHTSTEEL]+=['Fling is the damage source, so its damage is ordinary life loss, without inheriting infect. Trample, infect, paid indestructibility contrast and other origins remain mandatory.']
 @lru_cache(maxsize=1)
@@ -97,8 +97,8 @@ class Board(Ledger):
   self.cast_paid('probe',targets=('victim',));self.emit('choose_dialog',player=0,value=0);self.emit('choose_dialog',player=0,value=0);self.settle();self.place_library('victim');self.place_library('probe');self.done()
  def pulmonic(self):
   self.observe('source','power',3);self.observe('source','toughness',3)
-  self.cast_paid('probe',targets=('source',));self.settle()
-  # Both printed outcomes exclude hand. Do not invent a selected library option.
+  self.cast_paid('probe',targets=('source',));self.emit('choose_dialog',player=0,value=0);self.settle()
+  self.move('probe','graveyard');self.place_library('source',top=True);self.done()
   self.emit('assert_zone_multiplicity',player=0,zone=0,index=self.csvid,value=0);self.emit('assert_zone_multiplicity',player=0,zone=1,index=self.csvid,value=0)
   self.mana('assert_mana',0);self.mana('assert_mana',1);self.emit('assert_life',player=0,value=20);self.emit('assert_life',player=1,value=20)
   self.emit('assert_zone_multiplicity',player=0,zone=3,index=self.rows['Murder']['csvid'],value=1)
@@ -135,7 +135,8 @@ class SliverSiblingBoard(_PilotBoard):
   self.emit('block',ref='wall',other='sibling',value=0);self.emit('block',ref='wall',other='contrast',value=1)
   self.emit('advance_combat');self.emit('combat_damage');self.emit('refresh');self.emit('end_combat');self.life[1]-=1
   self.emit('require_card',ref='sibling',prop='in_play',value=1);self.emit('require_card',ref='wall',prop='in_play',value=1);self.observe('wall','damage',2);self.done()
-  self.cast_paid('probe',targets=('sibling',));self.settle()
+  self.cast_paid('probe',targets=('sibling',));self.emit('choose_dialog',player=0,value=1);self.settle()
+  self.move('probe','graveyard');self.move('sibling','graveyard');self.done()
   self.emit('assert_zone_multiplicity',player=0,zone=0,index=self.rows['Metallic Sliver']['csvid'],value=0);self.emit('assert_zone_multiplicity',player=0,zone=1,index=self.rows['Metallic Sliver']['csvid'],value=0)
   self.emit('require_card',ref='source',prop='in_play',value=1);self.mana('assert_mana',0);self.mana('assert_mana',1)
   self.emit('assert_zone_multiplicity',player=0,zone=3,index=self.rows['Murder']['csvid'],value=1)
@@ -347,7 +348,8 @@ class RiderBoard(_PilotBoard):
  def sliver(self):
   k=self.mode
   if k=='enemy_sliver_death':
-   self.cast_paid('probe',targets=('sibling',));self.settle()
+   self.cast_paid('probe',targets=('sibling',));self.emit('choose_dialog',player=1,value=0);self.settle()
+   self.move('probe','graveyard');self.place_library('sibling',top=True);self.done()
    self.emit('assert_zone_multiplicity',player=1,zone=0,index=self.rows['Metallic Sliver']['csvid'],value=0);self.emit('assert_zone_multiplicity',player=1,zone=1,index=self.rows['Metallic Sliver']['csvid'],value=0)
    self.emit('assert_zone_multiplicity',player=0,zone=3,index=self.rows['Murder']['csvid'],value=1);self.emit('assert_stack',value=0);self.emit('assert_choices_consumed');return
   if k=='exiled_battlefield':return self.creature_removal()

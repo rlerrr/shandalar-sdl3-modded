@@ -2515,7 +2515,7 @@ int card_sliver_overlord(int player, int card, event_t event)
 		  {
 			case CHOICE_TUTOR:
 			  ;test_definition_t test;
-			  new_default_test_definition(&test, TYPE_PERMANENT, "Select a Sliver card.");
+			  new_default_test_definition(&test, TYPE_ANY, "Select a Sliver card.");
 			  test.subtype = SUBTYPE_SLIVER;
 			  new_global_tutor(player, player, TUTOR_FROM_DECK, TUTOR_HAND, 0, AI_MAX_VALUE, &test);
 			  break;

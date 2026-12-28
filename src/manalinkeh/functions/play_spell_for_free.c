@@ -96,6 +96,7 @@ static int real_copy_spell(int player, int internal_id, int special_flags, int s
 
 		// if this was a land, count it as played
 		if( card_d->type & TYPE_LAND ){
+			++lands_played;
 			land_can_be_played |= LCBP_LAND_HAS_BEEN_PLAYED;
 		}
 		dispatch_event(player, card_added, EVENT_SPELL_COPIED);
@@ -188,6 +189,7 @@ int real_play_spell_for_free(int player, int card, int special_flags){
 
 			// if this was a land, count it as played
 			if( card_d->type & TYPE_LAND ){
+				++lands_played;
 				land_can_be_played |= LCBP_LAND_HAS_BEEN_PLAYED;
 			}
 			else{
@@ -429,10 +431,9 @@ static int put_into_play_impl(int player, int card, int defer_etb){
 	}
 	int good = 1;
 	if( has_subtype(player, card, SUBTYPE_AURA) ){
+		// The initial legality check also chooses an attachment without targeting.
+		set_special_flags3(player, card, SF3_IN_PLAY_DIRECTLY);
 		good = call_card_function(player, card, EVENT_CAN_CAST);
-		if( good ){
-			set_special_flags3(player, card, SF3_IN_PLAY_DIRECTLY);
-		}
 	}
 	if( good ){
 		good = enter_play(player, card, defer_etb);
@@ -490,10 +491,11 @@ int compute_and_check_casting_cost(int player, int unused, int card)
       }
 
   card_data_t *cd = &cards_data[iid];
-  // The legacy cost column omits Undaunted on some Commander cards.
+  // The legacy cost column omits self-cost modifiers on some Undaunted and Emerge cards.
   if ((cd->new_field & 1) || cd->id == CARD_ID_DIVERGENT_TRANSFORMATIONS ||
       cd->id == CARD_ID_COASTAL_BREACH || cd->id == CARD_ID_CURTAINS_CALL ||
-      cd->id == CARD_ID_SEEDS_OF_RENEWAL || cd->id == CARD_ID_SUBLIME_EXHALATION)
+      cd->id == CARD_ID_SEEDS_OF_RENEWAL || cd->id == CARD_ID_SUBLIME_EXHALATION ||
+      cd->id == CARD_ID_IT_OF_THE_HORRID_SWARM || cd->id == CARD_ID_LASHWEED_LURKER)
     call_card_fn(cd->code_pointer, instance, player, card, EVENT_MODIFY_COST);
 
   card_ptr_t *cp = cards_ptr[cd->id];
@@ -889,9 +891,6 @@ static int enter_play(int player, int card, int defer_etb)
   if (!defer_etb)
     dispatch_trigger2(current_turn, TRIGGER_COMES_INTO_PLAY, gs_card_into_play_0091c840, 0, player, card);
 
-  if (typ & TYPE_LAND)	// This seems dubious, but whatever
-	++lands_played;
-
   return 1;
 }
 
@@ -930,6 +929,10 @@ int card_special_effect(int player, int card, event_t event ){
 			}
 		}
 		if( event == EVENT_MODIFY_COST_GLOBAL ){
+			if( instance->targets[1].card == CARD_ID_AURELIAS_FURY && affected_card_controller == instance->targets[0].player
+				&& !is_what(affected_card_controller, affected_card, TYPE_CREATURE | TYPE_LAND) ){
+				infinite_casting_cost();
+			}
 			if( (flags & SE_CSVID_CANT_BE_PLAYED) || (flags & SE_TYPE_CANT_BE_PLAYED) ){
 				if( affected_card_controller == instance->targets[0].player || instance->targets[0].player == ANYBODY ){
 					if( flags & SE_CSVID_CANT_BE_PLAYED ){

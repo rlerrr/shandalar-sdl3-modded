@@ -819,6 +819,10 @@ int regeneration_shield_legacy(int player, int card, event_t event){
 			instance->damage_target_player = instance->damage_target_card = -1;
 			++regeneration_from_shield_in_progress;
 			regenerate_target(target_player, target_card);
+			// Debt of Loyalty changes control only when this shield is consumed.
+			if (instance->targets[1].player == 1 && player != target_player){
+				gain_control_permanently(player, target_player, target_card);
+			}
 			kill_card(player, card, KILL_EXILE);
 			--regeneration_from_shield_in_progress;
 		}

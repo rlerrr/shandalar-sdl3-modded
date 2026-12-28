@@ -1862,6 +1862,7 @@ int card_atzocan_seer(int player, int card, event_t event){
 			return mana_producer(player, card, event);
 		}
 		if( choice == CHOICE_DINO ){
+			instance->info_slot = CHOICE_DINO;
 			return generic_activated_ability_with_target_in_grave(player, card, event, GAA_SACRIFICE_ME, MANACOST0, 0, NULL, "Select target Dinosaur creature card.", 0, &test, GS_GRAVE_RECYCLER);
 		}
 	}

@@ -18,7 +18,7 @@ MODES = ('player', 'self_player', 'creature', 'nonlethal', 'walker', 'short', 'w
          'fresh', 'tapped', 'cancel', 'foreign_host', 'changed_control', 'repeat', 'host_lifelink', 'source_color',
          'target_leaves', 'aura_leaves', 'aura_removed_pending', 'host_removed_pending', 'cast_host_leaves',
          'replay', 'pending_replay')
-POWER = ('power_up_pending', 'power_down_pending', 'power_zero', 'power_last_known')
+POWER = ('power_up_pending', 'power_down_pending', 'power_zero', 'power_last_known', 'boost_before_death')
 SPELL_EFFECTS = {
     'Giant Growth': (3, 3),
     'Disfigure': (-2, -2),
@@ -103,7 +103,7 @@ class DamageAuraScene(Scene):
         respond = {
             'target_leaves':'Unsummon', 'cast_host_leaves':'Unsummon',
             'aura_leaves':'Disenchant', 'aura_removed_pending':'Disenchant',
-            'host_removed_pending':'Murder', 'power_last_known':'Murder',
+            'host_removed_pending':'Murder', 'power_last_known':'Murder', 'boost_before_death':'Murder',
             'power_up_pending':'Giant Growth', 'power_down_pending':'Disfigure',
         }.get(mode)
         if respond:
@@ -111,7 +111,7 @@ class DamageAuraScene(Scene):
             self.add(respond, 'answer', actor, 'hand')
         if mode=='repeat':
             self.add('Twiddle', 'untap', self.owner, 'hand')
-        if mode=='power_last_known':
+        if mode in ('power_last_known','boost_before_death'):
             self.add('Giant Growth', 'boost', self.owner, 'hand')
 
     def receipts(self):
@@ -249,8 +249,11 @@ class DamageAuraScene(Scene):
         if mode in ('power_up_pending','power_down_pending'):
             self.begin_spell('answer','host',depth=2)
             self.modify_host('answer')
-        elif mode in ('host_removed_pending','power_last_known'):
+        elif mode in ('host_removed_pending','power_last_known','boost_before_death'):
             self.begin_spell('answer','host',depth=2)
+            if mode=='boost_before_death':
+                self.begin_spell('boost','host',depth=3)
+                self.modify_host('boost')
             self.leave('answer','graveyard')
             self.leave('host','graveyard')
             self.leave('source','graveyard')
@@ -313,6 +316,8 @@ class DamageAuraScene(Scene):
             self.replay = len(self.steps)
         last_power = self.expected_damage()
         self.apply_response()
+        if mode=='boost_before_death':
+            last_power += SPELL_EFFECTS['Giant Growth'][0]
         amount = self.expected_damage() if self.entities['host']['zone']=='battlefield' else last_power
         self.resolve_hit(target, amount, actor, lifelink)
         if mode=='repeat':

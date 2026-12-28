@@ -569,7 +569,8 @@ int card_carry_away(int player, int card, event_t event){
 		unattach(instance->damage_target_player, instance->damage_target_card);
 	}
 
-	if( ! IS_AURA_EVENT(player, card, event) ){
+	if( ! IS_AURA_EVENT(player, card, event) && event != EVENT_LEAVES_PLAY_ABILITY
+		&& !(event == EVENT_TRIGGER && trigger_condition == TRIGGER_LEAVE_PLAY) ){
 		return 0;
 	}
 

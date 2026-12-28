@@ -264,10 +264,10 @@ class CombatTargetedRemovalTests(unittest.TestCase):
         self.has(c,'choose_cancel_target',player=1)
         p=model.spec(self.declaration('Blind Zealot'),self.oracle['Blind Zealot']);self.assertNotIn('two_hits_0',model.variants(p))
 
-    def test_numot_observed_second_hit_reoffer_does_not_change_oracle_payment(self):
-        for owner,done_count in ((0,2),(1,1)):
+    def test_numot_second_hit_has_one_payment_and_one_done(self):
+        for owner in (0,1):
             c=self.case('Numot, the Devastator','two_hits_'+str(owner))
-            self.assertEqual(sum(s['op']=='choose_cancel_target' for s in c['steps']),done_count)
+            self.assertEqual(sum(s['op']=='choose_cancel_target' for s in c['steps']),1)
             self.has(c,'assert_mana_total',player=owner,value=57)
             self.has(c,'assert_mana',player=owner,color=0,value=8)
             self.has(c,'assert_mana',player=owner,color=4,value=9)

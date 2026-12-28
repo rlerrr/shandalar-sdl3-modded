@@ -1338,7 +1338,7 @@ int card_consulate_turret(int player, int card, event_t event){
 
 	target_definition_t td1;
 	default_target_definition(player, card, &td1, TARGET_TYPE_PLANESWALKER );
-	td1.zone = TARGET_ZONE_PLAYERS;
+	td1.zone = TARGET_ZONE_CREATURE_OR_PLAYER;
 
 	enum{
 		CHOICE_GET_E = 1,
@@ -1877,7 +1877,7 @@ int card_felidar_guardian(int player, int card, event_t event){
 
 		card_instance_t *instance = get_card_instance(player, card);
 		if( can_target(&td) && new_pick_target(&td, "Select target permanent you control.", 0, GS_LITERAL_PROMPT) ){
-			blink_effect_controller(instance->targets[0].player, instance->targets[0].card, 0);
+			blink_effect(instance->targets[0].player, instance->targets[0].card, 0);
 		}
 		instance->number_of_targets = 0;
 	}
@@ -2530,7 +2530,7 @@ int card_implement_of_combustion(int player, int card, event_t event){
 
 	target_definition_t td;
 	default_target_definition(player, card, &td, TARGET_TYPE_PLANESWALKER );
-	td.zone = TARGET_ZONE_PLAYERS;
+	td.zone = TARGET_ZONE_CREATURE_OR_PLAYER;
 
 	if ( event == EVENT_RESOLVE_ACTIVATION ){
 		if( valid_target(&td) ){
@@ -3396,9 +3396,7 @@ static int midnight_entourage_effect(int player, int card, event_t event){
 					int p = instance->damage_target_player;
 					int c = instance->damage_target_card;
 					if( affect_me(p, c) ){
-						if( ! is_what(p, c, TYPE_CREATURE) ){
-							count_for_gfp_ability(player, card, event, ANYBODY, TYPE_PERMANENT, NULL);
-						}
+						count_for_gfp_ability(player, card, event, player, TYPE_PERMANENT, NULL);
 						instance->damage_target_player = instance->damage_target_card = -1;
 						remove_status(player, card, STATUS_INVISIBLE_FX);
 						if( instance->targets[11].player < 0 ){
@@ -3409,7 +3407,7 @@ static int midnight_entourage_effect(int player, int card, event_t event){
 					}
 				}
 				test_definition_t this_test;
-				default_test_definition(&this_test, TYPE_PERMANENT);
+				default_test_definition(&this_test, TYPE_CREATURE);
 				this_test.subtype = SUBTYPE_AETHERBORN;
 				count_for_gfp_ability(player, card, event, player, 0, &this_test);
 			}
@@ -3469,7 +3467,7 @@ int card_midnight_entourage(int player, int card, event_t event){
 
 	if( event == EVENT_GRAVEYARD_FROM_PLAY && !affect_me(player, card) && !is_humiliated(player, card, AL_TRIG)){
 		test_definition_t this_test;
-		default_test_definition(&this_test, TYPE_PERMANENT);
+		default_test_definition(&this_test, TYPE_CREATURE);
 		this_test.subtype = SUBTYPE_AETHERBORN;
 		this_test.not_me = 1;
 		count_for_gfp_ability(player, card, event, player, 0, &this_test);
@@ -4489,16 +4487,17 @@ int card_restoration_specialist(int player, int card, event_t event){
 
 	if( event == EVENT_ACTIVATE){
 		generic_activated_ability(player, card, event, GAA_SACRIFICE_ME, MANACOST_W(1), 0, NULL, NULL);
-		if( ! graveyard_has_shroud(player) ){
+		card_instance_t *instance = get_card_instance(player, card);
+		instance->targets[0].card = instance->targets[1].card = -1;
+		if( ! spell_fizzled && ! graveyard_has_shroud(player) ){
 			test_definition_t test;
 			new_default_test_definition(&test, TYPE_ARTIFACT, "Select target artifact card.");
 			test.id = cards_data[iid_draw_a_card].id;
 			test.id_flag = DOESNT_MATCH;
-			int base_target = 0;
 			int iid = -1;
-			int selected = new_select_target_from_grave(player, card, player, 0, AI_MAX_VALUE, &test, base_target);
-			if( selected != -1 ){
-				base_target++;
+			int selected = -1;
+			if( select_target_from_grave_source(player, card, player, SFG_NO_SPELL_FIZZLED, AI_MAX_VALUE, &test, 0) != -1 ){
+				selected = instance->targets[0].player;
 				iid = turn_card_in_grave_face_down(player, selected);
 			}
 
@@ -4506,20 +4505,18 @@ int card_restoration_specialist(int player, int card, event_t event){
 			new_default_test_definition(&test2, TYPE_ENCHANTMENT, "Select target enchantment card.");
 			test2.id = cards_data[iid_draw_a_card].id;
 			test2.id_flag = DOESNT_MATCH;
-			new_select_target_from_grave(player, card, player, 0, AI_MAX_VALUE, &test2, base_target);
+			select_target_from_grave_source(player, card, player, SFG_NO_SPELL_FIZZLED, AI_MAX_VALUE, &test2, 1);
 
 			if( iid != -1 ){
 				turn_card_in_grave_face_up(player, selected, iid);
 			}
-
-			get_card_instance(player, card)->info_slot = base_target;
 		}
 	}
 
 	if( event == EVENT_RESOLVE_ACTIVATION ){
 		int i;
 		for(i=0; i<2; i++){
-			int selected = validate_target_from_grave(player, card, player, i);
+			int selected = validate_target_from_grave_source(player, card, player, i);
 			if( selected != -1 ){
 				from_grave_to_hand(player, selected, TUTOR_HAND);
 			}
@@ -5241,7 +5238,7 @@ int card_spire_of_industry(int player, int card, event_t event){
 
 	if (event == EVENT_ACTIVATE){
 		color_test_t colors = get_card_instance(player, card)->mana_color;
-		if (IS_AI(player) && ((life[player] <= 1) | (colors & COLOR_TEST_COLORLESS) | !found)){
+		if (IS_AI(player) && (life[player] <= 1 || !found || ((colors & COLOR_TEST_COLORLESS) && !(needed_mana_colors & colors & COLOR_TEST_ANY_COLORED)))){
 			produce_mana_tapped_all_one_color(player, card, COLOR_TEST_COLORLESS, 1);
 		}
 		else{

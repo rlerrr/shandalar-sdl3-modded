@@ -2021,9 +2021,6 @@ int card_fiery_gambit(int player, int card, event_t event){
 							break;
 						}
 					}
-					if( flips == 3 ){
-						break;
-					}
 			}
 			if( flips ){
 				damage_creature(instance->targets[0].player, instance->targets[0].card, 3, player, card);

@@ -567,8 +567,9 @@ int card_blademane_baku(int player, int card, event_t event){
 			int amount = count_counters(player, card, COUNTER_KI);
 			if( player != AI ){
 				amount = choose_a_number(player, "Remove how many counters?", count_counters(player, card, COUNTER_KI));
-				if( amount <= 0 || amount > count_counters(player, card, COUNTER_KI) ){
+				if( amount < 0 || amount > count_counters(player, card, COUNTER_KI) ){
 					spell_fizzled = 1;
+					return 0;
 				}
 			}
 			remove_counters(player, card, player, card, COUNTER_KI, amount);
@@ -1399,34 +1400,19 @@ int card_isao_enlightned_bushi(int player, int card, event_t event){
 	}
 
 	target_definition_t td;
-	default_target_definition(player, card, &td, TYPE_CREATURE);
-	td.preferred_controller = player;
+	regeneration_target_definition(player, card, &td, TYPE_CREATURE);
 	td.required_subtype = SUBTYPE_SAMURAI;
-	td.required_state = TARGET_STATE_DESTROYED;
-	if( player == AI ){
-		td.special = TARGET_SPECIAL_REGENERATION;
+
+	if( event == EVENT_RESOLVE_ACTIVATION ){
+		card_instance_t* instance = get_card_instance(player, card);
+		if( valid_target(&td) ){
+			regenerate_or_shield(player, card, instance->targets[0].player, instance->targets[0].card);
+		}
+		return 0;
 	}
 
-	card_instance_t *instance = get_card_instance(player, card);
-
-	if( land_can_be_played & LCBP_REGENERATION ){
-		if( event == EVENT_CAN_ACTIVATE ){
-			if( generic_activated_ability(player, card, event, GAA_CAN_TARGET, MANACOST_X(2), 0, &td, NULL) ){
-				return 0x63;
-			}
-		}
-		if( event == EVENT_ACTIVATE ){
-			return generic_activated_ability(player, card, event, GAA_CAN_TARGET | GAA_LITERAL_PROMPT, MANACOST_X(2), 0,
-											&td, "Select target Samurai to regenerate.");
-		}
-		if( event == EVENT_RESOLVE_ACTIVATION ){
-			if( valid_target(&td) && can_regenerate(instance->targets[0].player, instance->targets[0].card) ){
-				regenerate_target(instance->targets[0].player, instance->targets[0].card);
-			}
-		}
-	}
-
-	return 0;
+	return generic_activated_ability(player, card, event, GAA_CAN_TARGET | regeneration_mode() | GAA_LITERAL_PROMPT,
+										MANACOST_X(2), 0, &td, "Select target Samurai to regenerate.");
 }
 
 int card_iwamori_the_open_fist(int player, int card, event_t event){
@@ -2337,7 +2323,7 @@ int card_petalmane_baku(int player, int card, event_t event){
 		}
 	}
 
-	if( event == EVENT_CAN_ACTIVATE && can_produce_mana(player, card) && count_counters(player, card, COUNTER_KI) > 0 &&
+	if( event == EVENT_CAN_ACTIVATE && can_produce_mana(player, card) &&
 		get_card_instance(player, card)->targets[1].player != 1 )
 	{
 		return has_mana_for_activated_ability(player, card, MANACOST_X(1));
@@ -2347,34 +2333,29 @@ int card_petalmane_baku(int player, int card, event_t event){
 		card_instance_t* instance = get_card_instance(player, card);
 
 		int amount = count_counters(player, card, COUNTER_KI);
-		if( !IS_AI(player) && amount > 1 && ! ldoubleclicked ){
+		if( !IS_AI(player) && amount > 0 && ! ldoubleclicked ){
 			amount = choose_a_number(player, "Remove how many counters?", count_counters(player, card, COUNTER_KI));
-			if( amount == 0 || amount > count_counters(player, card, COUNTER_KI) ){
+			if( amount < 0 || amount > count_counters(player, card, COUNTER_KI) ){
 				spell_fizzled = 1;
 				return 0;
 			}
 		}
-		if( amount > 0 ){
-			int choice = choose_mana_all_one_color(player, COLOR_TEST_ANY_COLORED, 1, "What kind of mana?", COLOR_TEST_COLORLESS);
-			if (choice == -1){
-				cancel = 1;
-				return 0;
-			}
-			if (choice != -1){
-				instance->targets[1].player = 1;
-				charge_mana_for_activated_ability(player, card, MANACOST_X(1));
-				instance->targets[1].player = 0;
-				if (cancel == 1){
-					return 0;
-				}
-				color_t color = choice;
-				produce_mana(player, color, amount);
-				remove_counters(player, card, player, card, COUNTER_KI, amount);
-				tapped_for_mana_color = -2;	// mana ability, so can't respond (but not "tapping for mana", or even tapping)
-			}
+		int choice = choose_mana_all_one_color(player, COLOR_TEST_ANY_COLORED, 1, "What kind of mana?", COLOR_TEST_COLORLESS);
+		if( choice == -1 ){
+			cancel = 1;
+			return 0;
+		}
+
+		// Exclude this ability while paying its own activation cost, even for X = 0.
+		instance->targets[1].player = 1;
+		int paid = charge_mana_for_activated_ability(player, card, MANACOST_X(1));
+		instance->targets[1].player = 0;
+		if( paid ){
+			remove_counters(player, card, player, card, COUNTER_KI, amount);
+			produce_mana(player, choice, amount);
+			tapped_for_mana_color = -2;
 		}
 	}
-
 	return 0;
 }
 
@@ -2701,7 +2682,7 @@ int card_skullsnatcher(int player, int card, event_t event){
 		int i;
 		for(i=0; i<2; i++){
 			if( times_damaged[i] ){
-				if( count_graveyard_by_type(i, TYPE_CREATURE) > 0 && ! graveyard_has_shroud(i) ){
+				if( count_graveyard(i) > 0 && ! graveyard_has_shroud(i) ){
 					if( player == HUMAN || (player == AI && i != player) ){
 						test_definition_t this_test;
 						new_default_test_definition(&this_test, TYPE_ANY, "Select a card to exile.");
@@ -3032,8 +3013,8 @@ int card_threads_of_disloyalty(int player, int card, event_t event){
 	Enchant creature with converted mana cost 2 or less
 	You control enchanted creature. */
 
-	// Checking if the CMC varies becoming > 2 (EX: we've stolen a face-down card, which was later turned face-up)
-	if( in_play(player, card) ){
+	// Type recalculation temporarily exposes the printed mana value of face-down creatures.
+	if( event == EVENT_STATIC_EFFECTS && in_play(player, card) ){
 		card_instance_t* instance = get_card_instance(player, card);
 		if( instance->damage_target_player > -1 ){
 			if( get_cmc(instance->damage_target_player, instance->damage_target_card) > 2 ){
@@ -3042,7 +3023,8 @@ int card_threads_of_disloyalty(int player, int card, event_t event){
 		}
 	}
 
-	if( ! IS_AURA_EVENT(player, card, event) ){
+	if( ! IS_AURA_EVENT(player, card, event) && event != EVENT_LEAVES_PLAY_ABILITY
+		&& !(event == EVENT_TRIGGER && trigger_condition == TRIGGER_LEAVE_PLAY) ){
 		return 0;
 	}
 
@@ -3519,15 +3501,15 @@ int card_waxmane_baku(int player, int card, event_t event){
 
 	card_instance_t *instance = get_card_instance(player, card);
 
-	if( event == EVENT_CAN_ACTIVATE && count_counters(player, card, COUNTER_KI) > 0 ){
-		return generic_activated_ability(player, card, event, GAA_CAN_TARGET, MANACOST_X(1), 0, &td, NULL);
+	if( event == EVENT_CAN_ACTIVATE ){
+		return generic_activated_ability(player, card, event, 0, MANACOST_X(1), 0, NULL, NULL);
 	}
 
 	if(event == EVENT_ACTIVATE ){
 		instance->number_of_targets = 0;
 		if( charge_mana_for_activated_ability(player, card, MANACOST_X(1)) ){
 			int t = 0;
-			while( can_target(&td) && t < count_counters(player, card, COUNTER_KI) ){
+			while( t < 19 && can_target(&td) && t < count_counters(player, card, COUNTER_KI) ){
 					if( new_pick_target(&td, "TARGET_CREATURE", t, 0) ){
 						state_untargettable(instance->targets[t].player, instance->targets[t].card, 1);
 						t++;

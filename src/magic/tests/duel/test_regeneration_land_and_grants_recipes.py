@@ -44,18 +44,20 @@ class RegenerationLandAndGrantsTests(unittest.TestCase):
             self.assertEqual([s['value'] for s in lost.steps if s['op'] == 'assert_card' and
                               s['property'] == 'power' and s['ref'] == 'own_sliver'], [3, 2])
 
-    def test_zombie_dialog_is_queued_for_dying_zombie_controller(self):
+    def test_zombie_offer_is_queued_for_dying_zombie_controller(self):
         for owner in (0, 1):
-            for mode, player, choice in (('own_regenerate', owner, 0), ('foreign_regenerate', 1-owner, 0),
-                                         ('decline', owner, 1), ('unfunded', owner, None),
+            for mode, player, choice in (('own_regenerate', owner, 1), ('foreign_regenerate', 1-owner, 1),
+                                         ('decline', owner, 0), ('unfunded', owner, None),
                                          ('no_self_regeneration', owner, None)):
                 seq = self.board(model.MASTER, mode, owner).steps
-                dialogs = [s for s in seq if s['op'] == 'choose_dialog']
-                self.assertEqual(dialogs, [] if choice is None else [{'op': 'choose_dialog', 'player': player, 'value': choice}])
-                if dialogs:
-                    step = seq.index(dialogs[0])
-                    self.assertEqual(
-                        seq[step+1:step+4],
-                        [{'op': 'resolve'}, {'op': 'refresh'}, {'op': 'assert_unused_choices', 'value': 0}],
-                    )
+                offers = [s for s in seq if s['op'] == 'choose_linked_regeneration']
+                expected = dict(op='choose_linked_regeneration', ref='source', player=player, index=1, value=choice)
+                self.assertEqual(offers, [] if choice is None else [expected])
+                if offers:
+                    step = seq.index(offers[0])
                     self.assertTrue(any(s['op'] == 'cast' and s['ref'] == 'removal' for s in seq[:step]))
+                    if choice:
+                        step += 1
+                        self.assertEqual(seq[step], dict(op='choose_target', ref='zombie', player=player))
+                    self.assertEqual(seq[step+1:step+4], [
+                        {'op': 'resolve'}, {'op': 'refresh'}, {'op': 'assert_unused_choices', 'value': 0}])

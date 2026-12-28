@@ -121,7 +121,9 @@ void dispatch_event_raw(event_t event)
   if (event == EVENT_CAN_SKIP_TURN)	// First event dispatched every turn, used only by skip-turn effects and housekeeping.
 	{
       enable_xtrigger_flags = 0;
+      lands_played = 0;
       for (int p = 0; p < 2; ++p){
+        player_bits[p] &= ~PB_LOYALTY_ACTIVATED_THIS_TURN;
         set_trap_condition(p, TRAP_LAST_SPELL_COLOR, 0);
         set_trap_condition(p, TRAP_ACTUAL_LAND_PLAYS, 0);
         set_trap_condition(p, TRAP_RAID, 0);
@@ -842,6 +844,8 @@ void resolve_trigger(int player, int card, int TENTATIVE_reason_for_trigger_cont
   }
 }
 
+extern int defer_entry_toughness_check(card_instance_t *instance);
+
 int get_abilities(int player, int card, event_t event, int new_attacking_card)
 {
   card_instance_t *inst;
@@ -1142,8 +1146,10 @@ int get_abilities(int player, int card, event_t event, int new_attacking_card)
       (cards_data[iid].type & TYPE_CREATURE) &&
       (event_result <= 0 || event_result <= inst->damage_on_card) &&
       !(inst->token_status & STATUS_CANNOT_BE_DESTROYED) && !(land_can_be_played & 0x204) &&
-      !g_nested_trigger_depth)
+      !g_nested_trigger_depth && !defer_entry_toughness_check(inst))
   {
+    // Death triggers inspect the last toughness before this state-based action.
+    inst->toughness = (int16_t)result;
     kill_card(player, card, event_result < 1 ? KILL_STATE_BASED_ACTION : KILL_DESTROY);
     regenerate_or_graveyard_triggers();
   }

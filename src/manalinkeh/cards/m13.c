@@ -1513,8 +1513,13 @@ int card_public_execution(int player, int card, event_t event){
 
 	if( event == EVENT_RESOLVE_SPELL ){
 		if( valid_target(&td1) ){
-			kill_card(instance->targets[0].player, instance->targets[0].card, KILL_DESTROY);
-			pump_subtype_until_eot(player, card, instance->targets[0].player, -1, -2, 0, 0, 0);
+			target_t victim = instance->targets[0];
+			kill_card(victim.player, victim.card, KILL_DESTROY);
+			for( int c = active_cards_count[victim.player] - 1; c >= 0; --c ){
+				if( c != victim.card && in_play(victim.player, c) && is_what(victim.player, c, TYPE_CREATURE) ){
+					pump_until_eot(player, card, victim.player, c, -2, 0);
+				}
+			}
 		}
 		kill_card(player, card, KILL_DESTROY);
 	}

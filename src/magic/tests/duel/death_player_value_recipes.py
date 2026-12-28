@@ -214,6 +214,8 @@ class World(ZoneWorld):
                     run += [step('choose_target', ref=self.entities[target]['ref'], player=self.controller)]
                 else:
                     run += [step('choose_player', player=self.controller, value=target)]
+            if self.model['optional_effect'] and self.presentation['optional_outer'] == 'mandatory':
+                run += [step('choose_dialog', player=self.controller, value=int(skip))]
             self.outcome(key, target, decline=skip)
         return run
 

@@ -862,21 +862,8 @@ int card_iron_maiden(int player, int card, event_t event){
 	return 0;
 }
 
-static const char* dead_artifact_creature(int who_chooses, int player, int card, int unused_source_player, int unused_source_card){
-	if( is_what(player, card, TYPE_CREATURE) && is_what(player, card, TYPE_ARTIFACT) ){
-		if( get_card_instance(player, card)->kill_code == KILL_DESTROY ){
-			if( who_chooses == HUMAN ){
-				return NULL;
-			}
-			if( who_chooses == AI ){
-				if( can_be_regenerated(player, card) ){
-					return NULL;
-				}
-			}
-		}
-	}
-
-	return "must be an artifact creature to regenerate.";
+static const char* toolbox_artifact_creature(int who_chooses, int player, int card, int unused_source_player, int unused_source_card){
+	return is_what(player, card, TYPE_ARTIFACT) ? NULL : "must be an artifact creature";
 }
 
 int card_jhoira_toolbox(int player, int card, event_t event){
@@ -889,34 +876,20 @@ Artifact Creature - Insect 1/1
 		return 0;
 	}
 	target_definition_t td;
-	default_target_definition(player, card, &td, TYPE_CREATURE );
-	td.special = TARGET_SPECIAL_EXTRA_FUNCTION;
-	td.extra = target_predicate_extra(dead_artifact_creature);
-
-	card_instance_t *instance = get_card_instance(player, card);
-
-	if( event == EVENT_CAN_ACTIVATE ){
-		if( land_can_be_played & LCBP_REGENERATION ){
-			if( generic_activated_ability(player, card, event, GAA_CAN_TARGET | GAA_REGENERATION | GAA_LITERAL_PROMPT, MANACOST_X(2), 0,
-				&td, NULL) )
-			{
-				return 99;
-			}
-		}
-	}
-
-	if( event == EVENT_ACTIVATE ){
-		return generic_activated_ability(player, card, event, GAA_CAN_TARGET | GAA_LITERAL_PROMPT, MANACOST_X(2), 0,
-										&td, "Select target artifact creature to regenerate.");
-	}
+	regeneration_target_definition(player, card, &td, TYPE_CREATURE);
+	td.special |= TARGET_SPECIAL_EXTRA_FUNCTION;
+	td.extra = target_predicate_extra(toolbox_artifact_creature);
 
 	if( event == EVENT_RESOLVE_ACTIVATION ){
-		if( valid_target(&td) && can_be_regenerated(instance->targets[0].player, instance->targets[0].card) ){
-			regenerate_target( instance->targets[0].player, instance->targets[0].card );
+		card_instance_t* instance = get_card_instance(player, card);
+		if( valid_target(&td) ){
+			regenerate_or_shield(player, card, instance->targets[0].player, instance->targets[0].card);
 		}
+		return 0;
 	}
 
-	return 0;
+	return generic_activated_ability(player, card, event, GAA_CAN_TARGET | regeneration_mode() | GAA_LITERAL_PROMPT,
+										MANACOST_X(2), 0, &td, "Select target artifact creature to regenerate.");
 }
 
 int card_karmic_guide(int player, int card, event_t event){

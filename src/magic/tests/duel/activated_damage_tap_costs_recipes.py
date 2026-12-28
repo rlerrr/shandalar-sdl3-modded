@@ -32,7 +32,7 @@ BOUNDARIES={
  WITCH:['Both actual choosers select before activation; each legal target resolves independently. Multiplayer opponent selection is outside this two-seat driver.'],
  NIN:['Finite X values 0/2/3; four-card libraries prevent decking from obscuring draw receipts. No synthetic damage or hand-size mutation.'],
  SHARP:['Real death versus bounce/noncreature destruction and actual own untap are represented. Simultaneous multiple-death untap trigger multiplicity is outside this pilot.'],
- END:['All three abilities use their offered native modes and actual colorless payments. The native resolution submenu is answered lawfully, while both printed attack/block restrictions remain the Oracle expectation. No actor/payer override.'],
+ END:['All three abilities use their offered native modes and actual colorless payments. Separate combat cases check that the affected creature can neither attack nor block.'],
 }
 
 def read(p):return json.loads(p.read_bytes())
@@ -272,9 +272,6 @@ class Board(BaseBoard):
         if m.startswith('lock_'):
             if m=='lock_attack':self.advance()
             self.action('enemy',pool=(1,0,0,0,0,0),mode='Target cannot attack / cannot block')
-            # Either lawful submenu answer must yield BOTH printed restrictions.
-            # Deliberately test the other half, then complete actual combat.
-            self.emit('choose_dialog',player=p,value=1 if m=='lock_attack' else 0)
             self.resolve()
             if m=='lock_attack':
                 self.emit('begin_attackers');self.emit('attack','enemy',value=0);self.emit('finish_attackers')

@@ -111,7 +111,8 @@ class DeathPlayerValueTests(unittest.TestCase):
             self.assertTrue(self.has(c['steps'], op='assert_forced_target_choices', value=1))
             self.assertTrue(self.has(c['steps'], op='assert_counter', ref='walker', counter_kind='loyalty', value=5))
             self.assertEqual(self.final_life(c, 1), 19 if mode == 'partial_accept' else 20)
-            self.assertFalse(self.has(c['steps'], op='choose_dialog'))
+            self.assertEqual([s['value'] for s in c['steps'] if s['op'] == 'choose_dialog'],
+                             [0, 1] if mode == 'partial_accept' else [1])
 
     def test_follow2_all_variants_and_real_source_removal_boundaries(self):
         total = 0
@@ -142,7 +143,7 @@ class DeathPlayerValueTests(unittest.TestCase):
             self.assertLess(cast, target); self.assertLess(target, resolve)
             self.assertTrue(self.multiplicity(c, 'Murder', 1-player, 'graveyard', 1))
             self.assertTrue(self.multiplicity(c, 'Goblin Piker', player, 'graveyard', 1))
-            self.assertEqual(self.has(s[cast:resolve], op='choose_trigger_source', ref='source', player=0), player == 0)
+            self.assertTrue(self.has(s[target+1:resolve], op='choose_dialog', player=player, value=0))
 
     def test_owner_and_controller_recipients_are_independent(self):
         for player in (0, 1):
@@ -222,11 +223,11 @@ class DeathPlayerValueTests(unittest.TestCase):
 
     def test_optional_resolution_keeps_required_target_and_real_partial_acceptance(self):
         c = self.case('Boggart Shenanigans', 'decline')
-        self.assertTrue(self.has(c['steps'], op='choose_trigger_source', ref='source', player=0))
+        self.assertFalse(self.has(c['steps'], op='choose_trigger_source'))
         self.assertTrue(self.has(c['steps'], op='choose_optional_target', ref='walker', player=0))
         self.assertTrue(self.has(c['steps'], op='assert_forced_target_choices', value=1))
         self.assertEqual(self.final_life(c, 1), 20)
-        self.assertFalse(self.has(c['steps'], op='choose_dialog'))
+        self.assertTrue(self.has(c['steps'], op='choose_dialog', player=0, value=1))
         c = self.case('Boggart Shenanigans', 'partial_accept')
         self.assertEqual(sum(s['op'] == 'choose_player' for s in c['steps']), 1)
         self.assertEqual(sum(s['op'] == 'choose_optional_target' for s in c['steps']), 1)
@@ -293,9 +294,9 @@ class DeathPlayerValueTests(unittest.TestCase):
     def test_dying_optional_source_uses_real_legacy_handoff_and_legal_sweep_phase(self):
         c = self.case('Boggart Shenanigans', 'source_simultaneous'); s = c['steps']
         cast = next(i for i, x in enumerate(s) if x['op'] == 'cast' and x['ref'] == 'sweep')
-        selector = next(i for i, x in enumerate(s) if x['op'] == 'choose_trigger')
+        choice = next(i for i, x in enumerate(s) if x['op'] == 'choose_dialog' and x['value'] == 0)
         resolve = next(i for i, x in enumerate(s[cast+1:], cast+1) if x['op'] == 'resolve')
-        self.assertLess(cast, selector); self.assertLess(selector, resolve)
+        self.assertLess(cast, choice); self.assertLess(choice, resolve)
         self.assertFalse(self.has(s, op='choose_trigger_source'))
         self.assertTrue(any(x['op'] == 'turn' and x['player'] == 0 and x['value'] == 0 for x in s[:cast]))
         self.assertEqual(self.final_life(c, 1), 19)
@@ -311,7 +312,7 @@ class DeathPlayerValueTests(unittest.TestCase):
             self.assertTrue(any(x['name'] == 'Flicker' for x in c['setup']))
             self.assertTrue(self.has(c['steps'], op='bind_permanent', ref='source_new', player=0, value=self.rows[name]['csvid']))
             if name == 'Boggart Shenanigans':
-                self.assertTrue(self.has(c['steps'], op='choose_trigger_source', ref='source_new', player=0))
+                self.assertTrue(self.has(c['steps'], op='choose_dialog', player=0, value=0))
 
     def test_snapshot_boundaries_repeat_real_inputs_and_no_seeded_zone_ref_properties(self):
         for name in self.data['sources']:

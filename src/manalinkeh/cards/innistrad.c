@@ -954,10 +954,6 @@ int card_ghost_quarter(int player, int card, event_t event){
 
 	target_definition_t td;
 	default_target_definition(player, card, &td, TYPE_LAND);
-	if( player == AI ){
-		td.required_subtype = SUBTYPE_BASIC;
-		td.special = TARGET_SPECIAL_ILLEGAL_SUBTYPE;
-	}
 
 	card_instance_t *instance = get_card_instance(player, card);
 

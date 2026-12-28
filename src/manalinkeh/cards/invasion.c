@@ -348,7 +348,7 @@ static int mutation_spell(int player, int card, event_t event, int type, const c
 	if(event == EVENT_RESOLVE_SPELL ){
 		if( valid_target(&td) ){
 			int cmc = get_cmc(instance->targets[0].player, instance->targets[0].card);
-			kill_card(instance->targets[0].player, instance->targets[0].card, KILL_DESTROY);
+			kill_card(instance->targets[0].player, instance->targets[0].card, type == TYPE_ARTIFACT ? KILL_BURY : KILL_DESTROY);
 			generate_tokens_by_id(player, card, CARD_ID_SAPROLING, cmc);
 		}
 		kill_card(player, card, KILL_DESTROY);
@@ -1669,11 +1669,9 @@ int card_devouring_strossus(int player, int card, event_t event){
 		new_sacrifice(player, card, player, SAC_CAUSED | SAC_NO_CANCEL, &test);
 	}
 
-	if( event == EVENT_RESOLVE_ACTIVATION ){
-		return regeneration(player, card, event, MANACOST0);
-	}
-
-	return generic_activated_ability(player, card, event, GAA_SACRIFICE_CREATURE | GAA_REGENERATION, MANACOST0, 0, NULL, NULL);
+	test_definition_t cost;
+	new_default_test_definition(&cost, TYPE_CREATURE, "Select a creature to sacrifice.");
+	return regeneration_with_sacrifice(player, card, event, MANACOST0, &cost);
 }
 
 int card_distorting_wake(int player, int card, event_t event){
@@ -2008,7 +2006,12 @@ int card_ghitu_fire(int player, int card, event_t event){
 	 * Sorcery
 	 * You may cast ~ as though it had flash if you pay |2 more to cast it.
 	 * ~ deals X damage to any target. */
+	// Paying the additional instant cost starts a separate mana payment.
+	int spell_x = x_value;
 	spell_can_be_cast_as_instant_by_paying_2(player, card, event);
+	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
+		x_value = spell_x;
+	}
 
 	if (!IS_GS_EVENT(player, card, event)){
 		return 0;
@@ -2781,7 +2784,7 @@ Sacrifice a creature: Add one mana of any color to your mana pool. */
 
 	if( event == EVENT_COUNT_MANA && affect_me(player, card) ){
 		if( can_produce_mana(player, card) && new_can_sacrifice_as_cost(player, card, &test)){
-			declare_mana_available_hex(player, 1, COLOR_TEST_ANY_COLORED);
+			declare_mana_available_hex(player, COLOR_TEST_ANY_COLORED, 1);
 		}
 	}
 
@@ -3014,26 +3017,16 @@ int card_prohibit(int player, int card, event_t event){
 	Counter target spell if its converted mana cost is 2 or less. If ~ was kicked, counter that spell if its converted mana cost is 4 or less instead. */
 
 	if( event == EVENT_CAN_CAST ){
-		int result = counterspell(player, card, event, NULL, 0);
-		if( result ){
-			if( player == AI ){
-				int cmc = get_cmc(card_on_stack_controller, card_on_stack);
-				if( cmc < 5 ){
-					if( cmc <=2 || (cmc > 2 && has_mana(player, COLOR_COLORLESS, 2)) ){
-						return result;
-					}
-				}
-			}
-			else{
-				return result;
-			}
-		}
+		return counterspell(player, card, event, NULL, 0);
 	}
 
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
 		counterspell(player, card, event, NULL, 0);
 		if( spell_fizzled != 1 ){
 			do_kicker(player, card, MANACOST_X(2));
+			if( player == AI && get_cmc(card_on_stack_controller, card_on_stack) > (kicked(player, card) ? 4 : 2) ){
+				ai_modifier -= 100;
+			}
 		}
 	}
 
@@ -4233,13 +4226,12 @@ int card_urzas_rage(int player, int card, event_t event){
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
 		generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_ANY", 1, NULL);
 		if( spell_fizzled != 1 ){
-			state_untargettable(player, card, 1);
+			cannot_be_countered(player, card, event);
 			do_kicker(player, card, MANACOST_XR(8,1));
 		}
 	}
 
 	if( event == EVENT_RESOLVE_SPELL){
-		state_untargettable(player, card, 0);
 		if( valid_target(&td) ){
 			int dmg = 3;
 			if( kicked(player, card) ){
@@ -5979,7 +5971,7 @@ int card_nomadic_elf(int player, int card, event_t event){ // Also code for Llan
 	|1|G: Add one mana of any color. */
 
 	if( event == EVENT_COUNT_MANA && affect_me(player, card) && can_produce_mana(player, card) ){
-		if( has_mana_for_activated_ability(player, card, MANACOST_XG(1,1)) ){
+		if( has_mana_for_mana_ability(player, card, MANACOST_XG(1,1)) ){
 			//not COLOR_TEST_ANY_COLORED so doesn't count green color twice
 			declare_mana_available_hex(player, COLOR_TEST_BLACK | COLOR_TEST_BLUE | COLOR_TEST_RED | COLOR_TEST_WHITE, 1*has_mana(player, COLOR_GREEN, 1));
 			declare_mana_available(player, COLOR_COLORLESS, -1); // it seems to work fine in most cases( -1 instead of -2 (-2 causes issues ))
@@ -5988,7 +5980,7 @@ int card_nomadic_elf(int player, int card, event_t event){ // Also code for Llan
 
 	if( event == EVENT_CAN_ACTIVATE ){
 		if( can_produce_mana(player, card) ){
-			return has_mana_for_activated_ability(player, card, MANACOST_XG(1,1));
+			return has_mana_for_mana_ability(player, card, MANACOST_XG(1,1));
 		}
 	}
 
@@ -5998,7 +5990,7 @@ int card_nomadic_elf(int player, int card, event_t event){ // Also code for Llan
 			cancel = 1;
 			return 0;
 		}
-		charge_mana_for_activated_ability(player, card, MANACOST_XG(1,1));
+		charge_mana_for_mana_ability(player, card, MANACOST_XG(1,1));
 		if (cancel == 1){
 			return 0;
 		}

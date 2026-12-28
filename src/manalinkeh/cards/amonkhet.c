@@ -311,7 +311,7 @@ int card_compulsory_rest(int player, int card, event_t event){
   if (event == EVENT_RESOLVE_ACTIVATION)
 	gain_life(get_card_instance(player, card)->targets[9].player, 2);
 
-   else if (IS_GAA_EVENT(event) && (instance = in_play(player, card)) && instance->damage_target_player == player) //player has to both control enchanted creature and aura to activate.
+   else if (IS_GAA_EVENT(event) && (instance = in_play(player, card)) && instance->damage_target_player >= 0)
    return  aura_granting_activated_ability(player, card, event, instance->damage_target_player, GAA_SACRIFICE_ME, MANACOST_X(2), 0, NULL, NULL);
 
   return card_pacifism(player, card, event);
@@ -1233,31 +1233,13 @@ int card_lay_claim(int player, int card, event_t event){
 int card_naga_oracle(int player, int card, event_t event){
 	/* Naga Oracle	|3|U
 	 * Creature - Naga Cleric 2/4
-	 * When ~ enters the battlefield, look at the top three cards of your library.
-	   Put any number of them into your graveyard and the rest back on top of your library in any order. */
+	 * When ~ enters the battlefield, surveil 3. */
 
-    etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
-
+	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
 	if( event == EVENT_ETB_ABILITY ){
-		int amount = MIN(3, count_deck(player));
-		test_definition_t this_test;
-		new_default_test_definition(&this_test, TYPE_ANY, "Select a card to put into your graveyard.");
-		this_test.no_shuffle = 1;
-		while( amount ){
-				this_test.create_minideck = amount;
-				if( new_global_tutor(player, player, TUTOR_FROM_DECK, TUTOR_GRAVE, 0, AI_MIN_VALUE, &this_test) >= 0 ){
-					amount--;
-				}
-				else{
-					break;
-				}
-		}
-		if( amount > 1 ){
-			rearrange_top_x(player, player, amount);
-		}
-     }
-
- return 0;
+		surveil(player, 3);
+	}
+	return 0;
 }
 
 int card_new_perspectives(int player, int card, event_t event){
@@ -5754,10 +5736,10 @@ int card_pyramid_of_the_pantheon(int player, int card, event_t event){
 		return 0;
 	}
 	if(	event == EVENT_CAN_ACTIVATE ){
-		if( generic_activated_ability(player, card, event, GAA_UNTAPPED, MANACOST_X(2), 0, NULL, NULL) ){
+		if( generic_activated_ability(player, card, event, GAA_MANA_ABILITY | GAA_UNTAPPED, MANACOST_X(2), 0, NULL, NULL) ){
 		    return artifact_mana_all_one_color(player, card, event, 1, 0);
 		}
-		if( count_counters(player, card, COUNTER_BRICK) >= 3 && generic_activated_ability(player, card, event, GAA_UNTAPPED, MANACOST0, 0, NULL, NULL) ){
+		if( count_counters(player, card, COUNTER_BRICK) >= 3 && generic_activated_ability(player, card, event, GAA_MANA_ABILITY | GAA_UNTAPPED, MANACOST0, 0, NULL, NULL) ){
 		    return artifact_mana_all_one_color(player, card, event, 3, 0);
 		}
 	}
@@ -5768,9 +5750,9 @@ int card_pyramid_of_the_pantheon(int player, int card, event_t event){
 	};
     card_instance_t *instance = get_card_instance(player, card);
 	if( event == EVENT_ACTIVATE ){
-		int can_add_counter = generic_activated_ability(player, card, EVENT_CAN_ACTIVATE, GAA_UNTAPPED, MANACOST_X(3), 0, NULL, NULL);
+		int can_add_counter = generic_activated_ability(player, card, EVENT_CAN_ACTIVATE, GAA_MANA_ABILITY | GAA_UNTAPPED, MANACOST_X(2), 0, NULL, NULL);
 		int has_3_counter = count_counters(player, card, COUNTER_BRICK) >= 3 &&
-		                      generic_activated_ability(player, card, EVENT_CAN_ACTIVATE, GAA_UNTAPPED, MANACOST0, 0, NULL, NULL);
+		                      generic_activated_ability(player, card, EVENT_CAN_ACTIVATE, GAA_MANA_ABILITY | GAA_UNTAPPED, MANACOST0, 0, NULL, NULL);
 		int choice = CHOICE_1MANA;
 		instance->info_slot = choice;
 		if( ! paying_mana() && has_3_counter ){
@@ -5784,13 +5766,13 @@ int card_pyramid_of_the_pantheon(int player, int card, event_t event){
 		}
 
 		if( choice == CHOICE_1MANA ){
-			if( generic_activated_ability(player, card, event, GAA_UNTAPPED, MANACOST_X(2), 0, NULL, NULL) ){
+			if( generic_activated_ability(player, card, event, GAA_MANA_ABILITY | GAA_UNTAPPED, MANACOST_X(2), 0, NULL, NULL) ){
 				add_counter(player, card, player, card, COUNTER_BRICK);
 			    return artifact_mana_all_one_color(player, card, event, 1, 0);
 			}
 		}
 		if( choice == CHOICE_3MANA ){
-			if( count_counters(player, card, COUNTER_BRICK) >= 3 && generic_activated_ability(player, card, event, GAA_UNTAPPED, MANACOST0, 0, NULL, NULL) ){
+			if( count_counters(player, card, COUNTER_BRICK) >= 3 && generic_activated_ability(player, card, event, GAA_MANA_ABILITY | GAA_UNTAPPED, MANACOST0, 0, NULL, NULL) ){
                 return artifact_mana_all_one_color(player, card, event, 3, 0);
 			}
 		}
@@ -5884,7 +5866,7 @@ int card_cascading_cataracts(int player, int card, event_t event){
 	};
 
 	if( event == EVENT_CAN_ACTIVATE ){
-		if( generic_activated_ability(player, card, event, GAA_UNTAPPED, MANACOST_X(6), 0, NULL, NULL) ){
+		if( generic_activated_ability(player, card, event, GAA_MANA_ABILITY | GAA_UNTAPPED, MANACOST_X(6), 0, NULL, NULL) ){
 			return mana_producer(player, card, event);
 		}
 		return mana_producer(player, card, event);
@@ -5908,7 +5890,7 @@ int card_cascading_cataracts(int player, int card, event_t event){
 		}
 		if( choice == CHOICE_5MANA ){
 			add_state(player, card, STATE_TAPPED);
-			if( charge_mana_for_activated_ability(player, card, MANACOST_X(5)) ){
+			if( charge_mana_for_mana_ability(player, card, MANACOST_X(5)) ){
 			    produce_mana_any_combination_of_colors(player, COLOR_TEST_ANY_COLORED, 5, NULL);
 		    }
 			else{

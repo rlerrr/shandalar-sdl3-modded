@@ -744,7 +744,7 @@ static void resolve_graveyard_upkeep_triggers(int player, int card, event_t even
 								if( card_d->id != CARD_ID_DEATH_SPARK ){
 									if( card_d->cc[2] == 5 || card_d->id == CARD_ID_ETERNAL_DRAGON ||
 										( player == AI && card_d->id == CARD_ID_NIM_DEVOURER) ||
-										( player == AI && card_d->id == CARD_ID_NECROSAVANT)
+										( player == AI && (card_d->id == CARD_ID_NECROSAVANT || card_d->id == CARD_ID_UNDEAD_GLADIATOR))
 									  ){
 										// put a copy of the card into your hand
 										int card_added =  add_card_to_hand(player, graveyard[i] );
@@ -2791,6 +2791,14 @@ int check_card_for_rules_engine(int card){
 			cards_data[card].id == CARD_ID_REGAL_BLOODLORD ||
 			cards_data[card].id == CARD_ID_RESPLENDENT_ANGEL ||
 			cards_data[card].id == CARD_ID_BLOODCRAZED_GOBLIN ||
+			cards_data[card].id == CARD_ID_DISCORDANT_SPIRIT ||
+			// Spectacle checks the opponent's life loss before the spell is cast.
+			cards_data[card].id == CARD_ID_DRILL_BIT ||
+			cards_data[card].id == CARD_ID_LIGHT_UP_THE_STAGE ||
+			cards_data[card].id == CARD_ID_RIX_MAADI_REVELER ||
+			cards_data[card].id == CARD_ID_SKEWER_THE_CRITICS ||
+			cards_data[card].id == CARD_ID_SPAWN_OF_MAYHEM ||
+			cards_data[card].id == CARD_ID_SPIKEWHEEL_ACROBAT ||
 			cards_data[card].id == CARD_ID_CRESTED_SUNMARE ||
 			cards_data[card].id == CARD_ID_ARCHFIEND_OF_DESPAIR ||
 			cards_data[card].id == CARD_ID_RIX_MAADI_GUILDMAGE ||
@@ -2800,6 +2808,8 @@ int check_card_for_rules_engine(int card){
 		}
 	// Storm count
 		if( cards_data[card].cc[2] == 12 ||
+			cards_data[card].id == CARD_ID_JACE_UNRAVELER_OF_SECRETS ||
+			cards_data[card].id == CARD_ID_JACE_UNRAVELER_OF_SECRETS_EMBLEM ||
 			cards_data[card].id == CARD_ID_MAELSTROM_NEXUS ||
 			cards_data[card].id == CARD_ID_LURE_OF_PREY ||
 			cards_data[card].id == CARD_ID_MOGG_CONSCRIPTS ||
@@ -2897,6 +2907,7 @@ int check_card_for_rules_engine(int card){
 			cards_data[card].id == CARD_ID_SILENT_BLADE_ONI ||
 			cards_data[card].id == CARD_ID_MARSHALING_CRY ||
 			cards_data[card].id == CARD_ID_UNDEAD_GLADIATOR ||
+			cards_data[card].id == CARD_ID_SEDRIS_THE_TRAITOR_KING ||
 			cards_data[card].id == CARD_ID_DRAGON_WINGS ||
 			cards_data[card].id == CARD_ID_VINEWEFT ||
 			cards_data[card].id == CARD_ID_GRYFFS_BOON ||

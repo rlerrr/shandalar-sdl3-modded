@@ -27,7 +27,7 @@ GAPS={
  NIGHTMARE:['Cross-owner source bounce is observed through actual Confiscate and its original owner hand; logical ability-stack controller attribution is not separately observable.'],
  REBIRTH:['Forecast reveal visibility and response-time targeting are not separately exposed: the native source selects its target during resolution. Actual hand ability, fee, upkeep/once-turn restriction and returned identity remain asserted.'],
  DARETTI:['Commander deck-construction designation has no existing fixture observer. All three printed loyalty modes use actual loyalty accrued on real turns. Native minus-two target selection occurs at resolution, so response-time target timing is an explicit gap.'],
- SEDRIS:['The production source exposes a battlefield proxy instead of granting graveyard Unearth; Oracle graveyard activation is required before dependent actions. No proxy substitution or artificial ability grant is used. Logical ability controller attribution is not separately inspected.'],
+ SEDRIS:['The granted ability is activated from the graveyard. One seat also has a native Unearth card in the same graveyard.'],
 }
 PROFILE=Path(__file__).with_name('data')/f'{FAMILY}_wave9_profiles.json'
 @lru_cache(maxsize=1)
@@ -205,6 +205,7 @@ class Scene(Board):
 
  def loyalty(self,label,delta):
   self.emit('can_activate','source',value=1);self.emit('choose_activation_mode','source',player=self.actor,prop=label,value=1)
+  if delta==-2:self.emit('choose_zone_card',player=self.actor,value=self.id('target'))
   self.emit('activate','source',value=1);self.emit('require_activation_mode',value=1);self.emit('assert_stack',value=1)
   self.loyal+=delta;self.emit('assert_counter','source',prop='loyalty',value=self.loyal)
  def daretti(self):
@@ -224,7 +225,6 @@ class Scene(Board):
    if mode=='minus_return':
     self.prop('cost','in_play',1)
     if self.actor==0:self.emit('choose_target','cost',player=self.actor)
-    self.emit('choose_zone_card',player=self.actor,value=self.id('target'))
    self.resolve()
    if mode=='minus_return':self.move('cost','graveyard');self.move('target','battlefield');self.bind('target')
    return
@@ -258,8 +258,8 @@ class Scene(Board):
  def sedris(self):
   mode=self.mode
   self.add('target','Plains' if mode=='wrong_type' else 'Hill Giant',self.foe if mode=='wrong_grave' else self.actor,'graveyard')
-  # Independently implemented Unearth creates the real Rules Engine proxy; the vanilla Giant has no native ability.
-  self.add('native_unearth','Dregscape Zombie',self.actor,'graveyard')
+  # Also exercise Sedris as the sole provider of graveyard actions.
+  if self.actor==0:self.add('native_unearth','Dregscape Zombie',self.actor,'graveyard')
   if mode in ('bounce_exile','provider_removed'):self.add('bounce','Unsummon',self.actor,'hand')
   if mode=='death_exile':self.add('kill','Murder',self.foe,'hand')
   self.cast_permanent()

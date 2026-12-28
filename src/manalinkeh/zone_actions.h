@@ -8,6 +8,7 @@
 #define DUEL_EXILE_ACTION_LIMIT (DUEL_EXILE_ACTION_BASE + 1000)
 
 /* zone: 0 hand, 1 graveyard, 2 own exile, 3 opponent's exile. */
+int manalinkeh_graveyard_action_modes(int player, int index);
 int manalinkeh_zone_action_available(int player, int zone, int index);
 int manalinkeh_prepare_zone_action(int player, int zone, int index);
 void manalinkeh_release_zone_action(int player, int card);

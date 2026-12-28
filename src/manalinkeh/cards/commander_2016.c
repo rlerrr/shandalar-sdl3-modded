@@ -632,6 +632,7 @@ int card_goblin_spymaster(int player, int card, event_t event){
 	if( current_turn != player && eot_trigger(player, card, event) ){
 		token_generation_t token;
 		default_token_definition(player, card, CARD_ID_GOBLIN, &token);
+		token.t_player = current_turn;
 		token.legacy = 1;
 		token.special_infos = 68;
 		generate_token(&token);

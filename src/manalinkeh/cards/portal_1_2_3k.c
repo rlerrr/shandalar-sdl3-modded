@@ -1564,6 +1564,9 @@ int card_sea_drake(int player, int card, event_t event){
 
 		card_instance_t *instance = get_card_instance(player, card);
 
+		if( target_available(player, card, &td) < 2 ){
+			return 0;
+		}
 		int i;
 		for(i=0; i<2; i++){
 			if( can_target(&td) && new_pick_target(&td, "TARGET_LAND", i, 0) ){
@@ -1574,7 +1577,10 @@ int card_sea_drake(int player, int card, event_t event){
 			}
 		}
 		for(i=0; i<instance->number_of_targets; i++){
-			bounce_permanent(instance->targets[i].player, instance->targets[i].card);
+			state_untargettable(instance->targets[i].player, instance->targets[i].card, 0);
+			if( instance->number_of_targets == 2 ){
+				bounce_permanent(instance->targets[i].player, instance->targets[i].card);
+			}
 		}
 		instance->number_of_targets = 0;
 	}
@@ -2258,6 +2264,11 @@ int card_overwhelming_forces(int player, int card, event_t event){
 	Sorcery
 	Destroy all creatures target opponent controls. Draw a card for each creature destroyed this way. */
 
+	if( event == EVENT_RESOLVE_GENERAL_EFFECT ){
+		draw_cards(player, HIWORD(get_card_instance(player, card)->eot_toughness));
+		return 0;
+	}
+
 	if( ! IS_GS_EVENT(player, card, event) ){
 		return 0;
 	}
@@ -2268,10 +2279,7 @@ int card_overwhelming_forces(int player, int card, event_t event){
 
 	if( event == EVENT_RESOLVE_SPELL ){
 		if( valid_target(&td) ){
-			test_definition_t this_test;
-			default_test_definition(&this_test, TYPE_CREATURE);
-			int cd = new_manipulate_all(player, card, 1-player, &this_test, ACT_KILL_DESTROY);
-			draw_cards(player, cd);
+			destroy_all_and_count(player, card, 1-player, TYPE_CREATURE);
 		}
 		kill_card(player, card, KILL_DESTROY);
 	}
@@ -2579,7 +2587,7 @@ int card_xun_yu_wei_advisor(int player, int card, event_t event){
 
 	target_definition_t td;
 	default_target_definition(player, card, &td, TYPE_CREATURE);
-	td.preferred_controller = player;
+	td.allowed_controller = td.preferred_controller = player;
 
 	card_instance_t *instance = get_card_instance( player, card );
 

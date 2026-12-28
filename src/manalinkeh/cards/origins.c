@@ -2505,10 +2505,28 @@ int card_kothophed_soul_hoarder(int player, int card, event_t event)
    * Flying
    * Whenever a permanent owned by another player is put into a graveyard from the battlefield, you draw a card and you lose 1 life. */
 
-  check_legend_rule(player, card, event);
+  card_instance_t* inst = get_card_instance(player, card);
+  int legacy = inst->internal_card_id == LEGACY_EFFECT_CUSTOM;
+  if (!legacy)
+	check_legend_rule(player, card, event);
 
-  if (event == EVENT_GRAVEYARD_FROM_PLAY && get_owner(affected_card_controller, affected_card) != player)
-	count_for_gfp_ability(player, card, event, ANYBODY, TYPE_PERMANENT, NULL);
+  if (event == EVENT_GRAVEYARD_FROM_PLAY)
+	{
+	  if (get_owner(affected_card_controller, affected_card) != player
+		  && !(legacy && affect_me(inst->damage_source_player, inst->damage_source_card)))
+		count_for_gfp_ability(player, card, event, ANYBODY, TYPE_PERMANENT, NULL);
+
+	  // Carry earlier deaths forward and observe the rest of this simultaneous batch.
+	  if (!legacy && affect_me(player, card) && is_this_dying(player, card) && !is_humiliated(player, card, AL_TRIG))
+		{
+		  int effect = create_legacy_effect(player, card, card_kothophed_soul_hoarder);
+		  if (effect >= 0)
+			{
+			  get_card_instance(player, effect)->targets[11].player = inst->targets[11].player;
+			  inst->targets[11].player = 0;
+			}
+		}
+	}
 
   int num;
   for (num = resolve_gfp_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY); num > 0; --num)
@@ -2516,6 +2534,11 @@ int card_kothophed_soul_hoarder(int player, int card, event_t event)
 	  draw_a_card(player);
 	  lose_life(player, 1);	// separate lose-life triggers, if anything's watching
 	}
+
+  if (legacy && (event == EVENT_CLEANUP
+	  || (trigger_condition == TRIGGER_GRAVEYARD_FROM_PLAY && affect_me(player, card)
+		  && player == reason_for_trigger_controller && (event == EVENT_END_TRIGGER || event == EVENT_RESOLVE_TRIGGER))))
+	kill_card(player, card, KILL_EXILE);
 
   return 0;
 }
@@ -2768,10 +2791,10 @@ int card_nightsnare(int player, int card, event_t event){
 			this_test.type_flag = DOESNT_MATCH;
 			int selected = -1;
 			if( player == HUMAN || (player == AI && hand_count[1-player] > 2 + internal_rand(5) ) ){
-				new_select_a_card(player, 1-player, TUTOR_FROM_HAND, 0, AI_MAX_VALUE, -1, &this_test);
+				selected = new_select_a_card(player, 1-player, TUTOR_FROM_HAND, 0, AI_MAX_VALUE, -1, &this_test);
 			}
 			if( selected != -1 ){
-				new_discard_card(1-player, selected, 0, player);
+				new_discard_card(1-player, selected, player, DISC_CAUSED);
 			}
 			else{
 				new_multidiscard(1-player, 2, 0, player);
@@ -3100,7 +3123,7 @@ int card_touch_of_moonglove(int player, int card, event_t event){
 
 	target_definition_t td;
 	default_target_definition(player, card, &td, TYPE_CREATURE);
-	td.preferred_controller = player;
+	td.allowed_controller = td.preferred_controller = player;
 
 	card_instance_t *instance = get_card_instance( player, card);
 
@@ -4941,7 +4964,7 @@ int card_alhammarrets_archive(int player, int card, event_t event)
 
 	check_legend_rule(player, card, event);
 
-	if( xtrigger_condition() == XTRIGGER_REPLACE_GAIN_LIFE && affect_me(player, card) && reason_for_trigger_controller == player && trigger_cause_controller == player && life_gained > 0 && !is_humiliated(player, card, AL_TRIG) )
+	if( event == EVENT_TRIGGER && xtrigger_condition() == XTRIGGER_REPLACE_GAIN_LIFE && affect_me(player, card) && reason_for_trigger_controller == player && trigger_cause_controller == player && life_gained > 0 && !is_humiliated(player, card, AL_TRIG) )
 		life_gained *= 2;
 
 	if( in_play(player, card) && ! is_humiliated(player, card, AL_STATIC) ){

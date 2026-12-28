@@ -337,8 +337,7 @@ class Board:
                 self.activate(0)
             self.state()
             return
-        if self.id == MOLTEN:
-            self.emit('choose_dialog', player=self.owner, value=1)
+        self.emit('choose_dialog', player=self.owner, value=int(self.id == MOLTEN))
         if self.mode == 'player':
             self.emit('choose_player', player=self.owner, value=self.foe)
         else:

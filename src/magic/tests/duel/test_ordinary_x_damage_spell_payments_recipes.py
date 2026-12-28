@@ -43,11 +43,11 @@ class VariableDamageGuards(unittest.TestCase):
  def test_regeneration_denial_has_paid_positive_control(self):
   b=self.rider(m.DISINTEGRATE);ops=[s[0] for s in b.steps];casts=[s[1] for s in b.steps if s[0]=='cast']
   self.assertEqual(casts,['kill_control','source','kill'])
-  self.assertEqual(ops.count('choose_regeneration'),1)
-  self.assertFalse(any(s[0]=='assert_unused_choices' and s[5] for s in b.steps))
-  self.assertEqual(b.objects['target']['zone'],'exile');self.assertEqual(b.wallet[1],[0]*6)
+  self.assertEqual(ops.count('choose_regeneration'),2)
+  self.assertEqual([s[5] for s in b.steps if s[0]=='assert_unused_choices' and s[5]],[1])
+  self.assertEqual(b.objects['target']['zone'],'exile');self.assertEqual(b.wallet[1],[0,1,0,0,0,0])
   n=next(n for n,r in self.rows.items() if r['csvid']==m.DISINTEGRATE);mirror=m.Board(m.DISINTEGRATE,n,'zero_regeneration_denial',1,self.rows,self.oracle);mirror.run()
-  self.assertEqual(sum(s[0]=='choose_regeneration' for s in mirror.steps),2);self.assertEqual(mirror.objects['target']['zone'],'exile');self.assertEqual(mirror.wallet[0],[0]*6)
+  self.assertEqual(sum(s[0]=='choose_regeneration' for s in mirror.steps),2);self.assertEqual(mirror.objects['target']['zone'],'exile');self.assertEqual(mirror.wallet[0],[0,1,0,0,0,0])
  def test_optional_decline_and_thresholds_are_physical_observations(self):
   b=self.rider(m.ELECTRO);self.assertTrue(any(s[0]=='choose_optional_zone' and s[5]==self.rows['Grizzly Bears']['csvid'] for s in b.steps));self.assertEqual(b.objects['child']['zone'],'hand')
   b=self.rider(m.TREMORS)

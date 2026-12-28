@@ -2166,7 +2166,8 @@ int card_warstorm_surge(int player, int card, event_t event){
 		td.allow_cancel = 0;
 
 		if( can_target(&td) && new_pick_target(&td, "TARGET_ANY", 0, 0) ){
-			damage_target0(player, card, get_power(trigger_cause_controller, trigger_cause));
+			target_t target = get_card_instance(player, card)->targets[0];
+			damage_creature(target.player, target.card, get_power(trigger_cause_controller, trigger_cause), trigger_cause_controller, trigger_cause);
 		}
 		instance->number_of_targets = 0;
 	}

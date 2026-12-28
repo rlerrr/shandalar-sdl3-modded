@@ -529,11 +529,15 @@ class CreatureBoard(Board):
         if self.mode != 'unfunded':
             budget[COLORS['B']] = 1
         self.fund(controller, budget)
+        self.steps.append(dict(op='can_activate_linked_legacy', ref='source', player=controller, index=1, value=int(offered)))
         self.cast('removal', victim)
         if offered:
-            self.emit('choose_dialog', player=controller, value=int(not protect))
-        # Oracle expects the lawful paid/declined grant to be offered here. Keep
-        # numeric evidence if the engine omits the offer and leaves the choice.
+            # Zombie Master grants each player a separate activation linked
+            # to the provider in targets[1]. Its selector chooses the Zombie.
+            self.steps.append(dict(op='choose_linked_regeneration', ref='source',
+                                   player=controller, index=1, value=int(protect)))
+            if protect:
+                self.emit('choose_target', victim, player=controller)
         self.resolve(observe_choice_offer=offered)
         self.move('removal', GRAVEYARD)
         if protect:

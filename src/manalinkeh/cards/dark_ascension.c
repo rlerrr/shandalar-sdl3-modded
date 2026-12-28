@@ -1666,7 +1666,7 @@ int card_fiend_of_the_shadows(int player, int card, event_t event)
 						if( selected > -1 ){
 						int csvid = get_original_id(p, selected);
 						rfg_card_in_hand(p, selected);
-						create_may_play_card_from_exile_effect(player, card, p, csvid, MPCFE_ATTACH);
+						create_may_play_card_from_exile_effect(player, card, p, csvid, MPCFE_0);
 						}
 					}
 				}

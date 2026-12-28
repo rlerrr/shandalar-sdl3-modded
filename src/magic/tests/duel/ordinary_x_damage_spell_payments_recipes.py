@@ -319,12 +319,12 @@ class RiderBoard(_CalibratedBoard):
  def spell(self,r,*,target=None):
   self.cast_paid(r,targets=(target,) if target else ());self.settle();self.move(r,'graveyard')
  def regeneration_probe(self,first):
-  r='kill_control' if first else 'kill';attempt=first or getattr(self,'second_regen_attempt',False)
-  pool=[0,1,0,0,0,0] if attempt else list(ZERO);self.fund(1,pool);self.wallet[1]=list(pool)
+  r='kill_control' if first else 'kill'
+  pool=[0,1,0,0,0,0];self.fund(1,pool);self.wallet[1]=list(pool)
   self.cast_paid(r,targets=('target',))
-  if attempt:self.emit('choose_regeneration','target')
-  self.emit('resolve');self.emit('refresh');self.move(r,'graveyard');self.stack=0;self.wallet[1]=list(ZERO)
-  self.emit('assert_stack',value=0);self.emit('assert_unused_choices',value=0);self.emit('assert_choices_consumed')
+  self.emit('choose_regeneration','target')
+  self.emit('resolve');self.emit('refresh');self.move(r,'graveyard');self.stack=0
+  self.emit('assert_stack',value=0);self.emit('assert_unused_choices',value=int(not first));self.emit('assert_choices_consumed')
   if first:self.wallet[1]=list(ZERO);self.tapped['target']=1;self.emit('require_card','target',prop='in_play',value=1);self.observe('target','tapped',1);self.observe('target','damage',0)
   else:self.move('target','exile')
   self.done()
@@ -374,7 +374,6 @@ def mirror_step(s):
 class SeatOneBoard:
  def __init__(self,c,name,mode,owner,rows,oracle):
   assert owner==1;self.original=_SeatZeroBoard(c,name,mode,0,rows,oracle)
-  if c==DISINTEGRATE and mode=='zero_regeneration_denial':self.original.second_regen_attempt=True
  def run(self):
   original=self.original;original.run();self.__dict__.update(deepcopy({k:v for k,v in original.__dict__.items() if k not in ('rows','oracle')}));self.rows,self.oracle=original.rows,original.oracle
   self.owner,self.foe=1,0

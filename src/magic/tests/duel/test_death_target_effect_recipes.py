@@ -66,7 +66,7 @@ class DeathTargetEffectTests(unittest.TestCase):
                 self.assertTrue(self.has(s[:cast], op='choose_target', ref='source', player=1-player))
                 self.assertTrue(self.has(s[cast:], op='choose_target', ref='recipient', player=player))
                 self.assertFalse(self.has(s, op='choose_trigger_source'))
-                self.assertEqual(sum(x['op'] == 'choose_trigger' for x in s), int(name == 'Noxious Dragon' and player == 0))
+                self.assertEqual(sum(x['op'] == 'choose_trigger' for x in s), 0)
                 self.assertTrue(self.count(s, name, player, 'graveyard', 1))
 
     def test_source_and_recipient_ownership_are_independent_of_chooser(self):
@@ -95,6 +95,7 @@ class DeathTargetEffectTests(unittest.TestCase):
             c = self.case(name, 'decline_target_event'); s = c['steps']
             self.assertTrue(self.has(s, op='choose_optional_target', ref='recipient', player=0))
             self.assertTrue(self.has(s, op='assert_forced_target_choices', value=1))
+            self.assertTrue(self.has(s, op='choose_dialog', player=0, value=1))
             self.assertTrue(self.has(s, op='assert_card', ref='recipient', property='toughness', value=6))
             self.assertTrue(self.has(s, op='assert_card', ref='recipient', property='minus1_counters', value=0))
             self.assertTrue(self.count(s, 'Task Force', 1, 'battlefield', 1))
@@ -209,7 +210,7 @@ class DeathTargetEffectTests(unittest.TestCase):
                     self.assertTrue(self.has(s, op='combat_damage'))
         for name in self.pins['sources']:
             s = self.case(name, 'death_snapshot')['steps']; at = next(i for i, x in enumerate(s) if x['op'] == 'capture')
-            self.assertEqual(s[at+1]['op'], 'choose_trigger' if name == 'Noxious Dragon' else 'choose_target')
+            self.assertEqual(s[at+1]['op'], 'choose_target')
             self.assertEqual(s[-1], dict(op='assert_recorded_state'))
 
     def test_all_pilot_variants_expand_with_full_oracle_and_no_fake_events(self):

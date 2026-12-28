@@ -84,7 +84,7 @@ static int hand_action_available(int player, int card)
   if (category == 16 && !(current_turn == player && current_phase == PHASE_UPKEEP
       && count_upkeeps(player) && hand->info_slot == 0)) return 0;
   if (!(special || category == 4 || category == 16 || category == 23
-      || (get_trap_condition(player, TRAP_HOMING_SLIVER) && has_subtype(player, card, SUBTYPE_SLIVER)))) return 0;
+      || (has_subtype(player, card, SUBTYPE_SLIVER) && check_battlefield_for_id(ANYBODY, CARD_ID_HOMING_SLIVER)))) return 0;
   return call_card_function(player, card, EVENT_CAN_ACTIVATE_FROM_HAND);
 }
 
@@ -177,6 +177,55 @@ void manalinkeh_zone_actions_cleanup(void)
         get_card_instance(player, card)->info_slot = 0;
 }
 
+static int has_native_graveyard_action(const card_data_t* card_d)
+{
+  return (card_d->cc[2] == 9 || card_d->id == CARD_ID_HOGAAK_ARISEN_NECROPOLIS ||
+          card_d->id == CARD_ID_GRYFFS_BOON || card_d->id == CARD_ID_VINEWEFT ||
+          card_d->id == CARD_ID_MARSHALING_CRY || card_d->id == CARD_ID_SKARRGAN_FIREBIRD ||
+          card_d->cc[2] == 10 || card_d->id == CARD_ID_VISCERA_DRAGGER ||
+          card_d->id == CARD_ID_HAAKON_STROMGALD_SCOURGE ||
+          card_d->id == CARD_ID_UNDEAD_GLADIATOR || card_d->cc[2] == 27 ||
+          card_d->id == CARD_ID_DIHADAS_PLOY || card_d->cc[2] == 17 || card_d->cc[2] == 21 ||
+          (card_d->cc[2] >= 23 && card_d->cc[2] <= 25));
+}
+
+static int sedris_available(int player)
+{
+  return check_battlefield_for_id(player, CARD_ID_SEDRIS_THE_TRAITOR_KING)
+         && unearth(player, EVENT_GRAVEYARD_ABILITY, MANACOST_XB(2, 1));
+}
+
+static int graveyard_modes(int player, int iid, int sedris)
+{
+  card_data_t* data = &cards_data[iid];
+  int modes = sedris && (data->type & TYPE_CREATURE) ? GA_UNEARTH : 0;
+  if (!has_native_graveyard_action(data))
+    return modes;
+  int fake = add_card_to_hand(player, iid);
+  if (fake < 0)
+    return modes;
+  add_state(player, fake, STATE_INVISIBLE);
+  --hand_count[player];
+  int result = data->code_pointer(player, fake, EVENT_GRAVEYARD_ABILITY);
+  type_t type = get_type_with_iid(player, fake, iid);
+  obliterate_card_and_recycle(player, fake);
+  if ((result & (GA_PLAYABLE_FROM_GRAVE | GA_ESCAPE))
+      && grafdiggers_cages(ANYBODY, type, TUTOR_FROM_GRAVE))
+    return modes;
+  return modes | result;
+}
+
+int manalinkeh_graveyard_action_modes(int player, int index)
+{
+  if (index < 0 || index >= count_graveyard(player) || (player_bits[player] & PB_GY_ABILITIES_DISABLED))
+    return 0;
+  int saved = land_can_be_played & LCBP_ACTIVATING_FROM_HAND;
+  land_can_be_played |= LCBP_ACTIVATING_FROM_HAND;
+  int modes = graveyard_modes(player, get_grave(player)[index], sedris_available(player));
+  land_can_be_played = (land_can_be_played & ~LCBP_ACTIVATING_FROM_HAND) | saved;
+  return modes;
+}
+
 /* Shared payment and resolution for hand, graveyard and legacy exile actions.
  * zone -1 retains the old all-cards menu for existing callers and AI. */
 int zone_actions(int player, int card, event_t event, int zone, int selected_index)
@@ -213,41 +262,19 @@ int zone_actions(int player, int card, event_t event, int zone, int selected_ind
     const int *graveyard = get_grave(player);
     if ((zone == -1 || zone == 1) && graveyard[0] != -1 && !(player_bits[player] & PB_GY_ABILITIES_DISABLED))
     {
+      int sedris = sedris_available(player);
       int count = count_graveyard(player);
       for (i = 0; i < count; ++i)
       {
         if (zone == 1 && selected_index >= 0 && i != selected_index) continue;
-        card_data_t *card_d = &cards_data[graveyard[i]];
-        if ((card_d->cc[2] == 9 || card_d->id == CARD_ID_HOGAAK_ARISEN_NECROPOLIS ||
-             card_d->id == CARD_ID_GRYFFS_BOON || card_d->id == CARD_ID_VINEWEFT ||
-             card_d->id == CARD_ID_MARSHALING_CRY || card_d->id == CARD_ID_SKARRGAN_FIREBIRD ||
-             card_d->cc[2] == 10 || card_d->id == CARD_ID_VISCERA_DRAGGER ||
-             card_d->id == CARD_ID_HAAKON_STROMGALD_SCOURGE ||
-             card_d->id == CARD_ID_UNDEAD_GLADIATOR || card_d->cc[2] == 27 ||
-             card_d->id == CARD_ID_DIHADAS_PLOY || card_d->cc[2] == 17 || card_d->cc[2] == 21 ||
-             (card_d->cc[2] >= 23 && card_d->cc[2] <= 25)))
+        int modes = graveyard_modes(player, graveyard[i], sedris);
+        if (modes & GA_INTERRUPT_ABILITY)
         {
-          int fake = add_card_to_hand(player, graveyard[i]);
-          if (fake >= 0)
-          {
-            add_state(player, fake, STATE_INVISIBLE);
-            --hand_count[player];
-            int result = card_d->code_pointer(player, fake, EVENT_GRAVEYARD_ABILITY);
-            type_t type = get_type_with_iid(player, fake, graveyard[i]);
-            obliterate_card_and_recycle(player, fake);
-            if ((!(result & (GA_GRAVE_ABILITY_MASK & ~GA_RETURN_TO_HAND)) && result) ||
-                ((result & (GA_GRAVE_ABILITY_MASK & ~GA_RETURN_TO_HAND)) &&
-                 !grafdiggers_cages(player, type, TUTOR_FROM_GRAVE)))
-            {
-              available = result;
-              if (result & GA_INTERRUPT_ABILITY)
-              {
-                available = 99;
-                goto can_return;
-              }
-            }
-          }
+          available = 99;
+          goto can_return;
         }
+        if (modes)
+          available = modes;
       }
       if (available)
         goto can_return;
@@ -286,12 +313,15 @@ int zone_actions(int player, int card, event_t event, int zone, int selected_ind
     hack_allow_sorcery_if_rules_engine_is_only_effect = 1;
     unsigned int cb = 3000;
     char buffer[cb];
-    int opts[100][2];
+    // Reserve space for up to four exile options and one complete graveyard entry.
+    enum { MAX_OPTIONS = 100, EXILE_OPTIONS = 4, MODES_PER_CARD = 8 };
+    int opts[MAX_OPTIONS][2];
+    int sedris_choice[MAX_OPTIONS] = {0};
     int opts_count = 1;
     int pos = scnprintf(buffer, cb, "%s", zone == -1 ? " Cancel\n" : "");
     if ((zone == -1 || zone == 0) && !(player_bits[player] & PB_HAND_ABILITIES_DISABLED))
     {
-      for (i = 0; i < active_cards_count[player]; i++)
+      for (i = 0; i < active_cards_count[player] && opts_count < MAX_OPTIONS - EXILE_OPTIONS; i++)
       {
         if (zone == 0 && selected_index >= 0 && i != selected_index) continue;
         card_instance_t *hand_instance = get_card_instance(player, i);
@@ -315,23 +345,24 @@ int zone_actions(int player, int card, event_t event, int zone, int selected_ind
       // also check for cards in the graveyard
     }
     const int *graveyard = get_grave(player);
-    int creature_cage = grafdiggers_cages(player, TYPE_CREATURE, TUTOR_FROM_GRAVE);
-    int spell_cage = grafdiggers_cages(player, TYPE_SPELL, TUTOR_FROM_GRAVE);
+    int creature_cage = grafdiggers_cages(ANYBODY, TYPE_CREATURE, TUTOR_FROM_GRAVE);
+    int spell_cage = grafdiggers_cages(ANYBODY, TYPE_SPELL, TUTOR_FROM_GRAVE);
     if ((zone == -1 || zone == 1) && !(player_bits[player] & PB_GY_ABILITIES_DISABLED))
     {
+      int sedris = sedris_available(player);
       int count = count_graveyard(player);
-      for (i = 0; i < count; ++i)
+      for (i = 0; i < count && opts_count <= MAX_OPTIONS - EXILE_OPTIONS - MODES_PER_CARD; ++i)
       {
         if (zone == 1 && selected_index >= 0 && i != selected_index) continue;
         card_data_t *card_d = &cards_data[graveyard[i]];
-        if (!(card_d->cc[2] == 9 || card_d->id == CARD_ID_HOGAAK_ARISEN_NECROPOLIS ||
-              card_d->id == CARD_ID_GRYFFS_BOON || card_d->id == CARD_ID_VINEWEFT ||
-              card_d->id == CARD_ID_MARSHALING_CRY || card_d->id == CARD_ID_SKARRGAN_FIREBIRD ||
-              card_d->cc[2] == 10 || card_d->id == CARD_ID_VISCERA_DRAGGER ||
-              card_d->id == CARD_ID_HAAKON_STROMGALD_SCOURGE ||
-              card_d->id == CARD_ID_UNDEAD_GLADIATOR || card_d->cc[2] == 27 ||
-              card_d->id == CARD_ID_DIHADAS_PLOY || card_d->cc[2] == 17 || card_d->cc[2] == 21 ||
-              (card_d->cc[2] >= 23 && card_d->cc[2] <= 25)))
+        if (sedris && (card_d->type & TYPE_CREATURE))
+        {
+          pos += scnprintf(buffer + pos, cb - pos, " Unearth %s (Sedris)\n", cards_ptr[card_d->id]->name);
+          sedris_choice[opts_count] = 1;
+          opts[opts_count][0] = i;
+          opts[opts_count++][1] = GA_UNEARTH;
+        }
+        if (!has_native_graveyard_action(card_d))
           continue;
         int fake = add_card_to_hand(player, graveyard[i]);
         if (fake < 0)
@@ -344,7 +375,7 @@ int zone_actions(int player, int card, event_t event, int zone, int selected_ind
           const char *name = cards_ptr[card_d->id]->name;
           if (card_d->type & (TYPE_CREATURE | TYPE_LAND))
           {
-            if (!creature_cage || !(card_d->type & TYPE_CREATURE))
+            if (!creature_cage || !(card_d->type & TYPE_CREATURE) || !(result & (GA_PLAYABLE_FROM_GRAVE | GA_ESCAPE)))
             {
               if (result & GA_PLAYABLE_FROM_GRAVE)
               {
@@ -394,7 +425,7 @@ int zone_actions(int player, int card, event_t event, int zone, int selected_ind
               opts[opts_count++][1] = result;
             }
           }
-          else if (!spell_cage || !(card_d->type & TYPE_SPELL))
+          else if (!spell_cage || !(card_d->type & TYPE_SPELL) || (result & GA_RETURN_TO_HAND))
           {
             const char *fmt = NULL;
             if (result & GA_RETURN_TO_HAND)
@@ -535,7 +566,8 @@ int zone_actions(int player, int card, event_t event, int zone, int selected_ind
       int source = graveyard_source[player][selected];
       get_card_instance(player, fake)->targets[3].card = source;
       get_card_instance(player, fake)->targets[3].player = selected;
-      int paid = call_card_function(player, fake, EVENT_PAY_FLASHBACK_COSTS);
+      int paid = sedris_choice[choice] ? unearth(player, EVENT_PAY_FLASHBACK_COSTS, MANACOST_XB(2, 1))
+                                       : call_card_function(player, fake, EVENT_PAY_FLASHBACK_COSTS);
       if (!paid || spell_fizzled == 1)
       {
         obliterate_card(player, fake);
@@ -631,6 +663,10 @@ int zone_actions(int player, int card, event_t event, int zone, int selected_ind
       int selected = find_in_graveyard_by_source(player, instance->targets[3].card,
                                                 instance->targets[3].player);
       if (selected < 0)
+        return 0;
+      // Cage restricts entry, so check both battlefields when the ability resolves.
+      if ((mode & (GA_RETURN_TO_PLAY | GA_UNEARTH)) && (cards_data[iid].type & TYPE_CREATURE)
+          && grafdiggers_cages(ANYBODY, TYPE_CREATURE, TUTOR_FROM_GRAVE))
         return 0;
       remove_card_from_grave(player, selected);
     }

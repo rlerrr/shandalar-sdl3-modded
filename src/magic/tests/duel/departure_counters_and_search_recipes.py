@@ -39,7 +39,7 @@ ZONE_NAMES = {code:name for name,code in ZONES.items()}
 
 GAPS = {
     WITCH: ('The Curse attachment is observed through the targeted upkeep mill and actual library/graveyard contents.',),
-    INCARNATION: ('Proactive legality is observed through the ordinary activation predicate. The legacy requires a live damage packet; this driver does not independently inspect unspent redirection shields or activate the owner’s legacy on a stolen source.',),
+    INCARNATION: ('Prearmed redirection uses a real Lightning Bolt. Owner activation on a stolen source is untested.',),
     RESHAPER: ('The revealed identity is observed through its exact legal battlefield or hand destination.',),
     KEEPER: ('Single skipped cards test bottom placement exactly. Random order of multiple skipped cards is not constrained.',),
 }
@@ -474,7 +474,7 @@ class Board:
             self.add('recipient',BEAR,p)
             self.add('opposing',SPIDER,q)
         elif self.id == INCARNATION:
-            if mode=='odd':
+            if mode in ('odd','proactive'):
                 self.add('burn',BOLT,q,'hand')
         elif self.id == SEER:
             self.load_deck(p,['Island','Plains','Forest'])
@@ -676,6 +676,7 @@ class Board:
         def choose():
             op = 'choose_optional_target' if self.mode=='decline' else 'choose_target'
             self.emit(op,'recipient',player=self.owner)
+            self.emit('choose_dialog',player=self.owner,value=int(self.mode=='decline'))
 
         mode = self.mode
         self.follower_enter()
@@ -692,7 +693,7 @@ class Board:
             self.follower_exit(choices=choose if mode in ('dies','decline') else None,
                                destination='hand' if mode=='bounce' else 'graveyard')
             if mode=='decline':
-                self.emit('assert_forced_target_choices',value=0)
+                self.emit('assert_forced_target_choices',value=1)
         self.counters('recipient',int(mode in ('infect_block','dies')),negative=True)
         for seat in (0,1):
             self.emit('assert_poison',player=seat,value=int(seat==self.foe and mode=='infect_player'))
@@ -704,6 +705,16 @@ class Board:
         if self.mode=='proactive':
             # The printed zero-cost ability is available before a damage packet exists.
             self.emit('can_activate','source',value=1)
+            self.emit('activate','source',value=1)
+            self.resolve()
+            self.pool(self.foe,cost_from_oracle(self.oracle[BOLT]),fund=True)
+            self.emit('choose_target','source',player=self.foe)
+            self.emit('cast','burn',value=1)
+            self.wallet[self.foe] = ZERO.copy()
+            self.resolve()
+            self.move('burn','graveyard')
+            self.life[self.owner] -= 1
+            self.observe('source','damage',2)
             self.receipt()
             return
         if self.mode=='odd':

@@ -257,6 +257,9 @@ class Riders(LevelUpBoard):
         if recipient=='owner':
             self.life[self.owner]-=3-prevention
         elif recipient=='walker':
+            # Process state-based actions after damage removes the last loyalty counter.
+            self.emit('assert_counter',ref='walker',counter_kind='loyalty',value=0)
+            self.emit('refresh')
             self.cards['walker']['zone']='graveyard'
         else:
             target=self.cards[recipient]

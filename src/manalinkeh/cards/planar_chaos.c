@@ -2099,7 +2099,11 @@ int card_mirri_the_cursed(int player, int card, event_t event){
 
 	haste(player, card, event);
 
-	return card_sengir_vampire(player, card, event);
+	int hits = damage_dealt_by_me(player, card, event, DDBM_MUST_BE_COMBAT_DAMAGE | DDBM_MUST_DAMAGE_CREATURE);
+	if( hits > 0 ){
+		add_1_1_counters(player, card, player, card, hits);
+	}
+	return 0;
 }
 
 int card_molten_firebird(int player, int card, event_t event)
@@ -2221,11 +2225,15 @@ int card_numot_the_devastator(int player, int card, event_t event){
 								break;
 							}
 					}
-					for(i=0; i<instance->number_of_targets; i++){
-						state_untargettable(instance->targets[i].player, instance->targets[i].card, 0);
-						kill_card(instance->targets[i].player, instance->targets[i].card, KILL_DESTROY);
-					}
+					// The damage trigger uses targets[1].player to count hits by player.
+					target_t lands[2] = {instance->targets[0], instance->targets[1]};
+					int chosen = i;
+					instance->targets[1].player = 0;
 					instance->number_of_targets = 0;
+					for(i=0; i<chosen; i++){
+						state_untargettable(lands[i].player, lands[i].card, 0);
+						kill_card(lands[i].player, lands[i].card, KILL_DESTROY);
+					}
 				}
 				amount--;
 		}
@@ -2659,7 +2667,13 @@ int card_reality_acid(int player, int card, event_t event)
 	leaves_play(player, card, event, 1, 0);
 	if (event == EVENT_LEAVES_PLAY_ABILITY && instance->damage_target_player >= 0 && instance->damage_target_card >= 0
 		&& in_play(instance->damage_target_player, instance->damage_target_card))
-	  kill_card(instance->damage_target_player, instance->damage_target_card, KILL_SACRIFICE);
+	{
+		// The departing Aura must not be buried again with its former host.
+		int p = instance->damage_target_player;
+		int c = instance->damage_target_card;
+		instance->damage_target_player = instance->damage_target_card = -1;
+		kill_card(p, c, KILL_SACRIFICE);
+	}
 
 	if( ! IS_AURA_EVENT(player, card, event) ){
 		return 0;
@@ -3282,12 +3296,13 @@ int card_teneb_the_harvester(int player, int card, event_t event){
 	int result = whenever_i_deal_damage_to_a_player(player, card, event, DDBM_MUST_BE_COMBAT_DAMAGE);
 	if( result ){
 		int amount = BYTE0(result) + BYTE1(result);
-		while( amount ){
+		test_definition_t test;
+		new_default_test_definition(&test, TYPE_CREATURE, "Select target creature card.");
+		while( amount && ((!graveyard_has_shroud(player) && new_special_count_grave(player, &test)) ||
+						   (!graveyard_has_shroud(1-player) && new_special_count_grave(1-player, &test))) ){
 				if( has_mana_multi(player, MANACOST_XB(2, 1)) &&
 					charge_mana_multi_while_resolving(player, card, EVENT_RESOLVE_TRIGGER, player, MANACOST_XB(2,1)) )
 				{
-					test_definition_t test;
-					new_default_test_definition(&test, TYPE_CREATURE, "Select target creature card.");
 					reanimate_test_from_any_graveyard(player, card, &test, 1, REANIMATE_DEFAULT);
 				}
 				else{

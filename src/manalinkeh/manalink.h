@@ -652,7 +652,7 @@ int rfg_whole_graveyard(int player);	// Exile player's entire graveyard.
 void rfg_top_n_cards_of_deck(int player, int number);	// Exile the top number cards of player's library.
 int add_card_to_rfg(int player, int iid);	// Add a card with internal_card_id iid to player's exile zone.  Does not remove it from anywhere else first.  Returns its position in rfg_ptr[player].
 int add_csvid_to_rfg(int player, int csvid);	// As add_card_to_rfg(), but converts the csvid to an iid first.
-int remove_card_from_rfg(int player, int csvid);	// Obliterates the highest-positioned card in player's exile zone with csvid.  Returns 1 if not found, else 0.
+int remove_card_from_rfg(int player, int csvid);	// Obliterates the highest-positioned card in player's exile zone with csvid. Returns 1 if removed, else 0.
 void remove_card_from_rfg_by_position(int player, int count);	// Obliterates the card at position count in player's exile zone.
 int find_iid_in_rfg(int player, int iid);	// Return the highest position in player's exile zone with internal_card_id iid, or -1 if not found.
 int check_rfg(int player, int csvid);	// Returns 1 if a card with csvid is in player's exile zone.
@@ -850,6 +850,7 @@ int put_into_play(int player, int card);
 // For simultaneous returns, announce each entry only after the whole group is in play.
 int put_into_play_deferred(int player, int card);
 void announce_group_entry(int player, int card);
+void blink_group(int player, const target_t* targets, int n, int under_controller);
 int blink_two_targets(int player, int card, target_definition_t *td, int under_controller);
 void wither(int, int, event_t);
 int shares_creature_subtype(int p0, int c0, int p1, int c1);	// Returns true if {p0,c0} shares at least one creature subtype with {p1,c1}.
@@ -1002,6 +1003,9 @@ int reveal_x_and_choose_a_card_type(int player, int card, int to_reveal, int sel
 int target_must_block_me(int player, int card, int t_player, int t_card, int mode);
 int freeze_when_damage(int player, int card, event_t event);
 int subtype_deals_damage(int player, int card, event_t event, int, int, int);
+// Linkers can fold identical no-op legacy handlers to one address.
+// Identify the skip effect explicitly in targets[0].card as well.
+#define SKIP_UNTAP_MARKER 0x554e5441
 int target_player_skips_next_untap(int player, int card, int);
 int bushido(int player, int card, event_t event, int);
 void splice_onto_arcane(int player, int card);
@@ -1197,6 +1201,7 @@ int new_specific_spell_played(int player, int card, event_t event, int t_player,
 int basic_spell(int player, int card, event_t event);
 int graveyard_has_shroud(int player);
 void bounce_permanent(int, int);
+int is_returning_to_hand(int player, int card);
 void put_on_top_of_deck(int player, int card);
 void shuffle_into_library(int player, int card);
 void fight(int p1, int c1, int p2, int c2);
@@ -2803,6 +2808,7 @@ int real_target_available(int *return_count, int test_damage_target_or_source, i
                                int illegal_state);
 int can_target(target_definition_t *td);
 int target_available(int player, int card, target_definition_t *td);
+int restrict_to_controllers_with_pair(int player, int card, target_definition_t *td);
 int would_validate_arbitrary_target(target_definition_t *td, int tgt_player,
                                          int tgt_card);
 int validate_arbitrary_target(target_definition_t *td, int tgt_player, int tgt_card);
@@ -3117,6 +3123,9 @@ int equipment_granting_activated_ability(int player, int card, event_t event,
                                               int cless, int black, int blue, int green, int red,
                                               int white, uint32_t variable_costs,
                                               target_definition_t *td, const char *prompt);
+// Mana abilities still receive applicable reductions, but ignore Suppression Field.
+int has_mana_for_mana_ability(int player, int card, int cless, int black, int blue, int green, int red, int white);
+int charge_mana_for_mana_ability(int player, int card, int cless, int black, int blue, int green, int red, int white);
 int has_mana_for_activated_ability(int player, int card, int cless, int black, int blue,
                                         int green, int red, int white);
 int charge_mana_for_activated_ability(int player, int card, int cless, int black, int blue,
@@ -3261,6 +3270,8 @@ int get_updated_counters_number(int player, int card, counter_t type, int number
 int receive_network_packet(int player, int packet_type);
 int send_network_packet(int player, int packet_type);
 int action_on_card(int player, int card, int t_player, int t_card, actions_t raw_action);
+// Sends EVENT_RESOLVE_GENERAL_EFFECT with the destruction totals after regeneration.
+void destroy_all_and_count(int player, int card, int t_player, type_t types);
 int new_manipulate_all(int player, int card, int t_player, test_definition_t *this_test,
                             actions_t raw_action);
 int manipulate_all(int player, int card, int t_player, int type, int flag1, int subtype,
@@ -4116,6 +4127,7 @@ int damage_cannot_be_prevented_until_eot_legacy(int player, int card, event_t ev
 int no_damage_this_turn(int player, int card, event_t event);
 int my_damage_cannot_be_prevented(int player, int card, event_t event);
 int fog_effect_legacy(int player, int card, event_t event);
+int activate_next_damage_shield(int player, int card, event_t event, int id);
 int prevent_damage(int damage_player, int damage_card_index, int amount);
 void prevent_the_next_n_damage(int player, int card, int t_player, int t_card, int amount,
                                     prevent_t flags, int redir_to_player, int redir_to_card);

@@ -13,6 +13,7 @@ extern const unsigned char wizard_card_color_preference_table[18];
 
 /* Calls injected inside MOK engine functions, in addition to its JMP stubs. */
 int manalinkeh_untap_phase(int player);
+int manalinkeh_determine_start_duel_winner(void);
 void manalinkeh_untap_card(int player, int card);
 void manalinkeh_create_card_instance(int player, unsigned int internal_card_id, int card);
 int manalinkeh_get_attack_power(int player, int card);
@@ -154,6 +155,8 @@ int discard_card_from_hand(int player, int card);
 void request_duel_display_refresh(int player, int card, int reason, int flags);
 void request_duel_display_refresh_if_human(int player, int card, int reason, int flags);
 void move_card_to_graveyard(int player, int card);
+int manalinkeh_replace_graveyard_from_play(int player, int card);
+void manalinkeh_finish_graveyard_from_play(int player, int card);
 void put_card_on_bottom_of_library(int player, int internal_card_id);
 int find_internal_card_id_by_csv_id(card_id_t card_id);
 void hurkyls_recall_bounce_artifact(int target_player, int target_card);

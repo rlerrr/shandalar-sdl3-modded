@@ -218,6 +218,7 @@ class Duel(MillBoard):
         self.mana('set_mana', self.actor, cost_from_oracle({'mana_cost': '{2}{G}{G}{G}'}))
         self.emit('refresh')
         self.emit('can_activate', 'source', value=1)
+        self.emit('choose_dialog', player=self.actor, value=1)
         self.emit('activate', 'source', value=1)
         self.emit('assert_stack', value=1)
         self.mana('assert_mana', self.actor, ZERO)

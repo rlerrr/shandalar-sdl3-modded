@@ -397,10 +397,9 @@ class Scene:
                 self.emit('observe_search_filters', value=1)
             self.emit('choose_zone_card', player=self.actor, value=self.id('chosen'))
         if mode == 'hidden_only':
-            # A correct engine has no legal target. If the legacy mandatory
-            # raw-exile menu appears, the existing optional wrapper records the
-            # forced selection and supplies a real selector result.
-            self.emit('choose_optional_zone', player=self.actor, value=self.id('own_top'))
+            # A normal selection must remain unused. Optional declines are
+            # excluded from the harness's unused-choice count.
+            self.emit('choose_zone_card', player=self.actor, value=self.id('own_top'))
         self.resolve(unused=int(mode == 'hidden_only'))
         self.move('source', 'battlefield')
         self.stats('source')

@@ -38,11 +38,11 @@ class GrantedDamageAuraRecipes(unittest.TestCase):
             shape = model.spec(declaration,self.oracle[name])
             self.assertEqual(declaration['variants'],model.variants(shape))
             selected = self.cases(name,*declaration['variants'])
-            self.assertEqual(len(selected),54 if shape['effect']=='power' else 46)
+            self.assertEqual(len(selected),56 if shape['effect']=='power' else 46)
             for case in selected:
                 self.assertEqual(case['_recipe']['covered_clauses'],self.oracle[name]['oracle_text'].splitlines())
             cases.extend(selected)
-        self.assertEqual(len({case['name'] for case in cases}),192)
+        self.assertEqual(len({case['name'] for case in cases}),194)
         name = 'Burning Anger'
         d,r = self.homes[name],self.oracle[name]
         with self.assertRaises(ValueError):
@@ -147,7 +147,7 @@ class GrantedDamageAuraRecipes(unittest.TestCase):
     def test_burning_anger_uses_live_resolving_or_last_known_power(self):
         n = 'Burning Anger'
         for variant,power in (('power_up_pending_0',7),('power_down_pending_0',2),
-                              ('power_zero_0',0),('power_last_known_0',7)):
+                              ('power_zero_0',0),('power_last_known_0',7),('boost_before_death_0',7)):
             steps = self.steps(n,variant)
             at = steps.index(dict(op='activate',ref='source',value=1))
             self.assertEqual(self.values(steps,'assert_life',player=1)[-1],20-power)

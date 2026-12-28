@@ -36,7 +36,7 @@ FOLLOWERS={11268: ('zero', 'one', 'two', 'decline', 'tapped'), 2502: ('two', 'ex
 MODES.update(FOLLOWERS)
 HUMAN_ONLY=[(146, 'decline'), (11268, 'decline')]
 WITNESSES=frozenset(('Ancient Brontodon', 'Armor Thrull', 'Beast', 'Counterspell', 'Darksteel Colossus', 'Darksteel Relic', 'Dazzling Ramparts', 'Eight-and-a-Half-Tails', 'Elvish Mystic', 'Fervor', 'Forest', 'Giant Growth', 'Giant Spider', 'Grizzly Bears', 'Hill Giant', 'Hunger of the Howlpack', 'Island', 'Lightning Bolt', 'Memnite', 'Millstone', 'Mountain', 'Murder', 'Naturalize', 'Plains', 'Putrid Leech', 'Rumbling Baloth', 'Shatter', 'Swamp', 'Twiddle', 'Walking Corpse'))
-GAPS={1769: ['Specialty counter counts use actual upkeep and sacrifice P/T deltas. The recaptured corrected seat-1 once-reset body retains its later legal activation expectation.'], 6133: ['The foreign-only graveyard case leaves the correct foreign selection unused when production offers no selector.'], 12945: ['An opposing host still triggers on the Aura controller’s upkeep.'], 1792: ['Tide count thresholds use the complete printed P/T cycle, including the four-counter reset.'], 3188: ['Treasure totals use actual legal power thresholds and permanent control changes.'], 3818: ['Verse totals use actual spell response and paid/unpaid tax.'], 146: ['Vitality totals use exact damage and consecutive owner-upkeep life gains.'], 3820: ['Petal totals use actual colored mana produced after sacrifice.'], 3827: ['Verse totals use exact native token counts and all printed token characteristics.'], 7347: ['Devotion totals use exact counter-spending and named-creature life gain.'], 7925: ['Plague totals use the exact real-upkeep and paid-add/remove destruction thresholds.'], 4172: ['Fuse totals use exact destruction by mana value, with nonmatching types and indestructibility.']}
+GAPS={1769: ['Specialty counter counts use actual upkeep and sacrifice P/T deltas. The recaptured corrected seat-1 once-reset body retains its later legal activation expectation.'], 6133: ['The own case selects a graveyard before selecting the creature when both graveyards qualify.'], 12945: ['An opposing host still triggers on the Aura controller’s upkeep.'], 1792: ['Tide count thresholds use the complete printed P/T cycle, including the four-counter reset.'], 3188: ['Treasure totals use actual legal power thresholds and permanent control changes.'], 3818: ['Verse totals use actual spell response and paid/unpaid tax.'], 146: ['Vitality totals use exact damage and consecutive owner-upkeep life gains.'], 3820: ['Petal totals use actual colored mana produced after sacrifice.'], 3827: ['Verse totals use exact native token counts and all printed token characteristics.'], 7347: ['Devotion totals use exact counter-spending and named-creature life gain.'], 7925: ['Plague totals use the exact real-upkeep and paid-add/remove destruction thresholds.'], 4172: ['Fuse totals use exact destruction by mana value, with nonmatching types and indestructibility.']}
 ZONE_NAMES={n:z for z,n in ZONES.items()}
 
 
@@ -381,6 +381,8 @@ class Board(PaidBoard):
         self.observe('source','tapped',0)
         target = {'own':'own_creature','foreign':'foe_creature','repeat':'own_creature'}.get(self.mode)
         def choose():
+            if self.mode=='own':
+                self.emit('choose_player',player=self.owner,value=self.owner)
             if target:
                 self.grave_choice(target)
             elif self.mode in ('noncreature','decline'):

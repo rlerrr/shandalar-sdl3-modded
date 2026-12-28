@@ -150,7 +150,7 @@ def spec(declaration, record):
         raise ValueError('death model must match whole Oracle wording')
     presentation = params['presentation']
     if (not isinstance(presentation, dict) or set(presentation) != {'optional', 'target'}
-            or presentation['optional'] not in ('none', 'trigger', 'trigger_draw', 'draw_dialog', 'controller_number')
+            or presentation['optional'] not in ('none', 'trigger', 'trigger_draw', 'draw_dialog', 'gain_dialog', 'controller_number')
             or presentation['target'] not in ('implicit', 'choose')):
         raise ValueError('reviewed actual trigger presentation required')
     if not model['receipt']['optional'] and presentation['optional'] != 'none':
@@ -324,6 +324,8 @@ def expand(name, csvid, declaration, model, selected, registry, oracle):
                     # mandatory, so only that inner menu is presented.
                     no_draw = 1 if len(matches) * receipt['draw'] == 1 else 2
                     plan.append(step('choose_dialog', player=chooser, value=no_draw if decline else 0))
+                if presentation['optional'] == 'gain_dialog':
+                    plan.extend(step('choose_dialog', player=chooser, value=int(decline)) for _ in matches)
                 if decline:
                     continue
                 recipient = chooser

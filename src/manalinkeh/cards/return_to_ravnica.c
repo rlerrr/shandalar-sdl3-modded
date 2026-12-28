@@ -727,9 +727,8 @@ int card_security_blockade(int player, int card, event_t event){
 		target_definition_t td;
 		default_target_definition(player, card, &td, TYPE_LAND);
 		td.preferred_controller = player;
-		td.allowed_controller = player;
 
-		return targeted_aura_custom_prompt(player, card, event, &td, "Select target land you control.");
+		return targeted_aura_custom_prompt(player, card, event, &td, "Select target land.");
 	}
 
 	return 0;
@@ -1126,7 +1125,7 @@ int card_faerie_impostor(int player, int card, event_t event){
 		default_target_definition(player, card, &td, TYPE_CREATURE);
 		td.allowed_controller = td.preferred_controller = player;
 		td.illegal_abilities = 0;
-		td.allow_cancel = 0;
+		td.allow_cancel = 1;
 
 		card_instance_t *instance = get_card_instance(player, card);
 
@@ -1137,10 +1136,10 @@ int card_faerie_impostor(int player, int card, event_t event){
 			sac = 0;
 			instance->number_of_targets = 0;
 		}
+		state_untargettable(player, card, 0);
 		if( sac == 1 ){
 			kill_card(player, card, KILL_SACRIFICE);
 		}
-		state_untargettable(player, card, 0);
 	}
 	return 0;
 }
@@ -1402,7 +1401,6 @@ static int get_stored_cards_on_search_the_city(int player, int card, int exiled[
 			exiled[ec] = iid;
 			ec++;
 		}
-		instance->targets[i].player = -1;
 		iid = instance->targets[i].card;
 		if( iid == -1 ){
 			break;
@@ -1411,7 +1409,6 @@ static int get_stored_cards_on_search_the_city(int player, int card, int exiled[
 			exiled[ec] = iid;
 			ec++;
 		}
-		instance->targets[i].card = -1;
 	}
 	return ec;
 }
@@ -1457,65 +1454,43 @@ int card_search_the_city(int player, int card, event_t event){
 		}
 	}
 
-	if( trigger_condition == TRIGGER_SPELL_CAST && affect_me(player, card) && player == reason_for_trigger_controller ){
-		if( trigger_cause_controller == player ){
-			int exiled[20];
-			int this_iid = get_original_internal_card_id(trigger_cause_controller, trigger_cause);
-			int trig = 0;
-			get_stored_cards_on_search_the_city(player, card, exiled);
-			int i;
-			for(i=0; i<20; i++){
-				if( exiled[i] == -1 ){
-					break;
-				}
-				if( this_iid == exiled[i] ){
-					trig = 1;
-					break;
-				}
+	int land = event == EVENT_LAND_PLAYED && affected_card_controller == player;
+	if( land || (trigger_condition == TRIGGER_SPELL_CAST && affect_me(player, card)
+				 && player == reason_for_trigger_controller && trigger_cause_controller == player) ){
+		int exiled[20];
+		int count = get_stored_cards_on_search_the_city(player, card, exiled);
+		int iid = get_original_internal_card_id(player, land ? affected_card : trigger_cause);
+		for(int i = 0; i < count; ++i){
+			if( cards_data[iid].id != cards_data[exiled[i]].id ){
+				continue;
 			}
-			if( ! trig ){
-				for(i=0; i<20; i++){
-					if( exiled[i] == -1 ){
-						break;
+			if( event == EVENT_TRIGGER ){
+				event_result |= RESOLVE_TRIGGER_MANDATORY;
+			} else if( land || event == EVENT_RESOLVE_TRIGGER ){
+				char msg[100];
+				scnprintf(msg, 100, "Retrieve %s", cards_ptr[cards_data[iid].id]->name);
+				int choice = DIALOG(player, card, EVENT_ACTIVATE, DLG_RANDOM, DLG_NO_STORAGE, DLG_NO_CANCEL,
+									msg, 1, 10, "Decline", 1, 1);
+				int owner = get_owner(player, card);
+				if( choice == 1 && remove_card_from_rfg(owner, cards_data[exiled[i]].id) ){
+					card_instance_t *instance = get_card_instance(player, card);
+					instance->info_slot = 0;
+					for(int k = 0; k < 10; ++k){
+						instance->targets[k].player = instance->targets[k].card = -1;
 					}
-					imprint_an_iid_on_search_the_city(player, card, exiled[i]);
+					for(int k = 0; k < count; ++k){
+						if( k != i ){
+							imprint_an_iid_on_search_the_city(player, card, exiled[k]);
+						}
+					}
+					add_card_to_hand(owner, exiled[i]);
+					if( count == 1 && !check_special_flags2(player, card, SF2_CANNOT_BE_SACRIFICED) ){
+						kill_card(player, card, KILL_SACRIFICE);
+						time_walk_effect(player, card);
+					}
 				}
 			}
-			if( trig > 0 ){
-				if(event == EVENT_TRIGGER){
-					event_result |= RESOLVE_TRIGGER_MANDATORY;
-				}
-				else if( event == EVENT_RESOLVE_TRIGGER ){
-						char msg[100];
-						scnprintf(msg, 100, "Retrieve %s", cards_ptr[cards_data[this_iid].id]->name);
-						int choice = DIALOG(player, card, EVENT_ACTIVATE, DLG_RANDOM, DLG_NO_STORAGE, DLG_NO_CANCEL,
-											msg, 1, 10,
-											"Decline", 1, 1);
-						if( choice == 1 ){
-							for(i=0; i<20; i++){
-								if( exiled[i] == this_iid ){
-									add_card_to_hand(get_owner(player, card), this_iid);
-									int k;
-									for(k=0; k<19; k++){
-										exiled[k] = exiled[k+1];
-									}
-									exiled[19] = -1;
-									break;
-								}
-							}
-						}
-						for(i=0; i<20; i++){
-							if( exiled[i] == -1 ){
-								break;
-							}
-							imprint_an_iid_on_search_the_city(player, card, exiled[i]);
-						}
-						if( exiled[0] == -1 && ! check_special_flags2(player, card, SF2_CANNOT_BE_SACRIFICED) ){
-							kill_card(player, card, KILL_SACRIFICE);
-							time_walk_effect(player, card);
-						}
-				}
-			}
+			break;
 		}
 	}
 
@@ -1530,10 +1505,6 @@ int card_search_the_city(int player, int card, event_t event){
 			int exiled[20];
 			int amount = get_stored_cards_on_search_the_city(player, card, exiled);
 			show_deck(player, exiled, amount, "Cards exiled by Search the City", 0, str_Done );
-			int i;
-			for(i=0; i<amount; i++){
-				imprint_an_iid_on_search_the_city(player, card, exiled[i]);
-			}
 		}
 	}
 
@@ -1940,7 +1911,7 @@ static int grave_betrayal_effect(int player, int card, event_t event){
 
 	if( result && ! check_status(player, card, STATUS_INVISIBLE_FX) ){
 		card_instance_t *instance = get_card_instance(player, card);
-		int amount = player == 0 ? BYTE1(result) : BYTE0(result);
+		int amount = BYTE0(result);
 		int i;
 		for(i=0; i<amount; i++){
 			int owner = instance->targets[i].player;
@@ -2014,7 +1985,7 @@ int card_grave_betrayal(int player, int card, event_t event)
     int result = resolve_gfp_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
     if (result)
     {
-      int amount = player == 0 ? BYTE1(result) : BYTE0(result);
+      int amount = BYTE0(result);
       int i;
       for (i = 0; i < amount; i++)
       {
@@ -2308,9 +2279,9 @@ int card_underworld_connections(int player, int card, event_t event){
 	target_definition_t td;
 	default_target_definition(player, card, &td, TYPE_LAND);
 	td.preferred_controller = player;
-	td.allowed_controller = player;
+	td.allowed_controller = ANYBODY;
 
-	return targeted_aura_custom_prompt(player, card, event, &td, "Select target land you control.");
+	return targeted_aura_custom_prompt(player, card, event, &td, "Select target land.");
 }
 
 int card_zanikev_locust(int player, int card, event_t event){
@@ -2751,9 +2722,9 @@ int card_racecourse_fury(int player, int card, event_t event){
 		target_definition_t td;
 		default_target_definition(player, card, &td, TYPE_LAND);
 		td.preferred_controller = player;
-		td.allowed_controller = player;
+		td.allowed_controller = ANYBODY;
 
-		return targeted_aura_custom_prompt(player, card, event, &td, "Select target land you control.");
+		return targeted_aura_custom_prompt(player, card, event, &td, "Select target land.");
 	}
 
 	return 0;
@@ -5467,7 +5438,9 @@ int card_righteous_autority(int player, int card, event_t event){
 		}
 	}
 
-	return generic_aura(player, card, event, player, hand_count[player], hand_count[player], 0, 0, 0, 0, 0);
+	int controller = get_card_instance(player, card)->damage_target_player;
+	int bonus = controller >= 0 ? hand_count[controller] : 0;
+	return generic_aura(player, card, event, player, bonus, bonus, 0, 0, 0, 0, 0);
 }
 
 // Risen sanctuary --> Serra Angel
@@ -5825,15 +5798,11 @@ int card_slaughter_games(int player, int card, event_t event){
 
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
 		ai_modifier += 48;
-		state_untargettable(player, card, 1);
+		cannot_be_countered(player, card, event);
 		generic_spell(player, card, event, GS_CAN_ONLY_TARGET_OPPONENT, &td, NULL, 1, NULL);
-		if( spell_fizzled == 1 ){
-			state_untargettable(player, card, 0);
-		}
 	}
 
 	if( event == EVENT_RESOLVE_SPELL ){
-		state_untargettable(player, card, 0);
 		if( valid_target(&td) ){
 			int csvid = -1;
 			test_definition_t test;
@@ -6007,7 +5976,7 @@ int card_treasured_find(int player, int card, event_t event){
 		if( selected > -1 ){
 			from_grave_to_hand(player, selected, TUTOR_HAND);
 		}
-		kill_card(player, card, KILL_EXILE);
+		kill_card(player, card, selected > -1 ? KILL_EXILE : KILL_DESTROY);
 	}
 
 	return generic_spell(player, card, event, GS_GRAVE_RECYCLER, NULL, NULL, 1, &test);

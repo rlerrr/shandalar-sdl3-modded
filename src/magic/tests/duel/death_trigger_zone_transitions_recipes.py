@@ -176,13 +176,12 @@ class Board(PaidBoard):
   self.state();self.finish()
   if m=='host_removed_before_end':self.spell('kill2','host');self.move('host','graveyard');self.state();self.finish()
   returns=target=='host' and m not in ('source_removed','host_removed_before_end')
-  if returns:self.emit('choose_target',ref='host',player=self.owners['host'])
   self.endstep()
   if returns:self.rebind('source',p)
   self.state();self.finish()
   if m=='own':
    # A second real death after delayed return proves that the Aura actually reattached.
-   self.spell('kill2','host');self.move('host','graveyard');self.move('source','graveyard');self.rebind('host',self.owners['host']);self.state();self.finish();self.emit('choose_target',ref='host',player=self.owners['host']);self.endstep();self.rebind('source',p);self.state();self.finish()
+   self.spell('kill2','host');self.move('host','graveyard');self.move('source','graveyard');self.rebind('host',self.owners['host']);self.state();self.finish();self.endstep();self.rebind('source',p);self.state();self.finish()
  def make_tokens(self,name,qty,power,toughness,color,old_count=0):
   refs=[]
   for i in range(qty):

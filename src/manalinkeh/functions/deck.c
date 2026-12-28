@@ -632,6 +632,13 @@ int is_hydra_head(int player, int card){
 	return 0;
 }
 
+static target_t returning_to_hand = {-1, -1};
+
+int is_returning_to_hand(int player, int card)
+{
+	return returning_to_hand.player == player && returning_to_hand.card == card;
+}
+
 void bounce_permanent(int player, int card)
 {
 	// Hack for "hydra heads"
@@ -650,8 +657,14 @@ void bounce_permanent(int player, int card)
 	int was_in_play = in_play(player, card) != NULL;
 
 	// str_card_leaving_play is a cached string of PROMPT_SPECIALFEPHASE[1]: "Card leaving play"
-	if( was_in_play )
+	if( was_in_play ){
+		// Leave-play abilities resolve synchronously before the hand entry below.
+		target_t previous = returning_to_hand;
+		returning_to_hand.player = player;
+		returning_to_hand.card = card;
 		dispatch_trigger2(current_turn, TRIGGER_LEAVE_PLAY, "Card leaving play", 0, player, card);
+		returning_to_hand = previous;
+	}
 
 
 	instance->internal_card_id = -1;      // a prerequisite for destroy_attached_auras_and_obliterate_card()
@@ -740,9 +753,13 @@ int draw_a_card(int player)
 {
   // 0x433190
 
+  // A replacement may draw another card. Keep the outer draw's decision intact.
+  int outer_suppression = suppress_draw;
   suppress_draw = 0;
   dispatch_trigger(player, TRIGGER_REPLACE_CARD_DRAW, gs_prompt_specialfephase_5/*PROMPT_SPECIALFEPHASE[5]*/, 1);
-  if (suppress_draw)
+  int replaced = suppress_draw;
+  suppress_draw = outer_suppression;
+  if (replaced)
 	return -1;	// Changed from exe, which returned 0.  Though nothing looks at the return value except card_sindband().
 
   int card_added;
@@ -1540,11 +1557,8 @@ static int effect_replace_self_mill(int player, int card, event_t event);
 
 int gy_from_anywhere_pos = -1;
 int gy_from_anywhere_source = -1;
-static void raw_put_iid_on_top_of_graveyard_with_triggers(int player, int iid, int player_while_instantiated, int card_while_instantiated)
+static int replace_graveyard_move(int player, int iid)
 {
-  int from_battlefield = player_while_instantiated >= 0 && card_while_instantiated >= 0 &&
-                         card_while_instantiated < 151 &&
-                         in_play(player_while_instantiated, card_while_instantiated);
   switch (cards_data[iid].id)
 	{
 	  case CASES_GY_FROM_ANYWHERE_REPLACE_SHUFFLE:
@@ -1570,8 +1584,44 @@ static void raw_put_iid_on_top_of_graveyard_with_triggers(int player, int iid, i
 	  replace_milled = old_replace_milled;
 
 	  if (replaced)
-		return;
+		return 1;
 	}
+
+  return 0;
+}
+
+// Resolve replacement effects before other permanents observe a death.
+int manalinkeh_replace_graveyard_from_play(int player, int card)
+{
+  card_instance_t* instance = get_card_instance(player, card);
+  int owner = !!(instance->state & STATE_OWNED_BY_OPPONENT);
+  int iid = instance->original_internal_card_id;
+  if (in_play(player, card) && is_what(player, card, TYPE_PERMANENT))
+    {
+      if (get_id(player, card) == CARD_ID_NISSAS_CHOSEN && !is_humiliated(player, card, AL_STATIC))
+        {
+          deck_ptr[owner][count_deck(owner)] = iid;
+          return 1;
+        }
+      // Pulmonic Sliver grants this choice to the departing Sliver's controller.
+      if (has_subtype(player, card, SUBTYPE_SLIVER) && check_battlefield_for_id(ANYBODY, CARD_ID_PULMONIC_SLIVER)
+          && !is_humiliated(player, card, AL_STATIC)
+          && do_dialog(player, player, card, -1, -1, " Put on top of owner's library\n Put in graveyard", 0) == 0)
+        {
+          raw_put_iid_on_top_of_deck(owner, iid);
+          return 1;
+        }
+    }
+  return replace_graveyard_move(owner, iid);
+}
+
+static void raw_put_iid_on_top_of_graveyard_with_triggers(int player, int iid, int player_while_instantiated, int card_while_instantiated, int checked_replacement)
+{
+  int from_battlefield = player_while_instantiated >= 0 && card_while_instantiated >= 0 &&
+                         card_while_instantiated < 151 &&
+                         in_play(player_while_instantiated, card_while_instantiated);
+  if (!checked_replacement && replace_graveyard_move(player, iid))
+    return;
 
   int gy_pos = raw_put_iid_on_top_of_graveyard_impl(player, iid, 0, GENERATE_GRAVEYARD_SOURCE_VALUE(player_while_instantiated, card_while_instantiated));
   if (from_battlefield && gy_pos >= 0)
@@ -1623,7 +1673,14 @@ void raw_put_card_in_graveyard(int player, int card)
   else
 	owner = 0;
 
-  raw_put_iid_on_top_of_graveyard_with_triggers(owner, oid, player, card);
+  raw_put_iid_on_top_of_graveyard_with_triggers(owner, oid, player, card, 0);
+}
+
+void manalinkeh_finish_graveyard_from_play(int player, int card)
+{
+  card_instance_t* instance = get_card_instance(player, card);
+  int owner = !!(instance->state & STATE_OWNED_BY_OPPONENT);
+  raw_put_iid_on_top_of_graveyard_with_triggers(owner, instance->original_internal_card_id, player, card, 1);
 }
 
 // Moves a card from a player's exile zone to his graveyard.
@@ -1634,7 +1691,7 @@ void from_exile_to_graveyard(int player, int position_in_exile)
   ASSERT(iid != -1);
   remove_card_from_rfg_by_position(player, position_in_exile);
 
-  raw_put_iid_on_top_of_graveyard_with_triggers(player, iid, 0, 255);
+  raw_put_iid_on_top_of_graveyard_with_triggers(player, iid, 0, 255, 0);
 }
 
 /* Replaces the card in player's graveyard at position position to the card back image, and returns the internal_card_id that was there.  It's the caller's
@@ -2470,6 +2527,16 @@ void special_mill(int player, int card, int source_csvid, int orig_t_player, int
 						}
 					}
 				}
+			}
+
+			if (source_csvid == CARD_ID_PATIENT_REBUILDING)
+			{
+				int lands = 0;
+				for (i = 0; i < local_num_cards_milled; ++i)
+					if (is_what(-1, local_milled[i].internal_card_id, TYPE_LAND))
+						++lands;
+				if (lands)
+					draw_cards(player, lands);
 			}
 
 			if (source_csvid == CARD_ID_ANOWON_THE_RUIN_THIEF)

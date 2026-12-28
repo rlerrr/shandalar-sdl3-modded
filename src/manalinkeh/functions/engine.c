@@ -2594,6 +2594,19 @@ static int announce_put_card_on_stack3(int player, int card)
   return 1;
 }
 
+// A resolving creature spell can be reassessed before the entry trigger
+// dispatch below. Keep that specific object available to register its triggers.
+static card_instance_t *pending_creature_entry;
+static int entry_needs_toughness_check;
+
+int defer_entry_toughness_check(card_instance_t *instance)
+{
+  if (instance != pending_creature_entry)
+    return 0;
+  entry_needs_toughness_check = 1;
+  return 1;
+}
+
 static int finish_put_card_on_stack3(int player, int card)
 {
   enum { STATE_BEING_CAST = 0x80000000u };
@@ -2652,6 +2665,10 @@ static int finish_put_card_on_stack3(int player, int card)
     dispatch_xtrigger2(player, (xtrigger_t)XTRIGGER_REPLACE_ETB, "enters the battlefield", 0,
                        player, card);
 
+  card_instance_t *outer_entry = pending_creature_entry;
+  int outer_check = entry_needs_toughness_check;
+  pending_creature_entry = (type & TYPE_CREATURE) ? instance : NULL;
+  entry_needs_toughness_check = 0;
   resolve_top_card_on_stack();
 
   if (!(instance->internal_card_id == -1 && is_what(-1, iid, TYPE_PERMANENT)))
@@ -2660,6 +2677,15 @@ static int finish_put_card_on_stack3(int player, int card)
     get_card_instance(player, card)->regen_status |= KEYWORD_RECALC_ALL;
     dispatch_trigger2(current_turn, TRIGGER_COMES_INTO_PLAY, gs_card_into_play_0091c840, 0, player, card);
     pop_affected_card_stack();
+  }
+
+  int recheck = entry_needs_toughness_check;
+  pending_creature_entry = outer_entry;
+  entry_needs_toughness_check = outer_check;
+  if (recheck && in_play(player, card))
+  {
+    instance->regen_status |= KEYWORD_RECALC_TOUGHNESS;
+    get_abilities(player, card, EVENT_TOUGHNESS, -1);
   }
 
   process_damage_prevention();
@@ -3386,14 +3412,17 @@ void format_manacost_into_global_allpurpose_buffer(int ignored, int* mana_cost_a
 int autotap_mana_source(int player, int card)
 {
   card_instance_t* inst = get_card_instance(player, card);
-  if (inst->state & STATE_TAPPED)
-    return 0;
-
-  if ((inst->state & STATE_SUMMONSICK_NOTAP) && is_what(player, card, TYPE_CREATURE))
-	return 0;
-
   int old_land_can_be_played = land_can_be_played;
   land_can_be_played |= LCBP_CHARGING_MANA;
+
+  // Some mana abilities tap a different permanent or have no tap cost.
+  // Let the handler check the actual cost while restricted to mana abilities.
+  if ((inst->state & (STATE_TAPPED | STATE_SUMMONSICK_NOTAP)) &&
+      !dispatch_event_to_single_card(player, card, EVENT_CAN_ACTIVATE, 1 - player, -1))
+  {
+    land_can_be_played = old_land_can_be_played;
+    return 0;
+  }
 
   int old_pay_mana[8], old_x_value, old_max_x_value;
 
@@ -3816,12 +3845,23 @@ int card_instances_should_be_displayed_identically(card_instance_t *inst1,
 }
 
 
+// Keep actual life totals visible under Lich. Poison and explicit loss still apply.
+static int lost_to_life_or_poison(int player)
+{
+  if (POISON_COUNTERS(player) >= 10 || life[player] == -99)
+    return 1;
+  if (life[player] > 0)
+    return 0;
+  for (int c = 0; c < active_cards_count[player]; ++c)
+    if (in_play(player, c) && get_id(player, c) == CARD_ID_LICH && !is_humiliated(player, c, AL_STATIC))
+      return 0;
+  return 1;
+}
+
 int determine_start_duel_winner(void)
 {
-  // Replacement for the last part of start_duel().
-  // This isn't actually reached most of the time - I think it never is, but that's difficult to prove.  Usually, lose_the_game() calls ExitThread() instead.
-  int lost0 = life[0] <= 0 || POISON_COUNTERS(0) >= 10;
-  int lost1 = life[1] <= 0 || POISON_COUNTERS(1) >= 10;
+  int lost0 = lost_to_life_or_poison(0);
+  int lost1 = lost_to_life_or_poison(1);
 
   if (!lost0 && lost1)
     return 1;
@@ -3834,7 +3874,7 @@ int determine_start_duel_winner(void)
 
 int is_anyone_dead(void)
 {
-  if (life[0] <= 0 || life[1] <= 0 || POISON_COUNTERS(0) >= 10 || POISON_COUNTERS(1) >= 10)
+  if (lost_to_life_or_poison(0) || lost_to_life_or_poison(1))
   {
     if (ai_is_speculating != 1)
     {
@@ -3888,6 +3928,7 @@ int untap_phase(int player)
 			}
 		  if (instance->internal_card_id == LEGACY_EFFECT_CUSTOM &&
             instance->info_slot == (intptr_t)target_player_skips_untap &&
+            instance->targets[0].card == SKIP_UNTAP_MARKER &&
             instance->targets[0].player == player && !skip)
 			{
 			  kill_card(p, c, KILL_EXILE);

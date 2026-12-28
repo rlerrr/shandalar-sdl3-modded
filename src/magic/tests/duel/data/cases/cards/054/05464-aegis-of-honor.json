@@ -20,6 +20,7 @@
         "second_packet_0",
         "expiry_0",
         "preemptive_0",
+        "unused_expiry_0",
         "countered_0",
         "instant_1",
         "sorcery_1",
@@ -28,6 +29,7 @@
         "second_packet_1",
         "expiry_1",
         "preemptive_1",
+        "unused_expiry_1",
         "countered_1"
       ]
     }

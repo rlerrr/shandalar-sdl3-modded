@@ -677,13 +677,13 @@ int card_coal_golem(int player, int card, event_t event){
 	  {3}, Sacrifice ~: Add {R}{R}{R} to your mana pool.
 	*/
 	if( event == EVENT_CAN_ACTIVATE ){
-		if( generic_activated_ability(player, card, event, GAA_SACRIFICE_ME, MANACOST_X(3), 0, NULL, NULL) ){
+		if( generic_activated_ability(player, card, event, GAA_MANA_ABILITY | GAA_SACRIFICE_ME, MANACOST_X(3), 0, NULL, NULL) ){
 			return can_produce_mana(player, card);
 		}
 	}
 
 	if( event == EVENT_ACTIVATE ){
-		if( charge_mana_for_activated_ability(player, card, MANACOST_X(3)) ){
+		if( charge_mana_for_mana_ability(player, card, MANACOST_X(3)) ){
 			produce_mana(player, COLOR_RED, 3);
 			tapped_for_mana_color = -2;
 			kill_card(player, card, KILL_SACRIFICE);
@@ -3444,47 +3444,52 @@ int card_tangle_kelp(int player, int card, event_t event)
 	return disabling_aura(player, card, event);
 }
 
+// The attachment expires when the damaged planeswalker leaves the battlefield.
+static int fallen_mark(int player, int card, event_t event){
+	card_instance_t* mark = get_card_instance(player, card);
+	if( event == EVENT_STATIC_EFFECTS && !in_play(mark->damage_source_player, mark->damage_source_card) ){
+		kill_card(player, card, KILL_EXILE);
+	}
+	return 0;
+}
+
 int card_the_fallen(int player, int card, event_t event){
-	// !!!DOM: each opponent it has dealt damage to this game=>each opponent or planeswalker it has dealt damage to this game
 	/* The Fallen	|1|B|B|B	0x2002073
 	 * Creature - Zombie 2/3
 	 * At the beginning of your upkeep, ~ deals 1 damage to each opponent and planeswalker it has dealt damage to this game. */
+	card_instance_t* instance = get_card_instance(player, card);
 	if( event == EVENT_DEAL_DAMAGE ){
-		card_instance_t *instance = get_card_instance(player, card);
-		if( ! BYTE0(instance->info_slot) && ! BYTE1(instance->info_slot) ){
-			check_damage_test(player, card, event, DDBM_MUST_DAMAGE_PLAYER | DDBM_TRACE_DAMAGED_PLAYERS, player, card, 0, NULL);
+		card_instance_t* damage = damage_being_dealt(event);
+		if( damage && damage->damage_source_player == player && damage->damage_source_card == card ){
+			int p = damage->damage_target_player;
+			if( damage_is_to_planeswalker(damage) ){
+				int c = damage->damage_target_card >= 0 ? damage->damage_target_card : damage->targets[4].card;
+				if( c >= 0 ){
+					int mark = create_targetted_legacy_effect_no_repeat(player, card, fallen_mark, p, c);
+					if( mark >= 0 ){
+						add_status(player, mark, STATUS_INVISIBLE_FX);
+					}
+				}
+			} else if( damage->damage_target_card == -1 ){
+				instance->targets[p].player = 1;
+			}
 		}
 	}
 
-	if( resolve_damage_trigger(player, card, event, DDBM_MUST_DAMAGE_PLAYER | DDBM_TRACE_DAMAGED_PLAYERS, player, card) ){
-		card_instance_t *instance = get_card_instance(player, card);
-		int result = instance->targets[1].player;
-		instance->targets[1].player = 0;
-		if( BYTE0(result) ){
-			SET_BYTE0(instance->info_slot) = 1;
-		}
-		if( BYTE1(result) ){
-			SET_BYTE1(instance->info_slot) = 1;
-		}
-	}
-
-	if( trigger_condition == TRIGGER_UPKEEP && affect_me(player, card) ){
-		card_instance_t *instance = get_card_instance(player, card);
-		if( BYTE0(instance->info_slot) || BYTE1(instance->info_slot) ){
-			upkeep_trigger_ability(player, card, event, player);
-		}
-	}
-
+	upkeep_trigger_ability(player, card, event, player);
 	if( event == EVENT_UPKEEP_TRIGGER_ABILITY ){
-		card_instance_t *instance = get_card_instance(player, card);
-		if( BYTE0(instance->info_slot) ){
-			damage_player(0, 1, player, card);
+		if( instance->targets[1-player].player == 1 ){
+			damage_player(1-player, 1, player, card);
 		}
-		if( BYTE1(instance->info_slot) ){
-			damage_player(1, 1, player, card);
+		for( int c = active_cards_count[player]-1; c >= 0; --c ){
+			card_instance_t* mark = in_play(player, c);
+			if( mark && is_what(player, c, TYPE_EFFECT) && mark->info_slot_fn == fallen_mark
+				&& mark->damage_source_player == player && mark->damage_source_card == card
+				&& mark->damage_target_player >= 0 && is_planeswalker(mark->damage_target_player, mark->damage_target_card) ){
+				damage_creature(mark->damage_target_player, mark->damage_target_card, 1, player, card);
+			}
 		}
 	}
-
 
 	return 0;
 }

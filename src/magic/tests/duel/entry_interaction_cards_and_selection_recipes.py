@@ -429,6 +429,8 @@ class Board:
                 self.zone_choice(self.owner, BEAR)
             else:
                 self.emit("choose_zone", player=self.owner, value=-1)
+                # Surveil shows the single remaining card after the selection.
+                self.emit("choose_zone", player=self.owner, value=-1)
         self.complete_source()
         if keep and self.owner == 0:
             library = self.library[self.owner]
@@ -525,7 +527,7 @@ class Board:
         self.zone_choice(target, self.objects["selected"]["name"])
         self.complete_source()
         self.move("selected", "graveyard")
-        self.life[target] -= 0 if self_target else 3
+        self.life[target] -= int(self.oracle[self.objects["selected"]["name"]]["cmc"])
         self.state()
         if self_target:
             self.strike(fresh=True)

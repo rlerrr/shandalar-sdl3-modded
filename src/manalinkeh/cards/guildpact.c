@@ -890,16 +890,7 @@ int card_gatherer_of_graces(int player, int card, event_t event){
 	new_default_test_definition(&test, TYPE_ENCHANTMENT, "Select an Aura to sacrifice.");
 	test.subtype = SUBTYPE_AURA;
 
-	if( event == EVENT_RESOLVE_ACTIVATION ){
-		card_instance_t* instance = get_card_instance(player, card);
-		int pp = instance->parent_controller, pc = instance->parent_card;
-		if (in_play(pp, pc) && can_regenerate(pp, pc)){
-			regenerate_target(pp, pc);
-		}
-	}
-
-	return generic_activated_ability_with_sacrifice_as_cost(player, card, event, GAA_REGENERATION, MANACOST0, 0, NULL, NULL,
-															0, &test, 0);
+	return regeneration_with_sacrifice(player, card, event, MANACOST0, &test);
 }
 
 int card_gelectrode(int player, int card, event_t event){
@@ -1087,16 +1078,12 @@ int card_graven_dominator(int player, int card, event_t event){
 	haunt(player, card, event);
 
 	if( this_dies_trigger(player, card, event, RESOLVE_TRIGGER_MANDATORY) ){
-		if( exile_from_owners_graveyard(player, card) ){
-			target_definition_t td;
-			default_target_definition(player, card, &td, TYPE_CREATURE);
-			td.allow_cancel = 0;
-
-			card_instance_t *instance = get_card_instance(player, card);
-
-			if( can_target(&td) && pick_target(&td, "TARGET_CREATURE") ){
-				create_targetted_legacy_effect(player, card, &graven_dominator_legacy, instance->targets[0].player, instance->targets[0].card);
-			}
+		target_definition_t td;
+		default_target_definition(player, card, &td, TYPE_CREATURE);
+		td.allow_cancel = 0;
+		if( can_target(&td) && pick_target(&td, "TARGET_CREATURE") && exile_from_owners_graveyard(player, card) ){
+			target_t target = get_card_instance(player, card)->targets[0];
+			create_targetted_legacy_effect(player, card, &graven_dominator_legacy, target.player, target.card);
 		}
 	}
 
@@ -2749,7 +2736,7 @@ int seize_the_soul_legacy(int player, int card, event_t event){
 	if( event == EVENT_HAUNT ){
 		target_definition_t td2;
 		default_target_definition(player, card, &td2, TYPE_CREATURE);
-		td2.illegal_color = get_sleighted_color_test(player, card, COLOR_TEST_BLACK);
+		td2.illegal_color = get_sleighted_color_test(player, card, COLOR_TEST_BLACK) |
 							get_sleighted_color_test(player, card, COLOR_TEST_WHITE);
 		char buffer[100];
 		int pos = scnprintf(buffer, 100, "%s", get_sleighted_color_text(player, card, "Select a non%s,", COLOR_BLACK));
@@ -2790,7 +2777,7 @@ int card_seize_the_soul(int player, int card, event_t event){
 
 	target_definition_t td;
 	default_target_definition(player, card, &td, TYPE_CREATURE);
-	td.illegal_color = get_sleighted_color_test(player, card, COLOR_TEST_BLACK);
+	td.illegal_color = get_sleighted_color_test(player, card, COLOR_TEST_BLACK) |
 						get_sleighted_color_test(player, card, COLOR_TEST_WHITE);
 
 	card_instance_t *instance = get_card_instance( player, card );
@@ -2803,7 +2790,7 @@ int card_seize_the_soul(int player, int card, event_t event){
 		char buffer[100];
 		int pos = scnprintf(buffer, 100, "%s", get_sleighted_color_text(player, card, "Select a non%s,", COLOR_BLACK));
 		scnprintf(buffer+pos, 100-pos, "%s", get_sleighted_color_text(player, card, "non%s creature", COLOR_WHITE));
-		return generic_spell(player, card, event, GS_CAN_TARGET | GS_LITERAL_PROMPT | GS_LITERAL_PROMPT, &td, buffer, 1, NULL);
+		return generic_spell(player, card, event, GS_CAN_TARGET | GS_LITERAL_PROMPT, &td, buffer, 1, NULL);
 	}
 
 	if( event == EVENT_RESOLVE_SPELL ){
@@ -3829,14 +3816,11 @@ int card_wreak_havok(int player, int card, event_t event){
 	}
 
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
-		return generic_spell(player, card, event, GS_CAN_TARGET | GS_LITERAL_PROMPT, &td, "Select target creature or land.", 1, NULL);
-		if( spell_fizzled != 1 ){
-			state_untargettable(player, card, 1);
-		}
+		cannot_be_countered(player, card, event);
+		return generic_spell(player, card, event, GS_CAN_TARGET | GS_LITERAL_PROMPT, &td, "Select target artifact or land.", 1, NULL);
 	}
 
 	if( event == EVENT_RESOLVE_SPELL ){
-		state_untargettable(player, card, 0);
 		if( valid_target(&td) ){
 			kill_card(instance->targets[0].player, instance->targets[0].card, KILL_DESTROY);
 		}

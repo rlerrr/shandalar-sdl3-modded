@@ -195,29 +195,42 @@ int card_bloodhall_ooze(int player, int card, event_t event){
 	At the beginning of your upkeep, if you control a |Sblack permanent, you may put a +1/+1 counter on ~.
 	At the beginning of your upkeep, if you control a |Sgreen permanent, you may put a +1/+1 counter on ~. */
 
-	if( trigger_condition == TRIGGER_UPKEEP && current_turn == player ){
-		test_definition_t this_test;
-		default_test_definition(&this_test, TYPE_PERMANENT);
-		this_test.color = get_sleighted_color_test(player, card, COLOR_TEST_BLACK) |
-						get_sleighted_color_test(player, card, COLOR_TEST_GREEN);
-		if( check_battlefield_for_special_card(player, card, player, 0, &this_test) ){
-			upkeep_trigger_ability_mode(player, card, event, player, RESOLVE_TRIGGER_AI(player));
+	if( trigger_condition == TRIGGER_UPKEEP && current_turn == player && affect_me(player, card)
+		&& reason_for_trigger_controller == player ){
+		card_instance_t *instance = get_card_instance(player, card);
+		target_t* pending = &instance->targets[1];
+		test_definition_t test;
+		default_test_definition(&test, TYPE_PERMANENT);
+		if( event == EVENT_END_TRIGGER ){
+			pending->player = pending->card = 0;
+		} else if( event == EVENT_TRIGGER && !is_humiliated(player, card, AL_TRIG) ){
+			if( pending->player <= 0 && pending->card <= 0 ){
+				int upkeeps = count_upkeeps(player);
+				test.color = get_sleighted_color_test(player, card, COLOR_TEST_BLACK);
+				pending->player = check_battlefield_for_special_card(player, card, player, 0, &test) ? upkeeps : 0;
+				test.color = get_sleighted_color_test(player, card, COLOR_TEST_GREEN);
+				pending->card = check_battlefield_for_special_card(player, card, player, 0, &test) ? upkeeps : 0;
+			}
+			if( pending->player > 0 || pending->card > 0 ){
+				event_result |= RESOLVE_TRIGGER_AI(player);
+			}
+		} else if( event == EVENT_RESOLVE_TRIGGER && (pending->player > 0 || pending->card > 0) ){
+			// Each optional trigger checks its own intervening condition again on resolution.
+			if( pending->player > 0 ){
+				--pending->player;
+				test.color = get_sleighted_color_test(player, card, COLOR_TEST_BLACK);
+			} else {
+				--pending->card;
+				test.color = get_sleighted_color_test(player, card, COLOR_TEST_GREEN);
+			}
+			if( pending->player > 0 || pending->card > 0 ){
+				instance->state &= ~STATE_PROCESSING;
+			}
+			if( check_battlefield_for_special_card(player, card, player, 0, &test) ){
+				add_1_1_counter(player, card, player, card);
+			}
 		}
 	}
-
-	if( event == EVENT_UPKEEP_TRIGGER_ABILITY ){
-		test_definition_t this_test;
-		default_test_definition(&this_test, TYPE_PERMANENT);
-		this_test.color = get_sleighted_color_test(player, card, COLOR_TEST_BLACK);
-		if( check_battlefield_for_special_card(player, card, player, 0, &this_test) ){
-			add_1_1_counter(player, card, player, card);
-		}
-		this_test.color = get_sleighted_color_test(player, card, COLOR_TEST_GREEN);
-		if( check_battlefield_for_special_card(player, card, player, 0, &this_test) ){
-			add_1_1_counter(player, card, player, card);
-		}
-	}
-
 	return 0;
 }
 

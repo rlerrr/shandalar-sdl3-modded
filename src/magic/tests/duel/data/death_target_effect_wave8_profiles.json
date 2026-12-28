@@ -1179,7 +1179,7 @@
       "ordinary_target": "legal target choice; Oracle target mandatory even when effect optional"
     },
     "Noxious Dragon": {
-      "outer_priority_human": true,
+      "outer_priority_human": false,
       "source": "this_dies_trigger legacy callback",
       "ordinary_target": "legal target choice; Oracle target mandatory even when effect optional"
     },

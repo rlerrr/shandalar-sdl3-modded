@@ -17,10 +17,12 @@
         "threshold_0",
         "below_0",
         "removed_0",
+        "already_played_0",
         "over_five_1",
         "threshold_1",
         "below_1",
-        "removed_1"
+        "removed_1",
+        "already_played_1"
       ]
     }
   ]

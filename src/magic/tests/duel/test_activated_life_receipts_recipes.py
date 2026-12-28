@@ -70,7 +70,7 @@ class LifePilotContracts(unittest.TestCase):
      if x['op'] in ('can_activate_linked_legacy','activate_linked_legacy'):validate_linked_legacy_action(x)
      if x['op']=='draw_step':validate_draw_step(x)
      if x['op']=='play_land':self.assertEqual(set(x),{'op','ref','value'})
-  self.assertEqual(count,291)
+  self.assertEqual(count,294)
  def test_land_tokens_reveal_and_forecast_use_actual_actions(self):
   for p in (0,1):
    s=self.render(9879,f'sac_goat_{p}')['steps'];self.assertTrue(any(x['op']=='play_land' for x in s));self.assertEqual(sum(x['op']=='activate' and x.get('ref')=='source' for x in s),2)
@@ -93,17 +93,22 @@ class LifePilotContracts(unittest.TestCase):
    for mode in ('both_nonland','mixed','both_land'):
     s=self.render(14055,f'{mode}_{p}')['steps'];a=next(i for i,x in enumerate(s) if x['op']=='activate')
     self.assertEqual(s[a+1]['op'],'resolve');self.assertEqual(sum(x['op']=='choose_zone' for x in s),4)
-  s=self.render(18607,'two_0')['steps'];self.assertFalse(any(x['op']=='choose_trigger_source' for x in s));self.assertTrue(any(x['op']=='choose_trigger' for x in s))
+  s=self.render(18607,'two_0')['steps'];self.assertFalse(any(x['op']=='choose_trigger_source' for x in s));self.assertTrue(any(x['op']=='choose_player' and x['value']==0 for x in s))
 
  def test_krav_empty_regna_search_uses_real_fail_to_find(self):
   for p in (0,1):
-   modes=('one','two','zero','partner_foreign') if p==0 else ('one','two','zero')
+   modes=('one','two','zero')
    for mode in modes:
     s=self.render(18607,f'{mode}_{p}')['steps']
     declines=[x for x in s if x['op']=='choose_zone' and x['player']==p and x['value']==-1]
     self.assertEqual(len(declines),1)
-   s=self.render(18607,f'partner_own_{p}')['steps']
-   self.assertFalse(any(x['op']=='choose_zone' and x['value']==-1 for x in s))
+   declined=self.render(18607,f'partner_decline_{p}')['steps']
+   self.assertTrue(any(x['op']=='choose_dialog' and x['player']==p and x['value']==1 for x in declined))
+   self.assertFalse(any(x['op']=='choose_zone_card' for x in declined))
+   for mode,recipient in (('partner_own',p),('partner_foreign',1-p)):
+    s=self.render(18607,f'{mode}_{p}')['steps']
+    self.assertTrue(any(x['op']=='choose_player' and x['player']==p and x['value']==recipient for x in s))
+    self.assertTrue(any(x['op']=='choose_zone_card' and x['player']==recipient and x['value']==18625 for x in s))
 
  def test_remaining_cost_scope_and_flying_receipts(self):
   for p in (0,1):

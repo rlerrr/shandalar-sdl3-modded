@@ -1,4 +1,5 @@
 #include "manalink.h"
+#include "optional_death_damage.h"
 
 // Functions
 
@@ -1197,6 +1198,14 @@ int card_death_baron(int player, int card, event_t event)
 	return 0;
 }
 
+static void deathgreeter_gain_life(int player, int card, int amount){
+	while( amount-- > 0 ){
+		if( do_dialog(player, player, card, -1, -1, " Gain 1 life\n Pass", 0) == 0 ){
+			gain_life(player, 1);
+		}
+	}
+}
+
 static int deathgreeter_effect(int player, int card, event_t event){
 
 	if( event == EVENT_STATIC_EFFECTS && affect_me(player, card) ){
@@ -1238,9 +1247,7 @@ static int deathgreeter_effect(int player, int card, event_t event){
 	int result = resolve_gfp_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
 
 	if( result && ! check_status(player, card, STATUS_INVISIBLE_FX) ){
-		int amount = BYTE0(result);
-		for(;amount>0;amount--)
-			gain_life(player, 1);
+		deathgreeter_gain_life(player, card, BYTE0(result));
 		kill_card(player, card, KILL_EXILE);
 	}
 
@@ -1291,9 +1298,7 @@ int card_deathgreeter(int player, int card, event_t event){
 	if( get_card_instance(player, card)->kill_code <= 0 ){
 		int result = resolve_gfp_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
 		if( result ){
-			int amount = BYTE0(result);
-			for(;amount>0;amount--)
-				gain_life(player, 1);
+			deathgreeter_gain_life(player, card, BYTE0(result));
 		}
 	}
 
@@ -2374,23 +2379,7 @@ static int hissing_iguanar_effect(int player, int card, event_t event){
 	int result = resolve_gfp_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
 
 	if( result && ! check_status(player, card, STATUS_INVISIBLE_FX) ){
-		int amount = BYTE0(result);
-
-		target_definition_t td;
-		default_target_definition(player, card, &td, TARGET_TYPE_PLANESWALKER);
-		td.zone = TARGET_ZONE_CREATURE_OR_PLAYER;
-
-		card_instance_t *instance = get_card_instance(player, card);
-		while(amount){
-			if( can_target(&td) && new_pick_target(&td, "TARGET_PLAYER_OR_PLANESWALKER", 1, 0) ){
-				damage_player(instance->targets[1].player, 1, player, card);
-				instance->number_of_targets = 1;
-			}
-			else{
-				break;
-			}
-			amount--;
-		}
+		optional_death_damage(player, card, BYTE0(result), 1);
 		kill_card(player, card, KILL_EXILE);
 	}
 
@@ -2438,24 +2427,7 @@ int card_hissing_iguanar(int player, int card, event_t event){
 	if( get_card_instance(player, card)->kill_code <= 0 ){
 		int result = resolve_gfp_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
 		if( result ){
-			int amount = BYTE0(result);
-
-			target_definition_t td;
-			default_target_definition(player, card, &td, TARGET_TYPE_PLANESWALKER);
-			td.zone = TARGET_ZONE_CREATURE_OR_PLAYER;
-
-			card_instance_t *instance = get_card_instance(player, card);
-
-			while(amount){
-				if( can_target(&td) && new_pick_target(&td, "TARGET_PLAYER_OR_PLANESWALKER", 0, 0) ){
-					damage_target0(player, card, 1);
-					instance->number_of_targets = 0;
-				}
-				else{
-					break;
-				}
-				amount--;
-			}
+			optional_death_damage(player, card, BYTE0(result), 0);
 		}
 	}
 
@@ -4044,7 +4016,7 @@ int card_resounding_silence(int player, int card, event_t event){
 		if( event == EVENT_RESOLVE_ACTIVATION_FROM_HAND && can_target(&td) ){
 			int rfged = 0;
 			while( rfged < 2 && can_target(&td) ){
-				if( pick_target(&td, "TARGET_ATTACKING_CREATURE") ){
+				if( new_pick_target(&td, "TARGET_ATTACKING_CREATURE", 0, 0) ){
 					instance->number_of_targets = 1;
 					kill_card(instance->targets[0].player, instance->targets[0].card, KILL_EXILE);
 					rfged++;
@@ -4375,10 +4347,13 @@ int card_scavenger_drake(int player, int card, event_t event){
 	}
 
 	int result = resolve_gfp_ability(player, card, event, RESOLVE_TRIGGER_AI(player));
-	if( result && get_card_instance(player, card)->kill_code <= 0 ){
-		int amount = BYTE0(result);
-		for(;amount>0;amount--)
-			add_1_1_counters(player, card, player, card, 1);
+	if( result && !get_card_instance(player, card)->kill_code ){
+		card_instance_t *instance = get_card_instance(player, card);
+		if( BYTE0(result) > 1 ){
+			instance->targets[11].player = BYTE0(result) - 1;
+			instance->state &= ~STATE_PROCESSING;
+		}
+		add_1_1_counter(player, card, player, card);
 	}
 
 	return 0;
@@ -4423,27 +4398,7 @@ int card_sedris_the_traitor_king(int player, int card, event_t event){
 
 	check_legend_rule(player, card, event);
 
-	if( event == EVENT_CAN_ACTIVATE ){
-		if( has_mana_multi(player, MANACOST_XB(2, 1)) && count_graveyard_by_type(player, TYPE_CREATURE) > 0 &&
-			can_sorcery_be_played(player, event)
-		  ){
-		   return 1;
-		}
-	}
-
-	if( event == EVENT_ACTIVATE){
-		charge_mana_multi(player, MANACOST_XB(2, 1));
-	}
-
-	if( event == EVENT_RESOLVE_ACTIVATION){
-		test_definition_t this_test;
-		new_default_test_definition(&this_test, TYPE_CREATURE, "Select a creature to unearth.");
-		int selected = new_select_a_card(player, player, TUTOR_FROM_GRAVE, 1, AI_MAX_CMC, -1, &this_test);
-		if( selected != -1 ){
-			reanimate_permanent(player, card, player, selected, REANIMATE_UNEARTH);
-		}
-	}
-
+	// zone_actions.c offers the granted ability on each creature card in the graveyard.
 	return 0;
 }
 

@@ -359,7 +359,7 @@ int card_hour_of_revelation(int player, int card, event_t event){
 	 * Destroy all nonland permanents. */
 
 	if (event == EVENT_MODIFY_COST )
-		if( count_subtype(ANYBODY, TYPE_ARTIFACT | TYPE_CREATURE | TYPE_ENCHANTMENT | TARGET_TYPE_PLANESWALKER, -1) > 9 )
+		if( count_subtype(ANYBODY, TYPE_PERMANENT, -1) - count_subtype(ANYBODY, TYPE_LAND, -1) >= 10 )
 			COST_COLORLESS -= 3;
 
 	if( ! IS_GS_EVENT(player, card, event) ){
@@ -2899,8 +2899,8 @@ int card_abandoned_sarcophagus(int player, int card, event_t event){
  * Artifact
  * You may cast nonland cards with cycling from your graveyard.
  * If a card with cycling would be put into your graveyard from anywhere and it wasn't cycled, exile it instead. */
-	enable_xtrigger_flags |= ENABLE_XTRIGGER_MILLED | ENABLE_XTRIGGER_REPLACE_CARD_TO_GY_FROM_ANYWHERE_BUT_LIBRARY;
-	if( (event == EVENT_GRAVEYARD_FROM_PLAY || xtrigger_condition() == ENABLE_XTRIGGER_MILLED || xtrigger_condition() == XTRIGGER_REPLACE_CARD_TO_GY_FROM_ANYWHERE_BUT_LIBRARY) && !card_is_being_cycled){
+	enable_xtrigger_flags |= ENABLE_XTRIGGER_REPLACE_MILL | ENABLE_XTRIGGER_REPLACE_CARD_TO_GY_FROM_ANYWHERE_BUT_LIBRARY;
+	if( (event == EVENT_GRAVEYARD_FROM_PLAY || xtrigger_condition() == XTRIGGER_REPLACE_MILL || xtrigger_condition() == XTRIGGER_REPLACE_CARD_TO_GY_FROM_ANYWHERE_BUT_LIBRARY) && !card_is_being_cycled){
 		test_definition_t test;
 		default_test_definition(&test, TYPE_ANY);
 		test.special_selection_function = has_cycling;

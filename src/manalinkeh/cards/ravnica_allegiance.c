@@ -1813,9 +1813,17 @@ int card_gruul_spellbreaker(int player, int card, event_t event){
 }
 
 static int unique_name(int unused1, intptr_t unused2, int player, int card){
-	if( count_permanents_by_name(player, TYPE_CREATURE, get_card_name(player, card)) == 1 )
-		return 1;
-	return 0;
+	int name = get_card_name(player, card);
+	if( count_permanents_by_name(player, TYPE_CREATURE, name) != 1 ){
+		return 0;
+	}
+	const int* grave = get_grave(player);
+	for( int i = 0; grave[i] != -1; ++i ){
+		if( is_what(-1, grave[i], TYPE_CREATURE) && get_card_name(-1, grave[i]) == name ){
+			return 0;
+		}
+	}
+	return 1;
 }
 int card_guardian_project(int player, int card, event_t event){
 	/*
@@ -2286,18 +2294,16 @@ int card_kayas_wrath(int player, int card, event_t event){
 	Sorcery
 	Destroy all creatures. You gain life equal to the number of creatures you controlled that were destroyed this way.
 	*/
+	if( event == EVENT_RESOLVE_GENERAL_EFFECT ){
+		int counts = get_card_instance(player, card)->targets[10].player;
+		gain_life(player, player == 0 ? LOWORD(counts) : HIWORD(counts));
+		return 0;
+	}
+
 	if( !IS_GS_EVENT(player, card, event) )
 		return 0;
 	if( event == EVENT_RESOLVE_SPELL ){
-		int amt = 0;
-		test_definition_t test;
-		default_test_definition(&test, TYPE_CREATURE);
-		APNAP(p, {
-					int x = new_manipulate_all(player, card, p, &test, ACT_KILL_DESTROY);
-					if( p == player )
-						amt += x;
-		};);
-		gain_life(player, amt);
+		destroy_all_and_count(player, card, ANYBODY, TYPE_CREATURE);
 		kill_card(player, card, KILL_DESTROY);
 	}
 	return basic_spell(player, card, event);

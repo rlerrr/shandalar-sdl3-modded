@@ -85,8 +85,8 @@ int card_anvil_of_bagardan(int player, int card, event_t event){
 		return 0;
 	}
 
-	if( event == EVENT_DRAW_PHASE && !is_humiliated(player, card, AL_TRIG) ){
-		event_result++;
+	if( event == EVENT_AFTER_TURN_DRAW && !is_humiliated(player, card, AL_TRIG) ){
+		draw_cards(current_turn, 1);
 		discard(current_turn, 0, player);
 	}
 
@@ -672,7 +672,7 @@ int card_dream_tides(int player, int card, event_t event){
 		int c1 = active_cards_count[p]-1;
 		int green = get_sleighted_color_test(player, card, COLOR_TEST_GREEN);
 		while( c1 > -1 ){
-				if( has_mana(player, COLOR_COLORLESS, 2) && in_play(p, c1) && is_what(p, c1, TYPE_CREATURE) && is_tapped(p, c1) &&
+				if( has_mana(p, COLOR_COLORLESS, 2) && in_play(p, c1) && is_what(p, c1, TYPE_CREATURE) && is_tapped(p, c1) &&
 					!(get_color(p, c1) & green) ){
 					int choice = do_dialog(p, player, card, p, c1, " Pay 2 to untap\n Pass", 0);
 					if( choice == 0 && charge_mana_while_resolving(player, card, EVENT_RESOLVE_TRIGGER, p, COLOR_COLORLESS, 2) ){
@@ -922,7 +922,7 @@ int card_eye_of_singularity(int player, int card, event_t event){
 	enchant_world(player, card, event);
 
 	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
-	if( event == EVENT_ETB_ABILITY ){
+	if( event == EVENT_ETB_ABILITY && trigger_cause_controller == player && trigger_cause == card ){
 		int i;
 		for(i=0; i<2; i++){
 			int count = active_cards_count[i]-1;
@@ -945,15 +945,15 @@ int card_eye_of_singularity(int player, int card, event_t event){
 		etb_ability_global(ANYBODY, event, RESOLVE_TRIGGER_MANDATORY, 0, &test, player, card);
 	}
 
-	if( event == EVENT_ETB_ABILITY ){
+	if( event == EVENT_ETB_ABILITY && (trigger_cause_controller != player || trigger_cause != card) ){
 		int id = get_card_name(trigger_cause_controller, trigger_cause);
 		if( id != -1 ){ //No effect if the permanent entered the battlefield has no name.
-			state_untargettable(trigger_cause_controller, trigger_cause, 1);
-			test_definition_t this_test;
-			default_test_definition(&this_test, TYPE_PERMANENT);
-			this_test.id = id;
-			new_manipulate_all(player, card, 2, &this_test, ACT_KILL_BURY);
-			state_untargettable(trigger_cause_controller, trigger_cause, 0);
+			CYCLE_ALL_CARDS(p, c, {
+				if( (p != trigger_cause_controller || c != trigger_cause) && in_play(p, c)
+					&& is_what(p, c, TYPE_PERMANENT) && get_card_name(p, c) == id ){
+					kill_card(p, c, KILL_BURY);
+				}
+			});
 		}
 	}
 
@@ -2624,6 +2624,17 @@ int card_prosperity(int player, int card, event_t event){
    return generic_spell(player, card, event, GS_X_SPELL, NULL, NULL, 0, NULL);
 }
 
+static int pygmy_hippo_mana(int player, int card, event_t event){
+	if( event == EVENT_PHASE_CHANGED && current_turn == player && (current_phase == PHASE_MAIN1 || current_phase == PHASE_MAIN2) ){
+		int amount = get_card_instance(player, card)->targets[0].card;
+		kill_card(player, card, KILL_REMOVE);
+		produce_mana(player, COLOR_COLORLESS, amount);
+	} else if( event == EVENT_CLEANUP ){
+		kill_card(player, card, KILL_REMOVE);
+	}
+	return 0;
+}
+
 int card_pygmy_hippo(int player, int card, event_t event){
 	/*
 	Pygmy Hippo ||U|G
@@ -2674,16 +2685,9 @@ int card_pygmy_hippo(int player, int card, event_t event){
 				mana_drained += amount;
 			}
 
-			int legacy_card = create_legacy_effect(player, card, &effect_mana_drain );
+			int legacy_card = create_legacy_effect(player, card, &pygmy_hippo_mana );
 			card_instance_t *legacy = get_card_instance(player, legacy_card);
 			legacy->targets[0].card = mana_drained;
-			if( current_turn == player && current_phase < PHASE_MAIN2 ){
-				legacy->targets[0].player = PHASE_MAIN2;
-			}
-			else{
-				legacy->targets[0].player = PHASE_MAIN1;
-			}
-			legacy->targets[1].card = get_id(player, card);
 	}
 
 	return 0;
@@ -3325,7 +3329,7 @@ int card_teferis_puzzle_box(int player, int card, event_t event){
 	 * At the beginning of each player's draw step, that player puts the cards in his or her hand on the bottom of his or her library in any order, then draws
 	 * 		that many cards. */
 
-	if( event == EVENT_DRAW_PHASE && in_play(player, card) && ! is_humiliated(player, card, AL_TRIG) ){
+	if( event == EVENT_AFTER_TURN_DRAW && in_play(player, card) && ! is_humiliated(player, card, AL_TRIG) ){
 		teferis_puzzle_box_effect(player, card, current_turn);
 	}
 
@@ -3489,7 +3493,15 @@ int card_tithe(int player, int card, event_t event){
 		ai_modifier += (current_turn == 1-player && current_phase >= PHASE_MAIN2 ? 24 : 0);
 	}
 
+	target_definition_t td;
+	default_target_definition(player, card, &td, 0);
+	td.zone = TARGET_ZONE_PLAYERS;
+
 	if( event == EVENT_RESOLVE_SPELL ){
+		if( !valid_target(&td) ){
+			kill_card(player, card, KILL_DESTROY);
+			return 0;
+		}
 		int num = 1;
 		if( count_permanents_by_type(player, TYPE_LAND) < count_permanents_by_type(1-player, TYPE_LAND) ){
 			num++;
@@ -3506,7 +3518,7 @@ int card_tithe(int player, int card, event_t event){
 		kill_card(player, card, KILL_DESTROY );
 	}
 
-	return basic_spell(player, card, event);
+	return generic_spell(player, card, event, GS_CAN_ONLY_TARGET_OPPONENT, &td, NULL, 1, NULL);
 }
 
 int card_tremor(int player, int card, event_t event){

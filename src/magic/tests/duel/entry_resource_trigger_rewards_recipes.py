@@ -294,7 +294,6 @@ FOLLOW_GAPS={
  AZOR:('The next-turn restriction is queried through the actual public cast-permission path; no priority is fabricated within attack declaration.',),
  COUNCIL:('AI self-sacrifice preference is not forced. Its blink control uses a paid Assault Suit and one legal creature cost; human self-sacrifice is separate.',),
  HAGRA:('AI preferred-player selection is not forced to target its own controller; the legal self-target contrast uses the human selector.',),
- FIREWEAVER:('The implementation presents an unprinted damage/decline dialog when a hand card remains; tests accept that actual offer and retain mandatory Oracle damage without one.',),
 }
 
 def variants(shape):
@@ -515,7 +514,6 @@ class FollowerBoard(PilotBoard):
         if self.id==GENIUS and any(o['zone']=='hand'and o['player']==self.owner and r!=ref for r,o in self.objects.items()):
             self.emit('choose_dialog',player=self.owner,value=0)
             if self.owner==0:self.emit('choose_zone_card',player=self.owner,value=self.rows['Forest']['csvid'])
-        if self.id==FIREWEAVER and self.mode!='empty_hand':self.emit('choose_dialog',player=self.owner,value=0)
 
     def apply_entry(self,ref,take=True):
         valid=self.eligible(ref);self.move(ref,'battlefield')

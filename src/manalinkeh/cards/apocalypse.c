@@ -2631,7 +2631,7 @@ int card_quicksilver_dagger(int player, int card, event_t event){
 
 	target_definition_t td;
 	default_target_definition(player, card, &td, TYPE_CREATURE);
-	td.allowed_controller = td.preferred_controller = player;
+	td.preferred_controller = player;
 
 	return targeted_aura(player, card, event, &td, "TARGET_CREATURE");
 }

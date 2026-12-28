@@ -886,6 +886,10 @@ int card_cho_arrim_alchemist(int player, int card, event_t event){
 		return 0;
 	}
 
+	if( !(land_can_be_played & LCBP_DAMAGE_PREVENTION) ){
+		return activate_next_damage_shield(player, card, event, CARD_ID_CHO_ARRIM_ALCHEMIST);
+	}
+
 	target_definition_t td;
 	default_target_definition(player, card, &td, TYPE_ANY);
 	td.extra = damage_card;
@@ -895,9 +899,10 @@ int card_cho_arrim_alchemist(int player, int card, event_t event){
 
 	if( event == EVENT_RESOLVE_ACTIVATION ){
 		if( valid_target(&td) ){
-			card_instance_t *target = get_card_instance(instance->targets[0].player, instance->targets[0].card);
-			gain_life(player, target->info_slot);
-			prevent_damage(instance->targets[0].player, instance->targets[0].card, -1);
+			int prevented = prevent_damage(instance->targets[0].player, instance->targets[0].card, -1);
+			if( prevented > 0 ){
+				gain_life(player, prevented);
+			}
 		}
 	}
 
@@ -1550,7 +1555,7 @@ int card_enslaved_horror(int player, int card, event_t event ){
 		test_definition_t test;
 		new_default_test_definition(&test, TYPE_CREATURE, "Select a creature card.");
 		if( count_graveyard_by_type(1-player, TYPE_CREATURE) ){
-			new_global_tutor(1-player, 1-player, TUTOR_FROM_GRAVE, TUTOR_PLAY, 0, AI_MAX_CMC, &test);
+			new_global_tutor(1-player, 1-player, TUTOR_FROM_GRAVE_NOTARGET, TUTOR_PLAY, 0, AI_MAX_CMC, &test);
 		}
 	}
 
@@ -1789,6 +1794,10 @@ int card_generals_regalia(int player, int card, event_t event){
 
 	if( ! IS_GAA_EVENT(event) ){
 		return 0;
+	}
+
+	if( !(land_can_be_played & LCBP_DAMAGE_PREVENTION) ){
+		return activate_next_damage_shield(player, card, event, CARD_ID_GENERALS_REGALIA);
 	}
 
 	target_definition_t td;
@@ -2532,9 +2541,15 @@ static int liability_effect(int player, int card, event_t event ){
 					if( affect_me(p, c) ){
 						instance->damage_target_player = instance->damage_target_card = -1;
 						remove_status(player, card, STATUS_INVISIBLE_FX);
+						// Retire the detached watcher after this batch even if Liability was exiled.
+						if( instance->targets[11].player < 0 ){
+							instance->targets[11].player = 0;
+						}
+						SET_BYTE2(instance->targets[11].player) = 1;
 					}
 				}
-				count_for_gfp_ability_and_store_values(player, card, event, ANYBODY, TYPE_PERMANENT, NULL, GFPC_TRACK_OWNER, 0);
+				if( ! is_token(affected_card_controller, affected_card) )
+					count_for_gfp_ability_and_store_values(player, card, event, ANYBODY, TYPE_PERMANENT, NULL, GFPC_TRACK_OWNER, 0);
 			}
 		}
 	}
@@ -3438,9 +3453,13 @@ static int puffer_extract_effect(int player, int card, event_t event){
 		}
 	}
 
-	if( event == EVENT_CLEANUP ){
+	if( eot_trigger(player, card, event) ){
 		card_instance_t *instance = get_card_instance(player, card);
-		kill_card(instance->damage_target_player, instance->damage_target_card, KILL_DESTROY);
+		if( instance->damage_target_player >= 0 ){
+			kill_card(instance->damage_target_player, instance->damage_target_card, KILL_DESTROY);
+		}
+	}
+	if( event == EVENT_CLEANUP ){
 		kill_card(player, card, KILL_EXILE);
 	}
 
@@ -3745,6 +3764,11 @@ int card_rishadan_brigand(int player, int card, event_t event){
 	Flying
 	When ~ enters the battlefield, each opponent sacrifices a permanent unless he or she pays |3.
 	~ can block only creatures with flying. */
+
+	if( event == EVENT_BLOCK_LEGALITY && affect_me(player, card) && !is_humiliated(player, card, AL_STATIC)
+		&& !check_for_ability(attacking_card_controller, attacking_card, KEYWORD_FLYING) ){
+		event_result = 1;
+	}
 
 	return rishadan_delinquents(player, card, event, 3);
 }
@@ -4435,6 +4459,10 @@ As ~ enters the battlefield, choose a color.
 
 	if( ! IS_GAA_EVENT(event) ){
 		return global_enchantment(player, card, event);
+	}
+
+	if( !(land_can_be_played & LCBP_DAMAGE_PREVENTION) ){
+		return activate_next_damage_shield(player, card, event, CARD_ID_STORY_CIRCLE);
 	}
 
 	target_definition_t td;

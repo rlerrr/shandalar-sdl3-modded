@@ -448,6 +448,10 @@ int card_aegis_of_honor(int player, int card, event_t event){
 		return global_enchantment(player, card, event);
 	}
 
+	if( !(land_can_be_played & LCBP_DAMAGE_PREVENTION) ){
+		return activate_next_damage_shield(player, card, event, CARD_ID_AEGIS_OF_HONOR);
+	}
+
 	target_definition_t td;
 	default_target_definition(player, card, &td, 0);
 	td.extra = target_predicate_extra(instant_or_sorcery_is_damaging_me);
@@ -575,18 +579,19 @@ int card_animal_boneyard(int player, int card, event_t event){
 		}
 
 		if( event == EVENT_ACTIVATE ){
-			if( life[player] < 6 ){
+			if( life[t_player] < 6 ){
 				ai_modifier += 48;
 			}
 			test_definition_t test;
 			new_default_test_definition(&test, TYPE_CREATURE, "Select a creature to sacrifice.");
-			int sac = new_sacrifice(player, card, player, SAC_JUST_MARK|SAC_AS_COST|SAC_RETURN_CHOICE, &test);
+			int sac = new_sacrifice(t_player, t_card, t_player, SAC_JUST_MARK|SAC_AS_COST|SAC_RETURN_CHOICE, &test);
 			if (!sac){
 				cancel = 1;
 				return 0;
 			}
 			generic_activated_ability(t_player, t_card, event, GAA_UNTAPPED, MANACOST0, 0, NULL, NULL);
 			if( spell_fizzled != 1 ){
+				instance->targets[9].player = t_player;
 				instance->info_slot = get_toughness(BYTE2(sac), BYTE3(sac));
 				kill_card(BYTE2(sac), BYTE3(sac), KILL_SACRIFICE);
 			}
@@ -597,7 +602,8 @@ int card_animal_boneyard(int player, int card, event_t event){
 	}
 
 	if( event == EVENT_RESOLVE_ACTIVATION ){
-		gain_life(player, get_card_instance(player, card)->info_slot);
+		card_instance_t* instance = get_card_instance(player, card);
+		gain_life(instance->targets[9].player, instance->info_slot);
 	}
 
 	if( ! IS_AURA_EVENT(player, card, event) ){
@@ -607,9 +613,8 @@ int card_animal_boneyard(int player, int card, event_t event){
 	target_definition_t td;
 	default_target_definition(player, card, &td, TYPE_LAND);
 	td.preferred_controller = player;
-	td.allowed_controller = player;
 
-	return targeted_aura_custom_prompt(player, card, event, &td, "Select target land you control.");
+	return targeted_aura_custom_prompt(player, card, event, &td, "Select target land.");
 }
 
 int card_ashen_firebeast(int player, int card, event_t event){
@@ -1578,9 +1583,9 @@ int card_caustic_tar(int player, int card, event_t event){
 	target_definition_t td;
 	default_target_definition(player, card, &td, TYPE_LAND);
 	td.preferred_controller = player;
-	td.allowed_controller = player;
+	td.allowed_controller = ANYBODY;
 
-	return targeted_aura_custom_prompt(player, card, event, &td, "Select target land you control.");
+	return targeted_aura_custom_prompt(player, card, event, &td, "Select target land.");
 }
 
 int card_cease_fire(int player, int card, event_t event){
@@ -4036,7 +4041,7 @@ int card_magma_vein(int player, int card, event_t event){
 		if( spell_fizzled != 1 ){
 			test_definition_t test;
 			new_default_test_definition(&test, TYPE_LAND, "Select a land to sacrifice.");
-			if( new_sacrifice(player, card, player, SAC_AS_COST, &test) ){
+			if( !new_sacrifice(player, card, player, SAC_AS_COST, &test) ){
 				cancel = 1;
 				return 0;
 			}
@@ -5430,7 +5435,7 @@ int card_recoup(int player, int card, event_t event ){
 	}
 
 	test_definition_t test;
-	new_default_test_definition(&test, TYPE_SPELL, "Select target Instant or Sorcery card.");
+	new_default_test_definition(&test, TYPE_SORCERY, "Select target sorcery card.");
 
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
 		ai_modifier += (count_subtype(player, TYPE_LAND, -1)*8);
@@ -5438,7 +5443,9 @@ int card_recoup(int player, int card, event_t event ){
 
 	if( event == EVENT_RESOLVE_SPELL ){
 		int selected = validate_target_from_grave_source(player, card, player, 0);
-		create_spell_has_flashback_legacy(player, card, selected, 0);
+		if( selected >= 0 ){
+			create_spell_has_flashback_legacy(player, card, selected, 0);
+		}
 		if( get_flashback(player, card) ){
 			kill_card(player, card, KILL_EXILE);
 		}
@@ -7054,6 +7061,7 @@ static int verdant_succession_effect(int player, int card, event_t event){
 			}
 			test_definition_t this_test;
 			default_test_definition(&this_test, TYPE_CREATURE);
+			this_test.type_flag = F1_NO_TOKEN;
 			this_test.color = get_sleighted_color_test(player, card, COLOR_TEST_GREEN);
 			count_for_gfp_ability_and_store_values(player, card, event, ANYBODY, 0, &this_test, GFPC_TRACK_DEAD_CREATURES, 1);
 		}
@@ -7142,6 +7150,7 @@ int card_verdant_succession(int player, int card, event_t event){
 		if( event == EVENT_GRAVEYARD_FROM_PLAY ){
 			test_definition_t this_test;
 			default_test_definition(&this_test, TYPE_CREATURE);
+			this_test.type_flag = F1_NO_TOKEN;
 			this_test.color = get_sleighted_color_test(player, card, COLOR_TEST_GREEN);
 			count_for_gfp_ability_and_store_values(player, card, event, ANYBODY, 0, &this_test, GFPC_TRACK_DEAD_CREATURES, 0);
 		}

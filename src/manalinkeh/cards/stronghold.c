@@ -270,19 +270,11 @@ int card_cannibalize(int player, int card, event_t event){
 	card_instance_t *instance = get_card_instance( player, card );
 
 	if( event == EVENT_CAN_CAST ){
-		int i;
-		for(i=0; i<2; i++){
-			if( player == HUMAN || (player == AI && i == 1-player) ){
-				td.allowed_controller = i;
-				td.preferred_controller = i;
-				if( generic_spell(player, card, event, GS_CAN_TARGET, &td, NULL, 2, NULL) ){
-					return 1;
-				}
-			}
-		}
+		return restrict_to_controllers_with_pair(player, card, &td);
 	}
 
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
+		restrict_to_controllers_with_pair(player, card, &td);
 		instance->number_of_targets = 0;
 		if( new_pick_target(&td, "Select target creature to exile.", 0, 1 | GS_LITERAL_PROMPT) ){
 			state_untargettable(instance->targets[0].player, instance->targets[0].card, 1);
@@ -1544,7 +1536,9 @@ int card_mogg_bombers(int player, int card, event_t event){
 				damage_target0(player, card, 3);
 			}
 
-			kill_card(player, card, KILL_SACRIFICE);
+			if( !check_special_flags2(player, card, SF2_CANNOT_BE_SACRIFICED) ){
+				kill_card(player, card, KILL_SACRIFICE);
+			}
 		}
 	}
 
@@ -1572,6 +1566,18 @@ int card_mogg_infestation(int player, int card, event_t event){
 		onto the battlefield under that player's control.
 	*/
 
+	if( event == EVENT_RESOLVE_GENERAL_EFFECT ){
+		int counts = get_card_instance(player, card)->targets[10].player;
+		token_generation_t token;
+		default_token_definition(player, card, CARD_ID_GOBLIN, &token);
+		token.t_player = LOWORD(counts) ? 0 : 1;
+		token.qty = 2 * HIWORD(get_card_instance(player, card)->eot_toughness);
+		if( token.qty ){
+			generate_token(&token);
+		}
+		return 0;
+	}
+
 	if( ! IS_GS_EVENT(player, card, event) ){
 		return 0;
 	}
@@ -1584,15 +1590,7 @@ int card_mogg_infestation(int player, int card, event_t event){
 
 	if( event == EVENT_RESOLVE_SPELL ){
 		if( valid_target(&td) ){
-			test_definition_t test;
-			default_test_definition(&test, TYPE_CREATURE);
-			int amount = new_manipulate_all(player, card, instance->targets[0].player, &test, ACT_KILL_DESTROY);
-
-			token_generation_t token;
-			default_token_definition(player, card, CARD_ID_GOBLIN, &token);
-			token.t_player = instance->targets[0].player;
-			token.qty = amount * 2;
-			generate_token(&token);
+			destroy_all_and_count(player, card, instance->targets[0].player, TYPE_CREATURE);
 		}
 		kill_card(player, card, KILL_DESTROY);
 	}
@@ -2320,6 +2318,10 @@ int card_shaman_en_kor(int player, int card, event_t event){
 
 	if( ! IS_GAA_EVENT(event) ){
 		return 0;
+	}
+
+	if( !(land_can_be_played & LCBP_DAMAGE_PREVENTION) ){
+		return activate_next_damage_shield(player, card, event, CARD_ID_SHAMAN_EN_KOR);
 	}
 
 	target_definition_t td;

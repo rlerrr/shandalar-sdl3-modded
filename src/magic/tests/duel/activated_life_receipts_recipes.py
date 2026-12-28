@@ -202,7 +202,7 @@ FOLLOWERS={713:('upkeep','main_denied','foe_upkeep','replay'),1759:('gain','decl
 9648:('self','own_white','foreign_only','nonwhite'),9664:('mana','life','one_green','foe_green'),9879:('mana','make_goat','sac_goat','sac_zero'),10356:('both','own','foreign','replay'),
 10358:('artifact','self','short','foreign_artifact'),11801:('creature','land','spell','replay'),11972:('creature','spell','empty','foreign'),12700:('mana','drain','gain','foreign_gain','sick'),
 13541:('paid','repeat','short','wrong_color'),14055:('both_nonland','mixed','both_land','sick'),14859:('foreign','own','short','no_warrior'),16712:('first_loss','twice_same','opponent_only','pay','short','replay'),
-16873:('own_grant','attack_block','source_removed','foreign_query'),16887:('own_liliana','foe_liliana','none','short'),16965:('one','threshold','short','replay'),18607:('one','two','zero','partner_own','partner_foreign')}
+16873:('own_grant','attack_block','source_removed','foreign_query'),16887:('own_liliana','foe_liliana','none','short'),16965:('one','threshold','short','replay'),18607:('one','two','zero','partner_own','partner_foreign','partner_decline')}
 MODES.update(FOLLOWERS)
 GAPS.update({
 16965:['Brick thresholds are established through three actual paid activations and independently measured by zero-mana secondary activation and life; no named brick observer exists.'],
@@ -211,14 +211,11 @@ GAPS.update({
 16873:['Foreign granted availability follows the established provider query contract; foreign execution/payment remains untested because the activation driver fixes actor to provider owner.'],
 9664:['The production availability callback reports the land mana mode, so it cannot independently expose the one-green life-mode offer. Positive life payment is measured with two green floating and exact one-green residue; one-green and color-count controls preserve ordinary mana production.'],
 8250:['Forecast uses the actual hand-ability menu during genuine owner upkeep. Opposing upkeep activation and the information visibility of a revealed hand card are unobserved.'],
-18607:['Human partner targeting offer is checked by a real expected target intent after optional acceptance; AI partner decline/target preference is not treated as a rules baseline. Partner search uses actual Regna library selection.'],
+18607:['Both players can search their own library for Regna when targeted. A separate decline leaves Regna in the library.'],
 14055:['The printed activate-only-as-an-instant restriction does not change mana-ability classification; real mana, draws and life resolve immediately. Casting during another spell\'s payment window is unobserved.']})
 TOKEN_NAMES=frozenset(('Thopter','Saproling','Goat'))
 _pilot_classify=classify
 _pilot_expand=expand
-_pilot_variants=variants
-def variants(shape):
- return [v for v in _pilot_variants(shape) if not (shape['csvid']==18607 and v=='partner_foreign_1')]
 _PilotBoard=Board
 def classify(record,csvid):
  if csvid in PILOT_IDS:return _pilot_classify(record,csvid)
@@ -240,7 +237,6 @@ def expand(name,csvid,d,shape,chosen,rows,oracle):
  result=[]
  for v in chosen:
   mode,p=v.rsplit('_',1)
-  if csvid==18607 and mode=='partner_foreign' and p=='1':continue
   b=FollowerBoard(rows[name],int(p),mode,rows,oracle);b.run()
   result.append(dict(name=f'ActivatedLifeReceiptsRecipe_{csvid}_{v}',card=name,fixture='empty_main',seed=9006,setup=b.setup,steps=b.steps,
    _recipe=dict(family=FAMILY,version=2,variant=v,params=d['params'],oracle_text=d['oracle_text'],untested_components=GAPS.get(csvid,[]))))
@@ -663,15 +659,13 @@ class FollowerBoard(_PilotBoard):
    self.emit('activate','source',value=1);self.observe('source','tapped',1);self.resolve_effect({self.owner:2});self.receipt()
  def play_krav(self):
   self.pending('source')
-  if self.owner==0:self.emit('choose_trigger','source',player=0)
-  if self.mode=='partner_own':self.target_zone('partner')
-  else:self.emit('choose_zone',player=self.owner,value=-1)
-  if self.mode=='partner_foreign':
-   # Accepted human optional trigger must expose the mandatory target-player
-   # choice. Keep this real expected offer as an ordinary unused-intent receipt.
-   self.emit('choose_player',player=0,value=self.foe)
+  recipient=self.foe if self.mode=='partner_foreign' else self.owner
+  self.emit('choose_player',player=self.owner,value=recipient)
+  self.emit('choose_dialog',player=recipient,value=int(self.mode=='partner_decline'))
+  if self.mode in ('partner_own','partner_foreign'):self.target_zone('partner',recipient)
+  elif self.mode!='partner_decline':self.emit('choose_zone',player=recipient,value=-1)
   self.settle()
-  if self.mode=='partner_own':self.move('partner','hand')
+  if self.mode in ('partner_own','partner_foreign'):self.move('partner','hand')
   self.move('source','battlefield')
  def krav(self):
   if self.mode.startswith('partner_'):self.receipt();return

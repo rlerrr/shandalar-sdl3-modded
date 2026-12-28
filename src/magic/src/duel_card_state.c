@@ -659,14 +659,17 @@ int regenerate_or_graveyard_triggers(void)
 
   g_regenerate_or_graveyard_triggers_in_progress = 1;
 
-  g_land_can_be_played |= LCBP_REGENERATION;
-  allow_response(-2, g_current_phase, gs_use_regeneration_effects_0091c680, 0x70);
-  g_land_can_be_played &= ~LCBP_REGENERATION;
+  do
+  {
+    g_land_can_be_played |= LCBP_REGENERATION;
+    allow_response(-2, g_current_phase, gs_use_regeneration_effects_0091c680, 0x70);
+    g_land_can_be_played &= ~LCBP_REGENERATION;
 
-  dispatch_trigger_twice_once_with_each_player_as_reason(g_current_player, TRIGGER_GRAVEYARD_ORDER, gs_graveyard_order_0091cbd0, 0);
-  dispatch_trigger_twice_once_with_each_player_as_reason(g_current_player, TRIGGER_GRAVEYARD_FROM_PLAY, gs_cards_to_graveyard_008a8ed0, 0);
-
-  pending_killed_card_handler = 0;
+    dispatch_trigger_twice_once_with_each_player_as_reason(g_current_player, TRIGGER_GRAVEYARD_ORDER, gs_graveyard_order_0091cbd0, 0);
+    // A death trigger can schedule another destruction while recursion is guarded.
+    pending_killed_card_handler = 0;
+    dispatch_trigger_twice_once_with_each_player_as_reason(g_current_player, TRIGGER_GRAVEYARD_FROM_PLAY, gs_cards_to_graveyard_008a8ed0, 0);
+  } while (pending_killed_card_handler != 0);
   g_regenerate_or_graveyard_triggers_in_progress = 0;
 
   TENTATIVE_reassess_all_cards(0, 0xff);
@@ -682,6 +685,7 @@ int process_killed_card(int player, int card)
   int kill_mode;
   int internal_card_id;
   int skip_death_events = 0;
+  int replaced = 0;
 
   internal_card_id = PLAYER_CARD_INSTANCE(player, card).internal_card_id;
   kill_mode = (int)(char)PLAYER_CARD_INSTANCE(player, card).kill_code;
@@ -697,7 +701,19 @@ int process_killed_card(int player, int card)
   }
   else
   {
-    if (kill_mode != 4 &&
+    if (kill_mode != KILL_REMOVE && !(PLAYER_CARD_INSTANCE(player, card).token_status & STATUS_TOKEN) &&
+        !(global_cards_data[internal_card_id].type & TYPE_EFFECT))
+    {
+      replaced = manalinkeh_replace_graveyard_from_play(player, card);
+      if (replaced)
+      {
+        // Notify leave-play observers without counting a death or exiling the card.
+        PLAYER_CARD_INSTANCE(player, card).kill_code = KILL_REMOVE;
+        kill_mode = KILL_REMOVE;
+      }
+    }
+
+    if (kill_mode != KILL_REMOVE &&
         (((unsigned char)global_cards_data[internal_card_id].type & TYPE_CREATURE) != 0) &&
         (PLAYER_CARD_INSTANCE(player, card).state & STATE_INVISIBLE) == 0)
     {
@@ -724,7 +740,7 @@ int process_killed_card(int player, int card)
       pop_affected_card_stack();
     }
 
-    if ((unsigned char)global_cards_data[internal_card_id].type & 0x80)
+    if (replaced || ((unsigned char)global_cards_data[internal_card_id].type & 0x80))
     {
     }
     else if ((PLAYER_CARD_INSTANCE(player, card).token_status & STATUS_TOKEN) == 0)
@@ -743,7 +759,7 @@ int process_killed_card(int player, int card)
           }
         }
 
-        move_card_to_graveyard(player, card);
+        manalinkeh_finish_graveyard_from_play(player, card);
         if (kill_mode == 3)
         {
           dispatch_trigger_twice_once_with_each_player_as_reason(g_current_player, TRIGGER_GRAVEYARD_FROM_PLAY, gs_cards_to_graveyard_008a8ed0, 0);

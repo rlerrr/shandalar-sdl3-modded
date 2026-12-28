@@ -80,7 +80,7 @@ class LevelResourceTests(unittest.TestCase):
             self.assertEqual(self.values(two,'assert_card',ref='ally',property='damage')[-1],1)
             self.assertEqual(self.values(two,'assert_card',ref='foreign',property='damage')[-1],3)
             walker=self.case('Hedron-Field Purists','walker',seat)
-            self.assertEqual(self.values(walker,'assert_counter',ref='walker',counter_kind='loyalty'),[3])
+            self.assertEqual(self.values(walker,'assert_counter',ref='walker',counter_kind='loyalty'),[3,0])
             self.assertEqual(self.values(walker,'assert_zone_contains',player=seat,zone='graveyard'),
                              [self.rows['Jace Beleren']['csvid']])
 

@@ -854,11 +854,11 @@ int card_latulla_keldon_overseer(int player, int card, event_t event){
 	card_instance_t *instance = get_card_instance(player, card);
 
 	if( event == EVENT_CAN_ACTIVATE && hand_count[player] >= 2 ){
-		return generic_activated_ability(player, card, event, GAA_UNTAPPED | GAA_CAN_TARGET, MANACOST_XR(2, 1), 0, &td, NULL);
+		return generic_activated_ability(player, card, event, GAA_UNTAPPED | GAA_CAN_TARGET, MANACOST_XR(-1, 1), 0, &td, NULL);
 	}
 
 	if(event == EVENT_ACTIVATE ){
-		generic_activated_ability(player, card, event, GAA_UNTAPPED | GAA_CAN_TARGET, MANACOST_XR(2, 1), 0, &td, "TARGET_ANY");
+		generic_activated_ability(player, card, event, GAA_UNTAPPED | GAA_CAN_TARGET, MANACOST_XR(-1, 1), 0, &td, "TARGET_ANY");
 		if( spell_fizzled != 1 ){
 			multidiscard(player, 2, 0);
 		}
@@ -1040,6 +1040,10 @@ int card_rhystic_circle(int player, int card, event_t event){
 		return global_enchantment(player, card, event);
 	}
 
+	if( !(land_can_be_played & LCBP_DAMAGE_PREVENTION) ){
+		return activate_next_damage_shield(player, card, event, CARD_ID_RHYSTIC_CIRCLE);
+	}
+
 	target_definition_t td1;
 	default_target_definition(player, card, &td1, TYPE_CREATURE);
 	td1.extra = damage_card;
@@ -1178,7 +1182,8 @@ static int shield_dancer_effect(int player, int card, event_t event){
 		if( event == EVENT_PREVENT_DAMAGE ){
 			card_instance_t *source = get_card_instance(affected_card_controller, affected_card);
 			if( damage_card == source->internal_card_id && source->info_slot > 0 ){
-				if( source->damage_target_player == instance->targets[1].player &&
+				if( (source->token_status & (STATUS_COMBAT_DAMAGE | STATUS_FIRST_STRIKE_DAMAGE)) &&
+					source->damage_target_player == instance->targets[1].player &&
 					source->damage_target_card == instance->targets[1].card &&
 					source->damage_source_player == p &&
 					source->damage_source_card == c )
@@ -1472,7 +1477,7 @@ int card_thrive(int player, int card, event_t event){
 
 	card_instance_t *instance = get_card_instance(player, card);
 
-	if( event == EVENT_CAN_CAST && can_target(&td) ){
+	if( event == EVENT_CAN_CAST ){
 		return generic_spell(player, card, event, GS_X_SPELL, NULL, NULL, 0, NULL);
 	}
 

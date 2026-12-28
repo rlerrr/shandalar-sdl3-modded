@@ -1,6 +1,7 @@
 #include <ctype.h>
 #include <limits.h>
 #include "manalink.h"
+#include "face_down_exile.h"
 
 // Functions to remember which cards are exiled by which.
 
@@ -9,7 +10,7 @@ static int exiledby_legacy(int player, int card, event_t event)
 {
   /* Targets:
    * [0] through [17]: each of .player and .card are an iid of an exiled card.  0x80000000 is set if the card is owned by player 1.
-   * [18].player: unused
+   * [18].player: 1 for cards held face down outside the public exile list
    * [18].card: stores identifying id if this is detached - see exiledby_detach() */
   return 0;
 }
@@ -643,16 +644,19 @@ int exile_permanent_and_auras_attached(int player, int card, int t_player, int t
 }
 
 void get_back_cards_stored_in_exiledby(int player, int exby_player, int exby_card, get_back_cards_stored_in_exiledby_mode flags){
-	int leg;
-	int idx;
+	int leg = 0;
+	int idx = 0;
 	int* loc;
 	while( (loc = exiledby_find_any(exby_player, exby_card, &leg, &idx)) != NULL ){
 			int owner = (*loc & 0x80000000) ? 1 : 0;
 			int iid = *loc & ~0x80000000;
 			*loc = -1;
+			if( !remove_card_from_rfg(owner, cards_data[iid].id) ){
+				continue;
+			}
 			int who_gets_the_card = (flags & GBC_PLAYER_GET_ALL_CARDS) ? player : owner;
 			int card_added = add_card_to_hand(who_gets_the_card, iid);
-			if( owner != player ){
+			if( owner != who_gets_the_card ){
 				if( player == AI ){
 					remove_state(who_gets_the_card, card_added, STATE_OWNED_BY_OPPONENT);
 				}
@@ -664,4 +668,38 @@ void get_back_cards_stored_in_exiledby(int player, int exby_player, int exby_car
 				put_into_play(who_gets_the_card, card_added);
 			}
 	}
+}
+
+void exile_top_card_face_down(int player, int card, int owner)
+{
+  int leg = 0, idx = 0;
+  if (deck_ptr[owner][0] == -1)
+    return;
+  exiledby_remember(player, card, owner, deck_ptr[owner][0], &leg, &idx);
+  get_card_instance(player, leg)->targets[18].player = 1;
+  remove_card_from_deck(owner, 0);
+}
+
+int face_down_exile_cards(int owner, int *iids, int capacity)
+{
+  int count = 0;
+  for (int p = 0; p < 2; ++p)
+    for (int c = 0; c < active_cards_count[p]; ++c)
+    {
+      card_instance_t* effect = in_play(p, c);
+      if (!effect || effect->internal_card_id != LEGACY_EFFECT_CUSTOM ||
+          effect->info_slot_fn != exiledby_legacy || effect->targets[18].player != 1)
+        continue;
+      for (int i = 0; i < 18; ++i)
+        for (int side = 0; side < 2; ++side)
+        {
+          int stored = side ? effect->targets[i].card : effect->targets[i].player;
+          if (stored == -1 || (stored < 0) != owner)
+            continue;
+          if (iids && count < capacity)
+            iids[count] = stored & INT_MAX;
+          ++count;
+        }
+    }
+  return count;
 }

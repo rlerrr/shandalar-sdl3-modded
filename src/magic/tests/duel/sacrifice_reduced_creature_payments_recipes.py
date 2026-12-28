@@ -82,19 +82,9 @@ def trial(cid,name,v,rows,oracle):
 def expand(name,cid,d,s,v,rows,oracle):
  require_variants(s,v);validate_witnesses(oracle,rows);names={r['csvid']:n for n,r in rows.items()};zones={num:z for z,num in ZONES.items()};out=[]
  for variant in v:
-  b=trial(cid,name,variant,rows,oracle);out.append(dict(name=f'{PREFIX}_{cid}_{variant}',card=name,fixture='empty_main',seed=SEED,setup=[setup_record(r,zones,names) for r in b.setup],steps=[action(r,zones) for r in b.steps],_recipe=dict(family=FAMILY,version=2,variant=variant,params=d['params'],oracle_text=d['oracle_text'],untested_components=GAPS+(['Lashweed Emerge reached-admission prefix only: correct reduced wallet and real legal payer; fatal logical-hand guard stops current native refusal before any claimed fee, target, library effect, entry or replay. Original complete intent is held in immutable control-pack.'] if cid==LURKER else []))))
+  b=trial(cid,name,variant,rows,oracle);out.append(dict(name=f'{PREFIX}_{cid}_{variant}',card=name,fixture='empty_main',seed=SEED,setup=[setup_record(r,zones,names) for r in b.setup],steps=[action(r,zones) for r in b.steps],_recipe=dict(family=FAMILY,version=2,variant=variant,params=d['params'],oracle_text=d['oracle_text'],untested_components=GAPS)))
  return out
 
-# Root-approved reached-admission projection. Whole intent stays immutable.
-_ORDINARY_CONTROL_TRIAL=trial
-class LurkerAdmissionBoard(Board):
- def run(self):
-  self.begin();self.fund(self.owner,self.alternative());self.emit('cast',ref='source',value=1);self.emit('require_card',ref='source',prop='in_hand',value=0)
-def trial(cid,name,v,rows,oracle):
- if cid!=LURKER:return _ORDINARY_CONTROL_TRIAL(cid,name,v,rows,oracle)
- mode,p=v.rsplit('_',1);b=LurkerAdmissionBoard(cid,name,mode,int(p),rows,oracle);b.run();return b
-
-# Seven calibrated/diagnostic controls above are immutable BODY/FULL references.
 _EARLY_TRIAL=trial
 EMERGE_SCENES=('alternate_0','base_0','decline_0','short_0','wrong_color_0','floor_0','zero_payer_0','foe_payer_0','wrong_type_0','counter_0','put_not_cast_0','base_1')
 VARIANTS[MAW]=EMERGE_SCENES+('protected_opponent_0',)
@@ -209,12 +199,6 @@ class VariantBoard(Board):
   p=self.owner;self.fund(p,self.cost('raiser'))
   if self.csvid==MINDBENDER:self.emit('observe_search_filters',value=1)
   self.emit('choose_zone_card',player=p,value=self.csvid)
-  # Only actual spurious native compatibility-cast selectors are continued.
-  # Expected Oracle effects stay absent. Mandatory hand fallbacks are legal
-  # and contingent; their absence retires without an unused-choice assertion.
-  if self.csvid==MINDBENDER:
-   self.emit('choose_optional_zone',player=p,value=self.rows['Divination']['csvid']);self.emit('choose_optional_zone',player=p,value=self.rows['Hill Giant']['csvid'])
-  elif self.csvid==LURKER:self.emit('choose_target',ref='target',player=p)
   self.emit('cast',ref='raiser',value=1);self.pools[p]=list(ZERO);self.settle();self.move('raiser','graveyard');self.move('source','battlefield');self.emit('bind_permanent_copy',ref='source',player=p,value=self.csvid);self.state()
  def ready(self):
   for _ in range(2):self.turn_next();self.toughness_boost.clear()
@@ -294,7 +278,6 @@ def expand(name,cid,d,s,v,rows,oracle):
  require_variants(s,v);validate_witnesses(oracle,rows);names={r['csvid']:n for n,r in rows.items()};zones={num:z for z,num in ZONES.items()};out=[]
  for variant in v:
   gaps=list(GAPS)
-  if cid==LURKER and variant=='alternate_0':gaps+=['Lashweed Emerge reached-admission prefix only: correct reduced wallet and real legal payer; fatal logical-hand guard stops current native refusal before any claimed fee, target, library effect, entry or replay. Original complete intent is held in immutable control-pack.']
   b=trial(cid,name,variant,rows,oracle);out.append(dict(name=f'{PREFIX}_{cid}_{variant}',card=name,fixture='empty_main',seed=SEED,setup=[setup_record(r,zones,names) for r in b.setup],steps=[typed_action(r,zones) for r in b.steps],_recipe=dict(family=FAMILY,version=2,variant=variant,params=d['params'],oracle_text=d['oracle_text'],untested_components=gaps)))
  return out
 
@@ -352,7 +335,6 @@ class FollowerBoard(VariantBoard):
     if any(self.objects[r]['zone']=='battlefield' for r in self.insects):self.emit('assert_matching_permanents',player=self.owner,index=cid,prop=prop,value=value)
  def reanimate_source(self):
   p=self.owner;self.fund(p,self.cost('raiser'));self.emit('choose_zone_card',player=p,value=self.csvid)
-  if self.csvid==SCUTTLER:self.emit('choose_optional_zone',player=p,value=self.rows[self.objects['recovery']['name']]['csvid'])
   self.emit('cast',ref='raiser',value=1);self.pools[p]=list(ZERO);self.settle();self.move('raiser','graveyard');self.move('source','battlefield');self.emit('bind_permanent_copy',ref='source',player=p,value=self.csvid);self.state()
  def one_combat(self,r,*,block=None,allowed=True):
   self.emit('begin_attackers');self.emit('attack',ref=r,value=1);self.tapped[r]=True;self.emit('finish_attackers');self.settle();self.emit('begin_blockers')
@@ -381,8 +363,6 @@ class FollowerBoard(VariantBoard):
   self.state()
  def run(self):
   c,m,p=self.csvid,self.mode,self.owner;self.begin()
-  if c==SWARM and m=='alternate':
-   self.fund(p,self.alternative());self.emit('cast',ref='source',value=1);self.emit('require_card',ref='source',prop='in_hand',value=0);return
   if m=='put_not_cast':self.reanimate_source();return
   if not self.play():return
   if c==SWARM and m=='fresh_attack':self.emit('begin_attackers');self.emit('attack',ref='source',value=0);self.emit('finish_attackers');self.settle();self.state()

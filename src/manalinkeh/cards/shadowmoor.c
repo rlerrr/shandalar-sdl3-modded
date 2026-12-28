@@ -2216,15 +2216,17 @@ int card_fracturing_gust(int player, int card, event_t event){
 	Instant
 	Destroy all artifacts and enchantments. You gain 2 life for each permanent destroyed this way. */
 
+	if( event == EVENT_RESOLVE_GENERAL_EFFECT ){
+		gain_life(player, 2 * HIWORD(get_card_instance(player, card)->eot_toughness));
+		return 0;
+	}
+
 	if( event == EVENT_CAN_CAST ){
 		return basic_spell(player, card, event);
 	}
 
 	if( event == EVENT_RESOLVE_SPELL ){
-		test_definition_t this_test;
-		default_test_definition(&this_test, TYPE_ENCHANTMENT | TYPE_ARTIFACT);
-		int result = new_manipulate_all(player, card, 2, &this_test, ACT_KILL_DESTROY);
-		gain_life(player, result*2);
+		destroy_all_and_count(player, card, ANYBODY, TYPE_ENCHANTMENT | TYPE_ARTIFACT);
 		kill_card(player, card, KILL_DESTROY);
 	}
 
@@ -3426,7 +3428,8 @@ int card_manaforge_cinder(int player, int card, event_t event){
 	if(event == EVENT_ACTIVATE ){
 		charge_mana(player, COLOR_COLORLESS, 1);
 		if( spell_fizzled != 1 ){
-			get_card_instance(player, card)->targets[1].player++;
+			card_instance_t* instance = get_card_instance(player, card);
+			instance->targets[1].player = MAX(0, instance->targets[1].player) + 1;
 			produce_mana_any_combination_of_colors(player, COLOR_TEST_BLACK|COLOR_TEST_RED, 1, NULL);
 			tapped_for_mana_color = -2;
 		}
@@ -5939,8 +5942,8 @@ int card_sygg_river_cutthroat(int player, int card, event_t event){
 	check_legend_rule(player, card, event);
 
 	if( eot_trigger(player, card, event) ){
-		if( get_trap_condition(1-player, TRAP_DAMAGE_TAKEN) > 2 ){
-			draw_cards(player, 1);
+		if( get_trap_condition(1-player, TRAP_LIFE_LOST) > 2 ){
+			draw_some_cards_if_you_want(player, card, player, 1);
 		}
 	}
 

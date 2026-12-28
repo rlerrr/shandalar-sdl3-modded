@@ -1334,40 +1334,10 @@ int card_taigams_scheming(int player, int card, event_t event){
 	/*
 	  Taigam's Scheming |1|U
 	  Sorcery
-	  Look at the top five cards of your library. Put any number of them into your graveyard and the rest back on top of your library in any order.
+	  Surveil 5.
 	*/
 	if( event == EVENT_RESOLVE_SPELL ){
-		int to_look = MIN(count_deck(player), 5);
-		if( to_look ){
-			int added[to_look];
-			int ac = 0;
-			while( to_look ){
-					test_definition_t this_test;
-					new_default_test_definition(&this_test, TYPE_ANY, "Select a card to put into your graveyard");
-					this_test.create_minideck = to_look;
-					int selected = new_select_a_card(player, player, TUTOR_FROM_DECK, 0, AI_MIN_VALUE, -1, &this_test);
-					if( selected != -1 ){
-						added[ac] = deck_ptr[player][selected];
-						remove_card_from_deck(player, selected);
-						ac++;
-						to_look--;
-					}
-					else{
-						break;
-					}
-			}
-			if( ac ){
-				int i;
-				for(i=0; i<ac; i++){
-					int card_added = add_card_to_hand(player, added[i]);
-					put_on_top_of_deck(player, card_added);
-				}
-				mill(player, ac);
-			}
-			if( to_look ){
-				rearrange_top_x(player, player, to_look);
-			}
-		}
+		surveil(player, 5);
 		kill_card(player, card, KILL_DESTROY);
 	}
 
@@ -4665,14 +4635,12 @@ int kheru_lich_lord_legacy(int player, int card, event_t event){
 		}
 		if( eot_trigger(player, card, event) ){
 			if( ! check_state(instance->damage_target_player, instance->damage_target_card, STATE_OUBLIETTED) ){
-				add_card_to_rfg(get_owner(instance->damage_target_player, instance->damage_target_card),
-								get_original_internal_card_id(instance->damage_target_player, instance->damage_target_card));
 				kill_card(instance->damage_target_player, instance->damage_target_card, KILL_EXILE);
 				return 0;
 			}
 			kill_card(player, card, KILL_EXILE);
 		}
-		leaves_play(instance->damage_target_player, instance->damage_target_card, event, 1, 0);
+		other_leaves_play(player, card, instance->damage_target_player, instance->damage_target_card, event, 0, 0);
 		if( event == EVENT_LEAVES_PLAY_ABILITY ){
 			add_card_to_rfg(get_owner(instance->damage_target_player, instance->damage_target_card),
 							get_original_internal_card_id(instance->damage_target_player, instance->damage_target_card));
@@ -4700,7 +4668,7 @@ int card_kheru_lich_lord(int player, int card, event_t event){
 				int result = tutor_random_permanent_from_grave(player, card, player, TUTOR_PLAY, TYPE_CREATURE, 1, REANIMATE_DEFAULT);
 				if( result > -1 ){
 					convert_to_token(player, result);
-					set_special_flags(player, card, SF_UNEARTH); //Not really, but the effect is the same.
+					set_special_flags(player, result, SF_UNEARTH);
 					create_targetted_legacy_effect(player, card, &kheru_lich_lord_legacy, player, result);
 				}
 			}

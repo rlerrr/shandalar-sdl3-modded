@@ -1191,6 +1191,7 @@ int card_mind_slash(int player, int card, event_t event){
 	target_definition_t td;
 	default_target_definition(player, card, &td, TYPE_CREATURE);
 	td.zone = TARGET_ZONE_PLAYERS;
+	td.allowed_controller = 1-player;
 
 	card_instance_t *instance = get_card_instance(player, card);
 
@@ -1204,7 +1205,7 @@ int card_mind_slash(int player, int card, event_t event){
 			new_effect_coercion(&this_definition, &this_test);
 		}
 	}
-	return generic_activated_ability(player, card, event, GAA_SACRIFICE_CREATURE | GAA_CAN_TARGET, MANACOST_B(1), 0, &td, "TARGET_PLAYER");
+	return generic_activated_ability(player, card, event, GAA_CAN_SORCERY_BE_PLAYED | GAA_SACRIFICE_CREATURE | GAA_CAN_TARGET, MANACOST_B(1), 0, &td, "TARGET_PLAYER");
 }
 
 int card_mogg_salvage(int player, int card, event_t event){
@@ -1500,7 +1501,7 @@ int card_parallax_nexus(int player, int card, event_t event){
 		td.zone = TARGET_ZONE_PLAYERS;
 
 		if( event == EVENT_CAN_ACTIVATE || event == EVENT_ACTIVATE ){
-			return generic_activated_ability(player, card, event, GAA_CAN_ONLY_TARGET_OPPONENT, MANACOST0, GVC_COUNTER(COUNTER_FADE), &td, NULL);
+			return generic_activated_ability(player, card, event, GAA_CAN_ONLY_TARGET_OPPONENT | GAA_CAN_SORCERY_BE_PLAYED, MANACOST0, GVC_COUNTER(COUNTER_FADE), &td, NULL);
 		}
 		if( event == EVENT_RESOLVE_ACTIVATION ){
 			if( valid_target(&td) ){

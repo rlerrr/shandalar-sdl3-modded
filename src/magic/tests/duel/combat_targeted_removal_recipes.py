@@ -194,13 +194,6 @@ class RemovalBoard(ReturnBoard):
                 # Numot still offers its second up-to selector after its only
                 # remaining land was selected. End with actual Done, no target.
                 self.emit('choose_cancel_target',player=0)
-                if mode=='two_hits' and self.owner==0:
-                    # Captured real selector re-offer after the last land:
-                    # Numot overwrites packed damage history in targets[1]
-                    # with first combat's second target controller. Stop the
-                    # observed extra source0 menu without modeling an extra
-                    # Oracle trigger, payment or destruction as expected.
-                    self.emit('choose_cancel_target',player=0)
             for ref in chosen:self.kill(ref)
             return
         if not choices:

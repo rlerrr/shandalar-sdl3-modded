@@ -940,20 +940,10 @@ static void return_exiled_group(int player, int under_controller, target_t *exil
 	}
 }
 
-// Validate both targets before exile changes the battlefield. Each melded
-// permanent can return as two cards, and tokens stay in exile only briefly.
-int blink_two_targets(int player, int card, target_definition_t *td, int under_controller){
-	card_instance_t *inst = get_card_instance(player, card);
-	target_t targets[2], exiled[4];
-	int n = 0, count = 0;
-	for(int i = 0; i < inst->number_of_targets && i < 2; ++i){
-		if( validate_target(player, card, td, i) ){
-			targets[n++] = inst->targets[i];
-		}
-	}
-	if( !n ){
-		return inst->number_of_targets == 0;
-	}
+// Exile the entire group before announcing any returns. Melded permanents can each return as two cards.
+void blink_group(int player, const target_t* targets, int n, int under_controller){
+	target_t exiled[MAX(1, 2*n)];
+	int count = 0;
 	for(int i = 0; i < n; ++i){
 		int p = targets[i].player, c = targets[i].card;
 		if( !in_play(p, c) ){ continue; }
@@ -972,6 +962,23 @@ int blink_two_targets(int player, int card, target_definition_t *td, int under_c
 		kill_card(p, c, KILL_EXILE);
 	}
 	return_exiled_group(player, under_controller, exiled, count);
+}
+
+// Validate both targets before exile changes the battlefield. Each melded
+// permanent can return as two cards, and tokens stay in exile only briefly.
+int blink_two_targets(int player, int card, target_definition_t *td, int under_controller){
+	card_instance_t *inst = get_card_instance(player, card);
+	target_t targets[2];
+	int n = 0;
+	for(int i = 0; i < inst->number_of_targets && i < 2; ++i){
+		if( validate_target(player, card, td, i) ){
+			targets[n++] = inst->targets[i];
+		}
+	}
+	if( !n ){
+		return inst->number_of_targets == 0;
+	}
+	blink_group(player, targets, n, under_controller);
 	return 1;
 }
 
@@ -2555,11 +2562,9 @@ void tax_attack(int player, int card, event_t event){
 	}
 }
 
-/* This doesn't actually skip the step, it just reduces number of
-   draws by 99.  Should be good enough 99& of the time. */
 int skip_your_draw_step(int player, event_t event){
-	if(event == EVENT_DRAW_PHASE && player==current_turn){
-		event_result-=99;
+	if(event == EVENT_CHECK_SKIP_DRAW_STEP && player == current_turn){
+		event_result = 1;
 	}
 	return 1;
 }
@@ -5427,14 +5432,15 @@ void block(int player, int card, int player_to_block, int card_to_block)
 }
 
 int player_flips_a_coin(int player, int card, int who_flips){
+	card_instance_t* source = get_card_instance(player, card);
+	int id = source->internal_card_id == activation_card ? cards_data[source->original_internal_card_id].id : get_backup_id(player, card);
+	int calls_flip = id != CARD_ID_RAL_ZAREK && id != CARD_ID_MANA_CLASH && id != CARD_ID_PANDORAS_BOX && id != CARD_ID_RAKDOS_THE_SHOWSTOPPER;
 	int result = 0;
-	int choice = (get_id(player, card) == CARD_ID_MANA_CLASH || get_id(player, card) == CARD_ID_RAKDOS_THE_SHOWSTOPPER) ? FC_TAILS : FC_HEAD;
-	if( get_id(player, card) != CARD_ID_RAL_ZAREK && get_id(player, card) != CARD_ID_MANA_CLASH &&
-		get_id(player, card) != CARD_ID_PANDORAS_BOX && get_id(player, card) != CARD_ID_RAKDOS_THE_SHOWSTOPPER
-	  ){
+	int choice = (id == CARD_ID_MANA_CLASH || id == CARD_ID_RAKDOS_THE_SHOWSTOPPER) ? FC_TAILS : FC_HEAD;
+	if( calls_flip ){
 		choice = do_dialog(who_flips, player, card, -1, -1, " Heads\n Tails", internal_rand(100) > 49 ? FC_TAILS : FC_HEAD);
 	}
-	int rounds = 2*count_cards_by_id(player, CARD_ID_KRARKS_THUMB);
+	int rounds = 2*count_cards_by_id(who_flips, CARD_ID_KRARKS_THUMB);
 	if( ! rounds ){
 		rounds = 1;
 	}
@@ -5473,9 +5479,7 @@ int player_flips_a_coin(int player, int card, int who_flips){
 			result = 1;
 		}
 	}
-	if( get_id(player, card) != CARD_ID_RAL_ZAREK && get_id(player, card) != CARD_ID_MANA_CLASH &&
-		get_id(player, card) != CARD_ID_PANDORAS_BOX && get_id(player, card) != CARD_ID_RAKDOS_THE_SHOWSTOPPER
-	  ){
+	if( calls_flip ){
 		dispatch_event(who_flips, result, EVENT_COIN_FLIP_WON_OR_LOST);
 	}
 
@@ -6166,6 +6170,28 @@ int resolve_damage_trigger(int player, int card, event_t event, ddbm_flags_t mod
 
 /* Just like damage_dealt_by_me(), except can specify a different triggering_player and triggering_card that highlights for the trigger and which gets its
  * targets[1,8,16].player overwritten instead of player/card. */
+// A creature sacrificed while resolving its own damage trigger has normally
+// consumed all its packets. Only keep a copy for an outstanding trigger or
+// damage from this source that has yet to be dealt.
+static int has_pending_source_damage(int player, int card, ddbm_flags_t mode){
+	card_instance_t* instance = get_card_instance(player, card);
+	if( (mode & DDBM_TRACE_DAMAGING_SOURCES) ? instance->info_slot > 0
+		: instance->targets[(mode & DDBM_STORE_IN_TARGETS_9) ? 9 : 8].player > 0 ){
+		return 1;
+	}
+	for( int p = 0; p < 2; ++p ){
+		for( int c = 0; c < active_cards_count[p]; ++c ){
+			card_instance_t* damage = get_card_instance(p, c);
+			if( damage->internal_card_id == damage_card && damage->damage_source_player == player
+				&& damage->damage_source_card == card && !(damage->state & STATE_TAPPED)
+				&& (!(mode & DDBM_MUST_BE_COMBAT_DAMAGE) || (damage->token_status & (STATUS_COMBAT_DAMAGE | STATUS_FIRST_STRIKE_DAMAGE))) ){
+				return 1;
+			}
+		}
+	}
+	return 0;
+}
+
 int damage_dealt_by_me_arbitrary(int player, int card, event_t event, ddbm_flags_t mode, int triggering_player, int triggering_card){
 
 	if (mode & DDBM_NOT_ME){
@@ -6182,7 +6208,8 @@ int damage_dealt_by_me_arbitrary(int player, int card, event_t event, ddbm_flags
 
 	check_damage(player, card, event, mode, triggering_player, triggering_card);
 
-	if( event == EVENT_GRAVEYARD_FROM_PLAY && affect_me(player, card) && check_battlefield_for_id(2, cards_data[damage_card].id) && !(get_card_instance(player, card)->token_status & STATUS_TRIGGER_CARD) ){		//// create a backup card for cases in which the triggering card leaves play and transfer damage_source_card to it
+	if( event == EVENT_GRAVEYARD_FROM_PLAY && affect_me(player, card) && check_battlefield_for_id(2, cards_data[damage_card].id) && !(get_card_instance(player, card)->token_status & STATUS_TRIGGER_CARD)
+		&& (player != triggering_player || card != triggering_card || has_pending_source_damage(player, card, mode)) ){
 		card_instance_t* instance = get_card_instance(player, card);
 		int dead = add_card_to_hand(player, instance->backup_internal_card_id);
 		hand_count[player]--;
@@ -6525,7 +6552,7 @@ int target_player_skips_next_untap(int player, int card, int t_player ){
 	int legacy = create_legacy_effect(player, card, &target_player_skips_untap);
 	card_instance_t *instance = get_card_instance(player, legacy);
 	instance->targets[0].player = t_player;
-	instance->targets[0].card = 1;
+	instance->targets[0].card = SKIP_UNTAP_MARKER;
 	return legacy;
 }
 
@@ -12384,7 +12411,7 @@ int cannot_attack(int player, int card, event_t event){
 	return 0;
 }
 
-int get_cost_mod_for_activated_abilities(int player, int card, int orig_cost, int black, int blue, int green, int red, int white){
+static int get_cost_mod_for_activated_abilities_impl(int player, int card, int orig_cost, int black, int blue, int green, int red, int white, int mana_ability){
 	// uses "targets[17].card" as storage
 	// bit 12-15 --> -1 colorless mana (min 1) x bit set
 	// bit 16-19 --> -2 colorless mana (min 1) x bit set
@@ -12398,7 +12425,8 @@ int get_cost_mod_for_activated_abilities(int player, int card, int orig_cost, in
 	}
 	if( instance->targets[17].card > (1<<11) ){
 		int i;
-		for(i=20; i<24; i++){
+		// The +2 slots are set by Suppression Field, which exempts mana abilities.
+		for(i=20; !mana_ability && i<24; i++){
 			if( instance->targets[17].card & (1<<i) ){
 				result+=2;
 			}
@@ -12436,6 +12464,10 @@ int get_cost_mod_for_activated_abilities(int player, int card, int orig_cost, in
 		return orig_cost;
 	}
 	return result;
+}
+
+int get_cost_mod_for_activated_abilities(int player, int card, int orig_cost, int black, int blue, int green, int red, int white){
+	return get_cost_mod_for_activated_abilities_impl(player, card, orig_cost, black, blue, green, red, white, 0);
 }
 
 int generic_shade_amt_can_pump(int player, int card, int pump, int life_to_pay, int cless, int black, int blue, int green, int red, int white, int limit)
@@ -13076,12 +13108,12 @@ int declare_attackers_trigger_test(int player, int card, event_t event, declare_
 
 /* Attacker/keyword helpers. */
 
-static int charge_mana_for_activated_ability_impl(int player, int card, int cless, int black, int blue, int green, int red, int white){
+static int charge_mana_for_activated_ability_impl(int player, int card, int cless, int black, int blue, int green, int red, int white, int mana_ability){
 	if( check_special_flags2(player, card, SF2_MYCOSYNTH_LATTICE) ){
 		cless+=(black+blue+green+red+white);
 		black = blue = green = red = white = 0;
 	}
-	int c1 = get_cost_mod_for_activated_abilities(player, card, cless, black, blue, green, red, white);
+	int c1 = get_cost_mod_for_activated_abilities_impl(player, card, cless, black, blue, green, red, white, mana_ability);
 	if( check_special_flags2(player, card, SF2_CELESTIAL_DAWN) ){
 		white+=(black+blue+green+red);
 		black = blue = green = red = 0;
@@ -13107,32 +13139,40 @@ static int charge_mana_for_activated_ability_impl(int player, int card, int cles
 	return 0;
 }
 
-static int paying_for_ability[2][151];	// how often, as paying may use the card's own mana ability
-static int resolving_payments;			// charge_mana_while_resolving() within itself
+static int paying_for_ability[2][151];
+static int resolving_payments;
 
-// Conceding leaves a duel from the middle of these.
 void reset_payment_guards(void){
-	memset(paying_for_ability, 0, sizeof(paying_for_ability));
-	resolving_payments = 0;
+    memset(paying_for_ability, 0, sizeof(paying_for_ability));
+    resolving_payments = 0;
 }
 
 int is_paying_for_own_ability(int player, int card){
-	return player >= 0 && player <= 1 && card >= 0 && card <= 150 && paying_for_ability[player][card];
+    return player >= 0 && player <= 1 && card >= 0 && card <= 150
+        && paying_for_ability[player][card];
+}
+
+static int charge_mana_for_ability_guarded(int player, int card, int cless, int black, int blue, int green, int red, int white, int mana_ability){
+    if( player < 0 || player > 1 || card < 0 || card > 150 ){
+        return charge_mana_for_activated_ability_impl(player, card, cless, black, blue, green, red, white, mana_ability);
+    }
+    // Prevent recursive self-payment, e.g. Orochi Leafcaller.
+    if( paying_for_ability[player][card] >= 2 ){
+        spell_fizzled = 1;
+        return 0;
+    }
+    paying_for_ability[player][card]++;
+    int result = charge_mana_for_activated_ability_impl(player, card, cless, black, blue, green, red, white, mana_ability);
+    paying_for_ability[player][card]--;
+    return result;
 }
 
 int charge_mana_for_activated_ability(int player, int card, int cless, int black, int blue, int green, int red, int white){
-	if( player < 0 || player > 1 || card < 0 || card > 150 ){
-		return charge_mana_for_activated_ability_impl(player, card, cless, black, blue, green, red, white);
-	}
-	// Orochi Leafcaller, which needs no tapping, was autotapped to pay for itself, again and again.
-	if( paying_for_ability[player][card] >= 2 ){
-		spell_fizzled = 1;
-		return 0;
-	}
-	paying_for_ability[player][card]++;
-	int result = charge_mana_for_activated_ability_impl(player, card, cless, black, blue, green, red, white);
-	paying_for_ability[player][card]--;
-	return result;
+    return charge_mana_for_ability_guarded(player, card, cless, black, blue, green, red, white, 0);
+}
+
+int charge_mana_for_mana_ability(int player, int card, int cless, int black, int blue, int green, int red, int white){
+    return charge_mana_for_ability_guarded(player, card, cless, black, blue, green, red, white, 1);
 }
 
 int charge_mana_for_activated_ability_while_resolving(int player, int card, event_t event, int colorless, int black, int blue, int green, int red, int white)
@@ -13146,13 +13186,13 @@ int charge_mana_for_activated_ability_while_resolving(int player, int card, even
   return result;
 }
 
-int has_mana_for_activated_ability(int player, int card, int cless, int black, int blue, int green, int red, int white){
+static int has_mana_for_activated_ability_impl(int player, int card, int cless, int black, int blue, int green, int red, int white, int mana_ability){
 	// This will break if any of these are -1 to indicate {X}
 	if( check_special_flags2(player, card, SF2_MYCOSYNTH_LATTICE) ){
 		cless+=(black+blue+green+red+white);
 		black = blue = green = red = white = 0;
 	}
-	int c1 = get_cost_mod_for_activated_abilities(player, card, cless, black, blue, green, red, white);
+	int c1 = get_cost_mod_for_activated_abilities_impl(player, card, cless, black, blue, green, red, white, mana_ability);
 	if( check_special_flags2(player, card, SF2_CELESTIAL_DAWN) ){
 		white+=(black+blue+green+red);
 		black = blue = green = red = 0;
@@ -13164,6 +13204,14 @@ int has_mana_for_activated_ability(int player, int card, int cless, int black, i
 		return 1;
 	}
 	return 0;
+}
+
+int has_mana_for_activated_ability(int player, int card, int cless, int black, int blue, int green, int red, int white){
+	return has_mana_for_activated_ability_impl(player, card, cless, black, blue, green, red, white, 0);
+}
+
+int has_mana_for_mana_ability(int player, int card, int cless, int black, int blue, int green, int red, int white){
+	return has_mana_for_activated_ability_impl(player, card, cless, black, blue, green, red, white, 1);
 }
 
 int counterspell_validate(int player, int card, target_definition_t* td /*optional*/, int target_num){
@@ -13504,11 +13552,7 @@ static int granted_generic_activated_ability_impl(int granting_player, int grant
       }
       if (td == NULL)
       {
-        if (other_instance->kill_code != '\x02')
-        {
-          return 0;
-        }
-        if (granted_to_player == 1 && can_regenerate(1, granted_to_card) == 0)
+        if (!can_regenerate(granted_to_player, granted_to_card))
         {
           return 0;
         }
@@ -13532,8 +13576,8 @@ static int granted_generic_activated_ability_impl(int granting_player, int grant
       {
         cless = 0;
       }
-      result = has_mana_for_activated_ability(granted_to_player, granted_to_card, cless, black,
-                                              blue, green, red, white);
+      result = has_mana_for_activated_ability_impl(granted_to_player, granted_to_card, cless, black,
+                                              blue, green, red, white, mode & GAA_MANA_ABILITY);
     }
     else
     {
@@ -13581,8 +13625,8 @@ static int granted_generic_activated_ability_impl(int granting_player, int grant
     {
       result = cless;
     }
-    result = charge_mana_for_activated_ability(granted_to_player, granted_to_card, result, black,
-                                               blue, green, red, white);
+    result = charge_mana_for_activated_ability_impl(granted_to_player, granted_to_card, result, black,
+                                               blue, green, red, white, mode & GAA_MANA_ABILITY);
     if ((mode & 0x200000U) == 0)
     {
       tapped_for_mana_color = -1;
@@ -14978,7 +15022,7 @@ int generic_activated_ability_with_target_in_grave(int player, int card, event_t
 			for(i=0; i<ANYBODY; i++){
 				if( i == target_grave || target_grave == ANYBODY ){
 					if( ! graveyard_has_shroud(i) ){
-						if( (type && count_graveyard_by_type(player, type) >= test->qty) ||
+						if( (type && count_graveyard_by_type(i, type) >= (test ? test->qty : 1)) ||
 							(test != NULL && new_special_count_grave(i, test) >= test->qty) )
 						{
 							good = 1;
@@ -17228,7 +17272,7 @@ card_instance_t* legacy_permanents_destroyed_this_way_accumulate(int src_player,
 
   if (previous_effect == NULL)
 	previous_effect = get_card_instance(src_player, create_legacy_effect(src_player, src_card, fx_permanents_destroyed_this_way_accumulate));
-  else if (previous_effect->number_of_targets == 18)
+  else if (previous_effect->number_of_targets == 10) // targets[10] holds the per-controller totals
     {
       SET_BYTE1(previous_effect->eot_toughness) |= 1;
       previous_effect = get_card_instance(src_player, create_legacy_effect(src_player, src_card, fx_permanents_destroyed_this_way_accumulate));

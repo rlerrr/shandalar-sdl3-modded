@@ -524,7 +524,7 @@ int card_epharas_radiance(int player, int card, event_t event)
   if (event == EVENT_RESOLVE_ACTIVATION)
 	gain_life(get_card_instance(player, card)->targets[9].player, 3);
 
-   else if (IS_GAA_EVENT(event) && (instance = in_play(player, card)) && instance->damage_target_player == player) //player has to both control enchanted creature and aura to activate.
+   else if (IS_GAA_EVENT(event) && (instance = in_play(player, card)) && instance->damage_target_player >= 0)
    return  aura_granting_activated_ability(player, card, event, instance->damage_target_player, GAA_UNTAPPED, MANACOST_XW(1,1), 0, NULL, NULL);
 
   return generic_aura(player, card, event, player, 0,0, 0,0, 0,0,0);
@@ -1941,27 +1941,29 @@ int card_eater_of_hope(int player, int card, event_t event)
 
   card_instance_t* instance = get_card_instance(player, card);
 
-  if (event == EVENT_CAN_ACTIVATE && can_use_activated_abilities(player, card))
+  if (event == EVENT_CAN_ACTIVATE || event == EVENT_ACTIVATE)
 	{
-	  if (land_can_be_played & LCBP_REGENERATION)
-		return (can_regenerate(player, card) && has_mana_for_activated_ability(player, card, MANACOST_B(1))
-				&& new_can_sacrifice_as_cost(player, card, &test)) ? 99 : 0;
-	  else
-		{
-		  test.qty = 2;
-		  return can_target(&td) && has_mana_for_activated_ability(player, card, MANACOST_XB(2,1)) && new_can_sacrifice_as_cost(player, card, &test);
-		}
-	}
+	  int regen = regeneration_with_sacrifice(player, card, EVENT_CAN_ACTIVATE, MANACOST_B(1), &test);
+	  test.qty = 2;
+	  int destroy = !regeneration_mode() && can_use_activated_abilities(player, card) && can_target(&td)
+					&& has_mana_for_activated_ability(player, card, MANACOST_XB(2,1))
+					&& new_can_sacrifice_as_cost(player, card, &test);
+	  test.qty = 1;
+	  if (event == EVENT_CAN_ACTIVATE)
+		return regen ? regen : destroy;
 
-  if (event == EVENT_ACTIVATE)
-	{
 	  instance->info_slot = 0;
-	  if (land_can_be_played & LCBP_REGENERATION)
+	  int choice = regen && destroy ? do_dialog(player, player, card, -1, -1,
+		  " Regenerate\n Destroy target creature\n Cancel", 1) : (regen ? 0 : 1);
+	  if (choice < 0 || choice > 1)
 		{
-		  if (charge_mana_for_activated_ability(player, card, MANACOST_B(1)) && new_sacrifice(player, card, player, 0, &test))
-			instance->info_slot = 1;
-
-		  instance->number_of_targets = 0;
+		  spell_fizzled = 1;
+		  return 0;
+		}
+	  if (choice == 0)
+		{
+		  instance->info_slot = 1;
+		  return regeneration_with_sacrifice(player, card, event, MANACOST_B(1), &test);
 		}
 	  else
 		{
@@ -1981,7 +1983,7 @@ int card_eater_of_hope(int player, int card, event_t event)
   if (event == EVENT_RESOLVE_ACTIVATION)
 	{
 	  if (instance->info_slot == 1)
-		regenerate_target(instance->parent_controller, instance->parent_card);
+		return regeneration(player, card, event, MANACOST_B(1));
 	  if (instance->info_slot == 2 && valid_target(&td))
 		kill_card(instance->targets[0].player, instance->targets[0].card, KILL_DESTROY);
 	}
@@ -2776,7 +2778,7 @@ int card_kragma_butcher(int player, int card, event_t event)
   return 0;
 }
 
-int effect_flame_fusillade(int player, int card, event_t event);
+void grant_flame_fusillade(int player, int card, int type);
 int card_lightning_volley(int player, int card, event_t event)
 {
 	/* Lightning Volley	|3|R	0x2004aa3
@@ -2784,9 +2786,7 @@ int card_lightning_volley(int player, int card, event_t event)
 	 * Until end of turn, creatures you control gain "|T: This creature deals 1 damage to any target." */
    if (event == EVENT_RESOLVE_SPELL)
 	{
-	  int leg = create_legacy_activate(player, card, &effect_flame_fusillade);
-	  if (leg >= 0)
-		get_card_instance(player, leg)->targets[2].player = TYPE_CREATURE;
+	  grant_flame_fusillade(player, card, TYPE_CREATURE);
 
 	  kill_card(player, card, KILL_DESTROY);
 	}

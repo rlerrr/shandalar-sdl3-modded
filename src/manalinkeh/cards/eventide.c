@@ -1406,6 +1406,10 @@ int card_duergar_mine_captain(int player, int card, event_t event){
 	Creature - Dwarf Soldier 2/1
 	|1|RW, |Q: Attacking creatures get +1/+0 until end of turn. (|Q is the untap symbol.) */
 
+	if( !IS_GAA_EVENT(event) ){
+		return hybrid(player, card, event);
+	}
+
 	if( event == EVENT_CAN_ACTIVATE ){
 		int c1 = get_cost_mod_for_activated_abilities(player, card, 1, 0, 0, 0, 1, 0);
 		if( has_mana_hybrid(player, 1, COLOR_RED, COLOR_WHITE, c1) ){
@@ -1427,7 +1431,7 @@ int card_duergar_mine_captain(int player, int card, event_t event){
 		test_definition_t this_test;
 		default_test_definition(&this_test, TYPE_CREATURE);
 		this_test.state = STATE_ATTACKING;
-		pump_creatures_until_eot(instance->parent_controller, instance->parent_card, player, 0, 1, 0, 0, 0, &this_test);
+		pump_creatures_until_eot(instance->parent_controller, instance->parent_card, ANYBODY, 0, 1, 0, 0, 0, &this_test);
 	}
 
 	return 0;
@@ -1496,10 +1500,11 @@ int card_endless_horizons(int player, int card, event_t event){
 		intptr_t rval = exiledby_choose(player, card, CARD_ID_ENDLESS_HORIZONS, EXBY_CHOOSE, 0, "Plains", 1);
 		int* loc = (int*)rval;
 		if( loc ){
-			int *loc2 = exiledby_find(player, card, *loc, NULL, NULL);
-			int iid = *loc2 & ~0x80000000;
-			*loc2 = -1;
-			add_card_to_hand(player, iid);
+			int iid = *loc & ~0x80000000;
+			*loc = -1;
+			if( remove_card_from_rfg(player, cards_data[iid].id) ){
+				add_card_to_hand(player, iid);
+			}
 		}
 	}
 
@@ -3954,7 +3959,11 @@ int card_spitting_image(int player, int card, event_t event){
 		}
 
 		if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
-			return generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_CREATURE", 1, NULL);
+			int result = generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_CREATURE", 1, NULL);
+			if( spell_fizzled != 1 ){
+				hybrid(player, card, event);
+			}
+			return result;
 		}
 
 		if( event == EVENT_RESOLVE_SPELL ){

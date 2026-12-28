@@ -1192,9 +1192,9 @@ int card_lotus_cobra(int player, int card, event_t event){
 	/* CARD_ID_LOTUS_COBRA	10597
 	Lotus Cobra	|1|G
 	Creature - Snake 2/1
-	Landfall - Whenever a land enters the battlefield under your control, you may add one mana of any color to your mana pool. */
+	Landfall - Whenever a land enters the battlefield under your control, add one mana of any color to your mana pool. */
 
-	landfall_mode(player, card, event, RESOLVE_TRIGGER_AI(player));
+	landfall_mode(player, card, event, RESOLVE_TRIGGER_MANDATORY);
 	if( event == EVENT_ETB_ABILITY ){
 		int color = choose_a_color(player, get_deck_color(player, player));
 		produce_mana(player, color, 1);
@@ -1373,14 +1373,7 @@ Nissa's Chosen	|G|G
 Creature - Elf Warrior 2/3
 If ~ would die, put it on the bottom of its owner's library instead. */
 
-	int owner, position;
-	if (this_dies_trigger(player, card, event, RESOLVE_TRIGGER_MANDATORY) && find_in_owners_graveyard(player, card, &owner, &position))
-	{
-		int iid = get_grave(owner)[position];
-		obliterate_card_in_grave(owner, position);
-		deck_ptr[owner][count_deck(owner)] = iid;
-	}
-
+	// Handled before death triggers in manalinkeh_replace_graveyard_from_play.
 	return 0;
 }
 

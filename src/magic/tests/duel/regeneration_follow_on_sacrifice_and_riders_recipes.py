@@ -492,25 +492,31 @@ class Scene:
         allowed = self.mode == 'destroy_paid'
         self.mana(self.owner, (1, 1, 0, 0, 0, 0) if self.mode == 'destroy_short' else DESTROY)
         self.emit('refresh')
-        self.emit('can_activate', 'source', value=int(allowed))
+        # With only one sacrifice or too little generic mana, regeneration
+        # is the sole legal ability. Only a fully funded board gets a menu.
+        self.emit('can_activate', 'source', value=1)
         if allowed:
-            self.choose_sacrifice('cost')
+            self.emit('choose_dialog', player=self.owner, value=1)
+        self.choose_sacrifice('cost')
+        if allowed:
             self.choose_sacrifice('second_cost')
             self.emit('choose_target', 'victim', player=self.owner)
-        self.emit('activate', 'source', value=int(allowed))
+        self.emit('activate', 'source', value=1)
         self.emit('assert_unused_choices', value=0)
-        self.emit('assert_stack', value=int(allowed))
+        self.emit('assert_stack', value=1)
+        self.pools[self.owner] = ZERO if allowed else (self.pools[self.owner][0], 0, 0, 0, 0, 0)
+        self.check_mana(self.owner)
+        for ref in (('cost', 'second_cost') if allowed else ('cost',)):
+            self.move(ref, 'graveyard')
+            self.emit('assert_zone_multiplicity', player=self.owner, zone='graveyard',
+                      index=self.rows[self.cards[ref][0]]['csvid'], value=1)
+        self.prop('victim', 'in_play', 1)
+        self.emit('resolve')
         if allowed:
-            self.pools[self.owner] = ZERO
-            self.check_mana(self.owner)
-            for ref in ('cost', 'second_cost'):
-                self.move(ref, 'graveyard')
-                self.emit('assert_zone_multiplicity', player=self.owner, zone='graveyard',
-                          index=self.rows[self.cards[ref][0]]['csvid'], value=1)
-            self.prop('victim', 'in_play', 1)
-            self.emit('resolve')
             self.move('victim', 'graveyard')
-            self.emit('refresh')
+        self.emit('refresh')
+        if not allowed:
+            self.prop('victim', 'in_play', 1)
         self.stats(tapped=0)
 
     def transmute(self):

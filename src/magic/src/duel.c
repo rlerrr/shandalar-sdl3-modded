@@ -76,6 +76,7 @@ int untap_phase_exe(unsigned int player);
 int draw_phase(unsigned int player);
 int main_phase(unsigned int player, int phase_mode, int *phase_value);
 int discard_phase(unsigned int player, int phase_mode);
+void begin_end_step(unsigned int player);
 void cleanup_phase(unsigned int player);
 int restore_duel_turn_resume_state(void);
 void manalinkeh_pregame(void);
@@ -420,6 +421,7 @@ void run_duel_turn(unsigned int player)
       }
       phase_mode = 0;
     case 7:
+      if (phase_mode == 0) begin_end_step(player);
       if (discard_phase(player, phase_mode) != 0)
       {
         next_state = -1;
@@ -1100,6 +1102,13 @@ int draw_phase(unsigned int player)
   }
 
   {
+    g_event_result = 0;
+    C_dispatch_event_raw(EVENT_CHECK_SKIP_DRAW_STEP);
+    if (g_event_result != 0)
+    {
+      g_event_result = 0;
+      return 0;
+    }
     g_current_phase = PHASE_DRAW;
     update_phase_display(player, g_current_phase);
     g_phase_was_skipped = 0;
@@ -1176,6 +1185,7 @@ int draw_phase(unsigned int player)
       }
     }
 
+    C_dispatch_event_raw(EVENT_AFTER_TURN_DRAW);
     g_phase_response_window_open = 1;
     g_phase_was_skipped = 0;
     allow_response(-1, g_current_phase, gs_draw_phase_0091c100, g_current_phase);
@@ -1192,6 +1202,20 @@ int draw_phase(unsigned int player)
     }
   }
   return 0;
+}
+
+// End-step triggers see the turn's temporary effects and precede hand-size discard.
+void begin_end_step(unsigned int player)
+{
+  g_current_phase = PHASE_DISCARD;
+  dispatch_trigger_twice_once_with_each_player_as_reason(player, TRIGGER_EOT, gs_end_of_turn_008cd980, 0);
+  regenerate_or_graveyard_triggers();
+  if (g_duel_ai_mode_state != 1)
+  {
+    g_phase_stop_suppressed = 0;
+  }
+  process_damage_prevention(player);
+  TENTATIVE_reassess_all_cards(0, 0xff);
 }
 
 // FUNCTION: MAGIC 0x0044f682
@@ -1453,15 +1477,6 @@ int end_turn_phase(unsigned int player)
     sprintf(trace, "%d: Entering End Turn Phase.\n", trace_counter);
     append_to_trace_txt(trace);
   }
-
-  dispatch_trigger_twice_once_with_each_player_as_reason(player, 0xcd, gs_end_of_turn_008cd980, 0);
-  regenerate_or_graveyard_triggers();
-  if (g_duel_ai_mode_state != 1)
-  {
-    g_phase_stop_suppressed = 0;
-  }
-  process_damage_prevention(player);
-  TENTATIVE_reassess_all_cards(0, 0xff);
 
   for (card = 0, dynamic_card_count = 0; card < 0x96; card = card + 1)
   {
@@ -2773,15 +2788,7 @@ idk:
   }
   g_duel_active = 0;
   g_duel_state_00742fc0 = 1;
-  if (g_life[0] > 0 && POISON_COUNTERS(0) < 10 && (g_life[1] <= 0 || POISON_COUNTERS(1) >= 10))
-  {
-    return 1;
-  }
-  if (g_life[1] > 0 && POISON_COUNTERS(1) < 10 && (g_life[0] <= 0 || POISON_COUNTERS(0) >= 10))
-  {
-    return 0;
-  }
-  return -1;
+  return manalinkeh_determine_start_duel_winner();
 }
 
 // FUNCTION: MAGIC 0x004dbe21

@@ -245,10 +245,12 @@ int card_deicide(int player, int card, event_t event){
 	if( event == EVENT_RESOLVE_SPELL ){
 		if( valid_target(&td) ){
 			card_instance_t *instance= get_card_instance(player, card);
-			int find_more = has_subtype(instance->targets[0].player, instance->targets[0].card, SUBTYPE_GOD) ? 1 : 0;
+			target_t target = instance->targets[0];
+			int id = get_original_id(target.player, target.card);
+			int find_more = !is_token(target.player, target.card) && has_subtype_by_id(target.player, id, SUBTYPE_GOD);
 			kill_card(instance->targets[0].player, instance->targets[0].card, KILL_EXILE);
 			if( find_more ){
-				lobotomy_effect(player, instance->targets[0].player, get_id(instance->targets[0].player, instance->targets[0].card), -1, 0);
+				lobotomy_effect(player, target.player, id, -1, 0);
 			}
 		}
 		kill_card(player, card, KILL_DESTROY);

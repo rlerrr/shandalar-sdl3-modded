@@ -46,6 +46,7 @@
         "power_down_pending_0",
         "power_zero_0",
         "power_last_known_0",
+        "boost_before_death_0",
         "player_1",
         "self_player_1",
         "creature_1",
@@ -72,7 +73,8 @@
         "power_up_pending_1",
         "power_down_pending_1",
         "power_zero_1",
-        "power_last_known_1"
+        "power_last_known_1",
+        "boost_before_death_1"
       ]
     }
   ]

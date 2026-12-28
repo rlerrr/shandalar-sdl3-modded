@@ -23,7 +23,7 @@ MODES={
  URN:('three','two','low_toughness','pumped_toughness','decline','opponent_end','foreign_controller','foreign_owner','source_removed','cast_short'),
  MANABOND:('mixed','lands_only','no_lands','empty','decline','opponent_end','put_not_play','cast_short'),
  WHISPERWOOD:('manifest_creature','flip','flip_short','noncreature','artifact_top','empty','death_grant','token_negative','face_down_negative','foe_negative','expired','cast_short'),
- VEIL:('bonus','two_walkers','no_loyalty','loyalty','short','tapped','next_turn','foe_walker','cast_short'),
+ VEIL:('bonus','two_walkers','no_loyalty','loyalty','walker_removed','short','tapped','next_turn','foe_walker','cast_short'),
  KYNAIOS:('empty_foe','foe_decline_both_land','foe_decline_owner_no_land','foe_no_land','decline_owner','opponent_end','put_not_play','cast_short'),
 }
 PENDING_VARIANTS={URN:{'three_0','three_1','source_removed_0','source_removed_1'}}
@@ -142,7 +142,6 @@ class Board(ResourceBoard):
     if o['zone']=='hand' and o['player']==self.owner:
      if 'Land' in self.oracle[o['name']]['type_line']:self.move(r,'battlefield');self.tapped[r]='enters tapped' in self.oracle[o['name']]['oracle_text']
      else:
-      if self.owner==0 and m not in ('mixed','no_lands','put_not_play'):self.emit('choose_zone_card',player=0,value=self.rows[o['name']]['csvid'])
       self.move(r,'graveyard')
   elif c==WHISPERWOOD and own:new=self.manifest()
   elif c==VEIL and own and not self.loyalty_used[self.owner]:self.life[self.owner]-=2
@@ -217,7 +216,8 @@ class Board(ResourceBoard):
    if m=='token_negative':self.add('raise','Raise the Alarm',self.owner,'hand');self.add('kill','Shock',self.foe,'hand')
    if m=='face_down_negative':self.add('kill','Shock',self.foe,'hand')
   elif c==VEIL:
-   if m in ('bonus','two_walkers','loyalty','next_turn','foe_walker'):self.add('walker','Jace Beleren',self.foe if m=='foe_walker' else self.owner,'hand')
+   if m in ('bonus','two_walkers','loyalty','walker_removed','next_turn','foe_walker'):self.add('walker','Jace Beleren',self.foe if m=='foe_walker' else self.owner,'hand')
+   if m=='walker_removed':self.add('shock','Shock',self.foe,'hand')
    if m=='two_walkers':self.add('walker2','Chandra Nalaar',self.owner,'hand')
   elif c==KYNAIOS:
    if m in ('foe_decline_both_land','foe_no_land','decline_owner','put_not_play'):self.add('land','Forest',self.owner,'hand')
@@ -295,17 +295,7 @@ class Board(ResourceBoard):
   if m=='source_removed':self.paid('removal',target='source');self.move('source','graveyard');self.state()
   self.end()
  def manabond(self):
-  if self.owner==0 and self.mode=='empty':
-   # The subject is available in the explicit test collection. Its native
-   # callback nevertheless consults Standstill's unrelated challenge level.
-   # Observe the actual funded casting boundary; do not claim unreachable EOT.
-   self.prepare();self.emit('set_budget',value=1000000)
-   for p in (0,1):self.fund(p,ZERO)
-   self.emit('present_ai_dialogs',value=1);self.emit('turn',player=self.owner);self.emit('assert_card_available',index=self.csvid,value=1);self.fund(self.owner,self.cost('source'));self.emit('can_cast',ref='source',value=1);self.emit('cast',ref='source',value=1);self.emit('assert_stack',value=1);self.pools[self.owner]=list(ZERO);self.objects['source']['zone']='pending';self.observe('source','in_hand',0);self.state();return
-  if self.owner==0 and self.mode in ('mixed','lands_only','no_lands','decline','opponent_end','put_not_play'):
-   # Existing collection API, explicitly scoped workaround for rider tests.
-   # This changes neither Manabond's printed rules nor the source callback.
-   self.emit('set_card_available',index=5716,value=1);self.emit('assert_card_available',index=5716,value=1)
+  if self.owner==0:self.emit('assert_card_available',index=self.csvid,value=1)
   if not self.start():return
   self.end()
   if self.mode=='opponent_end':self.emit('activate',ref='bell',value=1);self.tapped['bell']=True;self.resolve();self.draw(0);self.draw(1);self.state();self.end()
@@ -346,6 +336,16 @@ class Board(ResourceBoard):
   if m=='short':self.fund(self.owner,[3,0,0,0,0,0]);self.emit('can_activate',ref='source',value=0);self.state();return
   if m=='tapped':self.veil_act();self.emit('can_activate',ref='source',value=0);self.state();return
   if m=='foe_walker':self.end();self.emit('turn',player=self.current);self.paid('walker');self.walker_act('walker');self.veil_act();self.emit('can_activate',ref='walker',value=0);self.state();return
+  if m=='walker_removed':
+   self.paid('walker')
+   self.emit('require_can_activate',ref='walker',value=1)
+   self.emit('choose_activation_mode',ref='walker',player=self.owner,prop='Target player draws',value=2)
+   self.emit('choose_player',player=self.owner,value=self.owner)
+   self.emit('activate',ref='walker',value=1);self.emit('require_activation_mode',value=1)
+   self.loyalty['walker']-=1;self.loyalty_used[self.owner]=True
+   self.resolve();self.draw(self.owner);self.state()
+   self.paid('shock',target='walker');self.move('walker','graveyard')
+   self.state();self.end();return
   if m!='no_loyalty':
    self.paid('walker');self.walker_act('walker')
    if m=='two_walkers':self.paid('walker2');self.walker_act('walker2')
@@ -794,7 +794,8 @@ def _obsession(self):
 def _regna(self):
  self.begin()
  def plans():
-  if self.owner==0:self.emit('choose_trigger',ref='source',player=0)
+  self.emit('choose_player',player=self.owner,value=self.owner)
+  self.emit('choose_dialog',player=self.owner,value=0)
   if self.mode in ('no_partner','fail_to_find'):self.emit('choose_zone',player=self.owner,value=-1)
   else:self.emit('choose_zone_card',player=self.owner,value=self.rows['Krav, the Unredeemed']['csvid'])
  if not self.play(choices=plans):return

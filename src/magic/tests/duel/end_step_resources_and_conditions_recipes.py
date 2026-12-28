@@ -34,7 +34,7 @@ HUMAN_ONLY={(SYGG,'decline'),(BLITZ,'trample')}
 GAPS={
  str(RISING):['Demon identity is pinned to the actual registered Demon token and its dynamic 5/5 black Flying outcome is tested. The current property observer has no direct Demon subtype alias.'],
  str(DRUM):['The temporary-power condition retains the correct beginning-of-end-step qualification through the actual production cleanup/end-turn ordering; no pre-cleanup driver boundary is claimed.'],
- str(SYGG):['The optional decline control uses the human seat and the actual default priority pass. No unoffered AI value decision is fabricated.'],
+ str(SYGG):['The optional decline control uses the human seat and declines the draw dialog.'],
  str(BLITZ):['Exact two-blocker trample allocation is human-only; the AI can choose a different legal allocation. Both seats exercise real Haste attacks, any-end-step return and true ownership.'],
 }
 
@@ -149,7 +149,9 @@ class Board(PaidBoard):
   elif self.csvid==SPHINX and own:
    if self.tapped['source']:self.loss(self.foe,3)
    else:self.life[self.owner]+=3
-  elif self.csvid==SYGG and self.lost[self.foe]>=3 and self.mode!='decline':self.draw(self.owner)
+  elif self.csvid==SYGG and self.lost[self.foe]>=3:
+   self.emit('choose_dialog',player=self.owner,value=int(self.mode=='decline'))
+   if self.mode!='decline':self.draw(self.owner)
   elif self.csvid==BLITZ:
    self.move('source','library');p=self.true_owner['source'];self.shuffles[p]+=1;self.ordered[p]=False
   return new

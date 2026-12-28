@@ -1468,6 +1468,16 @@ int card_mishras_war_machine(int player, int card, event_t event){
 
 	upkeep_trigger_ability(player, card, event, player);
 
+	card_instance_t *source = get_card_instance(player, card);
+	if( event == EVENT_DEAL_DAMAGE && affected_card_controller == player && affected_card == source->targets[1].card ){
+		card_instance_t *damage = noncombat_damage_being_dealt(event);
+		if( damage && damage->damage_source_player == player && damage->damage_source_card == card
+			&& damage->damage_target_player == player && damage->damage_target_card == -1 ){
+			tap_card(player, card);
+		}
+		source->targets[1].card = -1;
+	}
+
 	if( event == EVENT_UPKEEP_TRIGGER_ABILITY ){
 		int kill = 1;
 		if( hand_count[player] > 0 ){
@@ -1482,8 +1492,7 @@ int card_mishras_war_machine(int player, int card, event_t event){
 			}
 		}
 		if( kill == 1 ){
-			damage_player(player, 3, player, card);
-			tap_card(player, card);
+			source->targets[1].card = damage_player(player, 3, player, card);
 		}
 	}
 	return 0;
@@ -1771,19 +1780,17 @@ int card_priest_of_yawgmoth(int player, int card, event_t event){
 	}
 
 	if( event == EVENT_ACTIVATE ){
-		if( charge_mana_for_activated_ability(player, card, MANACOST0) ){
-			test_definition_t test;
-			new_default_test_definition(&test, TYPE_ARTIFACT, "Select an artifact to sacrifice.");
-			int sac = new_sacrifice(player, card, player, SAC_JUST_MARK|SAC_AS_COST|SAC_RETURN_CHOICE, &test);
-			if (!sac){
-				cancel = 1;
-				return 0;
-			}
-			tap_card(player, card);
-			int cmc = get_cmc(BYTE2(sac), BYTE3(sac));
-			kill_card(BYTE2(sac), BYTE3(sac), KILL_SACRIFICE);
-			produce_mana(player, COLOR_BLACK, cmc);
+		test_definition_t test;
+		new_default_test_definition(&test, TYPE_ARTIFACT, "Select an artifact to sacrifice.");
+		int sac = new_sacrifice(player, card, player, SAC_JUST_MARK|SAC_AS_COST|SAC_RETURN_CHOICE, &test);
+		if (!sac){
+			cancel = 1;
+			return 0;
 		}
+		tap_card(player, card);
+		int cmc = get_cmc(BYTE2(sac), BYTE3(sac));
+		kill_card(BYTE2(sac), BYTE3(sac), KILL_SACRIFICE);
+		produce_mana(player, COLOR_BLACK, cmc);
 	}
 
 	if( event == EVENT_COUNT_MANA )
@@ -1960,14 +1967,6 @@ int card_rocket_launcher(int player, int card, event_t event){
 		kill_card(player, card, KILL_DESTROY);
 	}
 
-	if( event == EVENT_RESOLVE_SPELL ){
-		set_special_flags(player, card, SF_CORRECTLY_RESOLVED);
-	}
-
-	if( event == EVENT_CLEANUP ){
-		remove_special_flags(player, card, SF_CORRECTLY_RESOLVED);
-	}
-
 	if( !IS_GAA_EVENT(event) ){
 		return 0;
 	}
@@ -1978,7 +1977,7 @@ int card_rocket_launcher(int player, int card, event_t event){
 
 	card_instance_t *instance = get_card_instance(player, card);
 
-	if( event == EVENT_CAN_ACTIVATE && ! check_special_flags(player, card, SF_CORRECTLY_RESOLVED) ){
+	if( event == EVENT_CAN_ACTIVATE && !instance->ext->host_summoning_sickness ){
 		return generic_activated_ability(player, card, event, GAA_CAN_TARGET, MANACOST_X(2), 0, &td, NULL);
 	}
 

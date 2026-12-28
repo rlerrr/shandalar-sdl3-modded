@@ -3,13 +3,19 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from import_carddata import load_handler_overrides, override_handler, current_activated_ability_flags
+from import_carddata import load_handler_overrides, override_handler, current_activated_ability_flags, current_activation_phases
 
 
 class HandlerOverrideTest(unittest.TestCase):
-    def test_urborg_can_supply_mana_without_using_the_stack(self):
+    def test_regeneration_responses_are_available_in_each_phase(self):
+        for csvid in (597, 1760, 8591, 9260, 9610):
+            self.assertEqual(current_activation_phases(csvid, 0x48), 0xf8)
+        self.assertEqual(current_activation_phases(1, 0x48), 0x48)
+
+    def test_rasputin_and_urborg_can_supply_mana_without_using_the_stack(self):
         for original in (0x2, 0x2 | 0x400, 0x1002):
-            self.assertEqual(current_activated_ability_flags(8870, original), original | 0x1000)
+            for csvid in (762, 8870):
+                self.assertEqual(current_activated_ability_flags(csvid, original), original | 0x1000)
 
     def test_library_moving_activations_are_not_mana_payment_sources(self):
         for csvid in (4962, 5529, 5622, 5692, 5700, 5721):

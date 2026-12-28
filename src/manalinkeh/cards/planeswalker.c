@@ -315,6 +315,7 @@ int planeswalker(int player, int card, event_t event, int loyalty){
 	if( event == EVENT_ACTIVATE ){
 		if (spell_fizzled != 1){
 			instance->targets[9].card--;
+			player_bits[player] |= PB_LOYALTY_ACTIVATED_THIS_TURN;
 
 			int cost = SBYTE1(instance->targets[9].player);
 			if (cost){

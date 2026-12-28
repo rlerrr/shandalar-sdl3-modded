@@ -83,43 +83,57 @@ int card_aladdin(int player, int card, event_t event){
 	return generic_activated_ability(player, card, event, GAA_UNTAPPED | GAA_CAN_TARGET, MANACOST_XR(1, 2), 0, &td, "TARGET_ARTIFACT");
 }
 
-int card_aladdins_lamp(int player, int card, event_t event){
-	/* CARD_ID_ALADDINS_LAMP	393
-	Aladdin's Lamp	|10
-	Artifact
-	|X, |T: The next time you would draw a card this turn, instead look at the top X cards of your library,
-	put all but one of them on the bottom of your library in a random order, then draw a card. X can't be 0. */
-
-	if(trigger_condition == TRIGGER_REPLACE_CARD_DRAW && reason_for_trigger_controller == player
-		&& affect_me(player, card) && !suppress_draw
-	   ){
-		int result = generic_activated_ability(player, card, EVENT_CAN_ACTIVATE, GAA_UNTAPPED, MANACOST_X(1), 0, NULL, NULL);
-		if( result && (has_mana_for_activated_ability(player, card, MANACOST_X(2)) || ! duh_mode(player)) ){
-			if (event == EVENT_TRIGGER){
-				event_result = RESOLVE_TRIGGER_AI(player);
+static int aladdins_lamp_replacement(int player, int card, event_t event){
+	if( event == EVENT_CLEANUP ){
+		kill_card(player, card, KILL_EXILE);
+	}
+	else if( trigger_condition == TRIGGER_REPLACE_CARD_DRAW && reason_for_trigger_controller == player
+			 && affect_me(player, card) && !suppress_draw ){
+		if( event == EVENT_TRIGGER ){
+			event_result |= RESOLVE_TRIGGER_MANDATORY;
+		}
+		else if( event == EVENT_RESOLVE_TRIGGER ){
+			int amount = MIN(get_card_instance(player, card)->targets[0].card, count_deck(player));
+			if( amount > 1 ){
+				test_definition_t test;
+				default_test_definition(&test, TYPE_ANY);
+				test.create_minideck = amount;
+				test.no_shuffle = 1;
+				int selected = new_select_a_card(player, player, TUTOR_FROM_DECK, 1, AI_MAX_VALUE, -1, &test);
+				if( selected >= 0 && selected < amount ){
+					int* deck = deck_ptr[player];
+					int kept = deck[selected];
+					deck[selected] = deck[amount-1];
+					deck[amount-1] = kept;
+					put_top_x_on_bottom_in_random_order(player, amount-1);
+				}
 			}
-			else if (event == EVENT_RESOLVE_TRIGGER){
-					if( charge_mana_for_activated_ability(player, card, MANACOST_X(0)) ){
-						charge_mana(player, COLOR_COLORLESS, -1);
-						if( spell_fizzled != 1 ){
-							tap_card(player, card);
-							int amount = MIN(x_value, count_deck(player));
-							test_definition_t this_test;
-							default_test_definition(&this_test, TYPE_ANY);
-							this_test.create_minideck = amount;
-							this_test.no_shuffle = 1;
-							int card_added = new_global_tutor(player, player, TUTOR_FROM_DECK, TUTOR_HAND, 1, AI_MAX_VALUE, &this_test);
-							amount--;
-							if( amount ){
-								put_top_x_on_bottom_in_random_order(player, amount);
-							}
-							put_on_top_of_deck(player, card_added);
-						}
-					}
-			}
+			// The selected card is now on top for the pending draw.
+			kill_card(player, card, KILL_EXILE);
 		}
 	}
+	return 0;
+}
 
+int card_aladdins_lamp(int player, int card, event_t event){
+	if( event == EVENT_CAN_ACTIVATE ){
+		return generic_activated_ability(player, card, event, GAA_UNTAPPED, MANACOST_X(1), 0, NULL, NULL);
+	}
+	if( event == EVENT_ACTIVATE && charge_mana_for_activated_ability(player, card, MANACOST0) ){
+		charge_mana(player, COLOR_COLORLESS, -1);
+		if( spell_fizzled || x_value <= 0 ){
+			spell_fizzled = 1;
+			return 0;
+		}
+		get_card_instance(player, card)->info_slot = x_value;
+		tap_card(player, card);
+	}
+	if( event == EVENT_RESOLVE_ACTIVATION ){
+		int legacy = create_legacy_effect(player, card, aladdins_lamp_replacement);
+		if( legacy >= 0 ){
+			get_card_instance(player, legacy)->targets[0].card = get_card_instance(player, card)->info_slot;
+		}
+	}
 	return 0;
 }
 
@@ -422,7 +436,7 @@ int card_cyclone(int player, int card, event_t event)
 		  || !charge_mana_while_resolving(player, card, EVENT_RESOLVE_TRIGGER, player, COLOR_GREEN, counters))
 		kill_card(player, card, KILL_SACRIFICE);
 	  else
-		new_damage_all(player, card, ANYBODY, counters, NDA_PLAYER_TOO, NULL);
+		new_damage_all(player, card, ANYBODY, counters, NDA_ALL_CREATURES | NDA_PLAYER_TOO, NULL);
 	}
 
   // AI
@@ -1713,7 +1727,12 @@ int card_juzam_djinn(int player, int card, event_t event){
 	upkeep_trigger_ability(player, card, event, player);
 
 	if( event == EVENT_UPKEEP_TRIGGER_ABILITY ){
-		damage_player(player, 1, player, card);
+		// Moroii shares this callback but causes life loss, not damage.
+		if( get_id(player, card) == CARD_ID_MOROII ){
+			lose_life(player, 1);
+		} else {
+			damage_player(player, 1, player, card);
+		}
 	}
 
 	return 0;

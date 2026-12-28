@@ -75,12 +75,17 @@ class Guards(unittest.TestCase):
   for c in m.MODES:
    b=board(c,'replay');s=b.steps;a=next(i for i,x in enumerate(s) if x[0]=='capture');z=next(i for i,x in enumerate(s) if x[0]=='record_state');r=next(i for i,x in enumerate(s) if x[0]=='restore');self.assertEqual(s[a+1:z],s[r+1:-1]);self.assertEqual(s[-1][0],'assert_recorded_state');self.assertEqual(s[z-3][0],'assert_unused_choices')
 
- def test_delayed_aura_reentry_uses_actual_returned_host_chooser(self):
+ def test_delayed_aura_reentry_uses_returned_host_without_retargeting(self):
   for mode in ('own','foreign_host','replay'):
-   b=board(m.GIFT,mode);s=b.steps
-   for i,x in enumerate(s):
-    if x[0]=='cleanup':
-     self.assertEqual(s[i-1][0:2],('choose_target','host'));self.assertEqual(s[i-1][4],b.owners['host'])
+   for owner in (0,1):
+    s=board(m.GIFT,mode,owner).steps
+    ends=[i for i,x in enumerate(s) if x[0]=='cleanup']
+    self.assertTrue(ends)
+    for i in ends:
+     self.assertNotEqual(s[i-1][0],'choose_target')
+     self.assertEqual(s[i+1][0],'refresh')
+     self.assertEqual(s[i+4][0:2],('bind_permanent_copy','source'))
+     self.assertEqual(s[i+4][4],owner)
  def test_named_gift_uses_actual_hand_grave_library_search_order(self):
   hand=board(m.GATE,'gift_hand');self.assertEqual(sum(x[0]=='choose_optional_zone' for x in hand.steps),1);self.assertFalse(any(x[0]=='choose_zone_card' for x in hand.steps));self.assertTrue(any(x[0]=='assert_forced_zone_choices' and x[5]==0 for x in hand.steps))
   grave=board(m.GATE,'gift_grave');s=grave.steps;wanted=next(i for i,x in enumerate(s) if x[0]=='choose_zone_card');self.assertEqual(s[wanted+1][0],'choose_optional_zone');self.assertEqual(s[wanted+1][5],grave.rows['Forest']['csvid'])
@@ -160,7 +165,9 @@ class CalibratedFixtureGuards(unittest.TestCase):
   for p in (0,1):
    b=follower(6777,'marked',p);x=next(x for x in b.steps if x[0]=='bind_permanent_copy' and x[1]=='victim');self.assertEqual(x[7],1);self.assertEqual(b.objects['host']['name'],b.objects['victim']['name']);self.assertEqual(b.stats('victim'),(3,4));self.assertEqual(b.tapped['victim'],0)
  def test_merens_only_below_candidate_follows_real_paid_donor_exile(self):
-  b=follower(15527,'below',1);s=b.steps;purify=next(i for i,x in enumerate(s) if x[0]=='cast' and x[1]=='purify');self.assertEqual(b.cost('purify'),[0,0,0,0,0,1]);self.assertEqual(b.objects['victim']['zone'],'exile');self.assertEqual(b.objects['purify']['zone'],'graveyard');self.assertEqual(b.objects['target']['zone'],'battlefield');self.assertLess(purify,next(i for i in range(purify+1,len(s)) if s[i][0]=='choose_optional_zone'));self.assertEqual(b.wallet[1],[0]*6)
+  b=follower(15527,'below',1);s=b.steps;purify=next(i for i,x in enumerate(s) if x[0]=='cast' and x[1]=='purify');self.assertEqual(b.cost('purify'),[0,0,0,0,0,1]);self.assertEqual(b.objects['victim']['zone'],'exile');self.assertEqual(b.objects['purify']['zone'],'graveyard');self.assertEqual(b.objects['target']['zone'],'battlefield');self.assertEqual(b.wallet[1],[0]*6)
+  choices=[x for x in s[purify+1:] if x[0] in ('choose_zone_card','choose_optional_zone')]
+  self.assertEqual([(x[0],x[4],x[5]) for x in choices],[('choose_zone_card',1,b.rows['Dryad Arbor']['csvid'])])
  def test_graceful_ai_cast_uses_real_destroy_window_and_printed_fee(self):
   for mode in ('own','foreign','replay'):
    b=follower(9363,mode,1);s=b.steps;k=next(i for i,x in enumerate(s) if x[0]=='cast' and x[1]=='kill');r=next(i for i,x in enumerate(s) if x[0]=='choose_regeneration' and x[1]=='source');self.assertLess(k,r);self.assertFalse(any(x[0]=='cast' and x[1]=='source' for x in s));self.assertEqual(b.cost('source'),[1,0,0,0,0,1]);self.assertEqual(b.objects['source']['zone'],'graveyard');self.assertEqual(b.objects['kill']['zone'],'graveyard');self.assertEqual(b.objects['host']['zone'],'battlefield');self.assertEqual(b.objects['host']['player'],b.owners['host']);self.assertEqual(b.wallet[1],[0]*6)

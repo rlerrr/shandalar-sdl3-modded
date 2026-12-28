@@ -575,14 +575,14 @@ int card_barrins_codex(int player, int card, event_t event){
 	counters_on_upkeep(player, card, event, COUNTER_PAGE);
 
 	if( event == EVENT_CAN_ACTIVATE ){
-		return generic_activated_ability(player, card, event, GAA_SACRIFICE_ME, MANACOST_X(4), 0, NULL, NULL);
+		return generic_activated_ability(player, card, event, GAA_UNTAPPED | GAA_SACRIFICE_ME, MANACOST_X(4), 0, NULL, NULL);
 	}
 
 	if( event == EVENT_ACTIVATE ){
 		card_instance_t *instance = get_card_instance( player, card );
 		instance->info_slot = count_counters(player, card, COUNTER_PAGE);
 		ai_modifier += (instance->info_slot * 8);
-		return generic_activated_ability(player, card, event, GAA_SACRIFICE_ME, MANACOST_X(4), 0, NULL, NULL);
+		return generic_activated_ability(player, card, event, GAA_UNTAPPED | GAA_SACRIFICE_ME, MANACOST_X(4), 0, NULL, NULL);
 	}
 
 	if( event == EVENT_RESOLVE_ACTIVATION ){
@@ -1420,13 +1420,16 @@ int card_discordant_dirge(int player, int card, event_t event){
 
 	if( event == EVENT_RESOLVE_ACTIVATION ){
 		if( valid_target(&td) ){
-			ec_definition_t ec;
-			default_ec_definition(instance->targets[0].player, player, &ec);
-			ec.qty = instance->info_slot;
-
-			test_definition_t this_test;
-			default_test_definition(&this_test, TYPE_ANY);
-			new_effect_coercion(&ec, &this_test);
+			test_definition_t test;
+			new_default_test_definition(&test, TYPE_ANY, "Choose a card to discard, or decline.");
+			int opponent = instance->targets[0].player;
+			for( int i = 0; i < instance->info_slot && hand_count[opponent]; ++i ){
+				int selected = new_select_a_card(player, opponent, TUTOR_FROM_HAND, 0, AI_MAX_VALUE, -1, &test);
+				if( selected == -1 ){
+					break;
+				}
+				new_discard_card(opponent, selected, player, DISC_CAUSED);
+			}
 		}
 	}
 
@@ -3892,12 +3895,39 @@ int card_purging_scythe(int player, int card, event_t event){
 	return 0;
 }
 
+static int rain_of_filth_grant(int player, int card, event_t event){
+	if( event == EVENT_CLEANUP ){
+		kill_card(player, card, KILL_EXILE);
+	}
+	return 0;
+}
+
+static int has_rain_of_filth_grant(int iid, intptr_t unused, int player, int card){
+	for( int c = active_cards_count[player]-1; c >= 0; --c ){
+		card_instance_t* grant = in_play(player, c);
+		if( grant && is_what(player, c, TYPE_EFFECT) && grant->info_slot_fn == rain_of_filth_grant
+			&& grant->damage_target_player == player && grant->damage_target_card == card ){
+			return 1;
+		}
+	}
+	return 0;
+}
+
 int card_rain_of_filth(int player, int card, event_t event){
 	/* Rain of Filth	|B
 	 * Instant
 	 * Until end of turn, lands you control gain "Sacrifice this land: Add |B to your mana pool." */
 
 	if( event == EVENT_RESOLVE_SPELL ){
+		// Attach grants to the land objects present at resolution, not their slots.
+		for( int c = active_cards_count[player]-1; c >= 0; --c ){
+			if( in_play(player, c) && is_what(player, c, TYPE_LAND) ){
+				int grant = create_targetted_legacy_effect(player, card, rain_of_filth_grant, player, c);
+				if( grant >= 0 ){
+					add_status(player, grant, STATUS_INVISIBLE_FX);
+				}
+			}
+		}
 		generate_token_by_id(player, card, CARD_ID_RAIN_OF_FILTH_EFFECT);
 		kill_card(player, card, KILL_DESTROY);
 	}
@@ -3907,12 +3937,18 @@ int card_rain_of_filth(int player, int card, event_t event){
 
 int card_rain_of_filth_effect(int player, int card, event_t event){
 
+	test_definition_t test;
+	if( event == EVENT_CAN_ACTIVATE || event == EVENT_ACTIVATE || event == EVENT_COUNT_MANA ){
+		new_default_test_definition(&test, TYPE_LAND, "Select a land to sacrifice.");
+		test.special_selection_function = has_rain_of_filth_grant;
+	}
+
 	if( event == EVENT_CAN_ACTIVATE ){
-	   return can_sacrifice_type_as_cost(player, 1, TYPE_LAND);
+		return new_can_sacrifice_as_cost(player, card, &test);
 	}
 
 	if( event == EVENT_ACTIVATE ){
-		if( ! controller_sacrifices_a_permanent(player, card, TYPE_LAND, 0) ){
+		if( ! new_sacrifice(player, card, player, SAC_AS_COST, &test) ){
 			spell_fizzled = 1;
 			return 0;
 		}
@@ -3920,7 +3956,7 @@ int card_rain_of_filth_effect(int player, int card, event_t event){
 	}
 
 	if( event == EVENT_COUNT_MANA && affect_me(player, card) ){
-		if( can_sacrifice_type_as_cost(player, 1, TYPE_LAND) ){
+		if( new_can_sacrifice_as_cost(player, card, &test) ){
 			declare_mana_available(player, COLOR_BLACK, 1);
 		}
 	}

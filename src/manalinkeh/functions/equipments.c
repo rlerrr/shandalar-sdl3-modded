@@ -66,6 +66,8 @@ int equipment_legacy(int player, int card, event_t event)	//used in functions.c:
 		  kill_card(player, card, KILL_EXILE);
 		}
 	  else if (!is_what(crp, crc, TYPE_CREATURE)	// Attached object no longer a creature
+			   || (get_id(eqp, eqc) == CARD_ID_GATE_SMASHER && get_toughness(crp, crc) < 4)
+			   || (get_id(eqp, eqc) == CARD_ID_O_NAGINATA && get_power(crp, crc) < 3)
 			   || is_what(eqp, eqc, TYPE_CREATURE)	// Equipment now a creature
 			   || is_protected_from(crp, crc, eqp, eqc, IPF_ATTACH_EQUIPMENT))	// Creature has protection from the equipment
 		{

@@ -168,8 +168,8 @@ int card_body_snatcher(int player, int card, event_t event){
 	if( this_dies_trigger(player, card, event, RESOLVE_TRIGGER_MANDATORY) ){
 		test_definition_t this_test;
 		new_default_test_definition(&this_test, TYPE_CREATURE, "Select a creature card.");
-		exile_from_owners_graveyard(player, card);
-		if( new_special_count_grave(player, &this_test) && !graveyard_has_shroud(player)){
+		if( !graveyard_has_shroud(player) && new_special_count_grave(player, &this_test) ){
+			exile_from_owners_graveyard(player, card);
 			new_global_tutor(player, player, TUTOR_FROM_GRAVE, TUTOR_PLAY, 1, AI_MAX_CMC, &this_test);
 		}
 	}
@@ -1086,33 +1086,31 @@ int card_masticore(int player, int card, event_t event){
 	card_instance_t *instance = get_card_instance(player, card);
 
 	if( event == EVENT_CAN_ACTIVATE ){
-		if( generic_activated_ability(player, card, event, GAA_REGENERATION, MANACOST_X(2), 0, NULL, NULL) ){
-			return 99;
-		}
-		if( generic_activated_ability(player, card, event, GAA_CAN_TARGET, MANACOST_X(2), 0, &td, NULL) ){
-			return 1;
-		}
+		return regeneration(player, card, event, MANACOST_X(2));
 	}
 
 	if( event == EVENT_ACTIVATE ){
 		instance->number_of_targets = 0;
-		if( charge_mana_for_activated_ability(player, card, MANACOST_X(2)) ){
-			int choice = 67;
-			if( generic_activated_ability(player, card, EVENT_CAN_ACTIVATE, GAA_REGENERATION, MANACOST_X(2), 0, NULL, NULL) ){
-				choice = 66;
-			}
-			else{
-				pick_target(&td, "TARGET_CREATURE");
-			}
-			instance->info_slot = choice;
+		int choice = 1;
+		if( !regeneration_mode() && can_target(&td) ){
+			choice = do_dialog(player, player, card, -1, -1, " Deal 1 damage\n Regenerate\n Cancel", 0);
 		}
+		if( choice < 0 || choice > 1 ){
+			spell_fizzled = 1;
+			return 0;
+		}
+		instance->info_slot = choice;
+		if( choice == 1 ){
+			return regeneration(player, card, event, MANACOST_X(2));
+		}
+		return generic_activated_ability(player, card, event, GAA_CAN_TARGET, MANACOST_X(2), 0, &td, "TARGET_CREATURE");
 	}
 
 	if( event == EVENT_RESOLVE_ACTIVATION ){
-		if( instance->info_slot == 66 && can_regenerate(instance->parent_controller, instance->parent_card) > 0 ){
-			regenerate_target(instance->parent_controller, instance->parent_card);
+		if( instance->info_slot == 1 ){
+			return regeneration(player, card, event, MANACOST_X(2));
 		}
-		if( instance->info_slot == 67 && valid_target(&td) ){
+		if( instance->info_slot == 0 && valid_target(&td) ){
 			damage_target0(player, card, 1);
 		}
 	}

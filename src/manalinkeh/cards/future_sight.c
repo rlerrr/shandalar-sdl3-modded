@@ -1471,13 +1471,6 @@ int card_homing_sliver(int player, int card, event_t event){
 	Each Sliver card in each player's hand has slivercycling |3.
 	Slivercycling |3 (|3, Discard this card: Search your library for a Sliver card, reveal it, and put it into your hand. Then shuffle your library.) */
 
-	if( in_play(player, card) && event == EVENT_CHANGE_TYPE && affect_me(player, card) && ! is_humiliated(player, card, AL_STATIC) ){
-		set_trap_condition(player, TRAP_HOMING_SLIVER, 1);
-	}
-	leaves_play(player, card, event, 0, 0);
-	if( event == EVENT_LEAVES_PLAY_ABILITY ){
-		set_trap_condition(player, TRAP_HOMING_SLIVER, 0);
-	}
 	return slivercycling(player, card, event);
 }
 
@@ -2594,7 +2587,7 @@ int card_pyromancers_swath(int player, int card, event_t event){
 	 * If an instant or sorcery source you control would deal damage to a permanent or player, it deals that much damage plus 2 to that permanent or player instead.
 	 * At the beginning of each end step, discard your hand. */
 	card_instance_t* damage = damage_being_dealt(event);
-	if (damage && (damage->targets[3].player & TYPE_SPELL)){
+	if (damage && damage->damage_source_player == player && (damage->targets[3].player & TYPE_SPELL)){
 		damage->info_slot += 2;
 	}
 
@@ -2769,7 +2762,7 @@ int card_riftsweeper(int player, int card, event_t event){
 
 	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
 
-	if( event == EVENT_ETB_ABILITY ){
+	if( event == EVENT_ETB_ABILITY && (count_rfg(player) || count_rfg(1-player)) ){
 		target_definition_t td;
 		default_target_definition(player, card, &td, TYPE_CREATURE);
 		td.zone = TARGET_ZONE_PLAYERS;
@@ -3664,7 +3657,8 @@ int card_take_possession(int player, int card, event_t event){
 	Enchant permanent
 	You control enchanted permanent. */
 
-	if( ! IS_AURA_EVENT(player, card, event) ){
+	if( ! IS_AURA_EVENT(player, card, event) && event != EVENT_LEAVES_PLAY_ABILITY
+		&& !(event == EVENT_TRIGGER && trigger_condition == TRIGGER_LEAVE_PLAY) ){
 		return 0;
 	}
 
@@ -3960,8 +3954,8 @@ int card_virulent_sliver(int player, int card, event_t event){
 
 	if( ! is_humiliated(player, card, AL_STATIC) ){
 		if( event == EVENT_DEAL_DAMAGE ){
-			card_instance_t *damage= get_card_instance( affected_card_controller, affected_card);
-			if( damage->internal_card_id == damage_card && damage->info_slot > 0){
+			card_instance_t *damage = combat_damage_being_dealt(event);
+			if( damage ){
 				if( damage->damage_target_card == -1 && ! damage_is_to_planeswalker(damage) &&
 					has_subtype(damage->damage_source_player, damage->damage_source_card, SUBTYPE_SLIVER) &&
 					!is_humiliated(damage->damage_source_player, damage->damage_source_card, AL_TRIG) )

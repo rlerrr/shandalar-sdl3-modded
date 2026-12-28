@@ -189,6 +189,10 @@ int card_beacon_of_destiny(int player, int card, event_t event){
 		return 0;
 	}
 
+	if( !(land_can_be_played & LCBP_DAMAGE_PREVENTION) ){
+		return activate_next_damage_shield(player, card, event, CARD_ID_BEACON_OF_DESTINY);
+	}
+
 	target_definition_t td;
 	default_target_definition(player, card, &td, TYPE_CREATURE);
 	td.extra = damage_card;
@@ -481,7 +485,7 @@ int card_corpse_harvester(int player, int card, event_t event){
 
 	if( event == EVENT_RESOLVE_ACTIVATION ){
 		test_definition_t this_test;
-		new_default_test_definition(&this_test, TYPE_PERMANENT, "Select a Zombie card.");
+		new_default_test_definition(&this_test, TYPE_ANY, "Select a Zombie card.");
 		this_test.subtype = SUBTYPE_ZOMBIE;
 		this_test.no_shuffle = 1;
 		new_global_tutor(player, player, TUTOR_FROM_DECK, TUTOR_HAND, 0, AI_MAX_VALUE, &this_test);
@@ -993,8 +997,11 @@ int card_gempalm_incinerator(int player, int card, event_t event){
 		card_instance_t *instance = get_card_instance(player, card);
 
 		int amount = count_subtype(2, TYPE_PERMANENT, SUBTYPE_GOBLIN);
-		if( amount > 0 && can_target(&td) && pick_target(&td, "TARGET_CREATURE") ){
+		if( amount > 0 && can_target(&td) && new_pick_target(&td, "TARGET_CREATURE", 0, 0) ){
 			damage_creature(instance->targets[0].player, instance->targets[0].card, amount, player, card);
+			// Finish the cycling trigger, including lethal damage, before the draw.
+			process_damage_prevention();
+			regenerate_or_graveyard_triggers();
 		}
 	}
 
@@ -1016,7 +1023,7 @@ int card_gempalm_polluter(int player, int card, event_t event){
 		card_instance_t *instance = get_card_instance(player, card);
 
 		int amount = count_subtype(2, TYPE_PERMANENT, SUBTYPE_ZOMBIE);
-		if( amount > 0 && can_target(&td) && pick_target(&td, "TARGET_PLAYER") ){
+		if( amount > 0 && can_target(&td) && new_pick_target(&td, "TARGET_PLAYER", 0, 0) ){
 			lose_life(instance->targets[0].player, amount);
 		}
 	}
@@ -1061,7 +1068,10 @@ int card_ghastly_remains(int player, int card, event_t event){
 
 	amplify(player, card, event, 1);
 
-	if( event == EVENT_GRAVEYARD_ABILITY_UPKEEP && has_mana(player, COLOR_BLACK, 3) ){
+	if( event == EVENT_GRAVEYARD_ABILITY_UPKEEP ){
+		if( !has_mana(player, COLOR_BLACK, 3) ){
+			return -2;
+		}
 		card_instance_t *instance = get_card_instance( player, card );
 		int choice = do_dialog(player, player, card, -1, -1," Return Ghastly Remains to hand\n Pass\n", 0);
 		if( choice == 0 ){
@@ -1101,26 +1111,8 @@ int card_goblin_clearcutter(int player, int card, event_t event){
 	Creature - Goblin 3/3
 	|T, Sacrifice |Ha Forest: Add three mana in any combination of |R and/or |G to your mana pool. */
 
-	test_definition_t test;
-	new_default_test_definition(&test, TYPE_LAND, get_hacked_land_text(player, card, "Select a %s to sacrifice.", SUBTYPE_FOREST));
-	test.subtype = get_hacked_subtype(player, card, SUBTYPE_FOREST);
-
-	if( event == EVENT_CAN_ACTIVATE && mana_producer(player, card, event) ){
-		return new_can_sacrifice_as_cost(player, card, &test);
-	}
-
-	if(event == EVENT_ACTIVATE ){
-		ai_modifier -= 36;
-		if( new_sacrifice(player, card, player, SAC_AS_COST, &test) ){
-			add_state(player, card, STATE_TAPPED);
-			produce_mana_tapped_any_combination_of_colors(player, card, COLOR_TEST_RED|COLOR_TEST_GREEN, 3, NULL);
-		}
-		else{
-			spell_fizzled = 1;
-		}
-	}
-
-	return 0;
+	extern int card_orcish_lumberjack(int, int, event_t);
+	return card_orcish_lumberjack(player, card, event);
 }
 
 int card_goblin_goon(int player, int card, event_t event){

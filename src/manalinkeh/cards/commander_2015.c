@@ -1337,7 +1337,7 @@ int card_bloodspore_thrinax(int player, int card, event_t event){
 
 	if( in_play(player, card) && !(is_humiliated(player, card, AL_TRIG)) ){
 		if( (event == EVENT_CAST_SPELL || event == EVENT_ENTERING_THE_BATTLEFIELD_AS_CLONE) &&
-			is_what(affected_card_controller, affected_card, TYPE_CREATURE))
+			affected_card_controller == player && affected_card != card && is_what(player, affected_card, TYPE_CREATURE))
 		{
 			enters_the_battlefield_with_counters(affected_card_controller, affected_card, event, COUNTER_P1_P1, count_counters(player, card, COUNTER_P1_P1));
 		}
@@ -2034,23 +2034,11 @@ int card_meren_of_clan_nel_toth(int player, int card, event_t event){
 		if( ! graveyard_has_shroud(player) && count_graveyard_by_type(player, TYPE_CREATURE) ){
 			test_definition_t test;
 			new_default_test_definition(&test, TYPE_CREATURE, "Select a creature card.");
-			if( player == AI ){
-				test.cmc = EXPERIENCE_COUNTERS(player);
-				int selected = new_select_a_card(player, player, TUTOR_FROM_GRAVE, 0, AI_MAX_VALUE, -1, &test);
-				if( selected != -1 ){
-					reanimate_permanent(player, card, player, selected, REANIMATE_DEFAULT);
-				}
-				else{
-					new_default_test_definition(&test, TYPE_CREATURE, "Select a creature card.");
-					new_global_tutor(player, player, TUTOR_FROM_GRAVE, TUTOR_HAND, 0, AI_MAX_VALUE, &test);
-				}
-			}
-			else{
-				int selected = new_select_a_card(player, player, TUTOR_FROM_GRAVE, 1, AI_MAX_VALUE, -1, &test);
+			int selected = new_select_a_card(player, player, TUTOR_FROM_GRAVE, 1, AI_MAX_VALUE, -1, &test);
+			if( selected >= 0 ){
 				if( get_cmc_by_internal_id(get_grave(player)[selected]) <= EXPERIENCE_COUNTERS(player) ){
 					reanimate_permanent(player, card, player, selected, REANIMATE_DEFAULT);
-				}
-				else{
+				} else {
 					from_grave_to_hand(player, selected, TUTOR_HAND);
 				}
 			}

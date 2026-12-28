@@ -803,13 +803,8 @@ static int gift_of_immortality_legacy(int player, int card, event_t event){
 		if( in_play(instance->targets[2].player, instance->targets[2].card) ){
 			int owner = instance->targets[1].player;
 			int iid = instance->targets[1].card;
-		/*
-			int result = seek_grave_for_id_to_reanimate(owner, -1, owner, cards_data[iid].id, REANIMATEXTRA_RETURN_TO_HAND2);
-			if( result >= 0 ){
-				put_into_play_aura_attached_to_target(owner, result, instance->targets[2].player, instance->targets[2].card);
-			}
-		*/
-			seek_grave_for_id_to_reanimate(instance->targets[2].player, instance->targets[2].card, owner, cards_data[iid].id, REANIMATE_ATTACH_AS_AURA);
+			seek_grave_for_id_to_reanimate(instance->targets[2].player, instance->targets[2].card, owner,
+										   cards_data[iid].id, REANIMATE_UNDER_OWNER_CONTROL | REANIMATE_ATTACH_AURA_TO_REANIMATOR);
 		}
 		kill_card(player, card, KILL_EXILE);
 	}

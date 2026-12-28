@@ -830,7 +830,6 @@ static int martyrs_bond_effect(int player, int card, event_t event){
 						if( instance->targets[11].player < 0 ){
 							instance->targets[11].player = 0;
 						}
-						SET_BYTE2(instance->targets[11].player) = 1;
 					}
 				}
 			}
@@ -873,7 +872,7 @@ static int martyrs_bond_effect(int player, int card, event_t event){
 		}
 	}
 
-	if( event == EVENT_CLEANUP && ! check_status(player, card, STATUS_INVISIBLE_FX) ){
+	if( (result || event == EVENT_CLEANUP) && ! check_status(player, card, STATUS_INVISIBLE_FX) ){
 		kill_card(player, card, KILL_EXILE);
 	}
 

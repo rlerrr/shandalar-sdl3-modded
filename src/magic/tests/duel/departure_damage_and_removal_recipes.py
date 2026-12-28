@@ -566,8 +566,7 @@ class DepartureDuel(Duel):
         paid = self.mode != 'unfunded'
         if paid:
             self.mana('set_mana', self.actor, (1, 0, 1, 0, 0, 0))
-            # The legacy offers the damaged creature’s controller a dialog even if the owner prompt is missing.
-            self.emit('choose_dialog', player=-1, value=0)
+            self.emit('choose_dialog', player=self.actor, value=0)
             self.emit('choose_dialog', player=self.foe, value=int(self.mode == 'paid_ransom'))
         else:
             self.emit('choose_dialog', player=self.foe, value=0)

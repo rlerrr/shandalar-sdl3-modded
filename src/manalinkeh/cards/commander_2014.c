@@ -1457,13 +1457,6 @@ int card_daretti_scrap_savant(int player, int card, event_t event){
 
 	if (IS_ACTIVATING(event)){
 
-		target_definition_t td1;
-		default_target_definition(player, card, &td1, TYPE_PERMANENT);
-		if( player == AI ){
-			td1.required_state = TARGET_STATE_TAPPED;
-		}
-		td1.preferred_controller = player;
-
 		enum{
 			CHOICE_DISCARD_DRAW = 1,
 			CHOICE_SAC_ARTIFACT,
@@ -1472,13 +1465,20 @@ int card_daretti_scrap_savant(int player, int card, event_t event){
 		choice = DIALOG(player, card, event,
 						DLG_RANDOM, DLG_PLANESWALKER,
 						"Discard & draw", 1, 8, 2,
-						"Sac & return artifact", count_subtype(player, TYPE_ARTIFACT, -1) > 0, 10, -2,
+						"Sac & return artifact", !graveyard_has_shroud(player) && count_graveyard_by_type(player, TYPE_ARTIFACT) > 0, 10, -2,
 						"Emblem", 1, 15, -10);
 
 	  if (event == EVENT_CAN_ACTIVATE)
 		{
 		  if (!choice)
 			return 0;
+		}
+	  else if (event == EVENT_ACTIVATE && choice == CHOICE_SAC_ARTIFACT)
+		{
+		  test_definition_t test;
+		  new_default_test_definition(&test, TYPE_ARTIFACT, "Select target artifact card.");
+		  if (select_target_from_grave_source(player, card, player, 0, AI_MAX_CMC, &test, 0) < 0)
+			spell_fizzled = 1;
 		}
 	  else if (event == EVENT_RESOLVE_ACTIVATION)
 		switch (choice)
@@ -1504,15 +1504,14 @@ int card_daretti_scrap_savant(int player, int card, event_t event){
 
 			case CHOICE_SAC_ARTIFACT:
 				{
+					if (validate_target_from_grave_source(player, card, player, 0) < 0)
+						break;
 					test_definition_t test;
-					new_default_test_definition(&test, TYPE_ARTIFACT, "Select an arifact to sacrifice.");
-					int sac = new_sacrifice(player, card, player, SAC_JUST_MARK|SAC_AS_COST|SAC_RETURN_CHOICE, &test);
-					if( sac ){
-						kill_card(BYTE2(sac), BYTE3(sac), KILL_SACRIFICE);
-						if( new_special_count_grave(player, &test) ){
-							new_default_test_definition(&test, TYPE_ARTIFACT, "Select an arifact card.");
-							new_global_tutor(player, player, TUTOR_FROM_GRAVE, TUTOR_PLAY, 0, AI_MAX_CMC, &test);
-						}
+					new_default_test_definition(&test, TYPE_ARTIFACT, "Select an artifact to sacrifice.");
+					if (new_sacrifice(player, card, player, SAC_NO_CANCEL, &test)){
+						int pos = validate_target_from_grave_source(player, card, player, 0);
+						if (pos >= 0)
+							reanimate_permanent(player, card, player, pos, REANIMATE_DEFAULT);
 					}
 				}
 				break;
@@ -2043,14 +2042,14 @@ int card_grave_sifter(int player, int card, event_t event){
 
 	if( event == EVENT_ETB_ABILITY ){
 		APNAP(p,{
-				int max = count_graveyard_by_type(p, TYPE_CREATURE);
+				int max = count_graveyard_by_type(p, TYPE_CREATURE) + count_graveyard_by_subtype(p, SUBTYPE_TRIBAL);
 				if( max ){
 					int sub = select_a_subtype_full_choice(p, card, p, get_grave(p), 0);
 					int added[max];
 					int ac = 0;
 
 					test_definition_t test;
-					new_default_test_definition(&test, TYPE_CREATURE, get_subtype_text("Select %a creature card.", sub));
+					new_default_test_definition(&test, TYPE_ANY, get_subtype_text("Select %a card.", sub));
 					test.subtype = sub;
 
 					while( max  ){
@@ -2095,7 +2094,7 @@ int card_lifeblood_hydra(int player, int card, event_t event){
 	}
 
 	if( this_dies_trigger(player, card, event, RESOLVE_TRIGGER_MANDATORY) ){
-		int amount = count_counters(player, card, COUNTER_P1_P1);
+		int amount = MAX(0, get_card_instance(player, card)->power);
 		gain_life(player,	amount);
 		draw_cards(player, amount);
 	}
@@ -2687,7 +2686,7 @@ int card_assault_suit(int player, int card, event_t event){
 
 		if( event == EVENT_ATTACK_LEGALITY && affect_me(instance->damage_target_player, instance->damage_target_card) ){
 			if( current_turn != player ){
-				return 1;
+				event_result = 1;
 			}
 		}
 
@@ -2701,11 +2700,13 @@ int card_assault_suit(int player, int card, event_t event){
 			remove_special_flags2(instance->damage_target_player, instance->damage_target_card, SF2_CANNOT_BE_SACRIFICED);
 		}
 
-		upkeep_trigger_ability_mode(player, card, event, 1-player, player != AI ? RESOLVE_TRIGGER_OPTIONAL : 0);
+		upkeep_trigger_ability_mode(player, card, event, 1-player, RESOLVE_TRIGGER_AI(player));
 
 		if( event == EVENT_UPKEEP_TRIGGER_ABILITY ){
 			untap_card(instance->damage_target_player, instance->damage_target_card);
-			give_control_of_self(instance->damage_target_player, instance->damage_target_card);
+			if( instance->damage_target_player != current_turn ){
+				give_control_until_eot(player, card, instance->damage_target_player, instance->damage_target_card);
+			}
 		}
 	}
 

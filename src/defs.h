@@ -316,6 +316,8 @@ typedef enum
 	/* Synchronous query: affected card is a pending spell; active grants OR 1. */
 	EVENT_CHECK_COUNTER_IMMUNITY = 0x6600,
 	EVENT_CAN_PLAY_LAND = 0x6700, // Global permission query: affected card is the proposed land; nonzero forbids it.
+	EVENT_AFTER_TURN_DRAW = 0x6800, // After the normal draw, before priority.
+	EVENT_CHECK_SKIP_DRAW_STEP = 0x6900, // Nonzero skips the step and its triggers.
 } event_t;
 
 /* Trigger conditions */
@@ -2259,6 +2261,7 @@ typedef enum
 	PB_GY_ABILITIES_DISABLED = 33554432,
 	PB_PROTECTION = 67108864,
 	PB_LEGEND_RULE_DISABLED = 134217728,
+	PB_LOYALTY_ACTIVATED_THIS_TURN = 1 << 28,
 	PB_RESET_ON_RECALC_MASK = 255852528,
 } player_bits_t;
 

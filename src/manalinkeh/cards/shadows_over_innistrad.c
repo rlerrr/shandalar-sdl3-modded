@@ -4986,7 +4986,7 @@ int card_vessel_of_volatility(int player, int card, event_t event){
 		card_instance_t *instance = get_card_instance(player, card);
 		if( instance->targets[0].player != 66 ){
 			if( can_produce_mana(player, card) && can_sacrifice_this_as_cost(player, card) ){
-				return has_mana_for_activated_ability(player, card, MANACOST_XR(1, 1));
+				return has_mana_for_mana_ability(player, card, MANACOST_XR(1, 1));
 			}
 		}
 	}
@@ -4995,7 +4995,7 @@ int card_vessel_of_volatility(int player, int card, event_t event){
 		card_instance_t *instance = get_card_instance(player, card);
 		if( instance->targets[0].player != 66 ){
 			if( can_produce_mana(player, card) && can_sacrifice_this_as_cost(player, card) &&
-				has_mana_for_activated_ability(player, card, MANACOST_XR(1, 1)) )
+				has_mana_for_mana_ability(player, card, MANACOST_XR(1, 1)) )
 			{
 				declare_mana_available(player, COLOR_RED, 4);
 			}
@@ -5005,7 +5005,7 @@ int card_vessel_of_volatility(int player, int card, event_t event){
 	if( event == EVENT_ACTIVATE ){
 		card_instance_t *instance = get_card_instance(player, card);
 		instance->targets[0].player = 66;
-		generic_activated_ability(player, card, event, GAA_SACRIFICE_ME, MANACOST_XR(1, 1), 0, NULL, NULL);
+		generic_activated_ability(player, card, event, GAA_MANA_ABILITY | GAA_SACRIFICE_ME, MANACOST_XR(1, 1), 0, NULL, NULL);
 		instance->targets[0].player = 0;
 		if( spell_fizzled != 1 ){
 			produce_mana(player, COLOR_RED, 4);
@@ -7087,20 +7087,23 @@ int card_brain_in_a_jar(int player, int card, event_t event){
 			}
 			for(c=0; c<active_cards_count[player]; c++){
 				if( in_hand(player, c) && is_what(player, c, TYPE_SPELL) ){
-					cmc[get_cmc(player, c)]++;
+					int cost = get_cmc(player, c);
+					if( cost >= 0 && cost < 16 ){
+						cmc[cost]++;
+					}
 				}
 			}
 			int counters_now = count_counters(player, card, COUNTER_CHARGE);
-			for(c=1; c<counters_now; c++){
+			for(c=MAX(1, counters_now-15); c<counters_now; c++){
 				priority_scry = cmc[MAX(0, counters_now-c)]*(counters_now-c);
 			}
 			for(c=counters_now+1; c<16; c++){
 				priority_counter = cmc[c]*(c-counters_now);
 			}
 
-			int counters_to_remove = 0;
+			int counters_to_remove = counters_now;
 			int par = 0;
-			for(c=counters_now; c>0; c--){
+			for(c=MIN(15, counters_now); c>0; c--){
 				if( cmc[c] > par ){
 					counters_to_remove = c;
 					par = cmc[c];
@@ -7123,7 +7126,7 @@ int card_brain_in_a_jar(int player, int card, event_t event){
 					}
 					if( counters_to_remove > 0 && counters_to_remove <= counters_now ){
 						remove_counters(player, card, player, card, COUNTER_CHARGE, counters_to_remove);
-						instance->targets[11].player = counters_to_remove;
+						instance->targets[1].player = counters_to_remove;
 					}
 					else{
 						spell_fizzled = 1;

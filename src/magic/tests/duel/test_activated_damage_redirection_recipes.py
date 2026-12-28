@@ -49,6 +49,14 @@ class WholeRedirectionFamilyContracts(unittest.TestCase):
    plan=next(i for i,a in enumerate(taken['steps']) if a['op']=='choose_priority')
    self.assertFalse(any(a['op']=='choose_target' and a.get('ref')=='recipient' for a in taken['steps'][plan:]))
    self.assertTrue(any(a['op']=='choose_damage_target' and a.get('ref')=='recipient' for a in taken['steps']))
+ def test_prearmed_abilities_resolve_before_damage(self):
+  for seat in (0,1):
+   for card in (m.AEGIS,m.BEACON,m.JADE,m.STORY,m.ALCHEMIST,m.DESPAIR,m.MARTYR,m.REGALIA,m.RHYSTIC,m.SHAMAN):
+    steps=self.render(card,'preemptive_'+str(seat))['steps']
+    arm=next(i for i,a in enumerate(steps) if a['op']=='activate' and a['ref']=='source')
+    hit=next(i for i,a in enumerate(steps) if a['op'] in ('activate','cast') and a['ref'] in ('hit','pinger'))
+    self.assertTrue(any(a['op']=='resolve' for a in steps[arm:hit]))
+    self.assertFalse(any(a['op'] in ('choose_damage_target','choose_damage_player') for a in steps))
  def test_shield_dancer_real_preparation_scope_noncombat_and_expiry(self):
   for seat in (0,1):
    c=self.render(m.DANCER,'noncombat_'+str(seat));s=c['steps'];ability=next(i for i,a in enumerate(s) if a['op']=='activate' and a.get('ref')=='source');hit=next(i for i,a in enumerate(s) if a['op']=='cast' and a.get('ref')=='noncombat')

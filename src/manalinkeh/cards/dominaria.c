@@ -1459,6 +1459,11 @@ int card_jayas_immolating_inferno(int player, int card, event_t event){
 		return 0;
 	}
 
+	if( event == EVENT_CAN_CAST && !check_battlefield_for_subtype(player, TYPE_CREATURE, SUBTYPE_LEGEND)
+		&& !check_battlefield_for_subtype(player, TARGET_TYPE_PLANESWALKER, -1) ){
+		return 0;
+	}
+
 	target_definition_t td;
 	default_target_definition(player, card, &td, TYPE_CREATURE|TARGET_TYPE_PLANESWALKER);
 	td.zone = TARGET_ZONE_CREATURE_OR_PLAYER;
@@ -4183,7 +4188,7 @@ int card_urgoros_the_empty_one(int player, int card, event_t event){
 	 * Whenever ~ deals combat damage to a player, that player discards a card at random. If the player can't, you draw a card. */
 	check_legend_rule(player, card, event);
 
-	if (damage_dealt_by_me(player, card, event, DDBM_MUST_DAMAGE_PLAYER | DDBM_TRACE_DAMAGED_PLAYERS)){
+	if (damage_dealt_by_me(player, card, event, DDBM_MUST_BE_COMBAT_DAMAGE | DDBM_MUST_DAMAGE_PLAYER | DDBM_TRACE_DAMAGED_PLAYERS)){
 		card_instance_t* instance = get_card_instance(player, card);
 		int times_damaged[2] = { BYTE0(instance->targets[1].player), BYTE1(instance->targets[1].player) };
 		instance->targets[1].player = 0;

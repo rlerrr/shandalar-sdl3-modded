@@ -1137,7 +1137,7 @@ int card_disinformation_campaign(int player, int card, event_t event){
 		draw_a_card(player);
 		discard(1-player, DISC_CAUSED, player);
 	}
-	if( event == EVENT_SURVEIL && !is_humiliated(player, card, AL_TRIG) )
+	if( event == EVENT_SURVEIL && affected_card_controller == player && !is_humiliated(player, card, AL_TRIG) )
 		bounce_permanent(player, card);
 
 	return global_enchantment(player, card, event);
@@ -1673,8 +1673,8 @@ int card_glowspore_shaman(int player, int card, event_t event){
 		mill(player, 3);
 		test_definition_t this_test;
 		new_default_test_definition(&this_test, TYPE_LAND, "Select a land card.");
-		if( new_special_count_grave(player, &this_test) && ! graveyard_has_shroud(player) ){
-			new_global_tutor(player, player, TUTOR_FROM_GRAVE, TUTOR_DECK, 0, AI_MAX_VALUE, &this_test);
+		if( new_special_count_grave(player, &this_test) ){
+			new_global_tutor(player, player, TUTOR_FROM_GRAVE_NOTARGET, TUTOR_DECK, 0, AI_MAX_VALUE, &this_test);
 		}
 	}
 
@@ -2524,7 +2524,7 @@ static int midnight_reaper_effect(int player, int card, event_t event){
 
 	if( result && ! check_status(player, card, STATUS_INVISIBLE_FX) ){
 		int amount = BYTE0(result);
-		for (; amount > 0; --amount){
+		for (int i = 0; i < amount; ++i){
 			damage_player(player, 1, player, card);
 		}
 		draw_cards(player, amount);
@@ -2644,7 +2644,7 @@ int card_mnemonic_betrayal(int player, int card, event_t event){
 
 	if( event == EVENT_RESOLVE_SPELL ){
 	//	exile_top_x_card_you_may_play_them(player, card, 7, &this_test, player, MPCFE_UNTIL_EOT);
-		if( count_graveyard(1-player) && !graveyard_has_shroud(1-player) ){
+		if( count_graveyard(1-player) ){
 			const int *grave = get_grave(1-player);
 			int grave_pos;
 			for (grave_pos = 0; grave_pos < 500 && grave[grave_pos] != -1; ++grave_pos){
@@ -3797,7 +3797,7 @@ int card_thief_of_sanity(int player, int card, event_t event){
 							create_may_play_card_from_exile_effect(player, card, p, cards_data[iid].id, MPCFE_FACE_DOWN | MPCFE_FOR_CMC);
 							amount--;
 							if( amount ){
-								put_top_x_on_bottom_in_random_order(p, amount);
+								mill(p, amount);
 							}
 						}
 						times_damaged[p]--;
