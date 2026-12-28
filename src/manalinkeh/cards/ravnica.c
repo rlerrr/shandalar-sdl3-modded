@@ -1500,7 +1500,8 @@ int card_compulsive_research(int player, int card, event_t event){
 	if( event == EVENT_RESOLVE_SPELL ){
 		if( valid_target(&td) ){
 			card_instance_t *instance = get_card_instance( player, card);
-			draw_cards(instance->targets[0].player, 3);
+			int who = instance->targets[0].player;
+			draw_cards(who, 3);
 			int discarded = 0;
 			test_definition_t test;
 			new_default_test_definition(&test, TYPE_ANY, "Select a card to discard");
@@ -1509,19 +1510,19 @@ int card_compulsive_research(int player, int card, event_t event){
 			test_definition_t test2;
 			default_test_definition(&test2, TYPE_LAND);
 			test2.zone = TARGET_ZONE_HAND;
-			while( hand_count[instance->targets[0].player] && discarded < 2 ){
+			while( hand_count[who] && discarded < 2 ){
 					int selected = -1;
-					if( player == HUMAN ){
-						selected = new_select_a_card(instance->targets[0].player, instance->targets[0].player, TUTOR_FROM_HAND, 1, AI_MIN_VALUE, -1, &test);
+					if( !IS_AI(who) ){
+						selected = new_select_a_card(who, who, TUTOR_FROM_HAND, 1, AI_MIN_VALUE, -1, &test);
 					}
 					else{
-						selected = new_select_a_card(instance->targets[0].player, instance->targets[0].player, TUTOR_FROM_HAND, 1, AI_MIN_VALUE, -1, &test2);
+						selected = new_select_a_card(who, who, TUTOR_FROM_HAND, 1, AI_MIN_VALUE, -1, &test2);
 						if( selected == -1 ){
-							selected = new_select_a_card(instance->targets[0].player, instance->targets[0].player, TUTOR_FROM_HAND, 1, AI_MIN_VALUE, -1, &test);
+							selected = new_select_a_card(who, who, TUTOR_FROM_HAND, 1, AI_MIN_VALUE, -1, &test);
 						}
 					}
-					int is_land = is_what(player, selected, TYPE_LAND);
-					discard_card(player, selected);
+					int is_land = is_what(who, selected, TYPE_LAND);
+					new_discard_card(who, selected, player, DISC_CAUSED);
 					if( is_land ){
 						break;
 					}
@@ -2764,6 +2765,32 @@ int card_fists_of_ironwood(int player, int card, event_t event){
 	return generic_aura(player, card, event, player, 0, 0, KEYWORD_TRAMPLE, 0, 0, 0, 0);
 }
 
+// The two spells grant the ability only to objects present when they resolve.
+// Five 32-bit words cover the 151 active card slots. The Spirit grant uses
+// the same activation code but has a live subtype filter instead.
+void grant_flame_fusillade(int player, int card, int type)
+{
+  int leg = create_legacy_activate(player, card, &effect_flame_fusillade);
+  if (leg < 0)
+	return;
+  card_instance_t* effect = get_card_instance(player, leg);
+  effect->targets[2].player = type;
+  effect->targets[2].card = -1;
+  for (int i = 3; i < 8; ++i)
+	effect->targets[i].player = 0;
+  for (int c = 0; c < active_cards_count[player]; ++c)
+	if (in_play(player, c) && is_what(player, c, type))
+	  effect->targets[3 + c / 32].player |= 1u << (c % 32);
+}
+
+static const char* has_fusillade_grant(int chooser, int p, int c, int player, int card)
+{
+  card_instance_t* effect = get_card_instance(player, card);
+  if (p == player && c >= 0 && c < 160 && (effect->targets[3 + c / 32].player & (1u << (c % 32))))
+	return NULL;
+  return "This permanent didn't gain the ability.";
+}
+
 int effect_flame_fusillade(int player, int card, event_t event)
 {
   // Until end of turn, permanents you control gain "|T: This permanent deals 1 damage to any target."
@@ -2789,6 +2816,11 @@ int effect_flame_fusillade(int player, int card, event_t event)
 					(req_subtype > -1 ? raw_get_subtype_text(req_subtype) : ""), type_text(typetext, 100, req_type, 0));
 	}
 
+  card_instance_t* effect = get_card_instance(player, card);
+  if (effect->targets[2].card < 0 && event == EVENT_TRIGGER && trigger_condition == TRIGGER_LEAVE_PLAY
+	  && trigger_cause_controller == player && trigger_cause >= 0 && trigger_cause < 160)
+	effect->targets[3 + trigger_cause / 32].player &= ~(1u << (trigger_cause % 32));
+
   if (eot_trigger(player, card, event))
 	kill_card(player, card, KILL_EXILE);
 
@@ -2801,7 +2833,12 @@ int effect_flame_fusillade(int player, int card, event_t event)
   int req_subtype = instance->targets[2].card;
 
   target_definition_t td_tap;
-  default_target_definition(player, card, &td_tap, req_type);
+  default_target_definition(player, card, &td_tap, req_subtype < 0 ? TYPE_PERMANENT : req_type);
+  if (req_subtype < 0)
+	{
+	  td_tap.special = TARGET_SPECIAL_EXTRA_FUNCTION;
+	  td_tap.extra = target_predicate_extra(has_fusillade_grant);
+	}
   td_tap.allowed_controller = player;
   td_tap.preferred_controller = player;
   td_tap.illegal_abilities = 0;
@@ -2820,7 +2857,8 @@ int effect_flame_fusillade(int player, int card, event_t event)
 	{
 	  int p = player, c;
 	  for (c = 0; c < active_cards_count[p]; ++c)
-		if (in_play(p, c) && is_what(p, c, instance->targets[2].player) && (req_subtype < 0 || (req_subtype && has_subtype(p, c, req_subtype))) )
+		if (in_play(p, c) && (req_subtype < 0 ? !has_fusillade_grant(p, p, c, player, card)
+										 : is_what(p, c, req_type) && has_subtype(p, c, req_subtype)) )
 		  {
 			DECL_TGT(p, c, td_tgt);
 			if (ABILITY(p, c, event, td_tgt))
@@ -2916,9 +2954,7 @@ int card_flame_fusillade(int player, int card, event_t event)
 
 	if (event == EVENT_RESOLVE_SPELL)
 	{
-	  int leg = create_legacy_activate(player, card, &effect_flame_fusillade);
-	  if (leg >= 0)
-		get_card_instance(player, leg)->targets[2].player = TYPE_PERMANENT;
+	  grant_flame_fusillade(player, card, TYPE_PERMANENT);
 
 	  kill_card(player, card, KILL_DESTROY);
 	}
@@ -6948,6 +6984,12 @@ int card_trophy_hunter(int player, int card, event_t event){
 			if( damage->damage_source_card == card && damage->damage_source_player == player ){
 				card_instance_t *instance = get_card_instance(player, card);
 				int pos = MAX(1, instance->info_slot);
+				for( int i = 1; i < pos && i < 10; ++i ){
+					if( instance->targets[i].player == damage->damage_target_player &&
+						instance->targets[i].card == damage->damage_target_card ){
+						return 0;
+					}
+				}
 				if( pos < 10 ){
 					instance->targets[pos].player = damage->damage_target_player;
 					instance->targets[pos].card = damage->damage_target_card;
@@ -6971,6 +7013,7 @@ int card_trophy_hunter(int player, int card, event_t event){
 				if( instance->targets[i].player == affected_card_controller &&
 					instance->targets[i].card == affected_card )
 				{
+					instance->targets[i] = instance->targets[--instance->info_slot];
 					if( instance->targets[11].player < 0 ){
 						instance->targets[11].player = 0;
 					}

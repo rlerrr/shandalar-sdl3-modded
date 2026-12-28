@@ -1420,13 +1420,16 @@ int card_discordant_dirge(int player, int card, event_t event){
 
 	if( event == EVENT_RESOLVE_ACTIVATION ){
 		if( valid_target(&td) ){
-			ec_definition_t ec;
-			default_ec_definition(instance->targets[0].player, player, &ec);
-			ec.qty = instance->info_slot;
-
-			test_definition_t this_test;
-			default_test_definition(&this_test, TYPE_ANY);
-			new_effect_coercion(&ec, &this_test);
+			test_definition_t test;
+			new_default_test_definition(&test, TYPE_ANY, "Choose a card to discard, or decline.");
+			int opponent = instance->targets[0].player;
+			for( int i = 0; i < instance->info_slot && hand_count[opponent]; ++i ){
+				int selected = new_select_a_card(player, opponent, TUTOR_FROM_HAND, 0, AI_MAX_VALUE, -1, &test);
+				if( selected == -1 ){
+					break;
+				}
+				new_discard_card(opponent, selected, player, DISC_CAUSED);
+			}
 		}
 	}
 

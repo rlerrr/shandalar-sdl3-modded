@@ -1631,75 +1631,8 @@ int card_lance(int player, int card, event_t event)
 // FUNCTION: SHANDALAR 0x004fd8eb
 int card_lich(int player, int card, event_t event)
 {
-  int current_card;
-
-  if (is_in_play(player, card) && g_life[player] != -99)
-  {
-    current_card = 0;
-    g_life[player] = 0;
-    for (; current_card < g_active_cards_count[player]; ++current_card)
-    {
-      if (is_in_play(player, current_card) &&
-          ((int)global_cards_data[(global_card_instances[player] + current_card)->internal_card_id].type &
-           TARGET_TYPE_PERMANENT) != 0)
-      {
-        ++g_life[player];
-      }
-    }
-  }
-
-  if (event == EVENT_CAN_CAST)
-  {
-    return 1;
-  }
-
-  if (event == EVENT_CAST_SPELL && card == g_affected_card && player == g_affected_card_controller && g_other_player == player)
-  {
-    g_ai_modifier -= g_life[g_other_player] - 5;
-  }
-
-  if (event == EVENT_RESOLVE_SPELL)
-  {
-    g_lich_active[player] = 1;
-  }
-
-  if (event == EVENT_DEAL_DAMAGE && PLAYER_CARD_INSTANCE(g_affected_card_controller, g_affected_card).internal_card_id == g_damage_card_internal_card_id && PLAYER_CARD_INSTANCE(g_affected_card_controller, g_affected_card).damage_target_player == player && PLAYER_CARD_INSTANCE(g_affected_card_controller, g_affected_card).damage_target_card == -1 && PLAYER_CARD_INSTANCE(g_affected_card_controller, g_affected_card).info_slot != 0)
-  {
-    PLAYER_CARD_INSTANCE(player, card).targets[PLAYER_CARD_INSTANCE(player, card).info_slot].player =
-        g_affected_card_controller;
-    PLAYER_CARD_INSTANCE(player, card).targets[PLAYER_CARD_INSTANCE(player, card).info_slot].card =
-        g_affected_card;
-    ++PLAYER_CARD_INSTANCE(player, card).info_slot;
-  }
-
-  if (g_trigger_condition == TRIGGER_DEAL_DAMAGE && card == g_affected_card && player == g_affected_card_controller && PLAYER_CARD_INSTANCE(player, card).info_slot != 0 && player == g_current_turn)
-  {
-    if (event == EVENT_TRIGGER)
-    {
-      g_event_result |= RESOLVE_TRIGGER_MANDATORY;
-    }
-
-    if (event == EVENT_RESOLVE_TRIGGER)
-    {
-      do
-      {
-        sacrifice_permanents_for_lich_damage(
-            player,
-            PLAYER_CARD_INSTANCE(
-                PLAYER_CARD_INSTANCE(player, card)
-                    .targets[PLAYER_CARD_INSTANCE(player, card).info_slot - 1]
-                    .player,
-                PLAYER_CARD_INSTANCE(player, card)
-                    .targets[PLAYER_CARD_INSTANCE(player, card).info_slot - 1]
-                    .card)
-                .info_slot,
-            player);
-        --PLAYER_CARD_INSTANCE(player, card).info_slot;
-      } while (PLAYER_CARD_INSTANCE(player, card).info_slot != 0 &&
-               g_life[player] != -99);
-    }
-  }
-
+  // The Manalink handler manages entry, life gain, and damage. This adapter
+  // retains the native duel result path when Lich goes to the graveyard.
   if (event == EVENT_GRAVEYARD_FROM_PLAY && card == g_affected_card && player == g_affected_card_controller)
   {
     if (is_in_play(player, card))

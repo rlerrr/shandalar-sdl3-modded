@@ -13,6 +13,7 @@ extern const unsigned char wizard_card_color_preference_table[18];
 
 /* Calls injected inside MOK engine functions, in addition to its JMP stubs. */
 int manalinkeh_untap_phase(int player);
+int manalinkeh_determine_start_duel_winner(void);
 void manalinkeh_untap_card(int player, int card);
 void manalinkeh_create_card_instance(int player, unsigned int internal_card_id, int card);
 int manalinkeh_get_attack_power(int player, int card);

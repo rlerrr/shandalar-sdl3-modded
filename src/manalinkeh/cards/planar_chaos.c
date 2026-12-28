@@ -2099,7 +2099,11 @@ int card_mirri_the_cursed(int player, int card, event_t event){
 
 	haste(player, card, event);
 
-	return card_sengir_vampire(player, card, event);
+	int hits = damage_dealt_by_me(player, card, event, DDBM_MUST_BE_COMBAT_DAMAGE | DDBM_MUST_DAMAGE_CREATURE);
+	if( hits > 0 ){
+		add_1_1_counters(player, card, player, card, hits);
+	}
+	return 0;
 }
 
 int card_molten_firebird(int player, int card, event_t event)
@@ -2663,7 +2667,13 @@ int card_reality_acid(int player, int card, event_t event)
 	leaves_play(player, card, event, 1, 0);
 	if (event == EVENT_LEAVES_PLAY_ABILITY && instance->damage_target_player >= 0 && instance->damage_target_card >= 0
 		&& in_play(instance->damage_target_player, instance->damage_target_card))
-	  kill_card(instance->damage_target_player, instance->damage_target_card, KILL_SACRIFICE);
+	{
+		// The departing Aura must not be buried again with its former host.
+		int p = instance->damage_target_player;
+		int c = instance->damage_target_card;
+		instance->damage_target_player = instance->damage_target_card = -1;
+		kill_card(p, c, KILL_SACRIFICE);
+	}
 
 	if( ! IS_AURA_EVENT(player, card, event) ){
 		return 0;

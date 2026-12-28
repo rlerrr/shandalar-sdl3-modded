@@ -132,7 +132,6 @@ class FollowerBoard(Board):
    if p==1 and m=='below':
     # Remove the real MV1 death donor; the sole remaining creature is MV0.
     self.fund(p,self.cost('purify'));self.emit('choose_zone_card',player=p,value=self.rows[self.objects['victim']['name']]['csvid']);self.emit('cast',ref='purify',value=1);self.wallet[p]=list(ZERO);self.emit('assert_stack',value=1);self.mana('assert_mana',p);self.resolve_plain();self.move('purify','graveyard');self.move('victim','exile');self.state();self.finish()
-   if p==1 and m in ('below','above','foreign_death'):self.emit('choose_optional_zone',player=p,value=self.rows[self.objects[target]['name']]['csvid'])
    self.emit('choose_zone_card',player=p,value=self.rows[self.objects[target]['name']]['csvid']);self.endstep()
    if m in ('above','foreign_death'):self.move(target,'hand')
    else:self.rebind(target,p)

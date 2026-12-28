@@ -1274,7 +1274,7 @@ int card_mystic_meditation(int player, int card, event_t event)
 	  draw_cards(player, 3);
 
 	  test_definition_t test;
-	  new_default_test_definition(&test, TYPE_ARTIFACT, "Select a creature card to discard.");
+	  new_default_test_definition(&test, TYPE_CREATURE, "Select a creature card to discard.");
 	  test.zone = TARGET_ZONE_HAND;
 
 	  int selected;
@@ -2768,10 +2768,12 @@ int card_dragon_tempest(int player, int card, event_t event)
 			target_definition_t td;
 			default_target_definition(player, card, &td, TYPE_CREATURE|TARGET_TYPE_PLANESWALKER);
 			td.zone = TARGET_ZONE_CREATURE_OR_PLAYER;
+			td.allow_cancel = 0;
 
 			if( can_target(&td) && pick_target(&td, "TARGET_ANY"))
 			{
-				damage_target0(player, card, count_subtype(player, TYPE_PERMANENT, SUBTYPE_DRAGON));
+				target_t target = get_card_instance(player, card)->targets[0];
+				damage_creature(target.player, target.card, count_subtype(player, TYPE_PERMANENT, SUBTYPE_DRAGON), trigger_cause_controller, trigger_cause);
 			}
 			instance->number_of_targets = 0;
 		}

@@ -940,20 +940,10 @@ static void return_exiled_group(int player, int under_controller, target_t *exil
 	}
 }
 
-// Validate both targets before exile changes the battlefield. Each melded
-// permanent can return as two cards, and tokens stay in exile only briefly.
-int blink_two_targets(int player, int card, target_definition_t *td, int under_controller){
-	card_instance_t *inst = get_card_instance(player, card);
-	target_t targets[2], exiled[4];
-	int n = 0, count = 0;
-	for(int i = 0; i < inst->number_of_targets && i < 2; ++i){
-		if( validate_target(player, card, td, i) ){
-			targets[n++] = inst->targets[i];
-		}
-	}
-	if( !n ){
-		return inst->number_of_targets == 0;
-	}
+// Exile the entire group before announcing any returns. Melded permanents can each return as two cards.
+void blink_group(int player, const target_t* targets, int n, int under_controller){
+	target_t exiled[MAX(1, 2*n)];
+	int count = 0;
 	for(int i = 0; i < n; ++i){
 		int p = targets[i].player, c = targets[i].card;
 		if( !in_play(p, c) ){ continue; }
@@ -972,6 +962,23 @@ int blink_two_targets(int player, int card, target_definition_t *td, int under_c
 		kill_card(p, c, KILL_EXILE);
 	}
 	return_exiled_group(player, under_controller, exiled, count);
+}
+
+// Validate both targets before exile changes the battlefield. Each melded
+// permanent can return as two cards, and tokens stay in exile only briefly.
+int blink_two_targets(int player, int card, target_definition_t *td, int under_controller){
+	card_instance_t *inst = get_card_instance(player, card);
+	target_t targets[2];
+	int n = 0;
+	for(int i = 0; i < inst->number_of_targets && i < 2; ++i){
+		if( validate_target(player, card, td, i) ){
+			targets[n++] = inst->targets[i];
+		}
+	}
+	if( !n ){
+		return inst->number_of_targets == 0;
+	}
+	blink_group(player, targets, n, under_controller);
 	return 1;
 }
 
@@ -5425,14 +5432,15 @@ void block(int player, int card, int player_to_block, int card_to_block)
 }
 
 int player_flips_a_coin(int player, int card, int who_flips){
+	card_instance_t* source = get_card_instance(player, card);
+	int id = source->internal_card_id == activation_card ? cards_data[source->original_internal_card_id].id : get_backup_id(player, card);
+	int calls_flip = id != CARD_ID_RAL_ZAREK && id != CARD_ID_MANA_CLASH && id != CARD_ID_PANDORAS_BOX && id != CARD_ID_RAKDOS_THE_SHOWSTOPPER;
 	int result = 0;
-	int choice = (get_id(player, card) == CARD_ID_MANA_CLASH || get_id(player, card) == CARD_ID_RAKDOS_THE_SHOWSTOPPER) ? FC_TAILS : FC_HEAD;
-	if( get_id(player, card) != CARD_ID_RAL_ZAREK && get_id(player, card) != CARD_ID_MANA_CLASH &&
-		get_id(player, card) != CARD_ID_PANDORAS_BOX && get_id(player, card) != CARD_ID_RAKDOS_THE_SHOWSTOPPER
-	  ){
+	int choice = (id == CARD_ID_MANA_CLASH || id == CARD_ID_RAKDOS_THE_SHOWSTOPPER) ? FC_TAILS : FC_HEAD;
+	if( calls_flip ){
 		choice = do_dialog(who_flips, player, card, -1, -1, " Heads\n Tails", internal_rand(100) > 49 ? FC_TAILS : FC_HEAD);
 	}
-	int rounds = 2*count_cards_by_id(player, CARD_ID_KRARKS_THUMB);
+	int rounds = 2*count_cards_by_id(who_flips, CARD_ID_KRARKS_THUMB);
 	if( ! rounds ){
 		rounds = 1;
 	}
@@ -5471,9 +5479,7 @@ int player_flips_a_coin(int player, int card, int who_flips){
 			result = 1;
 		}
 	}
-	if( get_id(player, card) != CARD_ID_RAL_ZAREK && get_id(player, card) != CARD_ID_MANA_CLASH &&
-		get_id(player, card) != CARD_ID_PANDORAS_BOX && get_id(player, card) != CARD_ID_RAKDOS_THE_SHOWSTOPPER
-	  ){
+	if( calls_flip ){
 		dispatch_event(who_flips, result, EVENT_COIN_FLIP_WON_OR_LOST);
 	}
 
@@ -6164,6 +6170,28 @@ int resolve_damage_trigger(int player, int card, event_t event, ddbm_flags_t mod
 
 /* Just like damage_dealt_by_me(), except can specify a different triggering_player and triggering_card that highlights for the trigger and which gets its
  * targets[1,8,16].player overwritten instead of player/card. */
+// A creature sacrificed while resolving its own damage trigger has normally
+// consumed all its packets. Only keep a copy for an outstanding trigger or
+// damage from this source that has yet to be dealt.
+static int has_pending_source_damage(int player, int card, ddbm_flags_t mode){
+	card_instance_t* instance = get_card_instance(player, card);
+	if( (mode & DDBM_TRACE_DAMAGING_SOURCES) ? instance->info_slot > 0
+		: instance->targets[(mode & DDBM_STORE_IN_TARGETS_9) ? 9 : 8].player > 0 ){
+		return 1;
+	}
+	for( int p = 0; p < 2; ++p ){
+		for( int c = 0; c < active_cards_count[p]; ++c ){
+			card_instance_t* damage = get_card_instance(p, c);
+			if( damage->internal_card_id == damage_card && damage->damage_source_player == player
+				&& damage->damage_source_card == card && !(damage->state & STATE_TAPPED)
+				&& (!(mode & DDBM_MUST_BE_COMBAT_DAMAGE) || (damage->token_status & (STATUS_COMBAT_DAMAGE | STATUS_FIRST_STRIKE_DAMAGE))) ){
+				return 1;
+			}
+		}
+	}
+	return 0;
+}
+
 int damage_dealt_by_me_arbitrary(int player, int card, event_t event, ddbm_flags_t mode, int triggering_player, int triggering_card){
 
 	if (mode & DDBM_NOT_ME){
@@ -6180,7 +6208,8 @@ int damage_dealt_by_me_arbitrary(int player, int card, event_t event, ddbm_flags
 
 	check_damage(player, card, event, mode, triggering_player, triggering_card);
 
-	if( event == EVENT_GRAVEYARD_FROM_PLAY && affect_me(player, card) && check_battlefield_for_id(2, cards_data[damage_card].id) && !(get_card_instance(player, card)->token_status & STATUS_TRIGGER_CARD) ){		//// create a backup card for cases in which the triggering card leaves play and transfer damage_source_card to it
+	if( event == EVENT_GRAVEYARD_FROM_PLAY && affect_me(player, card) && check_battlefield_for_id(2, cards_data[damage_card].id) && !(get_card_instance(player, card)->token_status & STATUS_TRIGGER_CARD)
+		&& (player != triggering_player || card != triggering_card || has_pending_source_damage(player, card, mode)) ){
 		card_instance_t* instance = get_card_instance(player, card);
 		int dead = add_card_to_hand(player, instance->backup_internal_card_id);
 		hand_count[player]--;
@@ -13494,11 +13523,7 @@ static int granted_generic_activated_ability_impl(int granting_player, int grant
       }
       if (td == NULL)
       {
-        if (other_instance->kill_code != '\x02')
-        {
-          return 0;
-        }
-        if (granted_to_player == 1 && can_regenerate(1, granted_to_card) == 0)
+        if (!can_regenerate(granted_to_player, granted_to_card))
         {
           return 0;
         }

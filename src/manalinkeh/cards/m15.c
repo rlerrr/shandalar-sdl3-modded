@@ -3010,23 +3010,52 @@ int card_burning_anger(int player, int card, event_t event){
 	 * Enchantment - Aura
 	 * Enchant creature
 	 * Enchanted creature has "|T: This creature deals damage equal to its power to any target." */
-	if( in_play(player, card) && get_card_instance(player, card)->damage_target_player > -1){
-		card_instance_t *instance = get_card_instance(player, card);
-		if( IS_GAA_EVENT(event) ){
-			target_definition_t td1;
-			default_target_definition(player, card, &td1, TYPE_CREATURE|TARGET_TYPE_PLANESWALKER);
-			td1.illegal_abilities = get_protections_from(instance->damage_target_player, instance->damage_target_card);
-			td1.zone = TARGET_ZONE_CREATURE_OR_PLAYER;
-
-			if( event == EVENT_RESOLVE_ACTIVATION && valid_target(&td1) ){
-				damage_creature(instance->targets[0].player, instance->targets[0].card,
-								get_power(instance->damage_target_player, instance->damage_target_card),
-								instance->damage_target_player, instance->damage_target_card);
+	// A response can change the creature's power after the ability was activated.
+	// Refresh each pending activation before the creature leaves play.
+	if( event == EVENT_TRIGGER && trigger_condition == TRIGGER_LEAVE_PLAY && affect_me(player, card) ){
+		card_instance_t* aura = get_card_instance(player, card);
+		if( trigger_cause_controller == aura->damage_target_player && trigger_cause == aura->damage_target_card ){
+			for( int i = 0; i < stack_size; ++i ){
+				target_t slot = stack_cards[i];
+				if( slot.player < 0 || slot.card < 0 ){
+					continue;
+				}
+				card_instance_t* pending = get_card_instance(slot.player, slot.card);
+				if( pending->internal_card_id == activation_card && pending->parent_controller == player && pending->parent_card == card
+					&& pending->targets[9].player == trigger_cause_controller && pending->targets[9].card == trigger_cause ){
+					pending->targets[10].player = get_power(trigger_cause_controller, trigger_cause);
+					pending->targets[10].card = get_protections_from(trigger_cause_controller, trigger_cause);
+				}
 			}
-
-			return granted_generic_activated_ability(player, card, instance->damage_target_player, instance->damage_target_card, event,
-													 GAA_UNTAPPED | GAA_CAN_TARGET, MANACOST0, 0, &td1, "TARGET_ANY");
 		}
+	}
+
+	if( IS_GAA_EVENT(event) ){
+		card_instance_t* instance = get_card_instance(player, card);
+		target_t host = event == EVENT_RESOLVE_ACTIVATION ? instance->targets[9] :
+			(target_t){instance->damage_target_player, instance->damage_target_card};
+		if( host.player < 0 || host.card < 0 ){
+			return 0;
+		}
+		target_definition_t td;
+		default_target_definition(player, card, &td, TYPE_CREATURE | TARGET_TYPE_PLANESWALKER);
+		td.zone = TARGET_ZONE_CREATURE_OR_PLAYER;
+		if( event == EVENT_RESOLVE_ACTIVATION ){
+			td.illegal_abilities = instance->targets[10].card;
+			if( valid_target(&td) ){
+				int power = in_play(host.player, host.card) ? get_power(host.player, host.card) : instance->targets[10].player;
+				damage_creature(instance->targets[0].player, instance->targets[0].card, power, host.player, host.card);
+			}
+			return 0;
+		}
+		td.illegal_abilities = get_protections_from(host.player, host.card);
+		if( event == EVENT_ACTIVATE ){
+			instance->targets[9] = host;
+			instance->targets[10].player = get_power(host.player, host.card);
+			instance->targets[10].card = td.illegal_abilities;
+		}
+		return granted_generic_activated_ability(player, card, host.player, host.card, event,
+											 GAA_UNTAPPED | GAA_CAN_TARGET, MANACOST0, 0, &td, "TARGET_ANY");
 	}
 
 	if( ! IS_AURA_EVENT(player, card, event) ){
@@ -4572,9 +4601,10 @@ int card_avarice_amulet(int player, int card, event_t event){
 	// Equip 2
 
 	if( in_play(player, card) && is_equipping(player, card) ){
-		upkeep_trigger_ability(player, card, event, player);
+		int controller = get_card_instance(player, card)->damage_target_player;
+		upkeep_trigger_ability(player, card, event, controller);
 		if( event == EVENT_UPKEEP_TRIGGER_ABILITY ){
-			draw_cards(player, 1);
+			draw_cards(controller, 1);
 		}
 		card_instance_t *instance = get_card_instance(player, card);
 		if( event == EVENT_GRAVEYARD_FROM_PLAY && affect_me(instance->damage_target_player, instance->damage_target_card) ){
@@ -4958,6 +4988,10 @@ int card_the_chain_veil(int player, int card, event_t event){
 	*/
 
 	check_legend_rule(player, card, event);
+
+	if( current_turn == player && !(player_bits[player] & PB_LOYALTY_ACTIVATED_THIS_TURN) && eot_trigger(player, card, event) ){
+		lose_life(player, 2);
+	}
 
 	if( event == EVENT_ACTIVATE ){
 		ai_modifier += count_subtype(player, TARGET_TYPE_PLANESWALKER, -1)*12;

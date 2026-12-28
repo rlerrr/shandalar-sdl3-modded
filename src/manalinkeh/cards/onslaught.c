@@ -567,7 +567,8 @@ int card_aether_charge(int player, int card, event_t event){
 		target_definition_t td_opw;
 		opponent_or_pw_target_definition(player, card, &td_opw);
 		if (can_target(&td_opw) && pick_target(&td_opw, "TARGET_OPPONENT_OR_PLANESWALKER")){
-			damage_target0(player, card, 4);
+			target_t target = get_card_instance(player, card)->targets[0];
+			damage_creature(target.player, target.card, 4, trigger_cause_controller, trigger_cause);
 			get_card_instance(player, card)->number_of_targets = 0;
 		}
 	}
@@ -939,7 +940,7 @@ void activate_astral_slide(){
 
 				card_instance_t *instance = get_card_instance(p, c);
 
-				if( pick_target(&td, "TARGET_CREATURE") ){
+				if( can_target(&td) && new_pick_target(&td, "TARGET_CREATURE", 0, 0) ){
 					instance->number_of_targets = 1;
 					add_1_1_counter(p, c, instance->targets[0].player, instance->targets[0].card);
 				}
@@ -1919,7 +1920,7 @@ int card_cruel_revival(int player, int card, event_t event){
 
 	if( event == EVENT_RESOLVE_SPELL ){
 		if( valid_target(&td) ){
-			kill_card(instance->targets[0].player, instance->targets[0].card, KILL_DESTROY);
+			kill_card(instance->targets[0].player, instance->targets[0].card, KILL_BURY);
 		}
 		int selected = validate_target_from_grave_source(player, card, player, 1);
 		if( selected != -1 ){
@@ -3059,7 +3060,7 @@ int card_goblin_pyromancer(int player, int card, event_t event){
 
 	if( eot_trigger(player, card, event) ){
 		test_definition_t this_test;
-		default_test_definition(&this_test, TYPE_CREATURE);
+		default_test_definition(&this_test, TYPE_PERMANENT);
 		this_test.subtype = SUBTYPE_GOBLIN;
 		new_manipulate_all(player, card, 2, &this_test, ACT_KILL_DESTROY);
 	}
@@ -6364,7 +6365,6 @@ int card_wirewood_lodge(int player, int card, event_t event){
 	target_definition_t td1;
 	default_target_definition(player, card, &td1, TYPE_PERMANENT );
 	td1.preferred_controller = player;
-	td1.allowed_controller = player;
 	td1.required_subtype = SUBTYPE_ELF;
 
 	card_instance_t *instance = get_card_instance( player, card );

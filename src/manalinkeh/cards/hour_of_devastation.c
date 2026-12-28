@@ -2899,8 +2899,8 @@ int card_abandoned_sarcophagus(int player, int card, event_t event){
  * Artifact
  * You may cast nonland cards with cycling from your graveyard.
  * If a card with cycling would be put into your graveyard from anywhere and it wasn't cycled, exile it instead. */
-	enable_xtrigger_flags |= ENABLE_XTRIGGER_MILLED | ENABLE_XTRIGGER_REPLACE_CARD_TO_GY_FROM_ANYWHERE_BUT_LIBRARY;
-	if( (event == EVENT_GRAVEYARD_FROM_PLAY || xtrigger_condition() == ENABLE_XTRIGGER_MILLED || xtrigger_condition() == XTRIGGER_REPLACE_CARD_TO_GY_FROM_ANYWHERE_BUT_LIBRARY) && !card_is_being_cycled){
+	enable_xtrigger_flags |= ENABLE_XTRIGGER_REPLACE_MILL | ENABLE_XTRIGGER_REPLACE_CARD_TO_GY_FROM_ANYWHERE_BUT_LIBRARY;
+	if( (event == EVENT_GRAVEYARD_FROM_PLAY || xtrigger_condition() == XTRIGGER_REPLACE_MILL || xtrigger_condition() == XTRIGGER_REPLACE_CARD_TO_GY_FROM_ANYWHERE_BUT_LIBRARY) && !card_is_being_cycled){
 		test_definition_t test;
 		default_test_definition(&test, TYPE_ANY);
 		test.special_selection_function = has_cycling;

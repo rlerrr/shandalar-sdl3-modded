@@ -838,30 +838,6 @@ int card_lilianas_specter(int player, int card, event_t event){
 	return 0;
 }
 
-static int necrotic_plague_legacy(int player, int card, event_t event){
-
-	card_instance_t *instance = get_card_instance(player, card);
-
-	if( resolve_gfp_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY) ){
-		const int *grave = get_grave(instance->targets[1].player);
-		int count = count_graveyard(instance->targets[1].player)-1;
-		while( count > -1 ){
-				if( grave[count] == instance->targets[1].card ){
-					int card_added = add_card_to_hand(instance->targets[1].player, grave[count]);
-					set_special_flags3(instance->targets[1].player, card_added, SF3_REANIMATED);
-					card_instance_t *this = get_card_instance(instance->targets[1].player, card_added);
-					this->targets[0] = instance->targets[0];
-					set_special_flags(instance->targets[1].player, card_added, SF_TARGETS_ALREADY_SET);
-					put_into_play(instance->targets[1].player, card_added);
-					break;
-				}
-				count--;
-		}
-		kill_card(player, card, KILL_EXILE);
-	}
-	return 0;
-}
-
 int card_necrotic_plague(int player, int card, event_t event){
 	/*
 	  Necrotic Plague |2|B|B
@@ -872,6 +848,19 @@ int card_necrotic_plague(int player, int card, event_t event){
 	  Return ~ from its owner's graveyard to the battlefield attached to that creature.
 	*/
 
+	card_instance_t* source = get_card_instance(player, card);
+	if( source->targets[1].card >= 0 && this_dies_trigger(player, card, event, RESOLVE_TRIGGER_MANDATORY) ){
+		target_definition_t td;
+		default_target_definition(player, card, &td, TYPE_CREATURE);
+		td.allowed_controller = 1-source->damage_target_player;
+		if( validate_arbitrary_target(&td, source->targets[1].player, source->targets[1].card) ){
+			seek_grave_for_id_to_reanimate(source->targets[1].player, source->targets[1].card,
+				source->targets[2].player, cards_data[source->targets[2].card].id,
+				REANIMATE_UNDER_OWNER_CONTROL | REANIMATE_ATTACH_AURA_TO_REANIMATOR);
+		}
+		return 0;
+	}
+
 	if( get_card_instance(player, card)->damage_target_player > -1 && in_play(player, card) && ! is_humiliated(player, card, AL_TRIG) ){
 		card_instance_t *instance = get_card_instance(player, card);
 		int t_player = instance->damage_target_player;
@@ -880,17 +869,18 @@ int card_necrotic_plague(int player, int card, event_t event){
 		if( event == EVENT_GRAVEYARD_FROM_PLAY && affect_me(t_player, t_card)){
 			if( is_this_dying(t_player, t_card) && !check_for_death_trigger_removal(t_player, t_card) ){
 				target_definition_t td;
-				default_target_definition(t_player, t_card, &td, TYPE_CREATURE );
+				default_target_definition(player, card, &td, TYPE_CREATURE);
 				td.who_chooses = t_player;
 				td.allowed_controller = 1-t_player;
 				td.preferred_controller = 1 - t_player;
-				if( can_target(&td) && pick_target(&td, "TARGET_CREATURE") ){
-					int legacy = create_legacy_effect(player, card, &necrotic_plague_legacy);
-					card_instance_t *leg = get_card_instance(player, legacy);
-					leg->targets[0] = instance->targets[0];
-					leg->targets[1].player = get_owner(player, card);
-					leg->targets[1].card = get_original_internal_card_id(player, card);
-					leg->targets[11].player = 66;
+				td.allow_cancel = 0;
+				target_t chosen;
+				if( can_target(&td) && select_target(player, card, &td, "Select target creature.", &chosen) ){
+					// The host may reach the graveyard before its Aura.
+					// Carry the chosen target into the Aura's own death callback.
+					instance->targets[1] = chosen;
+					instance->targets[2].player = get_owner(player, card);
+					instance->targets[2].card = get_original_internal_card_id(player, card);
 				}
 			}
 		}

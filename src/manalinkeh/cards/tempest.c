@@ -2810,7 +2810,15 @@ int card_intuition(int player, int card, event_t event){
 		ai_modifier += 96;
 	}
 
+	target_definition_t td;
+	default_target_definition(player, card, &td, 0);
+	td.zone = TARGET_ZONE_PLAYERS;
+
 	if( event == EVENT_RESOLVE_SPELL ){
+		if( !valid_target(&td) ){
+			kill_card(player, card, KILL_DESTROY);
+			return 0;
+		}
 		int cards = MIN(count_deck(player), 3);
 		if( cards > 0 ){
 			int i;
@@ -2825,7 +2833,7 @@ int card_intuition(int player, int card, event_t event){
 			int card_to_add = -1;
 			if( !IS_AI(1-player) ){
 				while( card_to_add == -1 ){
-						card_to_add = show_deck(1-player, chosen, 3, "Choose a card", 0, str_Done );
+						card_to_add = show_deck(1-player, chosen, cards, "Choose a card", 0, str_Done );
 				}
 			}
 			else{
@@ -2855,7 +2863,7 @@ int card_intuition(int player, int card, event_t event){
 		kill_card(player, card, KILL_DESTROY);
 	}
 
-	return basic_spell(player, card, event);
+	return generic_spell(player, card, event, GS_CAN_ONLY_TARGET_OPPONENT, &td, NULL, 1, NULL);
 }
 
 static const char* not_effect_from_monotype_planeswalker(int who_chooses, int player, int card, int unused_source_player, int unused_source_card)
@@ -4373,10 +4381,12 @@ int card_sarcomancy (int player, int card, event_t event){
 		generate_token_by_id(player, card, CARD_ID_ZOMBIE);
 	}
 
-	upkeep_trigger_ability(player, card, event, player);
+	if( trigger_condition == TRIGGER_UPKEEP && !count_subtype(ANYBODY, TYPE_PERMANENT, SUBTYPE_ZOMBIE) ){
+		upkeep_trigger_ability(player, card, event, player);
+	}
 
 	if( event == EVENT_UPKEEP_TRIGGER_ABILITY ){
-		if( ! count_subtype(player, TYPE_PERMANENT, SUBTYPE_ZOMBIE) ){
+		if( ! count_subtype(ANYBODY, TYPE_PERMANENT, SUBTYPE_ZOMBIE) ){
 			damage_player(player, 1, player, card);
 		}
 	}

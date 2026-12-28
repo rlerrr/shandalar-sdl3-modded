@@ -1581,7 +1581,7 @@ int card_chandra_nalaar(int player, int card, event_t event){
 						}
 					}
 					if( spell_fizzled != 1 ){
-						if( counters_to_remove < 1 || counters_to_remove > count_counters(player, card, COUNTER_LOYALTY) ){
+						if( counters_to_remove < 0 || counters_to_remove > count_counters(player, card, COUNTER_LOYALTY) ){
 							spell_fizzled = 1;
 						}
 						else{
@@ -2256,7 +2256,12 @@ int card_deathrender(int player, int card, event_t event){
 		if( check_battlefield_for_special_card(player, card, player, 0, &this_test) ){
 			int result = new_global_tutor(player, player, TUTOR_FROM_HAND, TUTOR_PLAY, 0, AI_MAX_CMC, &this_test);
 			if( result > -1 ){
-				equip_target_creature(player, card, player, result);
+				// The death trigger resolves on a legacy, not on the Equipment.
+				card_instance_t* trigger = get_card_instance(player, card);
+				int p = trigger->parent_controller, c = trigger->parent_card;
+				if( in_play(p, c) && get_id(p, c) == CARD_ID_DEATHRENDER ){
+					equip_target_creature(p, c, player, result);
+				}
 			}
 		}
 	}
@@ -3994,8 +3999,13 @@ int card_knucklebone_witch(int player, int card, event_t event){
 	}
 
 	int result = resolve_gfp_ability(player, card, event, RESOLVE_TRIGGER_AI(player));
-	if(	result ){
-		add_1_1_counters(player, card, player, card, BYTE0(result));
+	if( result && !get_card_instance(player, card)->kill_code ){
+		card_instance_t *instance = get_card_instance(player, card);
+		if( BYTE0(result) > 1 ){
+			instance->targets[11].player = BYTE0(result) - 1;
+			instance->state &= ~STATE_PROCESSING;
+		}
+		add_1_1_counter(player, card, player, card);
 	}
 
 	return 0;
@@ -5954,11 +5964,11 @@ int card_spring_cleaning(int player, int card, event_t event){
 	if( event == EVENT_RESOLVE_SPELL ){
 		if( valid_target(&td) ){
 			kill_card(instance->targets[0].player, instance->targets[0].card, KILL_DESTROY);
-		}
-		if( clash(player, card) ){
-			test_definition_t this_test;
-			default_test_definition(&this_test, TYPE_ENCHANTMENT);
-			new_manipulate_all(player, card, instance->targets[0].player, &this_test, ACT_KILL_DESTROY);
+			if( clash(player, card) ){
+				test_definition_t this_test;
+				default_test_definition(&this_test, TYPE_ENCHANTMENT);
+				new_manipulate_all(player, card, 1-player, &this_test, ACT_KILL_DESTROY);
+			}
 		}
 		kill_card(player, card, KILL_DESTROY);
 	}

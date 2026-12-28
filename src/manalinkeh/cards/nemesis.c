@@ -1501,7 +1501,7 @@ int card_parallax_nexus(int player, int card, event_t event){
 		td.zone = TARGET_ZONE_PLAYERS;
 
 		if( event == EVENT_CAN_ACTIVATE || event == EVENT_ACTIVATE ){
-			return generic_activated_ability(player, card, event, GAA_CAN_ONLY_TARGET_OPPONENT, MANACOST0, GVC_COUNTER(COUNTER_FADE), &td, NULL);
+			return generic_activated_ability(player, card, event, GAA_CAN_ONLY_TARGET_OPPONENT | GAA_CAN_SORCERY_BE_PLAYED, MANACOST0, GVC_COUNTER(COUNTER_FADE), &td, NULL);
 		}
 		if( event == EVENT_RESOLVE_ACTIVATION ){
 			if( valid_target(&td) ){

@@ -1877,7 +1877,7 @@ int card_felidar_guardian(int player, int card, event_t event){
 
 		card_instance_t *instance = get_card_instance(player, card);
 		if( can_target(&td) && new_pick_target(&td, "Select target permanent you control.", 0, GS_LITERAL_PROMPT) ){
-			blink_effect_controller(instance->targets[0].player, instance->targets[0].card, 0);
+			blink_effect(instance->targets[0].player, instance->targets[0].card, 0);
 		}
 		instance->number_of_targets = 0;
 	}
@@ -3396,9 +3396,7 @@ static int midnight_entourage_effect(int player, int card, event_t event){
 					int p = instance->damage_target_player;
 					int c = instance->damage_target_card;
 					if( affect_me(p, c) ){
-						if( ! is_what(p, c, TYPE_CREATURE) ){
-							count_for_gfp_ability(player, card, event, ANYBODY, TYPE_PERMANENT, NULL);
-						}
+						count_for_gfp_ability(player, card, event, player, TYPE_PERMANENT, NULL);
 						instance->damage_target_player = instance->damage_target_card = -1;
 						remove_status(player, card, STATUS_INVISIBLE_FX);
 						if( instance->targets[11].player < 0 ){
@@ -3409,7 +3407,7 @@ static int midnight_entourage_effect(int player, int card, event_t event){
 					}
 				}
 				test_definition_t this_test;
-				default_test_definition(&this_test, TYPE_PERMANENT);
+				default_test_definition(&this_test, TYPE_CREATURE);
 				this_test.subtype = SUBTYPE_AETHERBORN;
 				count_for_gfp_ability(player, card, event, player, 0, &this_test);
 			}
@@ -3469,7 +3467,7 @@ int card_midnight_entourage(int player, int card, event_t event){
 
 	if( event == EVENT_GRAVEYARD_FROM_PLAY && !affect_me(player, card) && !is_humiliated(player, card, AL_TRIG)){
 		test_definition_t this_test;
-		default_test_definition(&this_test, TYPE_PERMANENT);
+		default_test_definition(&this_test, TYPE_CREATURE);
 		this_test.subtype = SUBTYPE_AETHERBORN;
 		this_test.not_me = 1;
 		count_for_gfp_ability(player, card, event, player, 0, &this_test);

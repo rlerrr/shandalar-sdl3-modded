@@ -4353,8 +4353,9 @@ int card_knowledge_vault(int player, int card, event_t event)
 		  int owner = (*loc & 0x80000000) ? 1 : 0;
 		  int iid = *loc & ~0x80000000;
 		  *loc = -1;
-		  int pos = add_card_to_rfg(owner, iid);
-		  from_exile_to_graveyard(player, pos);
+		  int pos = find_iid_in_rfg(owner, iid);
+		  if (pos >= 0)
+			from_exile_to_graveyard(owner, pos);
 		}
 	}
 
@@ -7800,30 +7801,6 @@ int card_syphon_soul(int player, int card, event_t event){
 	return 0;
 }
 
-static int takklemaggot_legacy(int player, int card, event_t event){
-
-	if( resolve_gfp_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY) ){
-		card_instance_t *instance = get_card_instance(player, card);
-		int tak_player = instance->targets[0].player;
-		int tak_card = instance->targets[0].card;
-		int crit_player = instance->targets[1].player;
-		int count = count_graveyard(tak_player)-1;
-		while( count > -1 ){
-				if( get_grave(tak_player)[count] == tak_card ){
-					int card_added = add_card_to_hand(tak_player, get_grave(tak_player)[count]);
-					get_card_instance(tak_player, card_added)->targets[1].player = crit_player;
-					get_card_instance(tak_player, card_added)->targets[1].card = -1;
-					remove_card_from_grave(tak_player, count);
-					put_into_play(tak_player, card_added);
-					break;
-				}
-				count--;
-		}
-		kill_card(player, card, KILL_EXILE);
-	}
-	return 0;
-}
-
 int card_takklemaggot(int player, int card, event_t event){
 	/* Takklemaggot	|2|B|B
 	 * Enchantment - Aura
@@ -7833,6 +7810,26 @@ int card_takklemaggot(int player, int card, event_t event){
 	 * If he or she does, return ~ to the battlefield under your control attached to that creature.
 	 * If he or she doesn't, return ~ to the battlefield under your control as a non-Aura enchantment.
 	 *		It loses "enchant creature" and gains "At the beginning of that player's upkeep, ~ deals 1 damage to him or her." */
+
+	card_instance_t* source = get_card_instance(player, card);
+	if( source->targets[2].player >= 0 && this_dies_trigger(player, card, event, RESOLVE_TRIGGER_MANDATORY) ){
+		int owner = source->targets[3].player;
+		int pos = seek_grave_for_id_to_reanimate(player, card, owner, cards_data[source->targets[2].card].id, REANIMATEXTRA_LEAVE_IN_GRAVEYARD);
+		if( pos >= 0 ){
+			int added = add_card_to_hand(player, get_grave(owner)[pos]);
+			remove_card_from_grave(owner, pos);
+			if( player != owner ){
+				if( owner == 1 ){
+					add_state(player, added, STATE_OWNED_BY_OPPONENT);
+				} else {
+					remove_state(player, added, STATE_OWNED_BY_OPPONENT);
+				}
+			}
+			get_card_instance(player, added)->targets[1].player = source->targets[2].player;
+			put_into_play(player, added);
+		}
+		return 0;
+	}
 
 	if( in_play(player, card) && get_card_instance(player, card)->damage_target_player > -1 ){
 		card_instance_t *instance = get_card_instance(player, card);
@@ -7856,18 +7853,19 @@ int card_takklemaggot(int player, int card, event_t event){
 						kill_card(player, card, KILL_STATE_BASED_ACTION);
 						return 0;
 					}
-					int legacy = create_legacy_effect(player, card, &takklemaggot_legacy);
-					card_instance_t *leg = get_card_instance(player, legacy);
-					leg->targets[0].player = get_owner(player, card);
-					leg->targets[0].card = get_original_internal_card_id(player, card);
-					leg->targets[1].player = p;
-					leg->targets[11].player = 1;
+					// Wait until the Aura itself reaches the graveyard.
+					instance->targets[2].player = p;
+					instance->targets[2].card = get_original_internal_card_id(player, card);
+					instance->targets[3].player = get_owner(player, card);
 				}
 			}
 		}
 	}
 
 	if( event == EVENT_CAN_CAST ){
+		if( source->targets[1].player >= 0 ){
+			return 1; // May return as a non-Aura even without a creature.
+		}
 		return disabling_aura(player, card, event);
 	}
 
@@ -7902,6 +7900,8 @@ int card_takklemaggot(int player, int card, event_t event){
 		else{
 			instance->damage_target_player = instance->targets[0].player;
 			instance->damage_target_card = -1;
+			remove_a_subtype(player, card, SUBTYPE_AURA);
+			return 0;
 		}
 	}
 
@@ -8817,8 +8817,8 @@ int card_visions2(int player, int card, event_t event){
 
 	if( event == EVENT_RESOLVE_SPELL ){
 		if( valid_target(&td) ){
-			int *deck = deck_ptr[player];
-			show_deck( player, deck, 5, "Cards revealed by Visions", 0, str_Done );
+			int target = instance->targets[0].player;
+			show_deck( player, deck_ptr[target], MIN(5, count_deck(target)), "Cards revealed by Visions", 0, str_Done );
 			int choice = do_dialog(player, player, card, -1, -1, " Reshuffle target player's deck\n Pass", instance->targets[0].player == player ? 1 : 0);
 			if( ! choice ){
 				shuffle(instance->targets[0].player);

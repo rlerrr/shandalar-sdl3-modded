@@ -4016,7 +4016,7 @@ int card_resounding_silence(int player, int card, event_t event){
 		if( event == EVENT_RESOLVE_ACTIVATION_FROM_HAND && can_target(&td) ){
 			int rfged = 0;
 			while( rfged < 2 && can_target(&td) ){
-				if( pick_target(&td, "TARGET_ATTACKING_CREATURE") ){
+				if( new_pick_target(&td, "TARGET_ATTACKING_CREATURE", 0, 0) ){
 					instance->number_of_targets = 1;
 					kill_card(instance->targets[0].player, instance->targets[0].card, KILL_EXILE);
 					rfged++;
@@ -4347,10 +4347,13 @@ int card_scavenger_drake(int player, int card, event_t event){
 	}
 
 	int result = resolve_gfp_ability(player, card, event, RESOLVE_TRIGGER_AI(player));
-	if( result && get_card_instance(player, card)->kill_code <= 0 ){
-		int amount = BYTE0(result);
-		for(;amount>0;amount--)
-			add_1_1_counters(player, card, player, card, 1);
+	if( result && !get_card_instance(player, card)->kill_code ){
+		card_instance_t *instance = get_card_instance(player, card);
+		if( BYTE0(result) > 1 ){
+			instance->targets[11].player = BYTE0(result) - 1;
+			instance->state &= ~STATE_PROCESSING;
+		}
+		add_1_1_counter(player, card, player, card);
 	}
 
 	return 0;

@@ -349,7 +349,8 @@ int damage_creature(int tgt_player, int tgt_card, int32_t amt, int src_player, i
 
   dmg_inst->eot_toughness = dmg_card;
 
-  if (attacking)
+  // Damage dealt by a triggered ability during a combat damage step is noncombat.
+  if (attacking && trigger_condition != TRIGGER_DEAL_DAMAGE)
 	{
 	  if (current_phase == PHASE_FIRST_STRIKE_DAMAGE)
 		dmg_inst->token_status |= STATUS_FIRST_STRIKE_DAMAGE;
@@ -1095,3 +1096,183 @@ void if_a_creature_damaged_by_me_dies_do_something(int player, int card, event_t
 	}
 }
 
+// A shield created before damage exists lasts until the first matching packet or cleanup.
+// targets[0] is the chosen source, [1] the protected recipient, [2] the new recipient.
+static int next_damage_shield(int player, int card, event_t event)
+{
+  if (event == EVENT_CLEANUP){
+    kill_card(player, card, KILL_EXILE);
+    return 0;
+  }
+  if (event != EVENT_PREVENT_DAMAGE)
+    return 0;
+
+  card_instance_t* shield = get_card_instance(player, card);
+  card_instance_t* damage = get_card_instance(affected_card_controller, affected_card);
+  if (damage->internal_card_id != damage_card || damage->info_slot <= 0)
+    return 0;
+  target_t recipient = {damage->damage_target_player, damage->damage_target_card};
+  if (recipient.card == -1 && damage_is_to_planeswalker(damage))
+    recipient = damage->targets[4];
+  if (recipient.player != shield->targets[1].player || recipient.card != shield->targets[1].card)
+    return 0;
+
+  int id = shield->targets[3].player;
+  if (id == CARD_ID_PERSONAL_INCARNATION || (id == CARD_ID_SHAMAN_EN_KOR && shield->targets[0].player == -1)){
+    target_t to = shield->targets[2];
+    if (to.card >= 0 && (!in_play(to.player, to.card) || !is_what(to.player, to.card, TYPE_CREATURE)))
+      return 0;
+    if (damage->info_slot == 1){
+      damage->damage_target_player = to.player;
+      damage->damage_target_card = to.card;
+    } else {
+      --damage->info_slot;
+      damage_creature(to.player, to.card, 1, damage->damage_source_player, damage->damage_source_card);
+    }
+  } else if (id == CARD_ID_AEGIS_OF_HONOR){
+    if (!(damage->targets[3].player & TYPE_SPELL))
+      return 0;
+    damage->damage_target_player = damage->damage_source_player;
+  } else {
+    if (damage->damage_source_player != shield->targets[0].player
+        || damage->damage_source_card != shield->targets[0].card)
+      return 0;
+    if (id == CARD_ID_STORY_CIRCLE && !(damage->initial_color & shield->targets[3].card))
+      return 0;
+    if (id == CARD_ID_STORY_CIRCLE || id == CARD_ID_RHYSTIC_CIRCLE || id == CARD_ID_CHO_ARRIM_ALCHEMIST
+        || id == CARD_ID_MARTYRS_CAUSE || id == CARD_ID_CIRCLE_OF_DESPAIR){
+      int prevented = prevent_damage(affected_card_controller, affected_card, -1);
+      if (id == CARD_ID_CHO_ARRIM_ALCHEMIST && prevented > 0)
+        gain_life(player, prevented);
+    } else {
+      target_t to = shield->targets[2];
+      if (to.card >= 0 && (!in_play(to.player, to.card) || !is_what(to.player, to.card, TYPE_CREATURE)))
+        return 0;
+      damage->damage_target_player = to.player;
+      damage->damage_target_card = to.card;
+    }
+  }
+  kill_card(player, card, KILL_EXILE);
+  return 0;
+}
+
+int activate_next_damage_shield(int player, int card, event_t event, int id)
+{
+  card_instance_t* instance = get_card_instance(player, card);
+  int sacrifice = id == CARD_ID_MARTYRS_CAUSE || id == CARD_ID_CIRCLE_OF_DESPAIR;
+  int mode = 0, cost = 0, white = 0;
+  int pass_one = 0;
+  target_definition_t td;
+  default_target_definition(player, card, &td, TYPE_CREATURE);
+  td.preferred_controller = player;
+  switch (id){
+    case CARD_ID_PERSONAL_INCARNATION:
+      pass_one = 1;
+      break;
+    case CARD_ID_SHAMAN_EN_KOR:{
+      mode = GAA_CAN_TARGET;
+      target_definition_t own = td;
+      own.allowed_controller = player;
+      if (event == EVENT_RESOLVE_ACTIVATION){
+        pass_one = instance->info_slot == 1;
+      } else {
+        int pass = generic_activated_ability(player, card, EVENT_CAN_ACTIVATE, mode, MANACOST0, 0, &own, NULL);
+        int take = generic_activated_ability(player, card, EVENT_CAN_ACTIVATE, mode, MANACOST_XW(1, 1), 0, &td, NULL);
+        if (event == EVENT_CAN_ACTIVATE)
+          return pass || take;
+        int choice = pass && take ? DIALOG(player, card, event, DLG_RANDOM, "Pass damage", pass, 10, "Take damage", take, 5)
+                                  : pass ? 1 : 2;
+        if (!choice){
+          spell_fizzled = 1;
+          return 0;
+        }
+        instance->info_slot = choice;
+        pass_one = choice == 1;
+      }
+      if (pass_one)
+        td = own;
+      else
+        cost = white = 1;
+      break;
+    }
+    case CARD_ID_CHO_ARRIM_ALCHEMIST:
+      mode = GAA_UNTAPPED | GAA_DISCARD;
+      cost = 1;
+      white = 2;
+      break;
+    case CARD_ID_BEACON_OF_DESTINY:
+      mode = GAA_UNTAPPED;
+      break;
+    case CARD_ID_CIRCLE_OF_DESPAIR:
+    case CARD_ID_MARTYRS_CAUSE:
+      td.zone = TARGET_ZONE_CREATURE_OR_PLAYER;
+      td.required_type |= TARGET_TYPE_PLANESWALKER;
+      mode = GAA_CAN_TARGET | GAA_SACRIFICE_CREATURE;
+      cost = id == CARD_ID_CIRCLE_OF_DESPAIR;
+      break;
+    case CARD_ID_GENERALS_REGALIA:
+      td.allowed_controller = player;
+      mode = GAA_CAN_TARGET;
+      cost = 3;
+      break;
+    case CARD_ID_JADE_MONOLITH:
+      mode = GAA_CAN_TARGET;
+      cost = 1;
+      break;
+    case CARD_ID_STORY_CIRCLE:
+      white = 1;
+      break;
+    case CARD_ID_RHYSTIC_CIRCLE:
+    case CARD_ID_AEGIS_OF_HONOR:
+      cost = 1;
+      break;
+    default:
+      return 0;
+  }
+  if (event != EVENT_RESOLVE_ACTIVATION)
+    return generic_activated_ability(player, card, event, mode, MANACOST_XW(cost, white), 0,
+                                     (mode & GAA_CAN_TARGET) ? &td : NULL,
+                                     sacrifice ? "TARGET_CREATURE_OR_PLAYER" : "TARGET_CREATURE");
+  if ((mode & GAA_CAN_TARGET) && !valid_target(&td))
+    return 0;
+  if (id == CARD_ID_RHYSTIC_CIRCLE && has_mana(1-player, COLOR_ANY, 1)){
+    charge_mana(1-player, COLOR_ANY, 1);
+    if (!spell_fizzled)
+      return 0;
+    spell_fizzled = 0;
+  }
+
+  target_t source = {-1, -1};
+  if (!pass_one && id != CARD_ID_AEGIS_OF_HONOR){
+    // Choosing a source on resolution doesn't target it.
+    base_target_definition(player, card, &td, TYPE_PERMANENT | TYPE_SPELL);
+    td.zone = TARGET_ZONE_IN_PLAY | TARGET_ZONE_ON_STACK;
+    td.allow_cancel = 0;
+    if (id == CARD_ID_STORY_CIRCLE)
+      td.required_color = instance->info_slot;
+    if (!can_target(&td) || !select_target(player, card, &td, "Choose a source of damage.", &source))
+      return 0;
+  }
+
+  int legacy = create_legacy_effect(player, card, next_damage_shield);
+  card_instance_t* shield = get_card_instance(player, legacy);
+  target_t self = {player, -1};
+  shield->targets[3].player = id;
+  shield->targets[0] = source;
+  shield->targets[1] = (sacrifice || id == CARD_ID_JADE_MONOLITH) ? instance->targets[0] : self;
+  shield->targets[2] = id == CARD_ID_GENERALS_REGALIA ? instance->targets[0] : self;
+  if (id == CARD_ID_PERSONAL_INCARNATION)
+    shield->targets[1] = instance->targets[9];
+  if (id == CARD_ID_SHAMAN_EN_KOR){
+    target_t parent = {instance->parent_controller, instance->parent_card};
+    shield->targets[1] = pass_one ? parent : instance->targets[0];
+    shield->targets[2] = pass_one ? instance->targets[0] : parent;
+  }
+  if (id == CARD_ID_BEACON_OF_DESTINY){
+    shield->targets[2].player = instance->parent_controller;
+    shield->targets[2].card = instance->parent_card;
+  }
+  shield->targets[3].card = instance->info_slot;
+  shield->number_of_targets = 3;
+  return 0;
+}

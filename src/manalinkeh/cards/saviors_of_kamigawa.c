@@ -1381,7 +1381,9 @@ int card_iname_as_one(int player, int card, event_t event)
 
 	check_legend_rule(player, card, event);
 
-	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
+	if( !not_played_from_hand(player, card) ){
+		etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
+	}
 
 	if( event == EVENT_ETB_ABILITY ){
 		test_definition_t this_test;
@@ -1513,6 +1515,7 @@ int card_jiwari_the_earth_aflame(int player, int card, event_t event){
 		test_definition_t test;
 		default_test_definition(&test, TYPE_CREATURE);
 		test.keyword = KEYWORD_FLYING;
+		test.keyword_flag = DOESNT_MATCH;
 		new_damage_all(player, card_added, ANYBODY, instance->targets[0].player, 0, &test);
 
 		obliterate_card(player, card_added);

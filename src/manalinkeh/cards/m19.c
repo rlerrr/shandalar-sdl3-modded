@@ -1795,31 +1795,6 @@ int card_palladia_mors_the_ruiner(int player, int card, event_t event){
 	return 0;
 }
 
-static int patient_rebuilding_legacy(int player, int card, event_t event){
-	enable_xtrigger_flags |= ENABLE_XTRIGGER_MILLED;
-	if( xtrigger_condition() == XTRIGGER_MILLED && affect_me(player, card) && reason_for_trigger_controller == player ){
-		card_instance_t *instance = get_card_instance(player, card);
-		if( trigger_cause_controller == instance->targets[0].player ){
-			if (event == EVENT_TRIGGER)
-				event_result |= RESOLVE_TRIGGER_MANDATORY;
-
-			if (event == EVENT_RESOLVE_TRIGGER){
-				int zombo = 0;
-				int i;
-				for (i = 0; i< num_cards_milled; i++){
-					if( cards_milled[i].source != -1 && is_what(-1,  cards_milled[i].internal_card_id, TYPE_LAND) ){
-						zombo++;
-					}
-				}
-				if( zombo ){
-					draw_cards(player, zombo);
-				}
-				kill_card(player, card, KILL_EXILE);
-			}
-		}
-	}
-	return 0;
-}
 int card_patient_rebuilding(int player, int card, event_t event){
 	/* Patient Rebuilding	|3|U|U
 	 * Enchantment
@@ -1832,9 +1807,7 @@ int card_patient_rebuilding(int player, int card, event_t event){
 		td.allowed_controller = 1-player;
 		if( can_target(&td) && new_pick_target(&td, "TARGET_OPPONENT", 0, 1) ){
 			card_instance_t* instance = get_card_instance(player, card);
-			int legacy = create_legacy_effect(player, card, &patient_rebuilding_legacy);
-			get_card_instance(player, legacy)->targets[0].player = instance->targets[0].player;
-			mill(instance->targets[0].player, 3);
+			special_mill(player, card, CARD_ID_PATIENT_REBUILDING, instance->targets[0].player, 3);
 		}
 	}
 

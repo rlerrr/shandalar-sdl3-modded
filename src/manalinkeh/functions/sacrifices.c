@@ -173,7 +173,7 @@ int new_get_special_permanent_for_sacrifice(int player, int card, test_definitio
 	int count = 0;
 	int result = -1;
 	while( count < active_cards_count[player] ){
-		if( in_play(player, count) && new_make_test_in_play(player, count, -1, test) && is_nice_creature_to_sacrifice(player, count) &&
+		if( in_play(player, count) && is_what(player, count, TYPE_PERMANENT) && new_make_test_in_play(player, count, -1, test) && is_nice_creature_to_sacrifice(player, count) &&
 			! check_special_flags2(player, count, SF2_CANNOT_BE_SACRIFICED)
 		  ){
 			card_instance_t *instance = get_card_instance(player, count);
@@ -186,7 +186,7 @@ int new_get_special_permanent_for_sacrifice(int player, int card, test_definitio
 	count = 0;
 	int par = 1000;
 	while( count < active_cards_count[player] ){
-		if( in_play(player, count) && new_make_test_in_play(player, count, -1, test) && ! check_special_flags2(player, count, SF2_CANNOT_BE_SACRIFICED) ){
+		if( in_play(player, count) && is_what(player, count, TYPE_PERMANENT) && new_make_test_in_play(player, count, -1, test) && ! check_special_flags2(player, count, SF2_CANNOT_BE_SACRIFICED) ){
 			card_instance_t *instance = get_card_instance(player, count);
 			if( !(instance->state & STATE_CANNOT_TARGET) && !(test->not_me == 1 && count == card) && instance->kill_code < KILL_DESTROY ){
 				if( get_base_value(player, count) < par ){
@@ -519,7 +519,8 @@ static int new_sacrifice_impl(int player, int card, int t_player, sacrifice_t op
 	}
 
 	int rval = num_picked;
-	if (options & SAC_RETURN_CHOICE){
+	// Done with an optional empty selection has no player/card to encode.
+	if (num_picked && (options & SAC_RETURN_CHOICE)){
 		SET_BYTE2(rval) = last_picked.player;
 		SET_BYTE3(rval) = last_picked.card;
 	}
@@ -625,6 +626,10 @@ void player_sacrifices_a_creature(int s_player, int s_card, int t_player){
 int prevent_damage_sacrificing_a_creature(int player, int card, event_t event, int mode){
 	// mode = 1 --> Circle of Despair
 	// mode = 2 --> Martyr's Cause
+
+	if( IS_GAA_EVENT(event) && !(land_can_be_played & LCBP_DAMAGE_PREVENTION) ){
+		return activate_next_damage_shield(player, card, event, mode == 1 ? CARD_ID_CIRCLE_OF_DESPAIR : CARD_ID_MARTYRS_CAUSE);
+	}
 
 	target_definition_t td;
 	default_target_definition(player, card, &td, 0);

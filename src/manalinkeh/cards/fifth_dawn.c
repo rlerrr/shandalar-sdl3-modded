@@ -517,12 +517,13 @@ int card_all_suns_dawn(int player, int card, event_t event){
 	card_instance_t *instance = get_card_instance(player, card);
 
 	if( event == EVENT_CAN_CAST ){
-		if( count_graveyard(player) > 0 ){
-			return ! graveyard_has_shroud(2);
-		}
+		return 1;
 	}
 	if(event == EVENT_CAST_SPELL && affect_me(player, card) ){
 		instance->info_slot = 0;
+		if( graveyard_has_shroud(player) ){
+			return 0;
+		}
 		const int *grave = get_grave(player);
 		load_text(0, "COLORWORDS");
 		test_definition_t this_test;
@@ -554,7 +555,7 @@ int card_all_suns_dawn(int player, int card, event_t event){
 			}
 			int k;
 			for (i = 0; i < pos; i++){
-				for (k = i; k < pos - 1; k++){
+				for (k = i + 1; k < pos; k++){
 					if( instance->targets[i].player > instance->targets[k].player ){
 						SWAP(instance->targets[k], instance->targets[i]);	// struct copy
 					}
@@ -562,9 +563,7 @@ int card_all_suns_dawn(int player, int card, event_t event){
 			}
 			instance->info_slot = pos;
 		}
-		else{
-			spell_fizzled = 1;
-		}
+
 	}
 
 	if( event == EVENT_RESOLVE_SPELL ){
@@ -773,7 +772,7 @@ int card_battered_golem(int player, int card, event_t event){
 
 	does_not_untap(player, card, event);
 
-	etb_ability_global(ANYBODY, event, RESOLVE_TRIGGER_MANDATORY, TYPE_ARTIFACT, NULL, player, card);
+	etb_ability_global(ANYBODY, event, RESOLVE_TRIGGER_AI(player), TYPE_ARTIFACT, NULL, player, card);
 
 	if( event == EVENT_ETB_ABILITY ){
 		untap_card(player, card);
@@ -3879,27 +3878,15 @@ int card_summoners_egg(int player, int card, event_t event){
 	if( event == EVENT_ETB_ABILITY ){
 		int result = -1;
 		if( hand_count[player] > 0 ){
-			if( player == HUMAN ){
-				test_definition_t this_test2;
-				new_default_test_definition(&this_test2, TYPE_ANY, "Select a card to exile.");
-				this_test2.zone = TARGET_ZONE_HAND;
-
-				int selected = new_select_a_card(player, player, TUTOR_FROM_HAND, 0, AI_MIN_VALUE, -1, &this_test2);
-				if( selected != -1 ){
-					result = get_original_internal_card_id(player, selected);
-					rfg_card_in_hand(player, selected);
+			test_definition_t test;
+			new_default_test_definition(&test, TYPE_ANY, "Select a card to exile.");
+			test.zone = TARGET_ZONE_HAND;
+			int selected = new_select_a_card(player, player, TUTOR_FROM_HAND, 0, AI_MAX_CMC, -1, &test);
+			if( selected != -1 ){
+				result = get_original_internal_card_id(player, selected);
+				rfg_card_in_hand(player, selected);
+				if( player == HUMAN ){
 					create_card_name_legacy(player, card, cards_data[result].id);
-				}
-			}
-			else{
-				test_definition_t this_test;
-				default_test_definition(&this_test, TYPE_CREATURE);
-				this_test.zone = TARGET_ZONE_HAND;
-
-				int selected = new_select_a_card(player, player, TUTOR_FROM_HAND, 0, AI_MAX_CMC, -1, &this_test);
-				if( selected != -1 ){
-					result = get_original_internal_card_id(player, selected);
-					rfg_card_in_hand(player, selected);
 				}
 			}
 		}
@@ -3908,7 +3895,7 @@ int card_summoners_egg(int player, int card, event_t event){
 
 	if( instance->targets[1].card > -1 && this_dies_trigger(player, card, event, 2) ){
 		int id = cards_data[instance->targets[1].card].id;
-		if( check_rfg(player, id) ){
+		if( is_what(-1, instance->targets[1].card, TYPE_CREATURE) && check_rfg(player, id) ){
 			remove_card_from_rfg(player, id);
 			int card_added = add_card_to_hand(player, instance->targets[1].card);
 			put_into_play(player, card_added);

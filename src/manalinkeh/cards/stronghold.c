@@ -1536,7 +1536,9 @@ int card_mogg_bombers(int player, int card, event_t event){
 				damage_target0(player, card, 3);
 			}
 
-			kill_card(player, card, KILL_SACRIFICE);
+			if( !check_special_flags2(player, card, SF2_CANNOT_BE_SACRIFICED) ){
+				kill_card(player, card, KILL_SACRIFICE);
+			}
 		}
 	}
 
@@ -2316,6 +2318,10 @@ int card_shaman_en_kor(int player, int card, event_t event){
 
 	if( ! IS_GAA_EVENT(event) ){
 		return 0;
+	}
+
+	if( !(land_can_be_played & LCBP_DAMAGE_PREVENTION) ){
+		return activate_next_damage_shield(player, card, event, CARD_ID_SHAMAN_EN_KOR);
 	}
 
 	target_definition_t td;

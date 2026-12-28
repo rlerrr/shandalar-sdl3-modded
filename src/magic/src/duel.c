@@ -2746,15 +2746,7 @@ idk:
   }
   g_duel_active = 0;
   g_duel_state_00742fc0 = 1;
-  if (g_life[0] > 0 && POISON_COUNTERS(0) < 10 && (g_life[1] <= 0 || POISON_COUNTERS(1) >= 10))
-  {
-    return 1;
-  }
-  if (g_life[1] > 0 && POISON_COUNTERS(1) < 10 && (g_life[0] <= 0 || POISON_COUNTERS(0) >= 10))
-  {
-    return 0;
-  }
-  return -1;
+  return manalinkeh_determine_start_duel_winner();
 }
 
 // FUNCTION: MAGIC 0x004dbe21

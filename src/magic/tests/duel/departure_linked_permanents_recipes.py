@@ -229,9 +229,6 @@ class Board(CombatBoard):
     def shell(self):
         self.pending('source')
         if self.imprinted:
-            if self.actor == 1 and self.mode == 'noncreature':
-                self.emit('observe_search_filters', value=1)
-                self.emit('choose_zone', player=self.actor, value=-1)
             self.zone_choice(self.imprinted)
             for ref in self.bottom[:-1]:
                 self.zone_choice(ref)

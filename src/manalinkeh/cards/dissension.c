@@ -566,6 +566,10 @@ int card_brain_pry(int player, int card, event_t event){
 	td.preferred_controller = 1-player;
 
 	if(event == EVENT_RESOLVE_SPELL ){
+		if( !valid_target(&td) ){
+			kill_card(player, card, KILL_DESTROY);
+			return 0;
+		}
 		int csvid = -1;
 		if( !IS_AI(player) ){
 			test_definition_t test;
@@ -575,8 +579,8 @@ int card_brain_pry(int player, int card, event_t event){
 		}
 		else{
 			int rounds = 0;
-			while( rounds < 4 ){
-				int count = internal_rand(count_deck(instance->targets[0].player)-1);
+			while( rounds < 4 && count_deck(instance->targets[0].player) > 0 ){
+				int count = internal_rand(count_deck(instance->targets[0].player));
 				if( deck_ptr[instance->targets[0].player][count] != -1 && ! is_what(-1, deck_ptr[instance->targets[0].player][count], TYPE_LAND) ){
 					csvid = cards_data[deck_ptr[instance->targets[0].player][count]].id;
 					rounds = 4;
@@ -596,6 +600,7 @@ int card_brain_pry(int player, int card, event_t event){
 			if( in_hand(instance->targets[0].player, c) && get_id(instance->targets[0].player, c) == csvid ){
 				found = 1;
 				new_discard_card(instance->targets[0].player, c, player, DISC_CAUSED);
+				break;
 			}
 		}
 		if( ! found ){
@@ -808,7 +813,7 @@ int card_crypt_champion(int player, int card, event_t event){
 		this_test.cmc_flag = F5_CMC_LESSER_THAN_VALUE;
 		APNAP(p,{
 					if( new_special_count_grave(p, &this_test) > 0 ){
-						new_global_tutor(p, p, TUTOR_FROM_GRAVE, TUTOR_PLAY, 1, AI_MAX_VALUE, &this_test);
+						new_global_tutor(p, p, TUTOR_FROM_GRAVE_NOTARGET, TUTOR_PLAY, 1, AI_MAX_VALUE, &this_test);
 					}
 				}
 		);
@@ -1710,7 +1715,8 @@ int card_flame_kin_war_scout(int player, int card, event_t event){
 		default_test_definition(&test, TYPE_CREATURE);
 		test.not_me = 1;
 
-        if( new_specific_cip_global(ANYBODY, event, RESOLVE_TRIGGER_MANDATORY, 0, &test, player, card) )
+		if( new_specific_cip_global(ANYBODY, event, RESOLVE_TRIGGER_MANDATORY, 0, &test, player, card)
+			&& !check_special_flags2(player, card, SF2_CANNOT_BE_SACRIFICED) )
 		{
 			damage_creature(trigger_cause_controller, trigger_cause, 4, player, card);
 			kill_card(player, card, KILL_SACRIFICE);
@@ -1921,7 +1927,7 @@ int card_hellhole_rats(int player, int card, event_t event){
 			this_definition.ai_selection_mode = AI_MIN_CMC;
 			int result = new_effect_coercion(&this_definition, &this_test);
 			if( result > -1 ){
-				damage_player(instance->targets[0].player, get_cmc_by_internal_id(result), player, card);
+				damage_player(instance->targets[0].player, get_cmc_by_id(result), player, card);
 			}
 		}
 	}
@@ -2503,7 +2509,7 @@ int card_nihilistic_glee(int player, int card, event_t event){
 			}
 		}
 		else if( choice == 1 ){
-				generic_activated_ability(player, card, EVENT_CAN_ACTIVATE, 0, MANACOST_X(1), 2, NULL, NULL);
+				generic_activated_ability(player, card, event, 0, MANACOST_X(1), 2, NULL, NULL);
 				if( spell_fizzled != 1 ){
 					instance->info_slot = 67;
 				}
@@ -3939,11 +3945,11 @@ static int simic_basilisk_legacy(int player, int card, event_t event){
 		int p = instance->damage_target_player;
 		int c = instance->damage_target_card;
 
-		card_instance_t* damage = damage_being_dealt(event);
+		card_instance_t* damage = combat_damage_being_dealt(event);
 
 		if( damage ){
 			if( damage->damage_source_player == p && damage->damage_source_card == c &&
-				is_what(damage->damage_target_player, damage->damage_target_card, TYPE_CREATURE) )
+				damage->damage_target_card >= 0 && is_what(damage->damage_target_player, damage->damage_target_card, TYPE_CREATURE) )
 			{
 				if( instance->targets[0].player < 1 ){
 					instance->targets[0].player = 1;
@@ -4045,8 +4051,20 @@ int card_simic_guildmage(int player, int card, event_t event){
 	target_definition_t td;
 	default_target_definition(player, card, &td, TYPE_CREATURE);
 	td.preferred_controller = player;
-	td.special = TARGET_SPECIAL_REQUIRES_COUNTER;
-	td.extra = COUNTER_P1_P1;
+	// A counter is not required, but the same controller must have a second legal target.
+	int can_move = 1;
+	if( event != EVENT_RESOLVE_ACTIVATION ){
+		td.allowed_controller = player;
+		int own_pair = target_available(player, card, &td) >= 2;
+		td.allowed_controller = 1-player;
+		int other_pair = target_available(player, card, &td) >= 2;
+		if( own_pair ){
+			td.allowed_controller = other_pair ? ANYBODY : player;
+		}
+		if( !own_pair && !other_pair ){
+			can_move = 0;
+		}
+	}
 
 	target_definition_t td2;
 	default_target_definition(player, card, &td2, TYPE_CREATURE);
@@ -4063,7 +4081,7 @@ int card_simic_guildmage(int player, int card, event_t event){
 
 
 	if( event == EVENT_CAN_ACTIVATE ){
-		if( generic_activated_ability(player, card, event, GAA_CAN_TARGET, MANACOST_XG(1, 1), 0, &td, NULL) ){
+		if( can_move && generic_activated_ability(player, card, event, GAA_CAN_TARGET, MANACOST_XG(1, 1), 0, &td, NULL) ){
 			return 1;
 		}
 		if( generic_activated_ability(player, card, event, GAA_CAN_TARGET, MANACOST_XU(1, 1), 0, &td1, NULL) ){
@@ -4073,7 +4091,7 @@ int card_simic_guildmage(int player, int card, event_t event){
 
 	if(event == EVENT_ACTIVATE ){
 		int choice = 0;
-		if( generic_activated_ability(player, card, EVENT_CAN_ACTIVATE, GAA_CAN_TARGET, MANACOST_XG(1, 1), 0, &td, NULL) ){
+		if( can_move && generic_activated_ability(player, card, EVENT_CAN_ACTIVATE, GAA_CAN_TARGET, MANACOST_XG(1, 1), 0, &td, NULL) ){
 			if( generic_activated_ability(player, card, EVENT_CAN_ACTIVATE, GAA_CAN_TARGET, MANACOST_XU(1, 1), 0, &td1, NULL) ){
 				choice = do_dialog(player, player, card, -1, -1, " Move a +1/+1 counter\n Move an Enchant Creature\n Cancel", 1);
 			}
@@ -4088,7 +4106,7 @@ int card_simic_guildmage(int player, int card, event_t event){
 		if( charge_mana_for_activated_ability(player, card, MANACOST_XUG(1, choice == 1, choice == 0)) ){
 			instance->number_of_targets = 0;
 			if( choice == 0 ){
-				if( new_pick_target(&td, "Select target creature with a +1/+1 counter.", 0, 1 | GS_LITERAL_PROMPT) ){
+				if( new_pick_target(&td, "Select the creature to move a counter from.", 0, 1 | GS_LITERAL_PROMPT) ){
 					state_untargettable(instance->targets[0].player, instance->targets[0].card, 1);
 
 					td2.allowed_controller = td2.preferred_controller = instance->targets[0].player;
@@ -4122,7 +4140,8 @@ int card_simic_guildmage(int player, int card, event_t event){
 	if( event == EVENT_RESOLVE_ACTIVATION ){
 		if( instance->info_slot == 66 ){
 			td2.allowed_controller = instance->targets[0].player;
-			if( valid_target(&td) && validate_target(player, card, &td2, 1) ){
+			if( valid_target(&td) && validate_target(player, card, &td2, 1) &&
+				count_counters(instance->targets[0].player, instance->targets[0].card, COUNTER_P1_P1) ){
 				move_counters(player, card, instance->targets[1].player, instance->targets[1].card, instance->targets[0].player, instance->targets[0].card, COUNTER_P1_P1, 1);
 			}
 		}

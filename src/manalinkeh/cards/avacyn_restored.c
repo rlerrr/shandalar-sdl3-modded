@@ -3510,6 +3510,7 @@ int card_polluted_dead(int player, int card, event_t event){
 	if( this_dies_trigger(player, card, event, RESOLVE_TRIGGER_MANDATORY) ){
 		target_definition_t td;
 		default_target_definition(player, card, &td, TYPE_LAND);
+		td.allow_cancel = 0;
 
 		card_instance_t *instance = get_card_instance(player, card);
 
@@ -3589,6 +3590,24 @@ int card_treacherous_pit_dweller(int player, int card, event_t event){
 	return undying(player, card, event);
 }
 
+static int controls_greatest_power(int player){
+	int best = 0, found = 0;
+	for(int p = 0; p < 2; ++p){
+		for(int c = 0; c < active_cards_count[p]; ++c){
+			if( in_play(p, c) && is_what(p, c, TYPE_CREATURE) ){
+				int power = get_power(p, c);
+				if( !found || power > best ){
+					best = power;
+					found = 1 << p;
+				} else if( power == best ){
+					found |= 1 << p;
+				}
+			}
+		}
+	}
+	return found & (1 << player);
+}
+
 int card_triumph_of_cruelty(int player, int card, event_t event){
 	/* CARD_ID_TRIUMPH_OF_CRUELTY	12492
 	Triumph of Cruelty	|2|B
@@ -3598,7 +3617,7 @@ int card_triumph_of_cruelty(int player, int card, event_t event){
 	upkeep_trigger_ability(player, card, event, player);
 
 	if( event == EVENT_UPKEEP_TRIGGER_ABILITY ){
-		if( get_highest_power(player) > -1 && get_highest_power(player) >= get_highest_power(1-player) ){
+		if( controls_greatest_power(player) ){
 			target_definition_t td;
 			default_target_definition(player, card, &td, TYPE_CREATURE);
 			td.zone = TARGET_ZONE_PLAYERS;
@@ -3618,14 +3637,17 @@ int card_undead_executioner(int player, int card, event_t event){
 	Creature - Zombie 2/2
 	When ~ dies, you may have target creature get -2/-2 until end of turn. */
 
-	if( this_dies_trigger(player, card, event, 2) ){
+	if( this_dies_trigger(player, card, event, RESOLVE_TRIGGER_MANDATORY) ){
 		target_definition_t td;
 		default_target_definition(player, card, &td, TYPE_CREATURE);
+		td.allow_cancel = 0;
 
 		card_instance_t *instance = get_card_instance(player, card);
 
 		if( can_target(&td) && pick_target(&td, "TARGET_CREATURE") ){
-			pump_until_eot(player, card, instance->targets[0].player, instance->targets[0].card, -2, -2);
+			if( do_dialog(player, player, card, -1, -1, " Give -2/-2\n Decline", get_card_instance(player, card)->targets[0].player == player) == 0 ){
+				pump_until_eot(player, card, instance->targets[0].player, instance->targets[0].card, -2, -2);
+			}
 		}
 	}
 
@@ -5481,7 +5503,7 @@ int card_triumph_of_ferocity(int player, int card, event_t event){
 	upkeep_trigger_ability(player, card, event, player);
 
 	if( event == EVENT_UPKEEP_TRIGGER_ABILITY ){
-		if( get_highest_power(player) >= get_highest_power(1-player) ){
+		if( controls_greatest_power(player) ){
 			draw_cards(player, 1);
 		}
 	}
@@ -5899,7 +5921,7 @@ int card_conjuring_closet(int player, int card, event_t event){
 		}
 	}
 
-	return basic_equipment(player, card, event, 4);
+	return 0;
 }
 
 int card_gallows_at_willow_hill(int player, int card, event_t event){

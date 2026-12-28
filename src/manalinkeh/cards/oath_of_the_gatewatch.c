@@ -425,21 +425,10 @@ int card_endbringer(int player, int card, event_t event){
 			damage_target0(player, card, 1);
 		}
 		if( instance->info_slot == CHOICE_TARGET_CREATURE && valid_target(&td2) ){
-			int priorities[2] = {
-									current_turn != player && current_phase < PHASE_DECLARE_ATTACKERS ? 10 : 0,
-									current_turn == player && current_phase < PHASE_DECLARE_BLOCKERS ? 10 : 0
-								};
-			int ab_choice = DIALOG(player, card, event, DLG_NO_CANCEL, DLG_NO_STORAGE,
-								"Cannot attack", 1, priorities[0],
-								"Cannot block", 1, priorities[1]);
-			if( ab_choice == 1 ){
-				create_targetted_legacy_effect(instance->parent_controller, instance->parent_card, &effect_cannot_attack_until_eot,
-										instance->targets[0].player, instance->targets[0].card);
-			}
-			if( ab_choice == 2 ){
-				pump_ability_until_eot(instance->parent_controller, instance->parent_card,
-										instance->targets[0].player, instance->targets[0].card, 0, 0, 0, SP_KEYWORD_CANNOT_BLOCK);
-			}
+			create_targetted_legacy_effect(instance->parent_controller, instance->parent_card, &effect_cannot_attack_until_eot,
+										   instance->targets[0].player, instance->targets[0].card);
+			pump_ability_until_eot(instance->parent_controller, instance->parent_card,
+								   instance->targets[0].player, instance->targets[0].card, 0, 0, 0, SP_KEYWORD_CANNOT_BLOCK);
 		}
 		if( instance->info_slot == CHOICE_DRAW ){
 			draw_cards(player, 1);
@@ -4312,7 +4301,10 @@ int card_reckless_bushwacker(int player, int card, event_t event){
 	if( event == EVENT_ETB_ABILITY ){
 		card_instance_t *instance = get_card_instance(player, card);
 		if( instance->info_slot & 2 ){
-			pump_creatures_until_eot(player, card, player, 0, 1, 0, 0, SP_KEYWORD_HASTE, NULL);
+			test_definition_t others;
+			default_test_definition(&others, TYPE_CREATURE);
+			others.not_me = 1;
+			pump_creatures_until_eot(player, card, player, 0, 1, 0, 0, SP_KEYWORD_HASTE, &others);
 		}
 	}
 

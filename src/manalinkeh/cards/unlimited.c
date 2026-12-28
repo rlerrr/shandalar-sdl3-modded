@@ -3648,6 +3648,10 @@ int card_jade_monolith(int player, int card, event_t event){
 		return 0;
 	}
 
+	if( !(land_can_be_played & LCBP_DAMAGE_PREVENTION) ){
+		return activate_next_damage_shield(player, card, event, CARD_ID_JADE_MONOLITH);
+	}
+
 	target_definition_t td;
 	default_target_definition(player, card, &td, TYPE_EFFECT);
 	td.special = TARGET_SPECIAL_DAMAGE_CREATURE;
@@ -3943,7 +3947,55 @@ int card_lich(int player, int card, event_t event){
 	if( event == EVENT_GRAVEYARD_FROM_PLAY && get_challenge4() == 2 && is_unlocked(player, card, event, 37) ){
 		return 0;
 	}
-	return ! is_humiliated(player, card, AL_STATIC) ? card_lich_exe(player, card, event) : 0;
+	if( is_humiliated(player, card, AL_STATIC) ){
+		return 0;
+	}
+
+	if( event == EVENT_RESOLVE_SPELL ){
+		lose_life(player, life[player]);
+	}
+
+	if( xtrigger_condition() == XTRIGGER_REPLACE_GAIN_LIFE && affect_me(player, card)
+		&& reason_for_trigger_controller == player && trigger_cause_controller == player && life_gained > 0 ){
+		if( event == EVENT_TRIGGER ){
+			event_result |= RESOLVE_TRIGGER_MANDATORY;
+		} else if( event == EVENT_RESOLVE_TRIGGER ){
+			int amount = life_gained;
+			life_gained = 0;
+			draw_cards(player, amount);
+		}
+	}
+
+	card_instance_t* instance = get_card_instance(player, card);
+	card_instance_t* damage = damage_being_dealt(event);
+	if( damage && damage->damage_target_player == player && damage->damage_target_card == -1
+		&& !damage_is_to_planeswalker(damage) ){
+		instance->info_slot += damage->targets[16].player;
+	}
+	if( trigger_condition == TRIGGER_DEAL_DAMAGE && affect_me(player, card)
+		&& reason_for_trigger_controller == player && instance->info_slot > 0 ){
+		if( event == EVENT_TRIGGER ){
+			event_result |= RESOLVE_TRIGGER_MANDATORY;
+		} else if( event == EVENT_RESOLVE_TRIGGER ){
+			int amount = instance->info_slot;
+			instance->info_slot = 0;
+			test_definition_t test;
+			new_default_test_definition(&test, TYPE_PERMANENT, "Select a nontoken permanent to sacrifice.");
+			test.type_flag = F1_NO_TOKEN;
+			while( amount-- > 0 ){
+				if( !new_sacrifice(player, card, player, SAC_NO_CANCEL | SAC_CAUSED, &test) ){
+					lose_the_game(player);
+					break;
+				}
+			}
+		}
+	}
+	// Preserve the host's immediate duel exit for a graveyard departure.
+	if( event == EVENT_GRAVEYARD_FROM_PLAY && affect_me(player, card) && is_this_dying(player, card)
+		&& can_lose_the_game(player) ){
+		return card_lich_exe(player, card, event);
+	}
+	return global_enchantment(player, card, event);
 }
 
 int card_lifeforce(int player, int card, event_t event ){
@@ -4849,15 +4901,6 @@ int card_paralyze(int player, int card, event_t event)
 
 // pearled unicorn --> vanilla
 
-static const char* is_damaging_stored_creature(int who_chooses, int player, int card, int source_player, int source_card){
-	card_instance_t *dmg = get_card_instance(player, card);
-	if( dmg->internal_card_id == damage_card && dmg->damage_target_player == aff_player && dmg->damage_target_card == aff_card &&
-		dmg->info_slot > 0
-	  ){
-		return NULL;
-	}
-	return "must damage Personal Incarnation";
-}
 int effect_personal_incarnation(int player, int card, event_t event ){
 
 	if( event == EVENT_STATIC_EFFECTS && affect_me(player, card) ){
@@ -4876,39 +4919,9 @@ int effect_personal_incarnation(int player, int card, event_t event ){
 		return 0;
 	}
 
-	if( get_card_instance(player, card)->targets[9].player != -1 ){
-		card_instance_t *instance = get_card_instance(player, card);
-
-		int p = instance->targets[9].player;
-		int c = instance->targets[9].card;
-
-		target_definition_t td;
-		default_target_definition(player, card, &td, TYPE_EFFECT);
-		td.special = TARGET_SPECIAL_EXTRA_FUNCTION;
-		aff_player = p;
-		aff_card = c;
-		td.extra = target_predicate_extra(is_damaging_stored_creature);
-
-		if( event == EVENT_RESOLVE_ACTIVATION ){
-			if( valid_target(&td) ){
-				card_instance_t *dmg = get_card_instance(instance->targets[0].player, instance->targets[0].card);
-				prevent_the_next_n_damage(p, c, dmg->damage_target_player, dmg->damage_target_card,
-										  1, PREVENT_REDIRECT, get_owner(p, c), -1);
-			}
-		}
-		return generic_activated_ability(player, card, event, GAA_DAMAGE_PREVENTION | GAA_CAN_TARGET, MANACOST0, 0, &td, "TARGET_DAMAGE");
-	}
-	return 0;
+	return activate_next_damage_shield(player, card, event, CARD_ID_PERSONAL_INCARNATION);
 }
-static const char* is_damaging_attached_creature(int who_chooses, int player, int card, int targeting_player, int targeting_card){
-	card_instance_t *instance = get_card_instance(player, card);
-	if( instance->internal_card_id == damage_card && instance->damage_target_player == targeting_player && instance->damage_target_card == targeting_card &&
-		instance->info_slot > 0
-	  ){
-		return NULL;
-	}
-	return "must damage Personal Incarnation";
-}
+
 int card_personal_incarnation(int player, int card, event_t event){
 	/* CARD_ID_PERSONAL_INCARNATION	181
 	Personal Incarnation	|3|W|W|W
@@ -4928,7 +4941,7 @@ int card_personal_incarnation(int player, int card, event_t event){
 		int c;
 		int found = 0;
 		for(p=0; p<2; p++){
-			for(c=0; c <= active_cards_count[p]; c++){
+			for(c=0; c < active_cards_count[p]; c++){
 				if( in_play(p, c) && is_what(p, c, TYPE_EFFECT) ){
 					card_instance_t *inst = get_card_instance(p, c);
 					if( inst->info_slot_fn == effect_personal_incarnation ){
@@ -4964,23 +4977,10 @@ int card_personal_incarnation(int player, int card, event_t event){
 		return 0;
 	}
 
-	target_definition_t td;
-	default_target_definition(player, card, &td, TYPE_EFFECT);
-	td.special = TARGET_SPECIAL_EXTRA_FUNCTION;
-	td.extra = target_predicate_extra(is_damaging_attached_creature);
-	td.illegal_abilities = 0;
-
-	card_instance_t *instance = get_card_instance(player, card);
-
-	if( event == EVENT_RESOLVE_ACTIVATION ){
-		if( valid_target(&td) ){
-			card_instance_t *dmg = get_card_instance(instance->targets[0].player, instance->targets[0].card);
-			prevent_the_next_n_damage(instance->parent_controller, instance->parent_card, dmg->damage_target_player, dmg->damage_target_card,
-									  1, PREVENT_REDIRECT, instance->parent_controller, -1);
-		}
+	if( event == EVENT_ACTIVATE ){
+		get_card_instance(player, card)->targets[9] = (target_t){player, card};
 	}
-
-	return generic_activated_ability(player, card, event, GAA_DAMAGE_PREVENTION | GAA_CAN_TARGET, MANACOST0, 0, &td, "TARGET_DAMAGE");
+	return activate_next_damage_shield(player, card, event, CARD_ID_PERSONAL_INCARNATION);
 }
 
 int pestilence_impl(int player, int card, event_t event, int sac_at_eot_if_no_creatures, color_t color)
@@ -5860,7 +5860,10 @@ int card_sengir_vampire(int player, int card, event_t event){
 
 	// Used externally
 	if( sengir_vampire_trigger(player, card, event, RESOLVE_TRIGGER_MANDATORY) ){
-		add_1_1_counters(player, card, player, card, 1+card_counts[player][CCOUNTS_TEYSA_KARLOV]);
+		int deaths = get_card_instance(player, card)->targets[11].card;
+		for( int i = 0; i < deaths; ++i ){
+			add_1_1_counters(player, card, player, card, 1+card_counts[player][CCOUNTS_TEYSA_KARLOV]);
+		}
 	}
 	return 0;
 }

@@ -1,4 +1,5 @@
 #include "manalink.h"
+#include "face_down_exile.h"
 
 // Functions
 
@@ -2010,6 +2011,8 @@ int card_aetherborn_marauder(int player, int card, event_t event){
 										"Decline", 1, 1);
 					if( choice == 1 ){
 						amount = choose_a_number(player, "How many +1/+1 counters you'll move?", amount);
+					} else {
+						continue;
 					}
 				}
 				if( amount > 0 && amount <= num_counters[c] ){
@@ -2873,6 +2876,14 @@ int card_noxious_gearhulk(int player, int card, event_t event){
 	If a creature is destroyed this way, you gain life equal to its toughness.
 	5/4
 	*/
+	if( event == EVENT_RESOLVE_GENERAL_EFFECT ){
+		card_instance_t *tracker = get_card_instance(player, card);
+		if( HIWORD(tracker->eot_toughness) && tracker->targets[9].player > 0 ){
+			gain_life(player, tracker->targets[9].player);
+		}
+		return 0;
+	}
+
 	etb_ability(player, card, event, RESOLVE_TRIGGER_AI(player));
 
 	if( event == EVENT_ETB_ABILITY ){
@@ -2883,9 +2894,10 @@ int card_noxious_gearhulk(int player, int card, event_t event){
 		card_instance_t *instance = get_card_instance(player, card);
 
 		if( can_target(&td) && new_pick_target(&td, "Select another target creature.", 0, GS_LITERAL_PROMPT) ){
-			int amount = get_toughness(instance->targets[0].player, instance->targets[0].card);
-			action_on_target(player, card, 0, ACT_KILL_DESTROY);
-			gain_life(player, amount);
+			target_t victim = instance->targets[0];
+			card_instance_t *tracker = legacy_permanents_destroyed_this_way_accumulate(player, card, NULL, victim.player, victim.card);
+			tracker->targets[9].player = get_toughness(victim.player, victim.card);
+			kill_card(victim.player, victim.card, KILL_DESTROY);
 		}
 
 		instance->number_of_targets = 0;
@@ -3353,25 +3365,28 @@ int card_chandra_torch_of_defiance(int player, int card, event_t event){
 
 		int p = instance->parent_controller;
 		if( choice == CHOICE_EXILE_TOP_CARD ){
+			int cast = 0;
 			if( deck_ptr[p][0] != -1 ){
 				int iid = deck_ptr[p][0];
+				int id = cards_data[iid].id;
 				reveal_card_iid(player, card, iid);
 				rfg_top_card_of_deck(p);
-				if( ! is_what(-1, iid, TYPE_LAND) && can_legally_play_iid(p, iid) ){
-					char buffer [100];
-					scnprintf(buffer, 100, "Play %s", cards_ptr[cards_data[iid].id]->name);
+				if( !is_what(-1, iid, TYPE_LAND) && can_legally_play_iid(p, iid) && has_mana_to_cast_iid(p, event, iid) ){
+					char buffer[100];
+					scnprintf(buffer, sizeof(buffer), "Play %s", cards_ptr[id]->name);
 					int play_this = DIALOG(player, card, event, DLG_NO_STORAGE, DLG_NO_CANCEL, DLG_SMALLCARD_ID(iid), DLG_WHO_CHOOSES(p),
-										buffer, 1, 10,
-										"Decline", 1, 1);
-					if( play_this == 1 ){
-						create_may_play_card_from_exile_effect(p, card, p, cards_data[iid].id, MPCFE_UNTIL_EOT);
+										   buffer, 1, 10, "Decline", 1, 1);
+					if( play_this == 1 && charge_mana_from_id(p, -1, event, id) ){
+						cast = play_card_in_exile_for_free(p, p, id) >= 0;
+						if( !cast ){
+							add_card_to_rfg(p, iid);
+						}
 					}
-					else damage_player(1-player, 2, player, card);
 				}
-				if( is_what(-1, iid, TYPE_LAND)){
-					damage_player(1-player, 2, player, card);
-			    }
-		     }
+			}
+			if( !cast ){
+				damage_player(1-p, 2, player, card);
+			}
 		}
 		if( choice == CHOICE_MANA ){
 			produce_mana(p, COLOR_RED, 2);
@@ -3934,17 +3949,8 @@ int card_reckless_fireweaver(int player, int card, event_t event){
 		test_definition_t test;
 		default_test_definition(&test, TYPE_ARTIFACT);
 		int result = new_specific_cip(player, card, event, player, RESOLVE_TRIGGER_MANDATORY, &test);
-		while( result && hand_count[player] ){
-				int choice = DIALOG(player, card, EVENT_ACTIVATE, DLG_RANDOM, DLG_NO_STORAGE, DLG_NO_CANCEL,
-									"Damage opponent", 1, 10,
-									"Decline", 1, 1);
-				if( choice == 1 ){
-					damage_player(1-player, 1, player, card);
-				}
-				else{
-					break;
-				}
-				result--;
+		while( result-- > 0 ){
+			damage_player(1-player, 1, player, card);
 		}
 	}
 
@@ -5839,8 +5845,8 @@ int card_saheeli_rai(int player, int card, event_t event){
 				} else {
 					break;
 				}
-				shuffle(player);
 			}
+			shuffle(player);
 		}
 	}
 
@@ -6237,11 +6243,13 @@ int card_bomat_courier(int player, int card, event_t event){
 	dat_ability(player, card, event, DAT_RESOLVE_TRIGGER_MANDATORY, 0);
 	if ( event == EVENT_DAT_ABILITY )
 	{
-		int iid = deck_ptr[player][0];
-		int leg;
-		int idx;
-		exiledby_remember(player, card, player, iid, &leg, &idx);
-		rfg_top_card_of_deck(player);
+		exile_top_card_face_down(player, card, player);
+	}
+
+	// Losing the Courier severs access, but the cards remain in exile.
+	if( event == EVENT_TRIGGER && trigger_condition == TRIGGER_LEAVE_PLAY
+		&& trigger_cause_controller == player && trigger_cause == card && affect_me(player, card) ){
+		exiledby_detach(player, card);
 	}
 
 	if( event == EVENT_CAN_ACTIVATE ){
@@ -6264,8 +6272,8 @@ int card_bomat_courier(int player, int card, event_t event){
 				int iid = *loc & ~0x80000000;
 				*loc = -1;
 				add_card_to_hand(owner, iid);
-				remove_card_from_rfg(owner, cards_data[iid].id);
 		}
+		exiledby_destroy_detached(player, instance->targets[1].card);
 	}
 
 	return 0;

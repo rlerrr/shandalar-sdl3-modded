@@ -2151,7 +2151,7 @@ int card_pyroclast_consul( int player, int card, event_t event){
 	If you do, ~ deals 2 damage to each creature. */
 
 	if (kinship(player, card, event)){
-		new_damage_all(player, card, ANYBODY, 2, 0, NULL);
+		new_damage_all(player, card, ANYBODY, 2, NDA_ALL_CREATURES, NULL);
 	}
 	return 0;
 }
@@ -2233,7 +2233,7 @@ int card_redeem_the_lost(int player, int card, event_t event){
 
 	target_definition_t td;
 	default_target_definition(player, card, &td, TYPE_CREATURE );
-	td.preferred_controller = player;
+	td.allowed_controller = td.preferred_controller = player;
 
 	card_instance_t *instance = get_card_instance(player, card);
 
@@ -2241,14 +2241,12 @@ int card_redeem_the_lost(int player, int card, event_t event){
 		if( valid_target(&td) ){
 			int keyword = select_a_protection(player) | KEYWORD_RECALC_SET_COLOR;
 			pump_ability_until_eot(player, card, instance->targets[0].player, instance->targets[0].card, 0, 0, keyword, 0);
+			if( clash(player, card) && ! is_token(player, card) ){
+				bounce_permanent(player, card);
+				return 0;
+			}
 		}
-		if( clash(player, card) && ! is_token(player, card) ){
-			bounce_permanent(player, card);
-			return 0;
-		}
-		else{
-			kill_card(player, card, KILL_DESTROY);
-		}
+		kill_card(player, card, KILL_DESTROY);
 	}
 
 	return generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_CREATURE", 1, NULL);
@@ -2999,6 +2997,9 @@ int card_slithermuse(int player, int card, event_t event){
 	leaves_play(player, card, event, 1, 1);
 	if( event == EVENT_LEAVES_PLAY_ABILITY ){
 		int amount = hand_count[1-player]-hand_count[player];
+		if( is_returning_to_hand(player, card) && !is_token(player, card) ){
+			amount += get_owner(player, card) == player ? -1 : 1;
+		}
 		if( amount > 0 ){
 			draw_cards(player, amount);
 		}

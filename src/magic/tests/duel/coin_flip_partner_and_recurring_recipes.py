@@ -236,12 +236,8 @@ class Game:
         other = self.mode == 'opponent_library'
         recipient = self.foe if other else self.owner
         self.cast_pending('source')
-        if self.owner == 0:
-            self.emit('choose_trigger', 'source', player=self.owner)
-        if other:
-            # The current wrong self-search has an empty library, so the real target
-            # and opponent’s named tutor intents stay unused without a hard error.
-            self.emit('choose_player', player=self.owner, value=recipient)
+        self.emit('choose_player', player=self.owner, value=recipient)
+        self.emit('choose_dialog', player=recipient, value=0)
         no_pick = self.mode == 'fail_to_find'
         if no_pick:
             self.emit('choose_zone', player=recipient, value=-1)
@@ -316,13 +312,8 @@ class Game:
             self.emit('can_activate', 'source', value=0)
         if self.mode == 'first_target_lost':
             self.cast_pending('response', target='victim', stack=2)
-        if mode == 2:
-            # The legacy sees the retired parent as non-Ral and asks five
-            # Heads/Tails questions. Heads preserves the real numerical result.
-            for _ in range(5):
-                self.emit('choose_dialog', player=self.owner, value=0)
         self.emit('resolve')
-        self.emit('assert_unused_choices', value=5 if mode == 2 else 0)
+        self.emit('assert_unused_choices', value=0)
 
     def ral(self):
         if self.mode == 'bolt_walker':

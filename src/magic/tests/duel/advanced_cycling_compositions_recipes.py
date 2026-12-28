@@ -296,7 +296,7 @@ class MatrixBoard(Board):
     if actor==0:self.emit('choose_dialog',player=actor,value=int(m=='basic'))
     search='Forest' if m=='basic' else 'Desert'
   if reward and c==HOMING:search='Winged Sliver' if m.startswith('grant') else 'Plated Sliver'
-  if search and (actor==0 or (actor==1 and (c,m) in ((TUSKER,'cycle'),(MONITOR,'cycle'),(HOMING,'cycle'),(HOMING,'grant')))):
+  if search and (actor==0 or (actor==1 and (c,m) in ((TUSKER,'cycle'),(MONITOR,'cycle'),(HOMING,'cycle'),(HOMING,'grant'),(HOMING,'grant_foe')))):
    self.emit('choose_optional_zone' if m=='fail_find' else 'choose_zone_card',player=actor,value=self.rows['Taiga' if m=='fail_find' else search]['csvid'])
   if reward and c==SILENCE:
    victims=[ref for ref in self.objects if ref.startswith('victim') and self.objects[ref]['zone']=='battlefield']

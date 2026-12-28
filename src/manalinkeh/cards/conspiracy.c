@@ -2058,24 +2058,18 @@ int card_brago_king_eternal(int player, int card, event_t event){
 		td.allowed_controller = player;
 		td.preferred_controller = player;
 
-		card_instance_t *instance = get_card_instance(player, card);
-
-		while( can_target(&td) && pick_target(&td, "TARGET_PERMANENT") ){
-				instance->number_of_targets = 1;
-				add_state(instance->targets[0].player, instance->targets[0].card, STATE_CANNOT_TARGET | STATE_TARGETTED);
+		int limit = active_cards_count[player];
+		target_t selected[MAX(1, limit)];
+		int count = 0;
+		while( count < limit && can_target(&td) && select_target(player, card, &td, "Select a nonland permanent you control.", &selected[count]) ){
+			state_untargettable(player, selected[count].card, 1);
+			++count;
 		}
-
-		int i = active_cards_count[player]-1;
-		while( i > -1 ){
-				if( in_play(player, i) && check_state(player, i, STATE_CANNOT_TARGET) && check_state(player, i, STATE_TARGETTED) ){
-					remove_state(player, i, STATE_CANNOT_TARGET | STATE_TARGETTED);
-					blink_effect(player, i, 0);
-				}
-				i--;
+		for( int i = 0; i < count; ++i ){
+			state_untargettable(player, selected[i].card, 0);
 		}
-
+		blink_group(player, selected, count, 0);
 	}
-
 	return 0;
 }
 

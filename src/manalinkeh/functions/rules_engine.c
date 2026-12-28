@@ -2740,6 +2740,8 @@ int check_card_for_rules_engine(int card){
 		}
 	// Storm count
 		if( cards_data[card].cc[2] == 12 ||
+			cards_data[card].id == CARD_ID_JACE_UNRAVELER_OF_SECRETS ||
+			cards_data[card].id == CARD_ID_JACE_UNRAVELER_OF_SECRETS_EMBLEM ||
 			cards_data[card].id == CARD_ID_MAELSTROM_NEXUS ||
 			cards_data[card].id == CARD_ID_LURE_OF_PREY ||
 			cards_data[card].id == CARD_ID_MOGG_CONSCRIPTS ||

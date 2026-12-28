@@ -178,6 +178,8 @@ class World(ZoneWorld):
             self.forced_targets += 1
         else:
             run += [step('choose_target', ref=self.entities[target]['ref'], player=self.controller)]
+        if self.model['optional_effect']:
+            run.append(step('choose_dialog', player=self.controller, value=int(decline)))
         return run
 
     def expected_effect(self, target, decline=False):

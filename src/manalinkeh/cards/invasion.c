@@ -348,7 +348,7 @@ static int mutation_spell(int player, int card, event_t event, int type, const c
 	if(event == EVENT_RESOLVE_SPELL ){
 		if( valid_target(&td) ){
 			int cmc = get_cmc(instance->targets[0].player, instance->targets[0].card);
-			kill_card(instance->targets[0].player, instance->targets[0].card, KILL_DESTROY);
+			kill_card(instance->targets[0].player, instance->targets[0].card, type == TYPE_ARTIFACT ? KILL_BURY : KILL_DESTROY);
 			generate_tokens_by_id(player, card, CARD_ID_SAPROLING, cmc);
 		}
 		kill_card(player, card, KILL_DESTROY);

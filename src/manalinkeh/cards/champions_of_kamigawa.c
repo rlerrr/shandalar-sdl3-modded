@@ -1516,7 +1516,7 @@ int card_generals_kabuto(int player, int card, event_t event){
 		if (damage ){
 			card_instance_t* instance = get_card_instance(player, card);
 			if (instance->damage_target_card == damage->damage_target_card &&
-				instance->damage_target_card == damage->damage_target_player)
+				instance->damage_target_player == damage->damage_target_player)
 			{
 				int amount = damage->info_slot;
 				prevent_damage(affected_card_controller, affected_card, amount);
@@ -1553,7 +1553,7 @@ int gift_ungiven_impl(int player, int card, event_t event, test_definition_t *te
 
 	if( event == EVENT_RESOLVE_SPELL )
 	{
-		if( (! must_target_opponent || (must_target_opponent && valid_target(&td))) && deck_ptr[player][0] != -1 ){
+		if( !must_target_opponent || valid_target(&td) ){
 			int chosen[4] = {-1, -1, -1, -1};
 
 			test->no_shuffle = 1;
@@ -1561,7 +1561,7 @@ int gift_ungiven_impl(int player, int card, event_t event, test_definition_t *te
 			test->special_selection_function = test_not_in_array4;
 
 			int num_chosen;
-			for (num_chosen = 0; num_chosen < 4; ++num_chosen)
+			for (num_chosen = 0; num_chosen < 4 && deck_ptr[player][0] != -1; ++num_chosen)
 			{
 				if (ai_is_speculating != 1){
 					char msg[100];
@@ -2190,6 +2190,7 @@ int card_honor_worn_shaku(int player, int card, event_t event){
 	td.allowed_controller = player;
 	td.preferred_controller = player;
 	td.required_subtype = SUBTYPE_LEGEND;
+	td.illegal_state = TARGET_STATE_TAPPED;
 	td.illegal_abilities = 0;
 
 	card_instance_t *instance= get_card_instance(player, card);
@@ -2232,7 +2233,9 @@ int card_honor_worn_shaku(int player, int card, event_t event){
 		if( choice == CHOICE_UNTAP ){
 			generic_activated_ability(player, card, event, GAA_CAN_TARGET | GAA_LITERAL_PROMPT, MANACOST0, 0,
 										&td, "Select an untapped Legendary permanent you control.");
-			tap_card(instance->targets[0].player, instance->targets[0].card);
+			if( spell_fizzled != 1 ){
+				tap_card(instance->targets[0].player, instance->targets[0].card);
+			}
 			instance->number_of_targets = 0;
 		}
 	}

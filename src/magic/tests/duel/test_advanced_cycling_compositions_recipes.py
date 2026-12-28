@@ -105,9 +105,10 @@ class AdvancedCycling(unittest.TestCase):
  def test_global_foreign_cycle_source_fee_and_physical_owner_return(self):
   b=m.trial(m.RIFT,self.names[m.RIFT],'foreign_cycle_0',self.rows,self.o);self.assertEqual(b.objects['cycler']['player'],1);self.assertEqual(b.life,[20,18]);self.assertEqual(b.pools,[list(m.ZERO),list(m.ZERO)]);self.assertTrue(any(s[0]=='set_mana' and s[4]==0 and s[8]==0 and s[5]==1 for s in b.steps));self.assertTrue(any(s[0]=='choose_dialog' and s[4]==0 and s[5]==0 for s in b.steps));b=m.trial(m.SLIDE,self.names[m.SLIDE],'foe_target_0',self.rows,self.o);self.assertEqual((b.objects['watched']['player'],b.objects['watched']['zone']),(1,'battlefield'));self.assertIn('watched',b.unbound);b=m.trial(m.BOON,self.names[m.BOON],'multiple_0',self.rows,self.o);self.assertEqual(b.counters['watched'],2)
  def test_measured_actor1_zone_choices_are_explicit_only_on_reached_paths(self):
-  for c,v in [(m.TUSKER,'cycle_1'),(m.MONITOR,'cycle_1'),(m.HOMING,'cycle_1'),(m.HOMING,'grant_1'),(m.SARC,'grave_1')]:
+  for c,v in [(m.TUSKER,'cycle_1'),(m.MONITOR,'cycle_1'),(m.HOMING,'cycle_1'),(m.HOMING,'grant_1'),(m.HOMING,'grant_foe_0'),(m.SARC,'grave_1')]:
    b=m.trial(c,self.names[c],v,self.rows,self.o);self.assertEqual(len([s for s in b.steps if s[0]=='choose_zone_card' and s[4]==1]),1)
-  b=m.trial(m.HOMING,self.names[m.HOMING],'grant_foe_0',self.rows,self.o);self.assertFalse(any(s[0]=='choose_zone_card' and s[4]==1 for s in b.steps))
+  b=m.trial(m.HOMING,self.names[m.HOMING],'grant_foe_0',self.rows,self.o)
+  self.assertEqual((b.objects['deck_1_0']['name'],b.objects['deck_1_0']['zone']),('Winged Sliver','hand'))
  def test_single_block_damage_uses_no_unoffered_allocation_intents(self):
   for c,v in [(m.WRAITH,'no_swamp_0'),(m.DIRGE,'expiry_0'),(m.DIRGE,'fear_black_0'),(m.DIRGE,'fear_artifact_0')]:
    b=m.trial(c,self.names[c],v,self.rows,self.o);a=max(i for i,s in enumerate(b.steps) if s[0]=='begin_blockers');z=next(i for i in range(a,len(b.steps)) if b.steps[i][0]=='combat_damage');self.assertFalse(any(s[0]=='choose_target' for s in b.steps[a:z]));self.assertTrue(any(s[0]=='block' and s[5]==1 for s in b.steps[a:z]))

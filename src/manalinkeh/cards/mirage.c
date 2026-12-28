@@ -4261,7 +4261,7 @@ int card_rashida_scalebane(int player, int card, event_t event){
 	target_definition_t td;
 	default_target_definition(player, card, &td, TYPE_CREATURE);
 	td.required_subtype = SUBTYPE_DRAGON;
-	td.required_state = TARGET_STATE_ATTACKING;
+	td.required_state = TARGET_STATE_IN_COMBAT;
 
 	card_instance_t *instance = get_card_instance(player, card);
 
@@ -4273,7 +4273,7 @@ int card_rashida_scalebane(int player, int card, event_t event){
 	}
 
 	return generic_activated_ability(player, card, event, GAA_UNTAPPED | GAA_CAN_TARGET | GAA_LITERAL_PROMPT, MANACOST0, 0,
-									&td, "Select target attacking Dragon creature.");
+									&td, "Select target attacking or blocking Dragon creature.");
 }
 
 int card_razor_pendulum(int player, int card, event_t event){

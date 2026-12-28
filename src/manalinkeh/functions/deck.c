@@ -608,6 +608,13 @@ int is_hydra_head(int player, int card){
 	return 0;
 }
 
+static target_t returning_to_hand = {-1, -1};
+
+int is_returning_to_hand(int player, int card)
+{
+	return returning_to_hand.player == player && returning_to_hand.card == card;
+}
+
 void bounce_permanent(int player, int card)
 {
 	// Hack for "hydra heads"
@@ -626,8 +633,14 @@ void bounce_permanent(int player, int card)
 	int was_in_play = in_play(player, card) != NULL;
 
 	// str_card_leaving_play is a cached string of PROMPT_SPECIALFEPHASE[1]: "Card leaving play"
-	if( was_in_play )
+	if( was_in_play ){
+		// Leave-play abilities resolve synchronously before the hand entry below.
+		target_t previous = returning_to_hand;
+		returning_to_hand.player = player;
+		returning_to_hand.card = card;
 		dispatch_trigger2(current_turn, TRIGGER_LEAVE_PLAY, "Card leaving play", 0, player, card);
+		returning_to_hand = previous;
+	}
 
 
 	instance->internal_card_id = -1;      // a prerequisite for destroy_attached_auras_and_obliterate_card()
@@ -2490,6 +2503,16 @@ void special_mill(int player, int card, int source_csvid, int orig_t_player, int
 						}
 					}
 				}
+			}
+
+			if (source_csvid == CARD_ID_PATIENT_REBUILDING)
+			{
+				int lands = 0;
+				for (i = 0; i < local_num_cards_milled; ++i)
+					if (is_what(-1, local_milled[i].internal_card_id, TYPE_LAND))
+						++lands;
+				if (lands)
+					draw_cards(player, lands);
 			}
 
 			if (source_csvid == CARD_ID_ANOWON_THE_RUIN_THIEF)

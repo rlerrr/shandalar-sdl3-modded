@@ -10,11 +10,11 @@ from activated_pump_discard_counter_costs_recipes import PilotBoard as PaidBoard
 FAMILY='activated_damage_redirection'
 PROFILE=Path(__file__).with_name('data')/'activated_damage_redirection_wave9_profiles.json'
 AEGIS,BEACON,JADE,STORY=5464,6339,129,1163
-MODES={AEGIS:('instant','sorcery','own_spell','creature_damage','second_packet','expiry','preemptive','countered'),
+MODES={AEGIS:('instant','sorcery','own_spell','creature_damage','second_packet','expiry','preemptive','unused_expiry','countered'),
  BEACON:('spell','combat','repeat','foreign_player','sick','preemptive','replay','countered'),
  JADE:('own_creature','foreign_creature','combat','repeat','player_unchanged','preemptive','replay','countered'),
  STORY:('red','blue_choice','wrong_color','creature_source','repeat','preemptive','replay','countered')}
-GAPS=['Prearmed shield execution and expiry before its first damage are blocked by the legacy existing-packet availability condition; funded no-packet legality is independently asserted with correct Oracle expectations.',
+GAPS=['Expiry of an unused shield before its first damage is untested.',
  'Planeswalker source/recipient combinations and independent activation counterspells remain untested.']
 WITNESSES=frozenset(('Counterspell', 'Forest', 'Giant Spider', 'Grizzly Bears', 'Hill Giant', 'Lava Spike', 'Prodigal Pyromancer', 'Prodigal Sorcerer', 'Shock', "Soul's Fire", 'Twiddle', 'Wastes'))
 @lru_cache(maxsize=1)
@@ -53,7 +53,7 @@ def expand(name,csvid,declaration,shape,chosen,rows,oracle):
  for variant in chosen:
   mode,seat=variant.rsplit('_',1);b=Board(rows[name],int(seat),mode,rows,oracle);b.run()
   cases.append(dict(name=f'ActivatedDamageRedirectionRecipe_{csvid}_{variant}',card=name,fixture='empty_main',seed=9005,setup=b.setup,steps=b.steps,
-   _recipe=dict(family=FAMILY,version=2,variant=variant,params=declaration['params'],oracle_text=declaration['oracle_text'],untested_components=list(GAPS))))
+   _recipe=dict(family=FAMILY,version=2,variant=variant,params=declaration['params'],oracle_text=declaration['oracle_text'],untested_components=list(GAPS[1:] if csvid==AEGIS else GAPS))))
  return cases
 
 class Board(PaidBoard):
@@ -66,7 +66,7 @@ class Board(PaidBoard):
    if m=='repeat':self.add('untap','Twiddle',q,'hand')
   else:self.add('pinger','Prodigal Pyromancer',q)
   self.add('hit','Lava Spike' if m=='sorcery' else 'Shock',p if m=='own_spell' else q,'hand')
-  if m in ('second_packet','expiry'):self.add('hit2','Shock',q,'hand')
+  if m in ('second_packet','expiry') or (self.id==AEGIS and m=='preemptive'):self.add('hit2','Shock',q,'hand')
   self.damage.update({r:0 for r,o in self.objects.items() if 'Creature' in self.oracle[o['name']]['type_line']})
 
  def fee(self):return [1,0,0,0,0,0] if self.id in (AEGIS,JADE) else [0,0,0,0,0,1] if self.id==STORY else [0]*6
@@ -88,8 +88,32 @@ class Board(PaidBoard):
   if isinstance(recipient,int):self.life[recipient]-=amount;return
   self.damage[recipient]+=amount
   if self.damage[recipient]>=int(self.oracle[self.objects[recipient]['name']]['toughness']):self.move(recipient,'graveyard')
- def plan_window(self,recipient):
+ def prearm(self):
   self.pool(self.owner,self.fee(),fund=True)
+  self.emit('can_activate','source',value=1)
+  if self.id in (DESPAIR,MARTYR):
+   if self.owner==0:self.emit('choose_target','cost',player=self.owner)
+   self.emit('choose_player',player=self.owner,value=self.owner)
+  if self.id==ALCHEMIST and self.owner==0:self.emit('choose_zone_card',player=self.owner,value=self.rows['Forest']['csvid'])
+  if self.mode=='prearm_take':self.emit('choose_dialog',player=self.owner,value=1)
+  if self.id in (JADE,REGALIA,SHAMAN):self.emit('choose_target','recipient',player=self.owner)
+  self.emit('activate','source',value=1);self.choices();self.emit('assert_stack',value=1)
+  if self.id not in (AEGIS,SHAMAN) or self.mode=='prearm_take':self.emit('choose_target','pinger',player=self.owner)
+  self.settle()
+  if self.id in (DESPAIR,MARTYR):self.move('cost','graveyard')
+  if self.id==ALCHEMIST:self.move('discard','graveyard')
+  self.receipt()
+  if self.mode=='unused_expiry':
+   self.go(self.foe);self.go(self.owner);self.spell(protect=False)
+  elif self.mode=='prearm_take':Board.ping(self,True)
+  elif self.id==AEGIS:
+   self.spell();self.spell('hit2',protect=False)
+  else:self.ping(True)
+ def plan_window(self,recipient):
+  if self.mode in ('preemptive','prearm_take'):return
+  self.pool(self.owner,self.fee(),fund=True)
+  # Pass the earlier response to the spell or ability to wait for its damage.
+  if self.owner==0 and self.mode!='combat':self.emit('choose_priority',player=self.owner,value=-2)
   self.emit('choose_priority','source')
   if isinstance(recipient,int):self.emit('choose_damage_player',player=self.owner,value=recipient)
   else:self.emit('choose_damage_target',recipient,player=self.owner)
@@ -112,7 +136,7 @@ class Board(PaidBoard):
   if protect and self.id==BEACON:self.observe('source','tapped',1)
   self.observe_damage();self.receipt()
  def ping(self,protect):
-  recipient='recipient' if self.id==JADE else self.owner
+  recipient='recipient' if self.id==JADE or self.mode=='prearm_take' else self.owner
   self.emit('can_activate','pinger',value=1)
   if isinstance(recipient,int):self.emit('choose_player',player=self.foe,value=recipient)
   else:self.emit('choose_target',recipient,player=self.foe)
@@ -142,11 +166,7 @@ class Board(PaidBoard):
   self.receipt()
   if self.mode=='countered':self.countered();return
   self.play_source();self.ready();m=self.mode
-  if m=='preemptive':
-   fee=self.fee();self.pool(self.owner,fee,fund=True)
-   # Correct Oracle permits choosing a source before any damage exists. Legacy
-   # damage-packet-only availability is a rules defect, never synthetic damage.
-   self.emit('can_activate','source',value=1);self.receipt(mana=[fee if p==self.owner else [0]*6 for p in (0,1)]);return
+  if m in ('preemptive','unused_expiry'):self.prearm();return
   if m in ('combat','creature_damage'):self.combat(m=='combat');return
   if m in ('repeat','creature_source','wrong_color','blue_choice'):
    self.ping(m!='wrong_color')
@@ -168,7 +188,7 @@ FOLLOWERS={ALCHEMIST:('spell','creature_source','repeat','sick','no_hand','preem
  REGALIA:('spell','combat','repeat','expiry','preemptive','replay','countered'),
  NOVA:('spell','opponent_creature','combat','repeat','preemptive','replay','countered'),
  RHYSTIC:('unpaid','paid_opponent','decline_pay','creature_source','preemptive','replay','countered'),
- SHAMAN:('pass_one','take_own','take_opponent','repeat','combat','preemptive','replay','countered'),
+ SHAMAN:('pass_one','take_own','take_opponent','prearm_take','repeat','combat','preemptive','replay','countered'),
  DANCER:('blocked','unblocked','other_attacker','noncombat','expiry','no_attacker','replay','countered')}
 MODES.update(FOLLOWERS)
 FOLLOW_GAPS={c:list(GAPS) for c in FOLLOWERS}
@@ -224,7 +244,7 @@ class ExpandedBoard(Board):
   if self.id==ALCHEMIST:return [1,0,0,0,0,2]
   if self.id in (DESPAIR,RHYSTIC):return [1,0,0,0,0,0]
   if self.id in (REGALIA,NOVA):return [3,0,0,0,0,0]
-  if self.id==SHAMAN:return [1,0,0,0,0,1] if self.mode in ('take_own','take_opponent') else [0]*6
+  if self.id==SHAMAN:return [1,0,0,0,0,1] if self.mode in ('take_own','take_opponent','prearm_take') else [0]*6
   if self.id==DANCER:return [2,0,0,0,0,1]
   return [0]*6
  def play_source(self):
@@ -238,9 +258,11 @@ class ExpandedBoard(Board):
   # This follows a real production cleanup/turn visit, which heals marked damage.
   for r in self.damage:self.damage[r]=0
  def plan_window(self,recipient):
+  if self.mode in ('preemptive','prearm_take'):return
   if self.id in PILOT_IDS:return super().plan_window(recipient)
   self.pool(self.owner,self.fee(),fund=True)
   if self.id==RHYSTIC and self.mode=='paid_opponent':self.pool(self.foe,[1,0,0,0,0,0],fund=True)
+  if self.id in (REGALIA,ALCHEMIST,RHYSTIC,DESPAIR,MARTYR,SHAMAN) and self.owner==0 and self.mode!='combat':self.emit('choose_priority',player=self.owner,value=-2)
   if self.id==NOVA and self.owner==0 and self.mode in ('spell','opponent_creature','repeat','replay'):
    # A real pass declines the ordinary parent spell/ability response. Nova's
    # legacy predicate offers prematurely without an existing damage target;
@@ -259,8 +281,10 @@ class ExpandedBoard(Board):
   if self.id in PILOT_IDS:return super().outcome(recipient,amount,caster,protect)
   if not protect:self.mark_damage(recipient,amount);return
   if self.id==ALCHEMIST:
-   self.move('discard','graveyard');self.life[self.owner]+=amount;self.observe('source','tapped',1)
-  elif self.id in (DESPAIR,MARTYR):self.move('cost','graveyard')
+   if self.mode!='preemptive':self.move('discard','graveyard')
+   self.life[self.owner]+=amount;self.observe('source','tapped',1)
+  elif self.id in (DESPAIR,MARTYR):
+   if self.mode!='preemptive':self.move('cost','graveyard')
   elif self.id in (REGALIA,NOVA):
    self.mark_damage('recipient',amount)
    if self.id==NOVA:self.observe('source','tapped',1)
@@ -268,11 +292,11 @@ class ExpandedBoard(Board):
    if self.mode=='paid_opponent':self.mark_damage(recipient,amount)
    if self.mode=='decline_pay':self.observe('payment_land','tapped',0)
   elif self.id==SHAMAN:
-   if self.mode in ('take_own','take_opponent'):self.mark_damage('source',amount)
+   if self.mode in ('take_own','take_opponent','prearm_take'):self.mark_damage('source',amount)
    else:self.mark_damage('source',amount-1);self.mark_damage('recipient',1)
  def default_recipient(self):
   if self.id in (DESPAIR,MARTYR) and self.mode in ('creature','replay'):return 'recipient'
-  if self.id==SHAMAN:return 'recipient' if self.mode in ('take_own','take_opponent') else 'source'
+  if self.id==SHAMAN:return 'recipient' if self.mode in ('take_own','take_opponent','prearm_take') else 'source'
   return self.foe if self.mode=='foreign_player' else self.owner
  def spell(self,ref='hit',*,protect=True,recipient=None):
   if self.id in PILOT_IDS:return super().spell(ref,protect=protect,recipient=recipient)
@@ -327,6 +351,7 @@ class ExpandedBoard(Board):
   self.receipt()
   if self.mode=='countered':self.countered();return
   self.play_source();self.ready();m=self.mode
+  if m in ('preemptive','prearm_take') and self.id!=NOVA:self.prearm();return
   if m in ('preemptive','no_fodder','sick','no_hand','no_attacker'):
    fee=self.fee();self.pool(self.owner,fee,fund=True);self.emit('can_activate','source',value=int(m=='preemptive'))
    self.receipt(mana=[fee if p==self.owner else [0]*6 for p in (0,1)]);return

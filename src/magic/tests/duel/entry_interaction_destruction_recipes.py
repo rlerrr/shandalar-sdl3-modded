@@ -269,7 +269,7 @@ FOLLOWERS = {
     DOOM: ('marked', 'short', 'same_mark', 'indestructible'),
     SINGULAR: ('initial_duplicates', 'later', 'basic_land', 'shield'),
     PYRO: ('both', 'source_removed', 'kindred'),
-    LIMITED: ('over_five', 'threshold', 'below', 'removed'),
+    LIMITED: ('over_five', 'threshold', 'below', 'removed', 'already_played'),
     SPIKE: ('alone', 'one_each', 'multiple'),
     SULEIMAN: ('both_types', 'later_djinn', 'later_efreet', 'shield'),
     TYRANT: ('lands', 'nonlands', 'hexproof', 'empty'),
@@ -426,12 +426,14 @@ class InteractionDuel(Duel):
 
     def limited(self):
         trimmed = self.mode == 'over_five'
-        counts = (6, 7) if trimmed else (4, 5) if self.mode == 'below' else (5, 5)
+        counts = (6, 7) if trimmed else (4, 5) if self.mode in ('below', 'already_played') else (5, 5)
         for seat, count in enumerate(counts):
             for index in range(count):
                 self.tapped_land(f'land_{seat}_{index}', seat)
         self.add('visitor', self.actor, 'Island', 'hand')
-        if self.mode == 'removed':
+        if self.mode == 'already_played':
+            self.add('second', self.actor, 'Island', 'hand')
+        if self.mode in ('removed', 'already_played'):
             self.add('removal', self.actor, NATURALIZE, 'hand')
         self.paid('source')
         if trimmed:
@@ -442,7 +444,7 @@ class InteractionDuel(Duel):
             # The indistinguishable Islands have the same receipts for every legal AI choice.
             for index in (5, 6):
                 self.cards[f'land_1_{index}']['zone'] = 'graveyard'
-        allowed = self.mode == 'below'
+        allowed = self.mode in ('below', 'already_played')
         self.emit('play_land', 'visitor', value=int(allowed))
         if self.mode == 'removed':
             self.observe('visitor', 'in_hand', 1)
@@ -450,6 +452,12 @@ class InteractionDuel(Duel):
             self.grave('source')
             self.emit('play_land', 'visitor', value=1)
             allowed = True
+        if self.mode == 'already_played':
+            self.cards['visitor']['zone'] = 'battlefield'
+            self.move_spell('removal', 'source')
+            self.grave('source')
+            self.emit('play_land', 'second', value=0)
+            self.observe('second', 'in_hand', 1)
         if allowed:
             self.cards['visitor']['zone'] = 'battlefield'
             self.observe('visitor', 'in_play', 1)

@@ -168,8 +168,8 @@ int card_body_snatcher(int player, int card, event_t event){
 	if( this_dies_trigger(player, card, event, RESOLVE_TRIGGER_MANDATORY) ){
 		test_definition_t this_test;
 		new_default_test_definition(&this_test, TYPE_CREATURE, "Select a creature card.");
-		exile_from_owners_graveyard(player, card);
-		if( new_special_count_grave(player, &this_test) && !graveyard_has_shroud(player)){
+		if( !graveyard_has_shroud(player) && new_special_count_grave(player, &this_test) ){
+			exile_from_owners_graveyard(player, card);
 			new_global_tutor(player, player, TUTOR_FROM_GRAVE, TUTOR_PLAY, 1, AI_MAX_CMC, &this_test);
 		}
 	}

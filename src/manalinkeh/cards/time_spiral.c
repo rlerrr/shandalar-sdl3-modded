@@ -1271,6 +1271,10 @@ int card_conflagrate(int player, int card, event_t event){
 				}
 		}
 		if( get_flashback(player, card) ){
+			if( !instance->number_of_targets ){
+				instance->info_slot = 0;
+				return 0;
+			}
 			int original_hand[2][hand_count[player]];
 			int ohc = 0;
 			int i;
@@ -1336,9 +1340,7 @@ int card_conflagrate(int player, int card, event_t event){
 	}
 
 	if( event == EVENT_GRAVEYARD_ABILITY ){
-		if( can_target(&td) && hand_count[player] > 0 ){
-			return do_flashback(player, card, event, 0, 0, 0, 0, 2, 0);
-		}
+		return do_flashback(player, card, event, 0, 0, 0, 0, 2, 0);
 	}
 
 	if( event == EVENT_PAY_FLASHBACK_COSTS ){

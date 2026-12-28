@@ -84,7 +84,7 @@ static int hand_action_available(int player, int card)
   if (category == 16 && !(current_turn == player && current_phase == PHASE_UPKEEP
       && count_upkeeps(player) && hand->info_slot == 0)) return 0;
   if (!(special || category == 4 || category == 16 || category == 23
-      || (get_trap_condition(player, TRAP_HOMING_SLIVER) && has_subtype(player, card, SUBTYPE_SLIVER)))) return 0;
+      || (has_subtype(player, card, SUBTYPE_SLIVER) && check_battlefield_for_id(ANYBODY, CARD_ID_HOMING_SLIVER)))) return 0;
   return call_card_function(player, card, EVENT_CAN_ACTIVATE_FROM_HAND);
 }
 

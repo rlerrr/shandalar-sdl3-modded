@@ -3271,7 +3271,7 @@ int card_vengeful_rebirth(int player, int card, event_t event){
 			kill_card(player, card, KILL_EXILE);
 		}
 		else{
-			kill_card(player, card, KILL_DESTROY);
+			kill_card(player, card, valid_target(&td) ? KILL_EXILE : KILL_DESTROY);
 		}
 	}
 

@@ -246,7 +246,7 @@ HUMAN_ONLY={(7017,'decline_untap'),(10256,'decline'),*( (8232,m) for m in ('red'
 MODES.update(FOLLOWERS)
 GAPS.update({str(c):['AI discretionary cost identities are not forced among unlike eligible candidates; sole-legal or identical resources are used.','Planeswalker recipients and independent activation counterspells remain untested.'] for c in FOLLOWERS})
 GAPS[str(4665)]=['one-target damage is represented by two identical actual division units; independent recipient loss between split packets']
-GAPS[str(4850)]=['No unoffered variable-X input is fabricated: positive declaredX2 is exactly funded; printedX0 is an independent affordable-availability query.']
+GAPS[str(4850)]=['The activation pays exactly for X=2. A separate case checks availability with only one red mana for X=0.']
 GAPS[str(5867)]=['Random discard identity is deterministic because exactly one eligible card is present; no probability distribution claim.']
 GAPS[str(8232)]=['AI color-specific sacrifice identities among multiple unlike legal creatures are not forced; mirrored self-sacrifice tests both colors.']
 
@@ -334,6 +334,7 @@ class ExpandedBoard(Board):
   p=self.owner
   self.pool(p,[0]*6 if fee is None else fee,fund=True);self.emit('can_activate','source',value=1)
   if dialog is not None:self.emit('choose_dialog',player=p,value=dialog)
+  if self.id==4850:self.emit('choose_x',player=p,value=n)
   if first and cost:self.owned_cost(cost)
   if zone_discard:
    for r in discard:self.emit('choose_zone_card',player=p,value=self.rows[self.objects[r]['name']]['csvid'])
@@ -563,10 +564,11 @@ class ExpandedBoard(Board):
   elif choice==2:self.life=[x-6 for x in self.life];self.move('source','graveyard');self.observe('target','damage',6)
   elif m=='prevent_regen':
    self.move('regenerator','graveyard')
-   # A human may legally pay for a shield before damage; the flagged damage still kills.
-   self.emit('assert_unused_choices',value=int(self.owner==0));self.emit('assert_choices_consumed')
+   # The scripted attempt is reserved for the destruction window, after
+   # Jaya has dealt damage. Neither seat may regenerate at that point.
+   self.emit('assert_unused_choices',value=1);self.emit('assert_choices_consumed')
   else:self.life[self.foe]-=3
-  self.receipt(mana=[[0,1,0,0,0,0] if p==self.foe and self.owner==0 else [0]*6 for p in (0,1)] if m=='prevent_regen' else None)
+  self.receipt(mana=[[0,1,0,0,0,0] if p==self.foe else [0]*6 for p in (0,1)] if m=='prevent_regen' else None)
 
  def run(self):
   if self.id not in FOLLOWERS:return super().run()

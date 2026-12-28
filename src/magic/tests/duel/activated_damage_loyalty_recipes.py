@@ -270,7 +270,7 @@ GAPS.update({
  str(PYROMASTER):['The actual optional creature target and one lasting block-denial combat are covered. Visibility of the top-ten reveal is not inferred from zone changes.'],
  str(FIREBRAND):['Human0 covers the legal zero-target ultimate. Actor1 preselects the opposing player before its target dialog, so an unoffered zero-target AI strategy is held. Retargeting the copied spell is not needed for targetless Reach Through Mists.'],
  str(MARKOV):['Actual scheduled-turn, opposing-land tap and ordered hand/library observations preserve Oracle next-turn timing. The current driver has no independent decision-authority observer for who controls the target player; no turn/control flag is seeded.'],
- str(TORCH):['Human0 covers the actual immediate-cast and decline dialog; the engine currently grants a later permission rather than performing the chosen immediate cast. AI discretionary acceptance/decline is held instead of forcing unoffered choices.'],
+ str(TORCH):['The human seat tests casting the exiled card immediately and declining. The AI seat makes its own decision.'],
  str(SAMUT):['The one-target damage control uses two native per-point selections of the same player, expressing one legal two-damage recipient. The split control uses two distinct recipients. Human0 covers optional zero-card search; automated search strategy is not forced.'],
 })
 

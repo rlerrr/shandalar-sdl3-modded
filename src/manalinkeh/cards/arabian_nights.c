@@ -1727,7 +1727,12 @@ int card_juzam_djinn(int player, int card, event_t event){
 	upkeep_trigger_ability(player, card, event, player);
 
 	if( event == EVENT_UPKEEP_TRIGGER_ABILITY ){
-		damage_player(player, 1, player, card);
+		// Moroii shares this callback but causes life loss, not damage.
+		if( get_id(player, card) == CARD_ID_MOROII ){
+			lose_life(player, 1);
+		} else {
+			damage_player(player, 1, player, card);
+		}
 	}
 
 	return 0;

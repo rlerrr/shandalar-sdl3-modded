@@ -202,7 +202,7 @@ class CounterLedger(StatLedger):
         if len(self.model['abilities'])==2:
             self.step('choose_activation_mode',ref='source',player=self.owner,mode_label='Draw a card' if effect=='draw' else 'Deal 5 damage',fallback_color=0,allow_auto_nonmana=True)
         if a['remove']=='X' and effect in ('self_power','colored_mana'):
-            if self.owner==0 and (effect=='self_power' or available>1):self.step('choose_number',player=self.owner,value=x);planned+=1
+            if self.owner==0 and (effect=='self_power' or available>0):self.step('choose_number',player=self.owner,value=x);planned+=1
         targets=[]
         if effect=='tap_creatures':
             targets=['enemy','idle'][:x]

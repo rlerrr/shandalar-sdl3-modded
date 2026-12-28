@@ -1,6 +1,7 @@
 #include "duel_test_api.h"
 #include "manalinkeh/inspired_trigger.h"
 #include "manalinkeh/blocked_trigger.h"
+#include "manalinkeh/face_down_exile.h"
 #include "magic/src/duel_runtime.h"
 #include "magic/src/game_support.h"
 #include "magic/src/global_state.h"
@@ -1885,10 +1886,20 @@ int duel_test_zone_count(int p,int zone) {
   int n=0,c;
   if(zone<DUEL_ZONE_LIBRARY) { for(c=0;c<g_active_cards_count[p];++c) { card_instance_t *i=&global_card_instances[p][c]; if(visible_active_instance(p,c) && (!!(i->state&STATE_IN_PLAY)==(zone==DUEL_ZONE_BATTLEFIELD))) ++n; } }
   else { const int*z=zone==DUEL_ZONE_LIBRARY?global_library[p]:zone==DUEL_ZONE_GRAVEYARD?global_graveyard_slots[p]:global_exile[p]; while(n<500 && z[n]>=0)++n; }
+  if (zone == DUEL_ZONE_EXILE) n += face_down_exile_cards(p, NULL, 0);
   return n;
 }
 int duel_test_zone_csvid(int p,int zone,int index) {
   if(zone<DUEL_ZONE_LIBRARY) { int c,n=0; for(c=0;c<g_active_cards_count[p];++c) { card_instance_t*i=&global_card_instances[p][c]; if(visible_active_instance(p,c) && (!!(i->state&STATE_IN_PLAY)==(zone==DUEL_ZONE_BATTLEFIELD)) && n++==index) return global_cards_data[i->internal_card_id].id; } return -1; }
+  if (zone == DUEL_ZONE_EXILE && index >= 0) {
+    int public_count = 0;
+    while (public_count < 500 && global_exile[p][public_count] >= 0) ++public_count;
+    if (index >= public_count) {
+      int hidden[500];
+      int pos = index - public_count;
+      return pos < 500 && pos < face_down_exile_cards(p, hidden, 500) ? global_cards_data[hidden[pos]].id : -1;
+    }
+  }
   int*z=zone==DUEL_ZONE_LIBRARY?global_library[p]:zone==DUEL_ZONE_GRAVEYARD?global_graveyard_slots[p]:global_exile[p]; return index<0 || index>=500 || z[index]<0 ? -1 : global_cards_data[z[index]].id;
 }
 int duel_test_physical_csvid(DuelTestRef ref) {

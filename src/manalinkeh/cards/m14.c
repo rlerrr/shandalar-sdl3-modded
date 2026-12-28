@@ -1102,7 +1102,6 @@ int card_festering_newt(int player, int card, event_t event){
 				pump_until_eot(player, card, instance->targets[0].player, instance->targets[0].card, minus, minus);
 			}
 		}
-		instance->number_of_targets = 0;
 	}
 
 	return 0;

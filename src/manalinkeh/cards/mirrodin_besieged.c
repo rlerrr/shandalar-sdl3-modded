@@ -1029,7 +1029,7 @@ static int massacre_wurm_effect(int player, int card, event_t event){
 			lose_life(1-player, 2);
 	}
 
-	if( event == EVENT_CLEANUP && ! check_status(player, card, STATUS_INVISIBLE_FX) ){
+	if( (event == EVENT_CLEANUP || result) && ! check_status(player, card, STATUS_INVISIBLE_FX) ){
 		kill_card(player, card, KILL_EXILE);
 	}
 

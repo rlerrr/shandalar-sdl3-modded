@@ -591,7 +591,7 @@ int card_koth_of_the_hammer(int player, int card, event_t event){
 				ASSERT(emblem != -1);
 				card_instance_t* em = get_card_instance(player, emblem);
 				em->hack_mode[COLOR_RED] = instance->hack_mode[COLOR_RED];
-				em->targets[9].player = get_hacked_subtype(instance->parent_controller, instance->parent_card, SUBTYPE_MOUNTAIN);
+				em->targets[2].player = get_hacked_subtype(instance->parent_controller, instance->parent_card, SUBTYPE_MOUNTAIN);
 				}
 				break;
 		}
@@ -610,7 +610,7 @@ int card_koth_emblem(int player, int card, event_t event){
 
 	target_definition_t td;
 	default_target_definition(player, card, &td, TYPE_LAND);
-	td.required_subtype = get_card_instance(player, card)->targets[9].player;
+	td.required_subtype = get_card_instance(player, card)->targets[2].player;
 	td.preferred_controller = player;
 	td.allowed_controller = player;
 	td.illegal_state = TARGET_STATE_TAPPED;
@@ -2876,18 +2876,12 @@ int card_clone_shell(int player, int card, event_t event){
 
 			int *deck = deck_ptr[player];
 
-			int selected = -1;
-			if( player != AI ){
-				selected = new_select_a_card(player, player, TUTOR_FROM_DECK, 1, AI_MAX_CMC, -1, &this_test);
+			int selected = new_select_a_card(player, player, TUTOR_FROM_DECK, 1, AI_MAX_CMC, -1, &this_test);
+			if( selected < 0 ){
+				return 0;
 			}
-			else{
-				new_default_test_definition(&this_test, TYPE_CREATURE, msg);
-				selected = new_select_a_card(player, player, TUTOR_FROM_DECK, 1, AI_MAX_CMC, -1, &this_test);
-				if( selected == -1 ){
-					new_default_test_definition(&this_test, TYPE_ANY, msg);
-					selected = new_select_a_card(player, player, TUTOR_FROM_DECK, 1, AI_MAX_CMC, -1, &this_test);
-				}
-			}
+			// The death trigger copies this slot before the imprint effect disappears.
+			get_card_instance(player, card)->targets[1].card = deck[selected];
 			imprint(player, card, player, deck[selected]);
 			rfg_card_in_deck(player, selected);
 			number_cards--;
@@ -2897,41 +2891,19 @@ int card_clone_shell(int player, int card, event_t event){
 		}
 	}
 
-// TODO: put this back in once everything else works (not needed if I can get my head around the exileby functions).
-/*
-	if ( event == EVENT_STATIC_EFFECTS ) {
-		validate_imprinted_card(player, card);
-	}
-*/
-
-// TODO: the Legacy will be obliterated if the underlying card goes to the graveyard. Thus we must detach the legacy
-//	and delete it manually once this card goes. Exiledby provides this functionality and I would use it but I still
-//	struggle with creating the legacy in the first place with exiledby_remember (get_card_instance dumps because of a wrong
-//	card id which is probably related to my current inability to sort out the various ids).
-	int legacy_id = find_imprint_legacy(player, card);
-	if( legacy_id > -1 && this_dies_trigger(player, card, event, RESOLVE_TRIGGER_MANDATORY) ){
-		card_instance_t *legacy_inst = get_card_instance(player, legacy_id);
-		int stored_iid[1] = {legacy_inst->targets[0].card};
-		show_deck(player, stored_iid, 1, "Cards exiled by Clone Shell", 0, str_Done );
-/*		Original code
-
-		for(i=0; i<sc; i++){
-			int iid = stored[i];
-			if( check_rfg(player, cards_data[iid].id) && is_what(-1, iid, TYPE_CREATURE) ){
-				int card_added = add_card_to_hand(player, iid);
+	if( this_dies_trigger(player, card, event, RESOLVE_TRIGGER_MANDATORY) ){
+		int iid = get_card_instance(player, card)->targets[1].card;
+		if( iid >= 0 && find_iid_in_rfg(player, iid) >= 0 ){
+			show_deck(player, &iid, 1, "Cards exiled by Clone Shell", 0, str_Done);
+			if( is_what(-1, iid, TYPE_CREATURE) ){
 				remove_card_from_rfg(player, cards_data[iid].id);
-				put_into_play(player, card_added);
+				int added = add_card_to_hand(player, iid);
+				put_into_play(player, added);
 			}
 		}
-*/
-		int iid = stored_iid[0];
-		if( check_rfg(player, cards_data[iid].id) && is_what(-1, iid, TYPE_CREATURE) ){
-			int card_added = add_card_to_hand(player, iid);
-			remove_card_from_rfg(player, cards_data[iid].id);
-			put_into_play(player, card_added);
-		}
 	}
 
+	int legacy_id = find_imprint_legacy(player, card);
 	if( event == EVENT_CAN_ACTIVATE && ! IS_AI(player) && legacy_id > -1 ){
 		return 1;
 	}
@@ -4697,7 +4669,7 @@ int card_molder_beast(int player, int card, event_t event){
 	 * Whenever an artifact is put into a graveyard from the battlefield, ~ gets +2/+0 until end of turn. */
 
 	if( event == EVENT_GRAVEYARD_FROM_PLAY ){
-		count_for_gfp_ability(player, card, event, player, TYPE_ARTIFACT, NULL);
+		count_for_gfp_ability(player, card, event, ANYBODY, TYPE_ARTIFACT, NULL);
 	}
 
 	int result = resolve_gfp_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
@@ -4879,12 +4851,15 @@ int card_necropede(int player, int card, event_t event){
 	 * Infect
 	 * When ~ dies, you may put a -1/-1 counter on target creature. */
 
-	if( this_dies_trigger(player, card, event, 2) ){
+	if( this_dies_trigger(player, card, event, RESOLVE_TRIGGER_MANDATORY) ){
 		target_definition_t td;
 		default_target_definition(player, card, &td, TYPE_CREATURE);
+		td.allow_cancel = 0;
 		card_instance_t *instance = get_card_instance( player, card );
 		if( can_target(&td) && pick_target(&td, "TARGET_CREATURE") ){
-			add_minus1_minus1_counters(player, card, instance->targets[0].player, instance->targets[0].card, 1);
+			if( do_dialog(player, player, card, -1, -1, " Put a -1/-1 counter\n Decline", get_card_instance(player, card)->targets[0].player == player) == 0 ){
+				add_minus1_minus1_counters(player, card, instance->targets[0].player, instance->targets[0].card, 1);
+			}
 		}
 	}
 

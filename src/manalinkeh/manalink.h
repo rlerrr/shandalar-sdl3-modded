@@ -652,7 +652,7 @@ int rfg_whole_graveyard(int player);	// Exile player's entire graveyard.
 void rfg_top_n_cards_of_deck(int player, int number);	// Exile the top number cards of player's library.
 int add_card_to_rfg(int player, int iid);	// Add a card with internal_card_id iid to player's exile zone.  Does not remove it from anywhere else first.  Returns its position in rfg_ptr[player].
 int add_csvid_to_rfg(int player, int csvid);	// As add_card_to_rfg(), but converts the csvid to an iid first.
-int remove_card_from_rfg(int player, int csvid);	// Obliterates the highest-positioned card in player's exile zone with csvid.  Returns 1 if not found, else 0.
+int remove_card_from_rfg(int player, int csvid);	// Obliterates the highest-positioned card in player's exile zone with csvid. Returns 1 if removed, else 0.
 void remove_card_from_rfg_by_position(int player, int count);	// Obliterates the card at position count in player's exile zone.
 int find_iid_in_rfg(int player, int iid);	// Return the highest position in player's exile zone with internal_card_id iid, or -1 if not found.
 int check_rfg(int player, int csvid);	// Returns 1 if a card with csvid is in player's exile zone.
@@ -850,6 +850,7 @@ int put_into_play(int player, int card);
 // For simultaneous returns, announce each entry only after the whole group is in play.
 int put_into_play_deferred(int player, int card);
 void announce_group_entry(int player, int card);
+void blink_group(int player, const target_t* targets, int n, int under_controller);
 int blink_two_targets(int player, int card, target_definition_t *td, int under_controller);
 void wither(int, int, event_t);
 int shares_creature_subtype(int p0, int c0, int p1, int c1);	// Returns true if {p0,c0} shares at least one creature subtype with {p1,c1}.
@@ -1200,6 +1201,7 @@ int new_specific_spell_played(int player, int card, event_t event, int t_player,
 int basic_spell(int player, int card, event_t event);
 int graveyard_has_shroud(int player);
 void bounce_permanent(int, int);
+int is_returning_to_hand(int player, int card);
 void put_on_top_of_deck(int player, int card);
 void shuffle_into_library(int player, int card);
 void fight(int p1, int c1, int p2, int c2);
@@ -4125,6 +4127,7 @@ int damage_cannot_be_prevented_until_eot_legacy(int player, int card, event_t ev
 int no_damage_this_turn(int player, int card, event_t event);
 int my_damage_cannot_be_prevented(int player, int card, event_t event);
 int fog_effect_legacy(int player, int card, event_t event);
+int activate_next_damage_shield(int player, int card, event_t event, int id);
 int prevent_damage(int damage_player, int damage_card_index, int amount);
 void prevent_the_next_n_damage(int player, int card, int t_player, int t_card, int amount,
                                     prevent_t flags, int redir_to_player, int redir_to_card);

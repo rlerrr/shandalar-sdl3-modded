@@ -2128,7 +2128,7 @@ int card_morgue_burst(int player, int card, event_t event){
 
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
 		generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_ANY", 1, NULL);
-		if( spell_fizzled != -1 ){
+		if( spell_fizzled != 1 ){
 			if( select_target_from_grave_source(player, card, player, 0, AI_MAX_CMC, &this_test, 1) == -1 ){
 				spell_fizzled = 1;
 			}
@@ -2413,7 +2413,7 @@ int card_ral_zarek(int player, int card, event_t event){
 					int tw = 0;
 					int i;
 					for(i=0; i<5; i++){
-						tw += flip_a_coin(instance->parent_controller, instance->parent_card);
+						tw += flip_a_coin(player, card);
 					}
 					for(i=0; i<tw; i++){
 						time_walk_effect(instance->parent_controller, instance->parent_card);

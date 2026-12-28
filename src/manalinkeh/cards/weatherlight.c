@@ -261,12 +261,16 @@ int card_alabaster_dragon(int player, int card, event_t event)
 	Flying
 	When ~ dies, shuffle it into its owner's library. */
 
-	  int owner, position;
-  if (this_dies_trigger(player, card, event, RESOLVE_TRIGGER_MANDATORY)
-	  && find_in_owners_graveyard(player, card, &owner, &position))
-	from_graveyard_to_deck(owner, position, 3);
-
-  return 0;
+	if (this_dies_trigger_for_owner(player, card, event, RESOLVE_TRIGGER_MANDATORY)){
+		int owner, position;
+		if (find_in_owners_graveyard(player, card, &owner, &position)){
+			from_graveyard_to_deck(owner, position, 3);
+		} else {
+			// The shuffle still happens if the Dragon was a token or left the graveyard.
+			shuffle(player);
+		}
+	}
+	return 0;
 }
 
 int card_alms2(int player, int card, event_t event){

@@ -362,6 +362,35 @@ class BehaviorTest:public testing::Test {
   duel_test_finish_decisions();
  }
 };
+TEST(DuelExit, LichProtectsZeroLifeOnlyWhileInPlay) {
+  for (int player : {0, 1}) {
+    SCOPED_TRACE(player);
+    Refs refs;
+    load_fixture(refs, "empty_main", 123);
+    auto lich = duel_test_add(player, DUEL_ZONE_HAND, 141, 0);
+    auto disperse = duel_test_add(1-player, DUEL_ZONE_HAND, 9344, 0);
+    duel_test_prepare_fixture();
+    duel_test_set_turn(player, 0);
+    for (int seat = 0; seat < 2; ++seat)
+      for (int color = 0; color < 6; ++color)
+        duel_test_set_mana(seat, color, 0);
+    duel_test_set_mana(player, 1, 4);
+    ASSERT_TRUE(duel_test_cast(lich));
+    duel_test_resolve();
+    ASSERT_EQ(duel_test_life(player), 0);
+    ASSERT_EQ(duel_test_advance_scheduled_turn(), 1-player);
+    EXPECT_EQ(duel_test_life(player), 0);
+    duel_test_set_mana(1-player, 0, 1);
+    duel_test_set_mana(1-player, 2, 1);
+    duel_test_decision(DUEL_CHOICE_TARGET, 1-player, lich.player, lich.card);
+    ASSERT_TRUE(duel_test_cast(disperse));
+    EXPECT_EQ(duel_test_resolve_duel_result(), -1);
+    EXPECT_EQ(duel_test_finish_choice_plan(), 0);
+    EXPECT_EQ(duel_test_zone_count(player, DUEL_ZONE_HAND), 1);
+    EXPECT_EQ(duel_test_advance_scheduled_turn(), -1);
+  }
+}
+
 TEST(DuelExit, ObservesBothLosingSeatsFromLichDeparture) {
   for(int player:{0,1}) {
     SCOPED_TRACE(player);

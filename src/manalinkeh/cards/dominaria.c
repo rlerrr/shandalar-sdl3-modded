@@ -4188,7 +4188,7 @@ int card_urgoros_the_empty_one(int player, int card, event_t event){
 	 * Whenever ~ deals combat damage to a player, that player discards a card at random. If the player can't, you draw a card. */
 	check_legend_rule(player, card, event);
 
-	if (damage_dealt_by_me(player, card, event, DDBM_MUST_DAMAGE_PLAYER | DDBM_TRACE_DAMAGED_PLAYERS)){
+	if (damage_dealt_by_me(player, card, event, DDBM_MUST_BE_COMBAT_DAMAGE | DDBM_MUST_DAMAGE_PLAYER | DDBM_TRACE_DAMAGED_PLAYERS)){
 		card_instance_t* instance = get_card_instance(player, card);
 		int times_damaged[2] = { BYTE0(instance->targets[1].player), BYTE1(instance->targets[1].player) };
 		instance->targets[1].player = 0;

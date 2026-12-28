@@ -524,7 +524,7 @@ int card_epharas_radiance(int player, int card, event_t event)
   if (event == EVENT_RESOLVE_ACTIVATION)
 	gain_life(get_card_instance(player, card)->targets[9].player, 3);
 
-   else if (IS_GAA_EVENT(event) && (instance = in_play(player, card)) && instance->damage_target_player == player) //player has to both control enchanted creature and aura to activate.
+   else if (IS_GAA_EVENT(event) && (instance = in_play(player, card)) && instance->damage_target_player >= 0)
    return  aura_granting_activated_ability(player, card, event, instance->damage_target_player, GAA_UNTAPPED, MANACOST_XW(1,1), 0, NULL, NULL);
 
   return generic_aura(player, card, event, player, 0,0, 0,0, 0,0,0);
@@ -2778,7 +2778,7 @@ int card_kragma_butcher(int player, int card, event_t event)
   return 0;
 }
 
-int effect_flame_fusillade(int player, int card, event_t event);
+void grant_flame_fusillade(int player, int card, int type);
 int card_lightning_volley(int player, int card, event_t event)
 {
 	/* Lightning Volley	|3|R	0x2004aa3
@@ -2786,9 +2786,7 @@ int card_lightning_volley(int player, int card, event_t event)
 	 * Until end of turn, creatures you control gain "|T: This creature deals 1 damage to any target." */
    if (event == EVENT_RESOLVE_SPELL)
 	{
-	  int leg = create_legacy_activate(player, card, &effect_flame_fusillade);
-	  if (leg >= 0)
-		get_card_instance(player, leg)->targets[2].player = TYPE_CREATURE;
+	  grant_flame_fusillade(player, card, TYPE_CREATURE);
 
 	  kill_card(player, card, KILL_DESTROY);
 	}

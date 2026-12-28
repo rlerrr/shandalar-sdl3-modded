@@ -3158,17 +3158,11 @@ int card_wall_of_nets(int player, int card, event_t event){
 	At end of combat, exile all creatures blocked by ~.
 	When ~ leaves the battlefield, return all cards exiled with ~ to the battlefield under their owners' control.
 	*/
-	if( trigger_condition == TRIGGER_LEAVE_PLAY && affect_me(player, card) && reason_for_trigger_controller == player ){
-		if( trigger_cause_controller == player && trigger_cause == card ){
-			card_instance_t *instance = get_card_instance(player, card);
-			instance->targets[1].card = exiledby_detach(player, card);
-			leaves_play(player, card, event, 1, 0);
-		}
-	}
-
+	leaves_play(player, card, event, 1, 0);
 	if( event == EVENT_LEAVES_PLAY_ABILITY ){
-		card_instance_t *instance = get_card_instance(player, card);
-		get_back_cards_stored_in_exiledby(player, player-2, instance->targets[1].card, GBC_PUT_PERMANENTS_INTO_BF);
+		int detached = exiledby_detach(player, card);
+		get_back_cards_stored_in_exiledby(player, player-2, detached, GBC_PUT_PERMANENTS_INTO_BF);
+		exiledby_destroy_detached(player, detached);
 	}
 
 	if( trigger_condition == TRIGGER_END_COMBAT && affect_me(player, card) && reason_for_trigger_controller == player ){
@@ -3272,7 +3266,7 @@ int card_limited_resources(int player, int card, event_t event){
 	  When ~ enters the battlefield, each player chooses five lands he or she controls and sacrifices the rest.
 	  Players can't play lands as long as ten or more lands are on the battlefield.
 	*/
-	if( event == EVENT_STATIC_EFFECTS && in_play(player, card) ){
+	if( event == EVENT_STATIC_EFFECTS && in_play(player, card) && !get_card_instance(player, card)->kill_code && !is_humiliated(player, card, AL_STATIC) ){
 		player_bits[player] |= PB_COUNT_TOTAL_PLAYABLE_LANDS;
 		player_bits[1-player] |= PB_COUNT_TOTAL_PLAYABLE_LANDS;
 

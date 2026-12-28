@@ -1471,13 +1471,6 @@ int card_homing_sliver(int player, int card, event_t event){
 	Each Sliver card in each player's hand has slivercycling |3.
 	Slivercycling |3 (|3, Discard this card: Search your library for a Sliver card, reveal it, and put it into your hand. Then shuffle your library.) */
 
-	if( in_play(player, card) && event == EVENT_CHANGE_TYPE && affect_me(player, card) && ! is_humiliated(player, card, AL_STATIC) ){
-		set_trap_condition(player, TRAP_HOMING_SLIVER, 1);
-	}
-	leaves_play(player, card, event, 0, 0);
-	if( event == EVENT_LEAVES_PLAY_ABILITY ){
-		set_trap_condition(player, TRAP_HOMING_SLIVER, 0);
-	}
 	return slivercycling(player, card, event);
 }
 
@@ -2769,7 +2762,7 @@ int card_riftsweeper(int player, int card, event_t event){
 
 	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
 
-	if( event == EVENT_ETB_ABILITY ){
+	if( event == EVENT_ETB_ABILITY && (count_rfg(player) || count_rfg(1-player)) ){
 		target_definition_t td;
 		default_target_definition(player, card, &td, TYPE_CREATURE);
 		td.zone = TARGET_ZONE_PLAYERS;

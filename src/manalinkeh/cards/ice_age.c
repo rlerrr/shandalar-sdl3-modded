@@ -6733,11 +6733,20 @@ int card_minion_of_leshrac(int player, int card, event_t event){
 
 	upkeep_trigger_ability(player, card, event, player);
 
+	card_instance_t *source = get_card_instance(player, card);
+	if( event == EVENT_DEAL_DAMAGE && affected_card_controller == player && affected_card == source->targets[1].card ){
+		card_instance_t *damage = noncombat_damage_being_dealt(event);
+		if( damage && damage->damage_source_player == player && damage->damage_source_card == card
+			&& damage->damage_target_player == player && damage->damage_target_card == -1 ){
+			tap_card(player, card);
+		}
+		source->targets[1].card = -1;
+	}
+
 	if( event == EVENT_UPKEEP_TRIGGER_ABILITY ){
 		state_untargettable(player, card, 1);
 		if( ! player_sacrifices_a_permanent(player, card, player, TYPE_CREATURE, 0) ){
-			damage_player(player, 5, player, card);
-			tap_card(player, card);
+			source->targets[1].card = damage_player(player, 5, player, card);
 		}
 		state_untargettable(player, card, 0);
 	}

@@ -1468,6 +1468,16 @@ int card_mishras_war_machine(int player, int card, event_t event){
 
 	upkeep_trigger_ability(player, card, event, player);
 
+	card_instance_t *source = get_card_instance(player, card);
+	if( event == EVENT_DEAL_DAMAGE && affected_card_controller == player && affected_card == source->targets[1].card ){
+		card_instance_t *damage = noncombat_damage_being_dealt(event);
+		if( damage && damage->damage_source_player == player && damage->damage_source_card == card
+			&& damage->damage_target_player == player && damage->damage_target_card == -1 ){
+			tap_card(player, card);
+		}
+		source->targets[1].card = -1;
+	}
+
 	if( event == EVENT_UPKEEP_TRIGGER_ABILITY ){
 		int kill = 1;
 		if( hand_count[player] > 0 ){
@@ -1482,8 +1492,7 @@ int card_mishras_war_machine(int player, int card, event_t event){
 			}
 		}
 		if( kill == 1 ){
-			damage_player(player, 3, player, card);
-			tap_card(player, card);
+			source->targets[1].card = damage_player(player, 3, player, card);
 		}
 	}
 	return 0;

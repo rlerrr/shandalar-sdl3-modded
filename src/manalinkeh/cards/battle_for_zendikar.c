@@ -5245,7 +5245,7 @@ int card_pathway_arrows(int player, int card, event_t event)
 	can_damage = 1;
   else
 	{
-	  can_damage = is_equipping(player, card) && inst->damage_target_player == player;
+	  can_damage = is_equipping(player, card) != NULL;
 	  if (can_damage)
 		{
 		  default_target_definition(inst->damage_target_player, inst->damage_target_card, &td, TYPE_CREATURE);
@@ -5288,7 +5288,8 @@ int card_pathway_arrows(int player, int card, event_t event)
 			{
 				//The "tap" effects is done inside of "effect_damage.c" in "damage_effects".
 			  int dmg = damage_creature(inst->targets[0].player, inst->targets[0].card, 1, inst->damage_target_player, inst->damage_target_card);
-			  get_card_instance(player, dmg)->targets[10].card = CARD_ID_PATHWAY_ARROWS;
+			  if (dmg >= 0)
+				get_card_instance(inst->damage_target_player, dmg)->targets[10].card = CARD_ID_PATHWAY_ARROWS;
 			}
 		  break;
 	  }

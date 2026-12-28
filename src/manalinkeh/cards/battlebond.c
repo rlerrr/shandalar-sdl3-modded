@@ -39,14 +39,26 @@ static int assist(int player, int card, event_t event){	//a lot of code for a me
 
 static void partner_with(int player, int card, event_t event, int id){
 	//Commander rules are handled in vanguard.c
-	etb_ability(player, card, event, RESOLVE_TRIGGER_AI(player));
+	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
 
 	if( event == EVENT_ETB_ABILITY ){
+		target_definition_t td;
+		default_target_definition(player, card, &td, 0);
+		td.zone = TARGET_ZONE_PLAYERS;
+		td.preferred_controller = player;
+		td.allow_cancel = 0;
+		target_t target;
+		if( !can_target(&td) || !select_target(player, card, &td, "Choose a player to search for the partner.", &target) ){
+			return;
+		}
+		if( do_dialog(target.player, player, card, -1, -1, " Search for partner\n Decline", 0) != 0 ){
+			return;
+		}
 		test_definition_t this_test;
 		default_test_definition(&this_test, TYPE_CREATURE);
 		this_test.id = id;
 		scnprintf(this_test.message, 100, "Select a card named %s.", get_card_name_by_id(id));
-		new_global_tutor(player, player, TUTOR_FROM_DECK, TUTOR_HAND, 0, AI_FIRST_FOUND, &this_test);
+		new_global_tutor(target.player, target.player, TUTOR_FROM_DECK, TUTOR_HAND, 0, AI_FIRST_FOUND, &this_test);
 	}
 }
 
@@ -78,7 +90,7 @@ int card_arcane_artisan(int player, int card, event_t event){
 			for(c=active_cards_count[p]-1; c > -1; c--){
 				if( in_play(p, c) && is_what(p, c, TYPE_CREATURE) ){
 					if( token_generated_by_me(player, card, p, c) ){
-						kill_card(p, c, KILL_EXILE);
+						create_targetted_legacy_effect(player, card, &remove_at_eot, p, c);
 					}
 				}
 			}
@@ -574,12 +586,12 @@ int card_krav_the_unredeemed(int player, int card, event_t event){
 		instance->number_of_targets = 1;
 		instance->info_slot = 0;
 
-		int sacrifices[100];
+		int sacrifices[151];
 		int sc = 0;
 
 
 		while( new_can_sacrifice_as_cost(player, card, &test) ){
-				int sac = new_sacrifice(player, card, player, SAC_AS_COST | SAC_JUST_MARK | SAC_RETURN_CHOICE | SAC_DONE, &test);
+				int sac = new_sacrifice(player, card, player, SAC_AS_COST | SAC_JUST_MARK | SAC_RETURN_CHOICE | SAC_DONE | SAC_OPTIONAL, &test);
 				if( sac ){
 					sacrifices[sc] = BYTE3(sac);
 					sc++;
@@ -599,13 +611,12 @@ int card_krav_the_unredeemed(int player, int card, event_t event){
 
 	if (event == EVENT_RESOLVE_ACTIVATION){
 		int pp = instance->parent_controller, pc = instance->parent_card;
-		card_instance_t* parent = get_card_instance(instance->parent_controller, instance->parent_card);
-		if( parent->info_slot <= 0 )
+		if( instance->info_slot <= 0 )
 			return 0;
-		draw_cards(parent->targets[0].player, parent->info_slot);
-		gain_life(parent->targets[0].player, parent->info_slot);
-		if( pp != -1 && pc != -1)
-			add_1_1_counters(pp, pc, pp, pc, parent->info_slot);
+		draw_cards(instance->targets[0].player, instance->info_slot);
+		gain_life(instance->targets[0].player, instance->info_slot);
+		if( pp != -1 && pc != -1 && in_play(pp, pc) )
+			add_1_1_counters(pp, pc, pp, pc, instance->info_slot);
 	}
 
 

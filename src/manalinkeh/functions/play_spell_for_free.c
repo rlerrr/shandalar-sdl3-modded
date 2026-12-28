@@ -96,6 +96,7 @@ static int real_copy_spell(int player, int internal_id, int special_flags, int s
 
 		// if this was a land, count it as played
 		if( card_d->type & TYPE_LAND ){
+			++lands_played;
 			land_can_be_played |= LCBP_LAND_HAS_BEEN_PLAYED;
 		}
 		dispatch_event(player, card_added, EVENT_SPELL_COPIED);
@@ -188,6 +189,7 @@ int real_play_spell_for_free(int player, int card, int special_flags){
 
 			// if this was a land, count it as played
 			if( card_d->type & TYPE_LAND ){
+				++lands_played;
 				land_can_be_played |= LCBP_LAND_HAS_BEEN_PLAYED;
 			}
 			else{
@@ -429,10 +431,9 @@ static int put_into_play_impl(int player, int card, int defer_etb){
 	}
 	int good = 1;
 	if( has_subtype(player, card, SUBTYPE_AURA) ){
+		// The initial legality check also chooses an attachment without targeting.
+		set_special_flags3(player, card, SF3_IN_PLAY_DIRECTLY);
 		good = call_card_function(player, card, EVENT_CAN_CAST);
-		if( good ){
-			set_special_flags3(player, card, SF3_IN_PLAY_DIRECTLY);
-		}
 	}
 	if( good ){
 		good = enter_play(player, card, defer_etb);
@@ -889,9 +890,6 @@ static int enter_play(int player, int card, int defer_etb)
   inst->regen_status |= KEYWORD_RECALC_ALL;
   if (!defer_etb)
     dispatch_trigger2(current_turn, TRIGGER_COMES_INTO_PLAY, gs_card_into_play_0091c840, 0, player, card);
-
-  if (typ & TYPE_LAND)	// This seems dubious, but whatever
-	++lands_played;
 
   return 1;
 }

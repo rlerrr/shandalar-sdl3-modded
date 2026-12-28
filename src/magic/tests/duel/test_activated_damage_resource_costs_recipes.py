@@ -74,8 +74,10 @@ class ResourceDamageFamilyContracts(unittest.TestCase):
    s=self.render(9710,'mana_owner_'+str(seat))['steps'];cast=next(i for i,a in enumerate(s) if a['op']=='cast')
    self.assertTrue(any(a['op']=='set_mana' and a['color']==3 and a['value']==1 for a in s[:cast]))
    self.assertFalse(any(a['op']=='set_mana' and a['color']==4 and a['value']==1 for a in s[:cast]))
-  s=self.render(8585,'prevent_regen_1')['steps']
-  self.assertEqual([a['value'] for a in s if a['op']=='assert_unused_choices'][-1],0)
+  for seat in (0,1):
+   s=self.render(8585,'prevent_regen_'+str(seat))['steps']
+   self.assertEqual([a['value'] for a in s if a['op']=='assert_unused_choices'][-1],1)
+   self.assertEqual([a['value'] for a in s if a['op']=='assert_mana' and a['player']==1-seat and a['color']==1][-1],1)
 
  def test_opponent_mana_transport_gap_is_bounded(self):
   for seat in (0,1):

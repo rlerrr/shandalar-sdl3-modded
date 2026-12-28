@@ -1813,9 +1813,17 @@ int card_gruul_spellbreaker(int player, int card, event_t event){
 }
 
 static int unique_name(int unused1, intptr_t unused2, int player, int card){
-	if( count_permanents_by_name(player, TYPE_CREATURE, get_card_name(player, card)) == 1 )
-		return 1;
-	return 0;
+	int name = get_card_name(player, card);
+	if( count_permanents_by_name(player, TYPE_CREATURE, name) != 1 ){
+		return 0;
+	}
+	const int* grave = get_grave(player);
+	for( int i = 0; grave[i] != -1; ++i ){
+		if( is_what(-1, grave[i], TYPE_CREATURE) && get_card_name(-1, grave[i]) == name ){
+			return 0;
+		}
+	}
+	return 1;
 }
 int card_guardian_project(int player, int card, event_t event){
 	/*

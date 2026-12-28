@@ -336,9 +336,9 @@ class FollowerBoard(PilotBoard):
         if p!=self.active:self.go(p)
         own=p==self.owner;watch=self.live('source');creature='Creature'in record['type_line'];artifact='Artifact'in record['type_line'];land='Land'in record['type_line']
         qualified=(creature and own if self.id in(SAI,RIG)else creature and own and'Legendary'in record['type_line']if self.id==HERO else
-            creature and own and'W'in record.get('colors',())if self.id==COURT else artifact and own if self.id==LUMEN else
+            creature and own and'W'in record.get('colors',())if self.id==COURT else artifact and own if self.id==LUMEN else artifact if self.id==GOLEM else
             creature and'Elf'in record['type_line']if self.id==HIVEMASTER else False)
-        optional=self.id in(SAI,HERO,RIG,LUMEN,HIVEMASTER)
+        optional=self.id in(SAI,HERO,RIG,LUMEN,HIVEMASTER,GOLEM)
         if not land:self.pending(ref)
         if watch and qualified and optional and take and self.owner==0:self.emit('choose_trigger_source','source',player=self.owner)
         target='home'if self.mode=='own_target'else'foeland'if self.mode=='land_target'else'away'

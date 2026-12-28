@@ -311,7 +311,7 @@ int card_compulsory_rest(int player, int card, event_t event){
   if (event == EVENT_RESOLVE_ACTIVATION)
 	gain_life(get_card_instance(player, card)->targets[9].player, 2);
 
-   else if (IS_GAA_EVENT(event) && (instance = in_play(player, card)) && instance->damage_target_player == player) //player has to both control enchanted creature and aura to activate.
+   else if (IS_GAA_EVENT(event) && (instance = in_play(player, card)) && instance->damage_target_player >= 0)
    return  aura_granting_activated_ability(player, card, event, instance->damage_target_player, GAA_SACRIFICE_ME, MANACOST_X(2), 0, NULL, NULL);
 
   return card_pacifism(player, card, event);
@@ -1233,31 +1233,13 @@ int card_lay_claim(int player, int card, event_t event){
 int card_naga_oracle(int player, int card, event_t event){
 	/* Naga Oracle	|3|U
 	 * Creature - Naga Cleric 2/4
-	 * When ~ enters the battlefield, look at the top three cards of your library.
-	   Put any number of them into your graveyard and the rest back on top of your library in any order. */
+	 * When ~ enters the battlefield, surveil 3. */
 
-    etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
-
+	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
 	if( event == EVENT_ETB_ABILITY ){
-		int amount = MIN(3, count_deck(player));
-		test_definition_t this_test;
-		new_default_test_definition(&this_test, TYPE_ANY, "Select a card to put into your graveyard.");
-		this_test.no_shuffle = 1;
-		while( amount ){
-				this_test.create_minideck = amount;
-				if( new_global_tutor(player, player, TUTOR_FROM_DECK, TUTOR_GRAVE, 0, AI_MIN_VALUE, &this_test) >= 0 ){
-					amount--;
-				}
-				else{
-					break;
-				}
-		}
-		if( amount > 1 ){
-			rearrange_top_x(player, player, amount);
-		}
-     }
-
- return 0;
+		surveil(player, 3);
+	}
+	return 0;
 }
 
 int card_new_perspectives(int player, int card, event_t event){

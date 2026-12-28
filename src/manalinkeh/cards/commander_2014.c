@@ -2042,14 +2042,14 @@ int card_grave_sifter(int player, int card, event_t event){
 
 	if( event == EVENT_ETB_ABILITY ){
 		APNAP(p,{
-				int max = count_graveyard_by_type(p, TYPE_CREATURE);
+				int max = count_graveyard_by_type(p, TYPE_CREATURE) + count_graveyard_by_subtype(p, SUBTYPE_TRIBAL);
 				if( max ){
 					int sub = select_a_subtype_full_choice(p, card, p, get_grave(p), 0);
 					int added[max];
 					int ac = 0;
 
 					test_definition_t test;
-					new_default_test_definition(&test, TYPE_CREATURE, get_subtype_text("Select %a creature card.", sub));
+					new_default_test_definition(&test, TYPE_ANY, get_subtype_text("Select %a card.", sub));
 					test.subtype = sub;
 
 					while( max  ){
@@ -2094,7 +2094,7 @@ int card_lifeblood_hydra(int player, int card, event_t event){
 	}
 
 	if( this_dies_trigger(player, card, event, RESOLVE_TRIGGER_MANDATORY) ){
-		int amount = count_counters(player, card, COUNTER_P1_P1);
+		int amount = MAX(0, get_card_instance(player, card)->power);
 		gain_life(player,	amount);
 		draw_cards(player, amount);
 	}

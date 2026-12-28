@@ -136,27 +136,25 @@ static int grave_eater(int player, int card, event_t event, int crds){
 	dat_ability(player, card, event, DAT_RESOLVE_TRIGGER_MANDATORY, 0);
 	if ( event == EVENT_DAT_ABILITY || (blocking(player, card, event) && !is_humiliated(player, card, AL_TRIG)) )
 	{
-		if( count_graveyard(1-player) >= crds ){
+		for( int i = 0; i < 2; ++i ){
+			int payer = i == 0 ? current_turn : 1-current_turn;
+			if( count_graveyard(payer) < crds ){
+				continue;
+			}
 			char buffer[100];
-			scnprintf(buffer, 100, " Remove %d cards from your grave\n Decline", crds);
-			int choice = do_dialog(1-player, player, card, -1, -1, buffer, 0);
-			if( choice == 0 ){
-				test_definition_t this_test;
-				new_default_test_definition(&this_test, TYPE_ANY, "Select a card to exile.");
-				int amount = 0;
-				while( 1 ){
-						if( new_global_tutor(1-player, 1-player, TUTOR_FROM_GRAVE, TUTOR_RFG, 0, AI_MIN_VALUE, &this_test) > -1 ){
-							amount++;
-							if( amount == crds ){
-								negate_combat_damage_this_turn(player, card, player, card, 0);
-								break;
-							}
-						}
-						else{
-							break;
-						}
+			scnprintf(buffer, 100, " Exile %d card%s from your graveyard\n Decline", crds, crds == 1 ? "" : "s");
+			if( do_dialog(payer, player, card, -1, -1, buffer, payer == player) != 0 ){
+				continue;
+			}
+			test_definition_t test;
+			new_default_test_definition(&test, TYPE_ANY, "Select a card to exile.");
+			for( int n = 0; n < crds; ++n ){
+				if( new_global_tutor(payer, payer, TUTOR_FROM_GRAVE, TUTOR_RFG, 1, AI_MIN_VALUE, &test) < 0 ){
+					return 0;
 				}
 			}
+			negate_combat_damage_this_turn(player, card, player, card, 0);
+			break;
 		}
 	}
 	return 0;
@@ -2895,6 +2893,9 @@ int card_petradon(int player, int card, event_t event){
 
 		card_instance_t *instance = get_card_instance(player, card);
 
+		if( target_available(player, card, &td) < 2 ){
+			return 0;
+		}
 		int removed = 0;
 		while( removed < 2 && can_target(&td) ){
 				if( new_pick_target(&td, "TARGET_LAND", removed, 0) ){

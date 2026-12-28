@@ -683,7 +683,7 @@ int card_elite_scaleguard(int player, int card, event_t event){
 		bolster(player, card, 2);
 	}
 
-	if( event == EVENT_DECLARE_ATTACKERS && affect_me(player, card) ){
+	if( event == EVENT_DECLARE_ATTACKERS ){
 		test_definition_t this_test;
 		default_test_definition(&this_test, TYPE_CREATURE);
 		this_test.special_selection_function = &has_1_1_counter;
@@ -2527,14 +2527,17 @@ int card_noxious_dragon(int player, int card, event_t event){
 	  4/4
 	*/
 
-	if( this_dies_trigger(player, card, event, RESOLVE_TRIGGER_AI(player)) ){
+	if( this_dies_trigger(player, card, event, RESOLVE_TRIGGER_MANDATORY) ){
 		target_definition_t td;
 		default_target_definition(player, card, &td, TYPE_CREATURE);
+		td.allow_cancel = 0;
 		td.extra = 3;
 		td.special = TARGET_SPECIAL_CMC_LESSER_OR_EQUAL;
 
 		if( can_target(&td) && new_pick_target(&td, "Select target creature with converted mana cost 3 or less.", 0, GS_LITERAL_PROMPT) ){
-			action_on_target(player, card, 0, ACT_KILL_DESTROY);
+			if( do_dialog(player, player, card, -1, -1, " Destroy creature\n Decline", get_card_instance(player, card)->targets[0].player == player) == 0 ){
+				action_on_target(player, card, 0, ACT_KILL_DESTROY);
+			}
 		}
 	}
 
