@@ -12,9 +12,10 @@ Incorporates a reconstructed source tree of the Manalink 3 project from [here](h
 ## Building
 Batch files are available for building the currently tested toolchains.  They expect their respective toolchains to be installed at their default locations.
 
-* `clang.bat` Builds a monolithic 32bit .exe using LLVM and MSVC's STL.
-* `clang64.bat` Builds a monolithic x86-64 .exe using LLVM and MSVC's STL.
-* `msvc64.bat` Builds a monolithic x86-64 .exe using Visual Studio 2026.
+For Windows, run `clang64.bat shandalar` to build both `shandalar.exe` and `magic.exe`, or `clang64.bat magic` to build only Magic Duel. Both commands use `out/bin/shandalar-clang-x64`. The same arguments work with the other Windows toolchains.
+
+* `clang.bat` and `clang64.bat` use LLVM and MSVC's STL for x86 and x64 respectively.
+* `msvc.bat` and `msvc64.bat` use Visual Studio 2026 for x86 and x64 respectively.
 * `emscripten.bat` Builds a 32bit WebAssembly binary.  This is batteries-not-included, so a harness is needed to also serve assets properly.  Currently requires `emsdk_env.bat` to be ran in advance.
 * `build-macos.sh` Builds `Shandalar.app` and `Magic Duel.app` (Apple Silicon or Intel) in the repository root.  Uses game data from `../Manalink` by default (set `SHANDALAR_ASSET_DIR`, or pass `--bundle-assets` to copy it into the apps).  Requires the Xcode command line tools, CMake 3.24+, Ninja and Python 3.
 * `build-android.sh` Builds `build-android/shandalar.apk` with both games, for Android 7 or newer (arm64 by default; set `SHANDALAR_ANDROID_ABIS` for others).  That APK asks for a zip of the Manalink folder when it first starts.  `--bundle-assets` also builds `shandalar-full.apk`, which brings the game data from `../Manalink` (or `SHANDALAR_ASSET_DIR`) and unpacks it at the first start.  Magic Duel needs only Manalink's files; for Shandalar set `SHANDALAR_EXTRA_ASSET_DIR` to a Shandalar installation, whose `decks`, `Faces` and others are added.  `--install` puts the APK on the connected device or emulator, and `--push-data` copies the game data there instead of bundling it.  Tap to click, hold to right-click, drag to drag, swipe to scroll, pinch to zoom and move two fingers to look around; Back is Escape.  Swiping a menu or a list only scrolls it, never choosing what is under the finger, and a tap stops one that is still gliding.  On phones and tablets the duel menu keeps its cheats under "Debug".  Sliding a finger over the hand shows each card without playing it, and in Shandalar's world holding a finger down keeps walking.  Requires the Android SDK with an NDK (tested: 28.2.13676358), a JDK, CMake 3.24+, Ninja and Python 3.

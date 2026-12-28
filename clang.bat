@@ -15,6 +15,12 @@ if errorlevel 1 exit /b %errorlevel%
 set "PATH=C:\Program Files\Microsoft Visual Studio\18\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\Ninja;%PATH%"
 set "APP=%~1"
 if "%APP%"=="" set "APP=facemaker"
+set "BUILD_TARGETS="
+if /I "%APP%"=="magic-duel" set "APP=magic"
+if /I "%APP%"=="magic" (
+  set "APP=shandalar"
+  set "BUILD_TARGETS=--target magic-duel"
+)
 
 if /I "%APP%"=="deck" (
   set "BUILD_DIR=out\build\deck-clang-x86"
@@ -28,6 +34,7 @@ if /I "%APP%"=="deck" (
   set "BIN_DIR=shandalar-clang-x86"
   set "BUILD_FACEMAKER=OFF"
   set "BUILD_SHANDALAR=ON"
+  if not defined BUILD_TARGETS set "BUILD_TARGETS=--target shandalar magic-duel"
   set "BUILD_DECK=OFF"
   set "BUILD_TESTS=OFF"
 ) else (
@@ -58,5 +65,5 @@ cmake -S . -B "%BUILD_DIR%" -G Ninja ^
   -DSHANDALAR_BUILD_TESTS=%BUILD_TESTS%
 if errorlevel 1 exit /b %errorlevel%
 
-cmake --build "%BUILD_DIR%"
+cmake --build "%BUILD_DIR%" %BUILD_TARGETS%
 exit /b %errorlevel%

@@ -3,18 +3,22 @@
 # save folder, then starts the real binary next to this script.
 HERE="$(cd "$(dirname "$0")" && pwd)"
 RESOURCES="$HERE/../Resources"
+CONFIGURED="@SHANDALAR_MODDED_ASSET_DIR@"
 
-# Game data: $SHANDALAR_ASSET_DIR, then assets bundled in the app, then the
-# folder chosen at build time (SHANDALAR_MODDED_ASSET_DIR).
+# A downloaded app can use a Manalink folder beside it or in the home directory.
 if [ -n "$SHANDALAR_ASSET_DIR" ]; then
   ASSETS="$SHANDALAR_ASSET_DIR"
 elif [ -d "$RESOURCES/assets" ]; then
   ASSETS="$RESOURCES/assets"
+elif [ -f "$CONFIGURED/Cards.dat" ] || [ -f "$CONFIGURED/cards.dat" ]; then
+  ASSETS="$CONFIGURED"
+elif [ -f "$HERE/../../../Manalink/Cards.dat" ] || [ -f "$HERE/../../../Manalink/cards.dat" ]; then
+  ASSETS="$(cd "$HERE/../../../Manalink" && pwd)"
 else
-  ASSETS="@SHANDALAR_MODDED_ASSET_DIR@"
+  ASSETS="$HOME/Manalink"
 fi
 if [ ! -f "$ASSETS/Cards.dat" ] && [ ! -f "$ASSETS/cards.dat" ]; then
-  /usr/bin/osascript -e "display alert \"@SHANDALAR_APP_NAME@\" message \"Game data not found in $ASSETS. Set SHANDALAR_ASSET_DIR or rebuild with SHANDALAR_MODDED_ASSET_DIR.\"" >/dev/null 2>&1
+  /usr/bin/osascript -e 'display alert "@SHANDALAR_APP_NAME@" message "Put your Manalink folder beside the app or in your home folder, or set SHANDALAR_ASSET_DIR."' >/dev/null 2>&1
   echo "@SHANDALAR_APP_NAME@: game data not found in $ASSETS" >&2
   exit 1
 fi

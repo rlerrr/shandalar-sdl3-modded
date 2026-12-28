@@ -1,4 +1,4 @@
-name: Windows Release
+name: Release
 
 on:
   push:
@@ -15,7 +15,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: windows-release-${{ inputs.tag || github.ref_name }}
+  group: release-${{ inputs.tag || github.ref_name }}
   cancel-in-progress: false
 
 jobs:
@@ -47,7 +47,7 @@ jobs:
           echo "tag=$RELEASE_TAG" >> "$GITHUB_OUTPUT"
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
 
-  build:
+  windows:
     name: Build ${{ matrix.toolchain }} (${{ matrix.arch }})
     needs: verify-tag
     runs-on: windows-2025-vs2026
@@ -123,10 +123,10 @@ jobs:
             -DSHANDALAR_BUILD_TESTS=OFF ^
             -DSHANDALAR_BUILD_DUEL_TESTS=OFF
           if errorlevel 1 exit /b %errorlevel%
-          cmake --build "out/build/${{ matrix.toolchain }}" --parallel --target shandalar
+          cmake --build "out/build/${{ matrix.toolchain }}" --parallel --target shandalar magic-duel
           exit /b %errorlevel%
 
-      - name: Package Shandalar without game assets
+      - name: Package Shandalar and Magic Duel without game assets
         shell: pwsh
         env:
           TOOLCHAIN: ${{ matrix.toolchain }}
@@ -137,6 +137,7 @@ jobs:
           $stage = "out/package/$env:TOOLCHAIN"
           New-Item -ItemType Directory -Path $stage -Force | Out-Null
           Copy-Item -LiteralPath "out/bin/$env:TOOLCHAIN/shandalar.exe" -Destination $stage
+          Copy-Item -LiteralPath "out/bin/$env:TOOLCHAIN/magic.exe" -Destination $stage
           Copy-Item -LiteralPath LICENSE, README.md -Destination $stage
           @{
             repository = $env:GITHUB_REPOSITORY
@@ -149,6 +150,7 @@ jobs:
           Game assets are not included. Supply your own game data directory:
 
             shandalar.exe C:/path/to/assets_modded
+            magic.exe C:/path/to/assets_modded
 
           See README.md for asset requirements and mod ZIP support.
           '@ | Set-Content -LiteralPath "$stage/README-windows.txt" -Encoding utf8
@@ -162,16 +164,117 @@ jobs:
           if-no-files-found: error
           overwrite: true
 
+  macos:
+    name: Build macOS (Apple Silicon and Intel)
+    needs: verify-tag
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.verify-tag.outputs.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Build and package both apps without game data
+        env:
+          SHANDALAR_MACOS_ARCH: arm64;x86_64
+          SHANDALAR_ASSET_DIR: ${{ runner.temp }}/Manalink
+        run: |
+          mkdir -p "$SHANDALAR_ASSET_DIR"
+          command -v ninja || brew install ninja
+          ./build-macos.sh
+          mkdir Shandalar
+          for app in Shandalar.app "Magic Duel.app"; do
+            lipo -verify_arch arm64 x86_64 "$app/Contents/MacOS/"*-bin
+            codesign --verify --deep "$app"
+            mv "$app" Shandalar/
+          done
+          cp README.md LICENSE Shandalar/
+          ditto -c -k --keepParent Shandalar shandalar-macos.zip
+      - uses: actions/upload-artifact@v7
+        with:
+          path: shandalar-macos.zip
+          archive: false
+          if-no-files-found: error
+          overwrite: true
+
+  ios:
+    name: Build iOS (unsigned)
+    needs: verify-tag
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.verify-tag.outputs.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Build IPA without game data
+        run: |
+          ./build-ios.sh --ipa
+          unzip -tq build-ios/MagicDuel.ipa Payload/MagicDuel.app/MagicDuel
+          mv build-ios/MagicDuel.ipa shandalar-ios-unsigned.ipa
+      - uses: actions/upload-artifact@v7
+        with:
+          path: shandalar-ios-unsigned.ipa
+          archive: false
+          if-no-files-found: error
+          overwrite: true
+
+  android:
+    name: Build Android (arm64)
+    needs: verify-tag
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.verify-tag.outputs.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Set up Android NDK
+        env:
+          NDK_VERSION: 28.2.13676358
+        run: |
+          export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/$NDK_VERSION"
+          if [[ ! -d "$ANDROID_NDK_HOME" ]]; then
+            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;$NDK_VERSION"
+          fi
+          echo "ANDROID_NDK_HOME=$ANDROID_NDK_HOME" >> "$GITHUB_ENV"
+      - name: Build and sign APK without game data
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          SHANDALAR_ANDROID_KEYSTORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASS }}
+          SHANDALAR_ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          : "${KEYSTORE_BASE64:?Missing ANDROID_KEYSTORE_BASE64}"
+          : "${SHANDALAR_ANDROID_KEYSTORE_PASS:?Missing ANDROID_KEYSTORE_PASS}"
+          : "${SHANDALAR_ANDROID_KEY_ALIAS:?Missing ANDROID_KEY_ALIAS}"
+          key=$(mktemp)
+          trap 'rm -f "$key"' EXIT
+          printf %s "$KEYSTORE_BASE64" | base64 --decode > "$key"
+          unset KEYSTORE_BASE64
+          SHANDALAR_ANDROID_KEYSTORE="$key" ./build-android.sh
+          mv build-android/shandalar.apk shandalar-android.apk
+      - name: Verify signed APK
+        run: |
+          signer=$(ls -1 "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          "$signer" verify shandalar-android.apk
+          unzip -tq shandalar-android.apk lib/arm64-v8a/lib{magic-duel,shandalar}.so
+      - uses: actions/upload-artifact@v7
+        with:
+          path: shandalar-android.apk
+          archive: false
+          if-no-files-found: error
+          overwrite: true
+
   release:
     name: Publish GitHub release
-    needs: [verify-tag, build]
+    needs: [verify-tag, windows, macos, ios, android]
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
       - uses: actions/download-artifact@v8
         with:
-          pattern: shandalar-*.zip
+          pattern: shandalar-*
           path: release
           merge-multiple: true
           skip-decompress: true
@@ -183,11 +286,13 @@ jobs:
           GH_REPO: ${{ github.repository }}
           RELEASE_TAG: ${{ needs.verify-tag.outputs.tag }}
         run: |
-          test -s release/shandalar-clang.zip
-          test -s release/shandalar-clang64.zip
+          assets=(release/shandalar-{clang,clang64,macos}.zip release/shandalar-ios-unsigned.ipa release/shandalar-android.apk)
+          for asset in "${assets[@]}"; do
+            test -f "$asset" && test -s "$asset" || { echo "::error::Missing or empty $asset"; exit 1; }
+          done
           if gh release view "$RELEASE_TAG" > /dev/null 2>&1; then
-            gh release upload "$RELEASE_TAG" release/shandalar-clang.zip release/shandalar-clang64.zip --clobber
+            gh release upload "$RELEASE_TAG" "${assets[@]}" --clobber
           else
-            gh release create "$RELEASE_TAG" release/shandalar-clang.zip release/shandalar-clang64.zip \
+            gh release create "$RELEASE_TAG" "${assets[@]}" \
               --verify-tag --title "$RELEASE_TAG" --generate-notes
           fi
