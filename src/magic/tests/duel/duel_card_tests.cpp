@@ -3841,6 +3841,28 @@ TEST(DeferredTargetChoice, PaidCreationThenNativeTargetAndReplay) {
   }
 }
 
+TEST(RegenerationShields, AiReservesManaForDestructionInsteadOfStackingShields) {
+  for (int id : {286, 70, 268}) { // Will-o'-the-Wisp, Drudge Skeletons, Wall of Bone
+    SCOPED_TRACE(id);
+    duel_test_reset(9007);
+    duel_test_set_turn(1, 0);
+    auto creature = duel_test_add(1, DUEL_ZONE_BATTLEFIELD, id, DUEL_STATE_UNTAPPED);
+    duel_test_prepare_fixture();
+    duel_test_set_mana(1, 1, 4);
+    ASSERT_TRUE(duel_test_can_activate(creature));
+    duel_host_set_ai_choices(1);
+    EXPECT_FALSE(duel_test_can_activate(creature));
+    duel_host_set_ai_choices(0);
+    ASSERT_TRUE(duel_test_activate(creature));
+    duel_test_resolve();
+    duel_host_set_ai_choices(1);
+    EXPECT_FALSE(duel_test_can_activate(creature));
+    duel_host_set_ai_choices(0);
+    EXPECT_TRUE(duel_test_can_activate(creature));
+    EXPECT_EQ(duel_test_mana(1, 1), 3);
+  }
+}
+
 TEST(RegenerationShields, ProactiveActivationsConsumeOneShieldPerDestructionAndExpire) {
   for (int owner : {0, 1}) for (int shields : {1, 2}) for (int removal : {12594, 1471})
       for (bool cleanup : {false, true}) { // Murder or Terminate.

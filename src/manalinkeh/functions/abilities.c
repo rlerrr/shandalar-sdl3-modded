@@ -2,6 +2,8 @@
 // Keyword abilities, and abilities handled analagously to them.
 
 #include "manalink.h"
+#include "magic/src/duel_host.h"
+#include "magic/src/turn_control.h"
 
 /***********************
 * Removal of abilities *
@@ -763,6 +765,13 @@ void regeneration_target_definition(int player, int card, target_definition_t* t
 	}
 }
 
+// The AI gets another opportunity to pay when destruction is imminent.
+// Don't spend its mana on speculative shields at every priority pass.
+static int defer_ai_regeneration(int player, event_t event){
+	return event == EVENT_CAN_ACTIVATE && !regeneration_mode()
+		&& IS_AI(decision_player(player)) && !duel_host_scripted_input();
+}
+
 int regeneration(int player, int card, event_t event, int cless, int black, int blue, int green, int red, int white){
 
 	if( event == EVENT_RESOLVE_ACTIVATION ){
@@ -771,6 +780,8 @@ int regeneration(int player, int card, event_t event, int cless, int black, int 
 			regenerate_or_shield(player, card, instance->parent_controller, instance->parent_card);
 		}
 	}
+	if( defer_ai_regeneration(player, event) )
+		return 0;
 	// The extra legacy destruction window offers effective rescues (99).
 	// Outside that window, regeneration is an ordinary proactive shield ability.
 	return generic_activated_ability(player, card, event, regeneration_mode(), cless, black, blue, green, red, white, 0, NULL, NULL);
@@ -781,6 +792,8 @@ int regeneration_with_sacrifice(int player, int card, event_t event, int colorle
 	if( event == EVENT_RESOLVE_ACTIVATION )
 		return regeneration(player, card, event, colorless, black, blue, green, red, white);
 	if( event != EVENT_CAN_ACTIVATE && event != EVENT_ACTIVATE )
+		return 0;
+	if( defer_ai_regeneration(player, event) )
 		return 0;
 	test_definition_t cost = *test;
 	// A rescue in the extra destruction window must preserve its own source.
@@ -828,7 +841,7 @@ int regeneration_shield_legacy(int player, int card, event_t event){
 		}
 	}
 
-	if (event == EVENT_CLEANUP || event == EVENT_SHOULD_AI_PLAY){
+	if (event == EVENT_CLEANUP){
 		kill_card(player, card, KILL_EXILE);
 	}
 
