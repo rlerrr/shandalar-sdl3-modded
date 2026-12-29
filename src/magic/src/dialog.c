@@ -13,6 +13,7 @@ extern int global_available_slots;
 #include "global_state.h"
 #include "global_strings.h"
 #include "duel_engine.h"
+#include "manalinkeh/legacy_display.h"
 
 typedef ptrdiff_t INT_PTR;
 typedef struct
@@ -267,6 +268,8 @@ char *get_displayed_card_name(int player, int card)
       manalinkeh_legacy_name(g_dialog_card_title_buffer, player, card);
     }
 
+    if (csvid == g_effect_display_internal_card_id || csvid == g_legacy_display_internal_card_id)
+      describe_legacy_effect(&PLAYER_CARD_INSTANCE(player, card), g_dialog_card_title_buffer, NULL);
     transformed_card_id = get_card_id(source_player, source_card_data);
     if (transformed_card_id == CARD_ID_FAERIE_DRAGON ||
         transformed_card_id == CARD_ID_WHIMSY)
@@ -1386,6 +1389,12 @@ void draw_special_effect_full_card(HDC dc, RECT *rect, card_id_t card_id, int pl
   {
     /* MOK 0x4d24a4 supports callback-generated legacy rules text. */
     manalinkeh_legacy_name(g_card_rules_text_buffer_00708da8, player, card);
+  }
+  if (card_id == g_effect_display_internal_card_id || card_id == g_legacy_display_internal_card_id)
+  {
+    describe_legacy_effect(&global_displayed_card_instances[player][card],
+                           g_card_title_buffer_00709100, g_card_rules_text_buffer_00708da8);
+    card_data.type_text = "Effect";
   }
 
   if (card_id == g_damage_display_internal_card_id)

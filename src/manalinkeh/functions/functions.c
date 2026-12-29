@@ -1,4 +1,5 @@
 #include "manalink.h"
+#include "../legacy_display.h"
 #include "../restricted_mana.h"
 #include "../zone_actions.h"
 #include "../base_characteristics.h"
@@ -1507,6 +1508,66 @@ int legacy_effect_activated(int player, int card, event_t event){
 		}
 		return 0;
 	}
+}
+
+extern int regeneration_shield_legacy(int player, int card, event_t event);
+
+void describe_legacy_effect(const card_instance_t *inst, char *title, char *rules)
+{
+  if (inst->internal_card_id != LEGACY_EFFECT_CUSTOM && inst->internal_card_id != LEGACY_EFFECT_ACTIVATED)
+    return;
+
+  int id = inst->display_pic_csv_id;
+  const char *source = id >= 0 && id < available_slots && cards_ptr[id] ? cards_ptr[id]->name : NULL;
+  CardFunction handler = (CardFunction)(intptr_t)inst->info_slot;
+  const char *label = NULL;
+  char description[400] = "";
+
+  if (handler == regeneration_shield_legacy)
+  {
+    label = "Regeneration Shield";
+    strcpy(description, "The next time this permanent would be destroyed this turn, instead tap it, remove all damage from it, and remove it from combat.");
+  }
+  else if (handler == effect_pump_until_eot)
+  {
+    label = "Power and Toughness";
+    snprintf(description, sizeof(description), "This creature gets %+d/%+d until end of turn.",
+             inst->counter_power, inst->counter_toughness);
+  }
+  else if (handler == damage_cannot_be_prevented_until_eot_legacy)
+  {
+    label = "Unpreventable Damage";
+    strcpy(description, "Damage can't be prevented this turn.");
+  }
+  else if (handler == prevent_damage_until_eot_legacy)
+  {
+    label = "Damage Prevention";
+    if (inst->targets[1].player < 0)
+      strcpy(description, "Prevent all damage that would be dealt by the chosen source this turn.");
+    else
+      snprintf(description, sizeof(description), "Prevent the next %d damage that the chosen source would deal this turn.", inst->targets[1].player);
+  }
+  else if (handler == effect_prevent_the_next_n_damage && !(inst->targets[2].player & ~PREVENT_INFINITE))
+  {
+    label = "Damage Prevention";
+    const char *recipient = inst->targets[0].card < 0 ? "the chosen player" : "this permanent";
+    if (inst->targets[2].player & PREVENT_INFINITE)
+      snprintf(description, sizeof(description), "Prevent all damage that would be dealt to %s this turn.", recipient);
+    else
+      snprintf(description, sizeof(description), "Prevent the next %d damage that would be dealt to %s this turn.",
+               inst->counter_toughness, recipient);
+  }
+
+  // Preserve authored text and callback-generated values independently.
+  if (!*title)
+    snprintf(title, 52, "%s", label ? label : source && *source ? source : "Effect");
+  if (rules && !*rules)
+  {
+    if (*description)
+      snprintf(rules, 400, "%s", description);
+    else if (source && *source)
+      snprintf(rules, 400, "Effect of %s.", source);
+  }
 }
 
 int create_legacy_effect(int player, int card, int (*func_ptr)(int, int, event_t) ){

@@ -4,6 +4,7 @@
 #include <SDL3/SDL_timer.h>
 
 #include "manalink.h"
+#include "../legacy_display.h"
 /* MOK 0x0046c8f0 is owned by magic/src/cardlist.c. */
 extern INT_PTR CALLBACK dlgfunc_show_deck(HWND hwnd, UINT msg, WPARAM wparam_dc, LPARAM lparam_data);
 #include "magic/src/duel_host.h"
@@ -2091,6 +2092,7 @@ void draw_smallcard_special_effect_card(HDC hdc, RECT *card_rect, int csvidraw, 
 
   case 902:
     strcpy(card_name, shandalar_legacy_title(src_csvid));
+    describe_legacy_effect(&inst, card_name, NULL);
     break;
 
   case 903:;
@@ -2107,6 +2109,7 @@ void draw_smallcard_special_effect_card(HDC hdc, RECT *card_rect, int csvidraw, 
     else
       strcpy(card_name, src);
 
+    describe_legacy_effect(&inst, card_name, NULL);
     if (!*card_name)
       strcpy(card_name, cards_ptr[src_csvid]->name);
     break;
@@ -2735,6 +2738,7 @@ static void draw_fullcard_special_effect_card_impl(HDC hdc, RECT *rect, int csvi
     type_text = "Effect";
     if (inst.eot_toughness)
       legacy_name_or_text(rules_text, player, card, EVENT_SET_LEGACY_EFFECT_TEXT);
+    describe_legacy_effect(&inst, card_name, rules_text);
     break;
   case 903:
   {
@@ -2745,12 +2749,14 @@ static void draw_fullcard_special_effect_card_impl(HDC hdc, RECT *rect, int csvi
       legacy_name_or_text(card_name, player, card, EVENT_SET_LEGACY_EFFECT_NAME);
 
     }
+    describe_legacy_effect(&inst, card_name, NULL);
     if (!*card_name)
       strcpy(card_name, cards_ptr[src_csvid]->name);
     strcpy(rules_text, shandalar_effect_text(src_csvid));
     type_text = "Effect";
     if (inst.eot_toughness)
       legacy_name_or_text(rules_text, player, card, EVENT_SET_LEGACY_EFFECT_TEXT);
+    describe_legacy_effect(&inst, card_name, rules_text);
     break;
   }
   case 905:

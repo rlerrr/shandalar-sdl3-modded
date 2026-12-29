@@ -3841,6 +3841,29 @@ TEST(DeferredTargetChoice, PaidCreationThenNativeTargetAndReplay) {
   }
 }
 
+TEST(LegacyDisplay, RegenerationShieldUsesSameTitleAtBothSizes) {
+  duel_test_reset(9008);
+  duel_test_set_turn(0, 0);
+  auto wisp = duel_test_add(0, DUEL_ZONE_BATTLEFIELD, 286, DUEL_STATE_UNTAPPED);
+  duel_test_prepare_fixture();
+  duel_test_set_mana(0, 1, 1);
+  ASSERT_TRUE(duel_test_activate(wisp));
+  duel_test_resolve();
+
+  char small[52] = {}, title[52] = {}, rules[400] = {};
+  ASSERT_TRUE(duel_test_describe_attachment(wisp, small, nullptr));
+  ASSERT_TRUE(duel_test_describe_attachment(wisp, title, rules));
+  EXPECT_STREQ(small, "Regeneration Shield");
+  EXPECT_STREQ(title, small);
+  EXPECT_NE(strstr(rules, "would be destroyed this turn"), nullptr);
+
+  strcpy(title, "Custom title");
+  strcpy(rules, "Custom rules");
+  ASSERT_TRUE(duel_test_describe_attachment(wisp, title, rules));
+  EXPECT_STREQ(title, "Custom title");
+  EXPECT_STREQ(rules, "Custom rules");
+}
+
 TEST(RegenerationShields, AiReservesManaForDestructionInsteadOfStackingShields) {
   for (int id : {286, 70, 268}) { // Will-o'-the-Wisp, Drudge Skeletons, Wall of Bone
     SCOPED_TRACE(id);

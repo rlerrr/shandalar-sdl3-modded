@@ -103,6 +103,7 @@ int duel_test_spell_target_count(DuelTestRef source);
 
 DuelTestRef duel_test_permanent_at(int player, int index);
 DuelTestRef duel_test_hand_at(int player, int index);
+int duel_test_describe_attachment(DuelTestRef target, char *title, char *rules);
 int duel_test_can_activate(DuelTestRef source);
 int duel_test_activate(DuelTestRef source);
 /* Use the live face-up permission for a card in this player's exile zone. */

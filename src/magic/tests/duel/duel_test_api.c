@@ -9,6 +9,7 @@
 #include "magic/src/global_strings.h"
 #include "magic/src/global_duel_ui_ids.h"
 #include "magic/src/carddata_generated.h"
+#include "manalinkeh/legacy_display.h"
 #include "deckdll/src/card_db.h"
 #include "platform/asset_manager.h"
 #include <stdlib.h>
@@ -962,6 +963,19 @@ int duel_test_finish_choice_plan(void) {
   decision_cursor = decision_count;
   return unused;
 }
+int duel_test_describe_attachment(DuelTestRef target, char *title, char *rules) {
+  for (int p = 0; p < 2; ++p)
+    for (int c = 0; c < g_active_cards_count[p]; ++c) {
+      const card_instance_t *inst = &global_card_instances[p][c];
+      if (inst->internal_card_id == SHANDALAR_CUSTOM_LEGACY_CARD_IID &&
+          inst->damage_target_player == target.player && inst->damage_target_card == target.card) {
+        describe_legacy_effect(inst, title, rules);
+        return 1;
+      }
+    }
+  return 0;
+}
+
 int duel_test_can_activate(DuelTestRef s) { return manalinkeh_dispatch_event_to_single_card(s.player,s.card,EVENT_CAN_ACTIVATE,1-s.player,-1); }
 static int valid_granted_mana_pair(DuelTestRef host, DuelTestRef provider) {
   if (host.player<0 || host.player>1 || provider.player<0 || provider.player>1 ||
