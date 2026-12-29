@@ -2928,6 +2928,12 @@ BOOL shandalar_dc_blit_bgra32(HDC dc, int dst_x, int dst_y,
       source_alpha = source[3] * alpha / 255;
       if (source_alpha == 0)
         continue;
+      if (source_alpha == 255 && dc->bitmap->bits_per_pixel == 32) {
+        unsigned char *target = pixel_at(dc->bitmap, dst_x + x, dst_y + y);
+        if (target && !point_is_clipped_out(dc, dst_x + x, dst_y + y))
+          memcpy(target, source, 4);
+        continue;
+      }
       destination = read_pixel_color(dc, dst_x + x, dst_y + y);
       if (destination == UINT32_MAX)
         continue;

@@ -1,5 +1,6 @@
 // Included by main.cpp. Catalog and decoded cache access is serialized by crit.
 #include "../printing_art.h"
+bool baseline_crop(std::vector<char>&);
 #include "platform/mod_overlay.h"
 #ifdef __EMSCRIPTEN__
 #include <emscripten/fetch.h>
@@ -121,6 +122,28 @@ static void finish_crop(CropJob *job)
 }
 
 #ifdef __EMSCRIPTEN__
+static void stored_crop(emscripten_fetch_t *fetch)
+{
+    delete static_cast<std::vector<char> *>(fetch->userData);
+    emscripten_fetch_close(fetch);
+}
+
+// Replace the original under the same revisioned URL, including older
+// progressive cache hits. A failed write leaves the original usable.
+static void store_baseline(const std::string& url, std::vector<char>& bytes)
+{
+    auto data = new std::vector<char>();
+    data->swap(bytes);
+    emscripten_fetch_attr_t attr;
+    emscripten_fetch_attr_init(&attr);
+    strcpy(attr.requestMethod, "EM_IDB_STORE");
+    attr.requestData = data->data();
+    attr.requestDataSize = data->size();
+    attr.userData = data;
+    attr.onsuccess = attr.onerror = stored_crop;
+    if (!emscripten_fetch(&attr, url.c_str())) delete data;
+}
+
 static void fetched_crop(emscripten_fetch_t *fetch)
 {
     auto job = static_cast<CropJob*>(fetch->userData);
@@ -150,6 +173,7 @@ static int SDLCALL fetch_crop(void *context)
 {
     auto job = static_cast<CropJob*>(context);
     if (!download_crop(job->url, job->bytes)) job->bytes.clear();
+    else baseline_crop(job->bytes);
     finish_crop(job);
     return 0;
 }
@@ -191,9 +215,14 @@ static void collect_crops(bool shutdown)
         job.fetch = nullptr;
 #endif
         if (!shutdown) {
+#ifdef __EMSCRIPTEN__
+            bool converted = baseline_crop(job.bytes);
+#endif
             if (job.bytes.empty() || !decode_crop(job.url, SDL_IOFromConstMem(job.bytes.data(), job.bytes.size())))
                 retry_after[job.url] = SDL_GetTicks() + 60000;
-#ifndef __EMSCRIPTEN__
+#ifdef __EMSCRIPTEN__
+            else if (converted) store_baseline(job.url, job.bytes);
+#else
             else {
                 std::string path = crop_file(job.url);
                 if (!path.empty()) SDL_SaveFile(path.c_str(), job.bytes.data(), job.bytes.size());
@@ -223,7 +252,23 @@ static int request_crop(const Crop& crop)
     }
 #ifndef __EMSCRIPTEN__
     std::string path = crop_file(crop.url);
-    if (!path.empty() && decode_crop(crop.url, SDL_IOFromFile(path.c_str(), "rb"))) return 1;
+    if (!path.empty()) {
+        size_t size = 0;
+        if (char *data = static_cast<char *>(SDL_LoadFile(path.c_str(), &size))) {
+            std::vector<char> bytes(data, data + size);
+            SDL_free(data);
+            bool converted = baseline_crop(bytes);
+            if (decode_crop(crop.url, SDL_IOFromConstMem(bytes.data(), bytes.size()))) {
+                if (converted) {
+                    std::string temp = path + ".tmp";
+                    if (!SDL_SaveFile(temp.c_str(), bytes.data(), bytes.size()) ||
+                        !SDL_RenamePath(temp.c_str(), path.c_str()))
+                        SDL_RemovePath(temp.c_str());
+                }
+                return 1;
+            }
+        }
+    }
 #endif
     if (!shandalar_assets_fetch_enabled()) return -1;
     if (!available) return 0;

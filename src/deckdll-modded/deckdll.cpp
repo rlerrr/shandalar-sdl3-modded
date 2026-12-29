@@ -531,6 +531,18 @@ static HANDLE global_pics[NUM_PICS] = {0};
 static HBITMAP global_hbmp = NULL;
 static HGDIOBJ global_old_bmp_obj = NULL;
 
+// Match the window's physical resolution without inheriting the desktop
+// DC's fallback indexed format.
+static HBITMAP create_deck_buffer(int width, int height)
+{
+  BITMAPINFO info = {};
+  void *pixels;
+  info.bmiHeader.biWidth = width;
+  info.bmiHeader.biHeight = -height;
+  info.bmiHeader.biBitCount = 32;
+  return shandalar_create_scaled_dib_section(&info, &pixels, shandalar_gdi_window_scale());
+}
+
 static HPALETTE global_palette = NULL;
 
 static POINT global_smallcard_normal_size = {0, 0};
@@ -1866,7 +1878,7 @@ run_deckbuilder(HWND parent_hwnd, int db_flags_1, int db_flags_2)
   HDC hdc = GetDC(GetDesktopWindow());
 
   global_hdc = CreateCompatibleDC(hdc);
-  global_hbmp = CreateCompatibleBitmap(hdc, 800, 800);
+  global_hbmp = create_deck_buffer(800, 800);
   if (!global_hdc || !global_hbmp)
     {
       fatal_err("Fatal: Couldn't create the app-wide memory DC or bitmap");
@@ -6908,7 +6920,7 @@ wndproc_MainClass(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam)
 	hdc = GetDC(hwnd);
 	gdi_flush(hdc);
 
-	global_hbmp = CreateCompatibleBitmap(hdc, LOWORD(lparam), HIWORD(lparam));
+	global_hbmp = create_deck_buffer(LOWORD(lparam), HIWORD(lparam));
 
 	ReleaseDC(hwnd, hdc);
 

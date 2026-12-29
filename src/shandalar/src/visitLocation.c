@@ -68,8 +68,7 @@ void BlitRectByStaggeredRandomTileOrder(HDC dst_hdc, int x, int y, int w, int h,
                                         int tile_width, int tile_height, HDC src_hdc);
 
 void DestroyAllCardBackgrounds(void);
-void DestroyAllBigArts(void);
-void DestroyAllSmallArts(void);
+void DestroyLegacyCardArt(void);
 
 int GetRelativeWorldQuadrant(int world_x, int world_y);
 int FindDeckSlotForQuestColorAndType(unsigned char quest_color, int quest_bitmap_mask);
@@ -375,8 +374,7 @@ int IsWizardColorFeminine(int wizard_color)
 void DestroyCachedCardArt(void)
 {
   DestroyAllCardBackgrounds();
-  DestroyAllBigArts();
-  DestroyAllSmallArts();
+  DestroyLegacyCardArt();
 }
 
 // FUNCTION: SHANDALAR 0x0042fe00

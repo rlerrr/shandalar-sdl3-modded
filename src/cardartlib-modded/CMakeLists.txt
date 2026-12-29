@@ -40,6 +40,13 @@ add_executable(cardart_name_table_test EXCLUDE_FROM_ALL tests/name_table_test.cp
 target_include_directories(cardart_name_table_test PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
 target_compile_definitions(cardart_name_table_test PRIVATE SHANDALAR_SDL_WIN32_COMPAT)
 target_link_libraries(cardart_name_table_test PRIVATE shandalar_platform SDL3_image::SDL3_image)
+if(EMSCRIPTEN)
+  target_link_options(cardart_name_table_test PRIVATE -sFETCH=1 -sEXIT_RUNTIME=1 -sALLOW_MEMORY_GROWTH=1)
+endif()
+foreach(target cardart_modded cardart_name_table_test)
+  target_sources(${target} PRIVATE src/baseline.cpp)
+  target_link_libraries(${target} PRIVATE JPEG::JPEG)
+endforeach()
 if(NOT EMSCRIPTEN)
   # Neither phone SDK ships libcurl: iOS uses NSURLSession, Android java.net.
   if(NOT WIN32 AND NOT IOS AND NOT ANDROID)

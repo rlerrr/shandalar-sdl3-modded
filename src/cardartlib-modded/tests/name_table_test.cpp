@@ -160,7 +160,11 @@ int main(int argc, char** argv)
       if (GetPixel(dc, x, y) != RGB(255, 255, 255)) return 27;
   DeleteDC(dc);
   DeleteObject(bitmap);
+  (*cache)["legacy"] = SDL_CreateSurface(1, 1, SDL_PIXELFORMAT_BGRA32);
+  DestroyLegacyCardArt();
+  if (cache->count("legacy") || cache->at("test-crop") != image) return 45;
   DestroyAllBigArts();
+  if (!cache->empty() || !crop_usage.empty()) return 46;
   clear_names();
   deinit();
   if (!write_fixture(path, UINT32_MAX, false) || loadDat(path) || idToName) return 4;

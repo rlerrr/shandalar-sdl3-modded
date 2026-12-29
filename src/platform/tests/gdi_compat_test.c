@@ -40,6 +40,21 @@ int main(void)
   palette = CreatePalette((const LOGPALETTE *)&palette_data);
   destination = shandalar_create_screen_dc(4, 4);
   CHECK(palette && destination);
+  {
+    const unsigned char pixels[] = {
+      7, 11, 19, 255,  1, 2, 3, 255,  0, 0, 200, 128,  1, 2, 3, 0
+    };
+    ExcludeClipRect(destination, 1, 0, 2, 1);
+    CHECK(shandalar_dc_blit_bgra32(destination, 0, 0, 4, 1, pixels, 16,
+                                   4, 1, 0, 0, 4, 1, 255));
+    CHECK(GetPixel(destination, 0, 0) == RGB(19, 11, 7));
+    CHECK(GetPixel(destination, 1, 0) == RGB(0, 0, 0));
+    CHECK(GetPixel(destination, 2, 0) == RGB(100, 0, 0));
+    CHECK(GetPixel(destination, 3, 0) == RGB(0, 0, 0));
+    SelectClipRgn(destination, NULL);
+    SetPixel(destination, 0, 0, RGB(0, 0, 0));
+    SetPixel(destination, 2, 0, RGB(0, 0, 0));
+  }
   CHECK(SelectPalette(destination, palette, FALSE) == NULL);
 
   mapping = CreateCompatibleDC(NULL);

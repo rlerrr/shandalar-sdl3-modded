@@ -323,6 +323,22 @@ int IsSmallArtRightSize(int id, int version, int width, int height) {
 	return LoadBigArt(id, version, width, height);
 }
 
+// Screen transitions may release unbounded legacy art. Printing crops and
+// their scaled variants already have independent eviction limits.
+extern "C" void DestroyLegacyCardArt(void) {
+	EnterCriticalSection(&crit);
+	for (auto it = cache->begin(); it != cache->end();) {
+		if (crop_usage.count(it->first)) {
+			++it;
+			continue;
+		}
+		art_scale::forget(it->second);
+		SDL_DestroySurface(it->second);
+		it = cache->erase(it);
+	}
+	LeaveCriticalSection(&crit);
+}
+
 void DestroyAllBigArts(void) {
 	EnterCriticalSection(&crit);
 	art_scale::recent.clear();
