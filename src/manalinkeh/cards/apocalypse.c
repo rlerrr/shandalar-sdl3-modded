@@ -587,9 +587,8 @@ int card_brass_herald(int player, int card, event_t event){
 			}
 		}
 	}
-	else if( (instance = in_play(player, card) ) && ( get_card_instance(player, card)->info_slot >= 1 ) &&
-	         has_subtype(affected_card_controller, affected_card, get_card_instance(player, card)->info_slot -1) ){
-		     boost_creature_type(player, card, event, 0, 1, 1, 0, 0);
+	else if( (event == EVENT_POWER || event == EVENT_TOUGHNESS) && (instance = in_play(player, card)) && instance->info_slot >= 1 ){
+		boost_creature_type(player, card, event, instance->info_slot - 1, 1, 1, 0, BCT_INCLUDE_SELF);
 	}
 
 	return 0;

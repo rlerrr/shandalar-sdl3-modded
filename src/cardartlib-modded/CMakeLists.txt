@@ -43,10 +43,15 @@ target_link_libraries(cardart_name_table_test PRIVATE shandalar_platform SDL3_im
 if(EMSCRIPTEN)
   target_link_options(cardart_name_table_test PRIVATE -sFETCH=1 -sEXIT_RUNTIME=1 -sALLOW_MEMORY_GROWTH=1)
 endif()
-foreach(target cardart_modded cardart_name_table_test)
-  target_sources(${target} PRIVATE src/baseline.cpp)
-  target_link_libraries(${target} PRIVATE JPEG::JPEG)
-endforeach()
+# Reuse libjpeg when available. Native SDL_image backends such as ImageIO
+# can decode the original crops without a separate JPEG dependency.
+if(TARGET JPEG::JPEG)
+  foreach(target cardart_modded cardart_name_table_test)
+    target_compile_definitions(${target} PRIVATE SHANDALAR_BASELINE_CROPS)
+    target_sources(${target} PRIVATE src/baseline.cpp)
+    target_link_libraries(${target} PRIVATE JPEG::JPEG)
+  endforeach()
+endif()
 if(NOT EMSCRIPTEN)
   # Neither phone SDK ships libcurl: iOS uses NSURLSession, Android java.net.
   if(NOT WIN32 AND NOT IOS AND NOT ANDROID)

@@ -1,6 +1,8 @@
 // Included by main.cpp. Catalog and decoded cache access is serialized by crit.
 #include "../printing_art.h"
+#ifdef SHANDALAR_BASELINE_CROPS
 bool baseline_crop(std::vector<char>&);
+#endif
 #include "platform/mod_overlay.h"
 #ifdef __EMSCRIPTEN__
 #include <emscripten/fetch.h>
@@ -122,6 +124,7 @@ static void finish_crop(CropJob *job)
 }
 
 #ifdef __EMSCRIPTEN__
+#ifdef SHANDALAR_BASELINE_CROPS
 static void stored_crop(emscripten_fetch_t *fetch)
 {
     delete static_cast<std::vector<char> *>(fetch->userData);
@@ -143,6 +146,7 @@ static void store_baseline(const std::string& url, std::vector<char>& bytes)
     attr.onsuccess = attr.onerror = stored_crop;
     if (!emscripten_fetch(&attr, url.c_str())) delete data;
 }
+#endif
 
 static void fetched_crop(emscripten_fetch_t *fetch)
 {
@@ -173,7 +177,9 @@ static int SDLCALL fetch_crop(void *context)
 {
     auto job = static_cast<CropJob*>(context);
     if (!download_crop(job->url, job->bytes)) job->bytes.clear();
+#ifdef SHANDALAR_BASELINE_CROPS
     else baseline_crop(job->bytes);
+#endif
     finish_crop(job);
     return 0;
 }
@@ -215,14 +221,14 @@ static void collect_crops(bool shutdown)
         job.fetch = nullptr;
 #endif
         if (!shutdown) {
-#ifdef __EMSCRIPTEN__
+#if defined(__EMSCRIPTEN__) && defined(SHANDALAR_BASELINE_CROPS)
             bool converted = baseline_crop(job.bytes);
 #endif
             if (job.bytes.empty() || !decode_crop(job.url, SDL_IOFromConstMem(job.bytes.data(), job.bytes.size())))
                 retry_after[job.url] = SDL_GetTicks() + 60000;
-#ifdef __EMSCRIPTEN__
+#if defined(__EMSCRIPTEN__) && defined(SHANDALAR_BASELINE_CROPS)
             else if (converted) store_baseline(job.url, job.bytes);
-#else
+#elif !defined(__EMSCRIPTEN__)
             else {
                 std::string path = crop_file(job.url);
                 if (!path.empty()) SDL_SaveFile(path.c_str(), job.bytes.data(), job.bytes.size());
@@ -253,6 +259,7 @@ static int request_crop(const Crop& crop)
 #ifndef __EMSCRIPTEN__
     std::string path = crop_file(crop.url);
     if (!path.empty()) {
+#ifdef SHANDALAR_BASELINE_CROPS
         size_t size = 0;
         if (char *data = static_cast<char *>(SDL_LoadFile(path.c_str(), &size))) {
             std::vector<char> bytes(data, data + size);
@@ -268,6 +275,9 @@ static int request_crop(const Crop& crop)
                 return 1;
             }
         }
+#else
+        if (decode_crop(crop.url, SDL_IOFromFile(path.c_str(), "rb"))) return 1;
+#endif
     }
 #endif
     if (!shandalar_assets_fetch_enabled()) return -1;

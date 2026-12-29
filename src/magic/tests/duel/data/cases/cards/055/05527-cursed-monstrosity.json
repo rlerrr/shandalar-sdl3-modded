@@ -279,6 +279,11 @@
       ],
       "steps": [
         {
+          "op": "choose_dialog",
+          "player": 1,
+          "value": 0
+        },
+        {
           "op": "choose_target",
           "ref": "source",
           "player": -1
