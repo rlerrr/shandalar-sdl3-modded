@@ -573,6 +573,10 @@ int effect_damage(int player, int card, event_t event)
 	   * ruling is that the damage is still dealt but the damaged player's life total doesn't change (or doesn't
 	   * change as much).  Similarly, Platinum Emperion will prevent the life total from changing in lose_life()
 	   * below, but the damage is still dealt and lifelink still applies. */
+	  // Corrupt gains life from the amount left after prevention.
+	  if (instance->display_pic_csv_id == CARD_ID_CORRUPT && instance->targets[10].card == CARD_ID_CORRUPT)
+		gain_life(instance->damage_source_player, damage_dealt);
+
 	  if (instance->ext->sp_keywords & SP_KEYWORD_LIFELINK)
 		gain_life_from_lifelink(instance->damage_source_player, damage_dealt);
 
@@ -820,12 +824,7 @@ void after_damage(void)
 		  if (flags)	// Prevent them from retriggering if this gets regenerated
 			remove_special_flags(player, card, SF_LETHAL_DAMAGE_DESTROY | SF_LETHAL_DAMAGE_BURY | SF_LETHAL_DAMAGE_EXILE|SF_EXILE_IF_DAMAGED);
 
-		  // Exile-on-death damage already installed a replacement effect.
-		  // Only unconditional exile bypasses destruction and regeneration.
-		  if (flags & SF_EXILE_IF_DAMAGED){ // Pit Spawn/Sword of Kaldra
-				kill_mode = KILL_EXILE;
-		  }
-		  else if (flags & SF_LETHAL_DAMAGE_BURY){		// Phage the Untouchable
+		  if (flags & SF_LETHAL_DAMAGE_BURY){		// Phage the Untouchable
 					kill_mode = KILL_BURY;
 		  }
 		  else if ((flags & SF_LETHAL_DAMAGE_DESTROY)	// Deathtouch
@@ -834,10 +833,13 @@ void after_damage(void)
 						kill_mode = KILL_DESTROY;
 		  }
 
-		  if (kill_mode){
-				kill_card(player, card, kill_mode);
+		  // Pit Spawn and Sword of Kaldra exile only creatures that survive lethal damage.
+		  if (kill_mode)
+			kill_card(player, card, kill_mode);
+		  if ((flags & SF_EXILE_IF_DAMAGED) && in_play(player, card) && !is_this_dying(player, card)){
+				kill_card(player, card, KILL_EXILE);
 		  }
-		  else{
+		  else if (!kill_mode){
 				if( check_special_flags3(player, card, SF3_ARCHANGEL_OF_THUNE_COUNTER) && is_what(player, card, TYPE_CREATURE) ){
 					int amount = get_card_instance(player, card)->eot_toughness;
 					if( amount ){

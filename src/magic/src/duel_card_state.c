@@ -658,6 +658,7 @@ int regenerate_or_graveyard_triggers(void)
   }
 
   g_regenerate_or_graveyard_triggers_in_progress = 1;
+  int damage_already_pending = g_land_can_be_played & LCBP_PENDING_DAMAGE_CARDS;
 
   do
   {
@@ -671,6 +672,11 @@ int regenerate_or_graveyard_triggers(void)
     dispatch_trigger_twice_once_with_each_player_as_reason(g_current_player, TRIGGER_GRAVEYARD_FROM_PLAY, gs_cards_to_graveyard_008a8ed0, 0);
   } while (pending_killed_card_handler != 0);
   g_regenerate_or_graveyard_triggers_in_progress = 0;
+
+  // A leave-play trigger may create damage outside normal stack resolution.
+  if (!damage_already_pending && !g_nested_trigger_depth && !g_stack_size &&
+      (g_land_can_be_played & (LCBP_PENDING_DAMAGE_CARDS | LCBP_DAMAGE_PREVENTION)) == LCBP_PENDING_DAMAGE_CARDS)
+    process_damage_prevention(g_current_player);
 
   TENTATIVE_reassess_all_cards(0, 0xff);
   return 0;

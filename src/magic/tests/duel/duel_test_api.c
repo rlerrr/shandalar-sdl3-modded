@@ -474,7 +474,6 @@ static int choose(void *context, const DuelChoiceRequest *request, DuelChoiceAns
     answer->value=selected; answer->card=-1;
     return 1;
   }
-  if (choose_mode_intent(request,answer)) return 1;
   /* Mana output and a public recovery reveal have OK-only notices. These exact
      notices carry no gameplay choice; other dialogs remain scripted. */
   if (request->kind == DUEL_CHOICE_DIALOG && request->player == 1 && request->prompt) {
@@ -489,6 +488,7 @@ static int choose(void *context, const DuelChoiceRequest *request, DuelChoiceAns
       }
     }
   }
+  if (choose_mode_intent(request,answer)) return 1;
   /* A one-option color prompt has no branching decision. Select its sole
      legal value unless the test supplied an explicit color choice. */
   if (request->kind == DUEL_CHOICE_COLOR && request->count>0 &&

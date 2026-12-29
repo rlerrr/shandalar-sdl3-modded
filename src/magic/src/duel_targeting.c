@@ -1,3 +1,4 @@
+#include "magic/src/turn_control.h"
 #include "duel_host.h"
 #include <stdlib.h>
 #include <stddef.h>
@@ -360,7 +361,7 @@ int choose_a_number(int player, char *prompt, int maxnum)
     return maxnum;
   }
 
-  if (player == g_other_player && (g_duel_network_flags & 2) != 0)
+  if (decision_player(player) == g_other_player && (g_duel_network_flags & 2) != 0)
   {
     TENTATIVE_wait_for_network_result(player, 0xe);
     maxnum = g_dialog_result_network_packet.result;
@@ -368,7 +369,7 @@ int choose_a_number(int player, char *prompt, int maxnum)
 
   chosen = prompt_for_life_total(player, prompt, maxnum);
 
-  if (player == g_active_player && (g_duel_network_flags & 2) != 0)
+  if (decision_player(player) == g_active_player && (g_duel_network_flags & 2) != 0)
   {
     g_dialog_result_network_packet.packet_type = 0xe;
     g_dialog_result_network_packet.result = chosen;
@@ -390,14 +391,14 @@ int choose_a_color(int player, const char *prompt, int use_color_names_instead_o
     return ai_choice;
   }
 
-  if (g_other_player == player && (g_duel_network_flags & 2) != 0)
+  if (g_other_player == decision_player(player) && (g_duel_network_flags & 2) != 0)
   {
     TENTATIVE_wait_for_network_result(player, 0xf);
     return g_dialog_result_network_packet.result;
   }
 
   chosen_color = choose_a_color_dialog(player, prompt, use_color_names_instead_of_land, ai_choice, available_colors);
-  if (player == g_active_player && (g_duel_network_flags & 2) != 0)
+  if (decision_player(player) == g_active_player && (g_duel_network_flags & 2) != 0)
   {
     g_dialog_result_network_packet.packet_type = '\x0f';
     g_dialog_result_network_packet.result = chosen_color;
@@ -421,13 +422,13 @@ int select_damage_card_from_list(int player,
 
   selected = -1;
 
-  if (player == g_other_player && (g_duel_network_flags & 2) != 0)
+  if (decision_player(player) == g_other_player && (g_duel_network_flags & 2) != 0)
   {
     TENTATIVE_wait_for_network_result(player, 0x19);
     selected = g_network_result_packet.result;
   }
 
-  if (player == g_active_player && g_duel_ai_mode_state != 1)
+  if (decision_player(player) == g_active_player && g_duel_ai_mode_state != 1)
   {
     selected = show_damage_assignment_cardlist(internal_card_ids, damage_amounts, count, title, allow_cancel, prompt);
     if ((g_duel_network_flags & 2) != 0)
@@ -455,13 +456,13 @@ int select_card_from_graveyard(int player,
 
   result = -1;
 
-  if (g_other_player == player && (g_duel_network_flags & 2) != 0)
+  if (g_other_player == decision_player(player) && (g_duel_network_flags & 2) != 0)
   {
     TENTATIVE_wait_for_network_result(player, 0x19);
     result = g_network_result_packet.result;
   }
 
-  if (g_active_player == player && g_duel_ai_mode_state != 1)
+  if (g_active_player == decision_player(player) && g_duel_ai_mode_state != 1)
   {
     result = (int)show_selectable_cardlist(graveyard,
                                            allowed_cards,
@@ -497,12 +498,12 @@ int show_deck(int player, int *cards, int count, char *title, int require_select
   int i;
   int result;
 
-  if (((player == g_other_player) && ((g_duel_network_flags & 2) != 0)) && g_duel_active != 0)
+  if (((decision_player(player) == g_other_player) && ((g_duel_network_flags & 2) != 0)) && g_duel_active != 0)
   {
     TENTATIVE_wait_for_network_result(player, 0x19);
     return g_network_result_packet.result;
   }
-  else if (((player == g_other_player) && ((g_duel_network_flags & 2) == 0)) || g_duel_ai_mode_state == 1)
+  else if (((decision_player(player) == g_other_player) && ((g_duel_network_flags & 2) == 0)) || g_duel_ai_mode_state == 1)
   {
     valid_count = 0;
     for (i = 0; i < count; ++i)
@@ -515,7 +516,7 @@ int show_deck(int player, int *cards, int count, char *title, int require_select
     }
 
     g_ai_recorded_choice = internal_rand(valid_count);
-    if (player != g_active_player)
+    if (decision_player(player) != g_active_player)
     {
       if (g_duel_ai_mode_state == 1)
       {
@@ -580,7 +581,7 @@ int show_deck(int player, int *cards, int count, char *title, int require_select
   else
   {
     result = show_cardlist_if_human(cards, count, title, require_selection, prompt);
-    if ((player == g_active_player) && ((g_duel_network_flags & 2) != 0))
+    if ((decision_player(player) == g_active_player) && ((g_duel_network_flags & 2) != 0))
     {
       g_network_result_packet.result = result;
       g_network_result_packet.packet_type = 0x19;
@@ -689,7 +690,7 @@ int select_card_for_action(int player,
   int selected_internal_id;         /* ebp - 0xf4 */
   int candidate_players[60];        /* ebp - 0xf0 */
 
-  if (g_spell_fizzled == 1 || (g_duel_ai_mode_state == 1 && g_active_player == player))
+  if (g_spell_fizzled == 1 || (g_duel_ai_mode_state == 1 && g_active_player == decision_player(player)))
   {
     return -1;
   }
@@ -699,7 +700,7 @@ int select_card_for_action(int player,
     player_to_check = arg_2;
   }
 
-  if ((player == g_other_player && (g_duel_network_flags & 2) == 0) || g_duel_ai_mode_state == 1 || g_duel_network_state != 0)
+  if ((decision_player(player) == g_other_player && (g_duel_network_flags & 2) == 0) || g_duel_ai_mode_state == 1 || g_duel_network_state != 0)
   {
     candidate_count = 0;
 
@@ -718,7 +719,7 @@ int select_card_for_action(int player,
         }
 
         if (((PLAYER_CARD_INSTANCE(current_player, current_card).state & (STATE_OUBLIETTED | STATE_IN_PLAY)) != STATE_IN_PLAY) &&
-            !(g_active_player == player && g_duel_network_state != 0))
+            !(g_active_player == decision_player(player) && g_duel_network_state != 0))
         {
           continue;
         }
@@ -754,7 +755,7 @@ int select_card_for_action(int player,
       return -1;
     }
 
-    if (g_active_player == player)
+    if (g_active_player == decision_player(player))
     {
     select_card_for_action_retry:
       candidate_count = internal_rand(candidate_count);
@@ -1004,7 +1005,7 @@ int choose_creature_to_sacrifice(int player)
   int internal_card_id;
   int card_value;
 
-  if ((player == g_active_player || (g_duel_network_flags & 2) != 0) && g_duel_ai_mode_state != 1)
+  if ((decision_player(player) == g_active_player || (g_duel_network_flags & 2) != 0) && g_duel_ai_mode_state != 1)
   {
     if (!C_real_select_target(player, player, player, TARGET_ZONE_IN_PLAY, TYPE_CREATURE, TYPE_NONE, 0, 0,
                               COLOR_TEST_0, COLOR_TEST_0, -1, ~SUB_WALL, -1, -1, 0, 0, 0,

@@ -1932,7 +1932,7 @@ int card_lynessa_zephyr_mage(int player, int card, event_t event){
 			else{
 				int result = target_for_lynessa(player, card, 1);
 				if( result != -1 ){
-					instance->targets[0].player = player;
+					instance->targets[0].player = 1-player;
 					instance->targets[0].card = result;
 					instance->number_of_targets = 1;
 				}

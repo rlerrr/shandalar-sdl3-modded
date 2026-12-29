@@ -5464,7 +5464,7 @@ int card_mage_ring_network(int player, int card, event_t event){
 								"Produce mana", mana_producer(player, card, EVENT_CAN_ACTIVATE), 2,
 								"Add a counter", ! paying_mana() && generic_activated_ability(player, card, EVENT_CAN_ACTIVATE, GAA_UNTAPPED,
 																		                       MANACOST_X(2), 0, NULL, NULL), 5,
-								"Remove X and produce X", counter_count, counter_count > 1 ? 10 : 1);
+								"Remove X and produce X", !paying_mana() || counter_count, counter_count > 1 ? 10 : 0);
 
 			if( ! choice ){
 				spell_fizzled = 1;

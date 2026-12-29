@@ -238,8 +238,8 @@ int card_acrobatic_maneuver(int player, int card, event_t event){
 		if( valid_target(&td) ){
 			blink_effect(instance->targets[0].player, instance->targets[0].card, 0);
 			draw_cards(player, 1);
-			kill_card(player, card, KILL_DESTROY );
 		}
+		kill_card(player, card, KILL_DESTROY);
 	}
 
 	return 0;
@@ -1524,7 +1524,7 @@ int card_metallurgic_summonings(int player, int card, event_t event){
 		}
 	}
 
-	return generic_activated_ability(player, card, event, GAA_SACRIFICE_ME, MANACOST_XU(3, 2), 0, NULL, NULL);
+	return generic_activated_ability(player, card, event, GAA_RFG_ME, MANACOST_XU(3, 2), 0, NULL, NULL);
 }
 
 int card_minister_of_inquiries(int player, int card, event_t event){
@@ -1590,7 +1590,7 @@ int card_padeem_consul_of_innovation(int player, int card, event_t event){
 		default_test_definition(&test, TYPE_ARTIFACT);
 		int my_cmc = check_battlefield_for_special_card(player, card, player, CBFSC_GET_MAX_CMC, &test);
 		int ai_cmc = check_battlefield_for_special_card(player, card, 1-player, CBFSC_GET_MAX_CMC, &test);
-		if( my_cmc >= ai_cmc ){
+		if( my_cmc >= ai_cmc && check_battlefield_for_special_card(player, card, player, 0, &test) ){
 			draw_cards(player, 1);
 		}
 	}
@@ -5870,9 +5870,14 @@ int card_unlicensed_disintegration(int player, int card, event_t event){
 
 	if( event == EVENT_RESOLVE_SPELL ){
 		if( valid_target(&td) ){
-			kill_card(instance->targets[0].player, instance->targets[0].card, KILL_DESTROY);
-			if( count_subtype(player, TYPE_ARTIFACT, -1) ){
-				damage_player(instance->targets[0].player, 3, player, card);
+			target_t victim = instance->targets[0];
+			kill_card(victim.player, victim.card, KILL_DESTROY);
+			// Destruction can remain pending until the regeneration window.
+			for( int c = 0; c < active_cards_count[player]; ++c ){
+				if( in_play(player, c) && !is_this_dying(player, c) && is_what(player, c, TYPE_ARTIFACT) ){
+					damage_player(victim.player, 3, player, card);
+					break;
+				}
 			}
 		}
 		kill_card(player, card, KILL_DESTROY);
@@ -7733,11 +7738,12 @@ int card_liberating_combustion(int player, int card, event_t event){
 				scnprintf(test.message, 100, "Select a card named %s.", cards_ptr[test.id]->name);
 				int result = new_global_tutor(player, player, TUTOR_FROM_DECK, TUTOR_HAND, 0, AI_FIRST_FOUND, &test);
 			    if( result <= -1 ){
-				new_global_tutor(player, player, TUTOR_FROM_GRAVE, TUTOR_HAND, 0, AI_FIRST_FOUND, &test);
+				new_global_tutor(player, player, TUTOR_FROM_GRAVE_NOTARGET, TUTOR_HAND, 0, AI_FIRST_FOUND, &test);
 			    }
 		   }
-		   kill_card(player, card, KILL_DESTROY);
-	   }
+		}
+		kill_card(player, card, KILL_DESTROY);
+		return 0;
 	}
 	return generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_CREATURE", 1, NULL);
 }

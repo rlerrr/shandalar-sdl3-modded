@@ -1866,6 +1866,13 @@ int card_fortunes_favor(int player, int card, event_t event)
 	 * Target opponent looks at the top four cards of your library and separates them into a face-down pile and a face-up pile.
 	   Put one pile into your hand and the other into your graveyard. */
 
+	if( event == EVENT_CAN_CAST ){
+		return opponent_is_valid_target(player, card);
+	}
+	if (event == EVENT_RESOLVE_SPELL && !opponent_is_valid_target(player, card)){
+		kill_card(player, card, KILL_DESTROY);
+		return 0;
+	}
 	if (event == EVENT_RESOLVE_SPELL ){
 		int max = MIN(count_deck(player), 4);
 		if( max ){
@@ -5031,7 +5038,7 @@ int card_crop_sigil(int player, int card, event_t event)
 		if( charge_mana_for_activated_ability(player, card, MANACOST_XG(2, 1)) ){
 			if( ! graveyard_has_shroud(player) ){
 				test_definition_t test;
-				new_default_test_definition(&test, TYPE_INSTANT, "Select target creature card.");
+				new_default_test_definition(&test, TYPE_CREATURE, "Select target creature card.");
 				test.id = cards_data[iid_draw_a_card].id;
 				test.id_flag = DOESNT_MATCH;
 				int base_target = 0;
@@ -5043,7 +5050,7 @@ int card_crop_sigil(int player, int card, event_t event)
 				}
 
 				test_definition_t test2;
-				new_default_test_definition(&test2, TYPE_SORCERY, "Select target land card.");
+				new_default_test_definition(&test2, TYPE_LAND, "Select target land card.");
 				test2.id = cards_data[iid_draw_a_card].id;
 				test2.id_flag = DOESNT_MATCH;
 				new_select_target_from_grave(player, card, player, 0, AI_MAX_VALUE, &test2, base_target);
@@ -5902,7 +5909,7 @@ int card_gisa_and_geralf(int player, int card, event_t event)
 			if( selected != -1 ){
 				if( charge_mana_from_id(player, -1, event, cards_data[playable[0][selected]].id) ){
 					get_card_instance(player, card)->info_slot = 1;
-					play_card_in_grave_for_free(player, playable[1][selected], 1);
+					play_card_in_grave_for_free(player, player, playable[1][selected]);
 					cant_be_responded_to = 1;	// The spell will be respondable to, but this (fake) activation won't
 				}
 				else{
@@ -5950,6 +5957,7 @@ int card_grim_flayer(int player, int card, event_t event)
 		if( amount > 1 ){
 			rearrange_top_x(player, player, amount);
 		}
+		dispatch_event(player, -1, EVENT_SURVEIL);
   }
 
   if ((event == EVENT_POWER || event == EVENT_TOUGHNESS) && affect_me(player, card)

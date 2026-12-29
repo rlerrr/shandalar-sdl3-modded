@@ -381,10 +381,8 @@ class Scene:
         self.start_entry(observe=has_target)
         if has_target:
             self.emit('choose_target', 'enemy_permanent', player=self.actor)
-            # If an engine incorrectly searches for a Forest after failing to destroy
-            # the indestructible target, legally choose zero cards. The final state
-            # and this explicit unused-intent receipt still require the correct limit.
-            self.pick('forest', decline=not selected)
+            # A concrete Forest choice must remain unused when nothing was destroyed.
+            self.pick('forest', decline=not selected and mode != 'indestructible')
         self.finish_entry(unused=int(mode == 'indestructible'), observe=has_target)
         if has_target:
             self.shuffles[self.actor] = 1
@@ -459,7 +457,7 @@ class Scene:
                 self.emit('choose_zone_card', player=self.foe, value=self.id(second))
             self.pick('secret')
         else:
-            self.pick('secret', decline=True)
+            self.pick('secret')  # No cards were revealed, so this choice must remain unused.
         self.finish_entry(unused=int(amount == 0), observe=mode == 'life_two')
         if amount:
             self.life[self.actor] -= amount

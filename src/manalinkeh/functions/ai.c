@@ -1,4 +1,5 @@
 #include "manalink.h"
+#include "../restricted_mana.h"
 #include "../graveyard_deaths.h"
 
 int get_usertime_of_current_thread_in_ms(void);	// exe
@@ -130,6 +131,9 @@ extern int challenge_round, challenge1, challenge2, challenge3, challenge4;
   BACKUP_ARRAY(disp_card_ext);		\
   BACKUP_ARRAY(card_flags);			\
   BACKUP_ARRAY(your_spells_cant_be_countered_by_color);\
+  BACKUP_ARRAY(snow_pool); \
+  BACKUP_ARRAY(myr_mana); \
+  BACKUP_ARRAY(artifact_ability_mana); \
   BACKUP_ARRAY(mana_colors_added);\
   BACKUP_ARRAY(mana_color_override);\
   BACKUP_ARRAY(mana_quantity_override);\
@@ -139,6 +143,7 @@ extern int challenge_round, challenge1, challenge2, challenge3, challenge4;
   BACKUP_ARRAY(graveyard_death_sources);\
   BACKUP_SCALAR(graveyard_death_turn);\
   BACKUP_ARRAY(graveyard_source);			\
+  BACKUP_SCALAR(first_graveyard_source_this_turn); \
   BACKUP_SCALAR(next_graveyard_source_id);	\
   BACKUP_SCALAR(turn_count);				\
   BACKUP_SCALAR(always_prompt_for_color);	\

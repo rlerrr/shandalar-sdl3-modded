@@ -31,8 +31,8 @@ class FiniteLandGuards(unittest.TestCase):
  def test_no_synthetic_counters_damage_or_life(self):
   for b in self.boards():self.assertFalse({s[0] for s in b.steps}&{'set_life','gain_life','deal_damage','set_counter','destroy','spawn_token'})
 
- def test_mage_ring_ai_mana_uses_the_actual_offered_dialog_only(self):
-  for b in self.boards():self.assertEqual(sum(s[0]=='choose_dialog' for s in b.steps),int(b.csvid==15176 and b.owner==1))
+ def test_mage_ring_mana_uses_the_actual_offered_dialog_only(self):
+  for b in self.boards():self.assertEqual(sum(s[0]=='choose_dialog' for s in b.steps),int(b.csvid==15176))
  def test_storage_mode_retains_exact_one_cost_and_a_paid_reserve_control(self):
   for k,left in (('store_exact_one',0),('store_with_reserve',1)):
    for p in (0,1):

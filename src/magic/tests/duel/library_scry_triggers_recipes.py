@@ -649,17 +649,10 @@ class FollowOn(Duel):
         self.emit('untap_step', player=0)
         revealing = self.mode == 'opening_reveal'
         self.emit('choose_dialog', player=self.actor, value=int(not revealing))
-        early_foreign_plan = 0
         if revealing and self.actor == 0:
             self.plan_scry(3, bottom=True, reorder=True)
-        elif revealing:
-            # A legacy misrouted Scry asks the human seat about its two cards.
-            # Let that actual path proceed and assert no early selector or move.
-            self.emit('choose_zone', player=0, value=1)
-            self.emit('choose_zone', player=0, value=0)
-            early_foreign_plan = 2
         self.emit('upkeep_step', player=0)
-        self.emit('assert_unused_choices', value=early_foreign_plan)
+        self.emit('assert_unused_choices', value=0)
         self.emit('assert_choices_consumed')
         if revealing and self.actor == 0:
             self.emit('assert_scry_result', player=0, value=3)

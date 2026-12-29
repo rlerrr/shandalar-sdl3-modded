@@ -1985,7 +1985,11 @@ int card_liliana_deaths_majesty(int player, int card, event_t event){
 		if( choice == CHOICE_REANIMATE ){
 			int selected = validate_target_from_grave_source(player, card, player, 0);
 			if( selected != -1 ){
-				reanimate_permanent(player, card, player, selected, REANIMATE_DEFAULT);
+				int creature = reanimate_permanent(player, card, player, selected, REANIMATE_DEFAULT);
+				if( creature >= 0 && in_play(player, creature) ){
+					add_a_subtype_permanently(player, card, player, creature, SUBTYPE_ZOMBIE);
+					change_color(player, card, player, creature, COLOR_TEST_BLACK, CHANGE_COLOR_ADD);
+				}
 			}
 		}
 
@@ -2482,7 +2486,7 @@ int card_battlefield_scavenger(int player, int card, event_t event){// in progre
 	 * You may exert ~ as it attacks.
 	 * Whenever you exert a creature, you may discard a card. If you do, draw a card. */
 
-   if( declare_attackers_trigger(player, card, event, hand_count[player] ? DAT_RESOLVE_TRIGGER_AI(player) : 0, player, card) ){
+   if( declare_attackers_trigger(player, card, event, DAT_RESOLVE_TRIGGER_AI(player), player, card) ){
 	    int exerted = alternate_legacy_text(2, player, does_not_untap_effect(player, card, player, card, 0, 1));
 		if(exerted){
 		    test_definition_t this_test;
@@ -2657,7 +2661,7 @@ int card_consuming_fervor(int player, int card, event_t event){
 		card_instance_t *instance = get_card_instance(player, card);
 
 		if ( !(is_humiliated(instance->damage_target_player, instance->damage_target_card, AL_TRIG)) ){
-		     upkeep_trigger_ability(player, card, event, player);
+		     upkeep_trigger_ability(player, card, event, instance->damage_target_player);
 
 		     if( event == EVENT_UPKEEP_TRIGGER_ABILITY ){
                  add_minus1_minus1_counters(player, card, instance->damage_target_player, instance->damage_target_card, 1);
@@ -2800,13 +2804,16 @@ int card_glorybringer(int player, int card, event_t event){
 	td.preferred_controller = td.allowed_controller = 1-player;
 	td.required_subtype = SUBTYPE_DRAGON;
 	td.special = TARGET_SPECIAL_ILLEGAL_SUBTYPE;
-	td.allow_cancel = 1;
+	td.allow_cancel = 0;
 
-	if( declare_attackers_trigger(player, card, event, DAT_RESOLVE_TRIGGER_AI(player), player, card) && can_target(&td) ){
+	if( declare_attackers_trigger(player, card, event, DAT_RESOLVE_TRIGGER_AI(player), player, card) ){
+		does_not_untap_effect(player, card, player, card, 0, 1);
+		if( !can_target(&td) ){
+			return 0;
+		}
 		new_pick_target(&td, "Choose a non-Dragon creature an opponent controls", -1, GS_LITERAL_PROMPT);
 		if( spell_fizzled != 1 && valid_target(&td)){
 			damage_target0(player, card, 4);
-			does_not_untap_effect(player, card, player, card, EDNT_TAP_TARGET, 1);
 			get_card_instance(player, card)->number_of_targets = 0;
 		}
 	}
@@ -3841,12 +3848,25 @@ int card_sixth_sense(int player, int card, event_t event){
 	 * Enchant creature
 	 * Enchanted creature has "Whenever this creature deals combat damage to a player, you may draw a card." */
 
-   if( get_card_instance(player, card)->damage_target_player > -1 ){
-       if (attached_creature_deals_damage(player, card, event, DDBM_MUST_BE_COMBAT_DAMAGE|DDBM_MUST_DAMAGE_PLAYER|DDBM_REPORT_DAMAGE_DEALT|RESOLVE_TRIGGER_AI(player)))
-	   {
-	     draw_cards(player, 1);
-	   }
-   }
+	card_instance_t* instance = get_card_instance(player, card);
+	int p = instance->damage_target_player;
+	int c = instance->damage_target_card;
+	if( p >= 0 && c >= 0 && in_play(player, card) ){
+		// Keep the damage count on the Aura, but offer the trigger to the host's controller.
+		check_damage(p, c, event, DDBM_MUST_BE_COMBAT_DAMAGE | DDBM_MUST_DAMAGE_PLAYER, player, card);
+		if( trigger_condition == TRIGGER_DEAL_DAMAGE && affect_me(p, c) &&
+			reason_for_trigger_controller == p && instance->targets[8].player > 0 ){
+			if( event == EVENT_TRIGGER ){
+				event_result |= RESOLVE_TRIGGER_AI(p);
+			} else if( event == EVENT_RESOLVE_TRIGGER ){
+				int draws = instance->targets[8].player;
+				instance->targets[8].player = 0;
+				draw_cards(p, draws);
+			} else if( event == EVENT_END_TRIGGER ){
+				instance->targets[8].player = 0;
+			}
+		}
+	}
 
 	if( ! IS_AURA_EVENT(player, card, event) ){
 		return 0;
@@ -5676,7 +5696,7 @@ int card_oracles_vault(int player, int card, event_t event){
 
 	if( event == EVENT_CAN_ACTIVATE ){
 		if( (count_counters(player, card, COUNTER_BRICK) >= 3) ){
-		     generic_activated_ability(player, card, event, GAA_UNTAPPED, MANACOST0, 0, 0, NULL);
+			return generic_activated_ability(player, card, event, GAA_UNTAPPED, MANACOST0, 0, 0, NULL);
 		}
 		return generic_activated_ability(player, card, event, GAA_UNTAPPED, MANACOST_X(2), 0, 0, 0);
 	}
@@ -5707,22 +5727,16 @@ int card_oracles_vault(int player, int card, event_t event){
 
 	}
 
-	if (event == EVENT_RESOLVE_ACTIVATION ){
-		     if( instance->info_slot == CHOICE_EXILE_PAY ){
-                 if( deck_ptr[player][0] != -1 ){
-			         create_may_play_card_from_exile_effect(player, card, player, cards_data[deck_ptr[player][0]].id, MPCFE_UNTIL_EOT);
-					 rfg_top_card_of_deck(player);
-			         add_counter(player, card, player, card, COUNTER_BRICK);
-				 }
-		     }
-			 if( instance->info_slot == CHOICE_EXILE_FREE ){
-                 if( deck_ptr[player][0] != -1 ){
-					 create_may_play_card_from_exile_effect(player, card, player, cards_data[deck_ptr[player][0]].id, MPCFE_UNTIL_EOT | MPCFE_FOR_FREE);
-					 rfg_top_card_of_deck(player);
-				 }
-			 }
+	if( event == EVENT_RESOLVE_ACTIVATION ){
+		if( deck_ptr[player][0] != -1 ){
+			int flags = MPCFE_UNTIL_EOT | (instance->info_slot == CHOICE_EXILE_FREE ? MPCFE_FOR_FREE : 0);
+			create_may_play_card_from_exile_effect(player, card, player, cards_data[deck_ptr[player][0]].id, flags);
+			rfg_top_card_of_deck(player);
+		}
+		if( instance->info_slot == CHOICE_EXILE_PAY && in_play(instance->parent_controller, instance->parent_card) ){
+			add_counter(player, card, instance->parent_controller, instance->parent_card, COUNTER_BRICK);
+		}
 	}
-
 	return 0;
 }
 

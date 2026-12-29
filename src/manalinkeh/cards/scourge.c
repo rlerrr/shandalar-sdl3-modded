@@ -63,7 +63,9 @@ static int counterspell_cycling(int player, int card, event_t event, int colorle
 			scnprintf(buffer, 100, " Counter %s\n Pass", get_card_name_by_id(get_id(card_on_stack_controller, card_on_stack)));
 
 			if( do_dialog(player, player, card, -1, -1, buffer, 0) == 0 ){
-				counterspell(player, card, EVENT_CAST_SPELL, NULL, 0);
+				// The Rules Engine is the affected card during a hand activation.
+				instance->targets[0].player = card_on_stack_controller;
+				instance->targets[0].card = card_on_stack;
 			}
 			else{
 				instance->info_slot = 0;
@@ -78,7 +80,7 @@ static int counterspell_cycling(int player, int card, event_t event, int colorle
 		}
 	}
 	if( event == EVENT_RESOLVE_ACTIVATION_FROM_HAND && spell_fizzled != 1 ){
-		if( !(player_bits[player] & PB_GY_ABILITIES_DISABLED) && instance->info_slot == 1 && counterspell_validate(player, card, &td, 0)){
+		if( instance->info_slot == 1 && counterspell_validate(player, card, &td, 0)){
 			real_counter_a_spell(player, card, instance->targets[0].player, instance->targets[0].card);
 		}
 		instance->number_of_targets = 0;
@@ -949,8 +951,6 @@ int card_decree_of_silence(int player, int card, event_t event){
 	 *		If there are three or more depletion counters on ~, sacrifice it.
 	 * Cycling |4|U|U
 	 * When you cycle ~, you may counter target spell. */
-
-	// 14/01/2017: Actually, the "counter-cycling" ability can't be coded.
 
 	if( IS_ACTIVATING_FROM_HAND(event) ){
 		return counterspell_cycling(player, card, event, MANACOST_XU(4, 2));

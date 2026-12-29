@@ -1,4 +1,9 @@
 #include "manalink.h"
+#include "../restricted_mana.h"
+
+int snow_pool[2][7];
+int myr_mana[2];
+int artifact_ability_mana[2];
 
 int tapped_for_mana[COLOR_ARTIFACT + 1] = { 0 };
 char always_prompt_for_color = 0;
@@ -2046,7 +2051,7 @@ int get_color_of_mana_produced_by_id(int csvid, int info_slot, int player){
 			} else {
 				color &= ~(COLOR_TEST_COLORLESS | COLOR_TEST_ARTIFACT);
 			}
-			return color;
+			return csvid == CARD_ID_PLAZA_OF_HARMONY ? color | COLOR_TEST_COLORLESS : color;
 		}
 		case CARD_ID_MOX_AMBER:{
 			if (info_slot == -1){
@@ -2120,9 +2125,12 @@ void minimize_nondraining_mana(void)
   int p, c, nondraining;
   for (p = 0; p <= 1; ++p)
 	for (c = 0; c < 7; ++c)
+	{
+	  snow_pool[p][c] = MIN(snow_pool[p][c], mana_pool[p][c]);
 	  if ((nondraining = (mana_doesnt_drain_from_pool[p][c] & MANADRAIN_AMT_MASK))
 		  && mana_pool[p][c] < nondraining)
 		mana_doesnt_drain_from_pool[p][c] = mana_pool[p][c] | (mana_doesnt_drain_from_pool[p][c] & ~MANADRAIN_AMT_MASK);
+	}
 }
 
 /* A specific amount of a specific color of mana already in player's mana pool doesn't drain until end of turn.  Unlike MANADRAIN_DOESNT_DRAIN and
@@ -2226,6 +2234,10 @@ void mana_burn(void)
 		}
 
 	  mana_pool[p][COLOR_ANY] = amt_left;
+	  for (int i = 0; i < 7; ++i)
+		snow_pool[p][i] = MIN(snow_pool[p][i], mana_pool[p][i]);
+	  myr_mana[p] = MIN(myr_mana[p], mana_pool[p][COLOR_COLORLESS]);
+	  artifact_ability_mana[p] = MIN(artifact_ability_mana[p], mana_pool[p][COLOR_ARTIFACT]);
 
 	  int setting_mana_burn;
 	  if (amt_drained > 0

@@ -62,27 +62,19 @@ static int cipher_legacy(int player, int card, event_t event){
 	if( get_card_instance(player, card)->damage_target_player > -1 ){
 		card_instance_t *instance;
 		if (IS_DDBM_EVENT(event) && (instance = in_play(player, card))){
-#if OLD_VERSION
-			int result = 0;
-			int p = instance->damage_target_player, c = instance->damage_target_card;
-			if (damage_dealt_by_me_arbitrary(p, c, event, DDBM_MUST_DAMAGE_PLAYER | DDBM_TRACE_DAMAGED_PLAYERS | DDBM_TRIGGER_OPTIONAL | DDBM_MUST_BE_COMBAT_DAMAGE, player, card)){
-				SET_BYTE0(result) = BYTE0(instance->targets[1].player);
-				SET_BYTE1(result) = BYTE1(instance->targets[1].player);
-				instance->targets[1].player = 0;
-			}
-			if( result ){
-				int amount = BYTE0(result) + BYTE1(result);
-				int i;
-				for(i=0; i<amount; i++){
-					copy_spell(player, instance->targets[1].card );
-				}
-			}
-#endif
 			int packets;
 			if ((packets = attached_creature_deals_damage(player, card, event, DDBM_MUST_BE_COMBAT_DAMAGE | DDBM_MUST_DAMAGE_PLAYER | DDBM_TRIGGER_OPTIONAL))){
 			  int p = get_card_instance(player, card)->damage_target_player;
-			  for (; packets > 0; --packets)
-				copy_spell(p, instance->targets[1].card );
+			  int iid = get_internal_card_id_from_csv_id(instance->targets[1].card);
+			  for (; packets > 0; --packets){
+				int copy = add_card_to_hand(p, iid);
+				if( copy >= 0 ){
+					convert_to_token(p, copy);
+					if( !real_play_spell_for_free(p, copy, SF_PLAYED_FROM_EXILE) ){
+						obliterate_card(p, copy);
+					}
+				}
+			  }
 			}
 		}
 	}
@@ -3369,16 +3361,26 @@ int card_sylvan_primordial(int player, int card, event_t event){
 
 		if( can_target(&td) ){
 			if( new_pick_target(&td, "Select target noncreature permanent.", 0, 0) ){
-				kill_card(instance->targets[0].player, instance->targets[0].card, KILL_DESTROY);
-				test_definition_t this_test;
-				new_default_test_definition(&this_test, TYPE_LAND, get_hacked_land_text(player, card, "Select %a card.", SUBTYPE_FOREST));
-				this_test.subtype = get_hacked_subtype(player, card, SUBTYPE_FOREST);
-				new_global_tutor(player, player, TUTOR_FROM_DECK, TUTOR_PLAY_TAPPED, 0, AI_MAX_VALUE, &this_test);
+				target_t victim = instance->targets[0];
+				card_instance_t* tracker = legacy_permanents_destroyed_this_way_accumulate(player, card, NULL, victim.player, victim.card);
+				tracker->targets[9].player = get_hacked_subtype(player, card, SUBTYPE_FOREST);
+				kill_card(victim.player, victim.card, KILL_DESTROY);
 			}
 		}
 		instance->number_of_targets = 0;
 	}
 
+	if( event == EVENT_RESOLVE_GENERAL_EFFECT ){
+		card_instance_t* tracker = get_card_instance(player, card);
+		if( HIWORD(tracker->eot_toughness) ){
+			test_definition_t test;
+			new_default_test_definition(&test, TYPE_LAND, get_hacked_land_text(player, card, "Select %a card.", SUBTYPE_FOREST));
+			test.subtype = tracker->targets[9].player;
+			new_global_tutor(player, player, TUTOR_FROM_DECK, TUTOR_PLAY_TAPPED, 0, AI_MAX_VALUE, &test);
+		} else {
+			shuffle(player);
+		}
+	}
 	return 0;
 }
 
@@ -3560,6 +3562,13 @@ int card_bane_alley_broker(int player, int card, event_t event){
    * {T}: Draw a card, then exile a card from your hand face down. You may look at cards exiled with Bane Alley Broker.
    * {U}{B}, {T}: Return a card exiled with Bane Alley Broker to its owner's hand. */
 
+	// A returned Broker is a new object. Keep the old cards face down
+	// in exile without linking them to a later use of the same slot.
+	if( event == EVENT_TRIGGER && trigger_condition == TRIGGER_LEAVE_PLAY &&
+		trigger_cause_controller == player && trigger_cause == card && affect_me(player, card) ){
+		exiledby_detach(player, card);
+	}
+
 	if( ! IS_GAA_EVENT(event) ){
 		return 0;
 	}
@@ -3576,14 +3585,14 @@ int card_bane_alley_broker(int player, int card, event_t event){
 		if( generic_activated_ability(player, card, event, GAA_UNTAPPED, MANACOST0, 0, NULL, NULL) ){
 			return 1;
 		}
-		if( player == HUMAN && exiledby_choose(player, card, CARD_ID_BANE_ALLEY_BROKER, EXBY_FIRST_FOUND, 0, "Card", 1) ){
+		if( player == HUMAN && exiledby_choose(player, card, CARD_ID_BANE_ALLEY_BROKER, EXBY_FIRST_FOUND, 0, "Card", 0) ){
 			 return 1;
 		}
 		return generic_activated_ability(player, card, event, GAA_UNTAPPED, MANACOST_BU(1, 1), 0, NULL, NULL);
 	}
 
 	if(event == EVENT_ACTIVATE ){
-		intptr_t check_exile = exiledby_choose(player, card, CARD_ID_BANE_ALLEY_BROKER, EXBY_FIRST_FOUND, 0, "Card", 1) ;
+		intptr_t check_exile = exiledby_choose(player, card, CARD_ID_BANE_ALLEY_BROKER, EXBY_FIRST_FOUND, 0, "Card", 0) ;
 		int abilities[4] = {
 							0,
 							generic_activated_ability(player, card, EVENT_CAN_ACTIVATE, GAA_UNTAPPED, MANACOST0, 0, NULL, NULL),
@@ -3601,7 +3610,7 @@ int card_bane_alley_broker(int player, int card, event_t event){
 		}
 
 		if( choice == CHOICE_SHOW_EXILED ){
-			exiledby_choose(player, card, CARD_ID_BANE_ALLEY_BROKER, EXBY_CHOOSE, 0, "Card", 1);
+			exiledby_choose(player, card, CARD_ID_BANE_ALLEY_BROKER, EXBY_CHOOSE, 0, "Card", 0);
 			spell_fizzled = 1;
 			return 0;
 		}
@@ -3625,19 +3634,19 @@ int card_bane_alley_broker(int player, int card, event_t event){
 				int selected = new_select_a_card(player, player, TUTOR_FROM_HAND, 1, AI_MIN_VALUE, -1, &this_test);
 				exiledby_remember(instance->parent_controller, instance->parent_card, player,
 									get_original_internal_card_id(instance->parent_controller, selected), &leg, &idx);
-				rfg_card_in_hand(instance->parent_controller, selected);
+				get_card_instance(instance->parent_controller, leg)->targets[18].player = 1;
+				obliterate_card(player, selected);
 			}
 		}
 		if( instance->info_slot == CHOICE_RETURN_EXILED ){
 			intptr_t rval = exiledby_choose(player, instance->parent_card, CARD_ID_BANE_ALLEY_BROKER, EXBY_CHOOSE, 0,
-										"Card", 1);
+										"Card", 0);
 			int* loc = (int*)rval;
 			if( loc ){
-				int *loc2 = exiledby_find(player, instance->parent_card, *loc, NULL, NULL);
-				int iid = *loc2 & ~0x80000000;
-				*loc2 = -1;
-				add_card_to_hand(player, iid);
-				remove_card_from_rfg(player, cards_data[iid].id);
+				int owner = *loc < 0;
+				int iid = *loc & 0x7fffffff;
+				*loc = -1;
+				add_card_to_hand(owner, iid);
 			}
 		}
 	}
@@ -4143,12 +4152,11 @@ int card_domri_rade(int player, int card, event_t event){
 			CHOICE_EMBLEM
 		};
 		int abilities[3] = {	1,
-								(player == HUMAN ? (target_available(player, card, &td2) > 1 || (can_target(&td2) && can_target(&td3))) :
-													(can_target(&td2) && can_target(&td3))),
+								can_target(&td2) && target_available(player, card, &td1) >= 2,
 								1,
 		};
 		int priorities[3] = {	8,
-								10,
+								can_target(&td3) ? 10 : 0,
 								(count_subtype(player, TYPE_CREATURE, -1)*2)+((7-count_counters(player, card, COUNTER_LOYALTY))*3)
 		};
 		int choice = DIALOG(player, card, event, DLG_RANDOM, DLG_PLANESWALKER,
@@ -4163,17 +4171,10 @@ int card_domri_rade(int player, int card, event_t event){
 		else if (event == EVENT_ACTIVATE){
 				instance->number_of_targets = 0;
 				if( choice == CHOICE_FIGHT ){
-					if( player == HUMAN ){
-						if( new_pick_target(&td2, "Select target creature you control.", 0, 1 | GS_LITERAL_PROMPT) ){
-							state_untargettable(instance->targets[0].player, instance->targets[0].card, 1);
-							new_pick_target(&td1, "TARGET_CREATURE", 1, 1);
-							state_untargettable(instance->targets[0].player, instance->targets[0].card, 0);
-						}
-					}
-					else{
-						if( pick_target(&td2, "TARGET_CREATURE") ){
-							new_pick_target(&td3, "TARGET_CREATURE", 1, 1);
-						}
+					if( new_pick_target(&td2, "Select target creature you control.", 0, 1 | GS_LITERAL_PROMPT) ){
+						state_untargettable(instance->targets[0].player, instance->targets[0].card, 1);
+						new_pick_target(&td1, "TARGET_CREATURE", 1, 1);
+						state_untargettable(instance->targets[0].player, instance->targets[0].card, 0);
 					}
 				}
 		}
@@ -4193,7 +4194,7 @@ int card_domri_rade(int player, int card, event_t event){
 				break;
 
 				case CHOICE_FIGHT:
-					if( validate_target(player, card, &td1, 0) && validate_target(player, card, &td1, 1) ){
+					if( validate_target(player, card, &td2, 0) && validate_target(player, card, &td1, 1) ){
 						fight(instance->targets[0].player, instance->targets[0].card, instance->targets[1].player, instance->targets[1].card);
 					}
 					break;
@@ -6020,6 +6021,9 @@ int card_vizkopa_confessor(int player, int card, event_t event){
 					if( amount < 0 ){
 						amount = 0;
 					}
+				}
+				if( amount <= 0 ){
+					return 0;
 				}
 				lose_life(player, amount);
 				ec_definition_t ec;

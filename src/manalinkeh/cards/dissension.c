@@ -3008,11 +3008,8 @@ int card_prahv_spires_of_order(int player, int card, event_t event){
 	if( event == EVENT_RESOLVE_ACTIVATION ){
 		if( instance->info_slot == CHOICE_PREVENT_DAMAGE ){
 			if( valid_target(&td) ){
-				card_instance_t *dmg = get_card_instance(instance->targets[0].player, instance->targets[0].card);
-				int amount = dmg->info_slot;
-				prevent_damage(instance->targets[0].player, instance->targets[0].card, amount);
 				prevent_damage_until_eot(instance->parent_controller, instance->parent_card,
-										dmg->damage_source_player, dmg->damage_source_card, -1);
+										 instance->targets[0].player, instance->targets[0].card, -1);
 			}
 		}
 	}

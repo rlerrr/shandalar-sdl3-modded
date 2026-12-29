@@ -210,19 +210,21 @@ static int manipulate_all_impl(int player, int card, int t_player, test_definiti
 		}
 	}
 
-	//move Auras to the front of the line if we're bouncing permanents
-	if( raw_action == ACT_BOUNCE ){
-		int p;
-		for( p=0;p<2;p++){
-			for( i=0;i<(mc[p]-1);i++){
-				if( !has_subtype(p, marked[p][i], SUBTYPE_AURA) && has_subtype(p, marked[p][i+1], SUBTYPE_AURA) ){
-					int j, stored_card = marked[p][i+1];
-					for( j=i;j>0;j-- ){
-						marked[p][j+1] = marked[p][j];
-					}
-					marked[p][0] = stored_card;
+	// Bounce all marked Auras before their hosts, including attachments
+	// controlled by the other player. Keep each remaining object exactly once.
+	if( raw_action == ACT_BOUNCE && this_test->zone == TARGET_ZONE_IN_PLAY ){
+		for( i = 0; i < 2; ++i ){
+			int p = i == 0 ? current_turn : 1-current_turn;
+			int remaining = 0;
+			for( c = 0; c < mc[p]; ++c ){
+				int target = marked[p][c];
+				if( has_subtype(p, target, SUBTYPE_AURA) ){
+					result += action_on_card(player, card, p, target, ACT_BOUNCE);
+				} else {
+					marked[p][remaining++] = target;
 				}
 			}
+			mc[p] = remaining;
 		}
 	}
 

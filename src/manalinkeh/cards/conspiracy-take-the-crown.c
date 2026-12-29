@@ -1181,6 +1181,18 @@ int card_crow_hunter_hireling(int player, int card, event_t event){
  * Creature - Goblin Rogue 4/2
  * Whenever ~ attacks, you may goad target creature defending player controls. (Until your next turn, that creature attacks each combat if able and attacks a player other than you if able.) */
 
+static int grenzo_goad(int player, int card, event_t event){
+	card_instance_t* effect = get_card_instance(player, card);
+	int p = effect->damage_target_player, c = effect->damage_target_card;
+	if( event == EVENT_PHASE_CHANGED && current_turn == player && turn_count != effect->targets[2].player ){
+		kill_card(player, card, KILL_EXILE);
+	} else if( p >= 0 && c >= 0 ){
+		event_flags |= EA_FORCE_ATTACK;
+		attack_if_able(p, c, event);
+	}
+	return 0;
+}
+
 int card_grenzo_havoc_raiser(int player, int card, event_t event){
 	/* Grenzo, Havoc Raiser	|R|R	0x200f0bb
 	 * Legendary Creature - Goblin Rogue 2/2
@@ -1188,8 +1200,6 @@ int card_grenzo_havoc_raiser(int player, int card, event_t event){
 	 * * Goad target creature that player controls.
 	 * * Exile the top card of that player's library. Until end of turn, you may cast that card and you may spend mana as though
 	 * * it were mana of any color to cast it. */
-
-     // The "Goad" ability is worthless for 1 vs 1, but the second ability is relevant
 
 	check_legend_rule(player, card, event);
 
@@ -1205,32 +1215,33 @@ int card_grenzo_havoc_raiser(int player, int card, event_t event){
 				event_result |= RESOLVE_TRIGGER_MANDATORY;
 			}
 			else if(event == EVENT_RESOLVE_TRIGGER){
-					if (--instance->targets[8].player > 0){
-						instance->state &= ~STATE_PROCESSING;	// More optional triggers left.  Must be the first thing done during resolve trigger.
-					}
-					int damaged_players = instance->targets[1].player;
-					int i;
-					for(i=0; i<BYTE0(damaged_players);i++){
-						int iid = deck_ptr[0][0];
-						if( iid > -1 ){
-							rfg_top_card_of_deck(0);
-							create_may_play_card_from_exile_effect(player, card, 0, cards_data[iid].id, MPCFE_FOR_CMC | MPCFE_UNTIL_EOT);
+				int hits = instance->targets[1].player;
+				instance->targets[8].player = instance->targets[1].player = 0;
+				for( int p = 0; p < 2; ++p ){
+					int count = p ? BYTE1(hits) : BYTE0(hits);
+					for( int i = 0; i < count; ++i ){
+						target_definition_t td;
+						default_target_definition(player, card, &td, TYPE_CREATURE);
+						td.allowed_controller = td.preferred_controller = p;
+						td.allow_cancel = 0;
+						if( can_target(&td) && do_dialog(player, player, card, -1, -1, " Goad a creature\n Exile the top card", 1) == 0 ){
+							instance->number_of_targets = 0;
+							if( pick_target(&td, "TARGET_CREATURE") ){
+								int leg = create_targetted_legacy_effect(player, card, grenzo_goad, instance->targets[0].player, instance->targets[0].card);
+								get_card_instance(player, leg)->targets[2].player = turn_count;
+							}
+						} else if( deck_ptr[p][0] != -1 ){
+							int iid = deck_ptr[p][0];
+							rfg_top_card_of_deck(p);
+							if( !is_what(-1, iid, TYPE_LAND) ){
+								create_may_play_card_from_exile_effect(player, card, p, cards_data[iid].id, MPCFE_FOR_CMC | MPCFE_UNTIL_EOT);
+							}
 						}
 					}
-					for(i=0; i<BYTE1(damaged_players);i++){
-						int iid = deck_ptr[1][0];
-						if( iid > -1 ){
-							rfg_top_card_of_deck(1);
-							create_may_play_card_from_exile_effect(player, card, 1, cards_data[iid].id, MPCFE_FOR_CMC | MPCFE_UNTIL_EOT);
-						}
-					}
-			}
-			else if (event == EVENT_END_TRIGGER){
-					instance->targets[8].player = 0;
+				}
 			}
 		}
 	}
-
 	return 0;
 }
 

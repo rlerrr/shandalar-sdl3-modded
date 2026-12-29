@@ -1671,8 +1671,8 @@ int card_mark_of_sakiko(int player, int card, event_t event)
 	  card_instance_t* instance = get_card_instance(player, card);
 	  int amt = instance->targets[16].player;
 	  instance->targets[16].player = 0;
-	  produce_mana(player, COLOR_GREEN, amt);
-	  mana_doesnt_drain_until_eot(player, COLOR_GREEN, amt);
+	  produce_mana(instance->damage_target_player, COLOR_GREEN, amt);
+	  mana_doesnt_drain_until_eot(instance->damage_target_player, COLOR_GREEN, amt);
 	}
 
 	if( ! IS_AURA_EVENT(player, card, event) ){
@@ -1790,12 +1790,15 @@ int card_moonlit_strider(int player, int card, event_t event){
 int neko_te_legacy(int player, int card, event_t event){
 	card_instance_t *instance = get_card_instance(player, card);
 
-	if( instance->damage_target_player > -1 ){
+	int p = instance->targets[1].player;
+	int c = instance->targets[1].card;
+	if( p < 0 || c < 0 ){
+		return 0;
+	}
+	if( !in_play(p, c) || (trigger_condition == TRIGGER_LEAVE_PLAY && trigger_cause_controller == p && trigger_cause == c) ){
+		kill_card(player, card, KILL_EXILE);
+	} else if( instance->damage_target_player > -1 ){
 		does_not_untap(instance->damage_target_player, instance->damage_target_card, event);
-		leaves_play(instance->targets[1].player, instance->targets[1].card, event, 0, 0);
-		if( event == EVENT_LEAVES_PLAY_ABILITY ){
-			kill_card(player, card, KILL_EXILE);
-		}
 	}
 
 	return 0;
@@ -2120,7 +2123,7 @@ int card_patron_of_the_kitsune(int player, int card, event_t event){
 
 	// Whenever a creature attacks, you may gain 1 life.
 	store_attackers(player, card, event, DAT_SEPARATE_TRIGGERS, ANYBODY, -1, NULL);
-	dat_ability(player, card, event, DAT_RESOLVE_TRIGGER_AI(player), 1);
+	dat_ability(player, card, event, DAT_RESOLVE_TRIGGER_AI(player) | DAT_SEPARATE_TRIGGERS, 1);
 
 	if ( event == EVENT_DAT_ABILITY) {
 		gain_life(player, 1);
@@ -2517,12 +2520,34 @@ ARCANE(card_shining_shoal){
 
 	card_instance_t *instance = get_card_instance(player, card);
 
-	if( event == EVENT_CAN_CAST && can_target(&td2) ){
-		return generic_spell(player, card, event, GS_DAMAGE_PREVENTION | GS_CAN_TARGET, &td, NULL, 1, NULL);
+	if( event == EVENT_CAN_CAST ){
+		if( !can_target(&td2) ) return 0;
+		if( can_target(&td) ) return 99;
+		return basic_spell(player, card, event);
+	}
+
+	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
+		instance->targets[3].player = !can_target(&td);
 	}
 
 	if( event == EVENT_RESOLVE_SPELL ){
-		if( valid_target(&td) && validate_target(player, card, &td2, 1) ){
+		if( instance->targets[3].player == 1 ){
+			target_definition_t source;
+			base_target_definition(player, card, &source, TYPE_PERMANENT);
+			source.allow_cancel = 0;
+			target_t chosen;
+			if( valid_target(&td2) && instance->info_slot > 0 && can_target(&source) &&
+				select_target(player, card, &source, "Choose a damage source.", &chosen) ){
+				int legacy = create_targetted_legacy_effect(player, card, redirect_damage_legacy, chosen.player, chosen.card);
+				if( legacy >= 0 ){
+					card_instance_t* leg = get_card_instance(player, legacy);
+					leg->targets[0] = chosen;
+					leg->targets[1] = instance->targets[0];
+					leg->targets[2].player = 1;
+					leg->targets[2].card = instance->info_slot;
+				}
+			}
+		} else if( valid_target(&td) && validate_target(player, card, &td2, 1) ){
 			int max = instance->info_slot;
 			card_instance_t *damage = get_card_instance(instance->targets[0].player, instance->targets[0].card);
 			max = redirect_shoal_damage(player, damage, instance->targets[1], max);
@@ -2542,6 +2567,8 @@ ARCANE(card_shining_shoal){
 	test_definition_t test;
 	new_default_test_definition(&test, TYPE_ANY, "Select a White card to exile");
 	test.color = COLOR_TEST_WHITE;
+	if( instance->targets[3].player == 1 )
+		return shoal(player, card, event, &test, &td2, "TARGET_ANY", NULL, NULL);
 	return shoal(player, card, event, &test, &td, "TARGET_DAMAGE", &td2, "TARGET_ANY");
 }
 

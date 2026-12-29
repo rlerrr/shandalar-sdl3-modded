@@ -1377,7 +1377,11 @@ int card_megrim(int player, int card, event_t event){
 	*/
 
 	if( ! is_humiliated(player, card, AL_TRIG) && discard_trigger(player, card, event, 1-player, RESOLVE_TRIGGER_MANDATORY, 0) ){
-		damage_player(1-player, 2, player, card);
+		if( get_id(player, card) == CARD_ID_LILIANAS_CARESS ){
+			lose_life(1-player, 2);
+		} else {
+			damage_player(1-player, 2, player, card);
+		}
 	}
 
 	return global_enchantment(player, card, event);
@@ -2961,7 +2965,6 @@ int card_thalakos_deceiver(int player, int card, event_t event){
 
 	target_definition_t td;
 	default_target_definition(player, card, &td, TYPE_CREATURE);
-	td.allowed_controller = 1-player;
 	td.preferred_controller = 1-player;
 
 	card_instance_t *instance = get_card_instance(player, card);

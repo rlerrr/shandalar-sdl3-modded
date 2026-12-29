@@ -555,11 +555,11 @@ class Board:
             self.observe_upkeep(self.foe)
             self.state()
             self.prepare_upkeep(self.owner)
+            self.emit('choose_dialog',player=self.owner,value=2 if paid else 0)
             if paid:
-                self.emit('choose_dialog',player=self.owner,value=2)
                 for i,_ in enumerate(lands):
                     self.emit('choose_mana_source',ref=f'fee_{i}',player=self.owner)
-            self.upkeep(self.owner, receipt='assert_unused_choices' if paid else 'assert_choices_consumed')
+            self.upkeep(self.owner, receipt='assert_choices_consumed')
             self.gain_life(self.owner,1)
             if paid:
                 self.move('source','battlefield')

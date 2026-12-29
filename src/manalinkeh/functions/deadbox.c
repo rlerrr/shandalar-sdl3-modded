@@ -73,7 +73,17 @@ int get_dead_count(int player, int mode){
 	return amount;
 }
 
+int first_graveyard_source_this_turn = 1;
+
+int entered_graveyard_this_turn(int player, int position){
+  int source = graveyard_source[player][position];
+  if (source == -1 || BYTE3(source) != (turn_count & 0xff)) return 0;
+  // Exclude cards already present when turn history was initialized.
+  return (((source >> 9) - first_graveyard_source_this_turn) & 0x7fff) < next_graveyard_source_id - first_graveyard_source_this_turn;
+}
+
 void reset_dead_count(void){
+  first_graveyard_source_this_turn = next_graveyard_source_id;
   memset(graveyard_death_sources, -1, sizeof(graveyard_death_sources));
   graveyard_death_turn = turn_count;
 

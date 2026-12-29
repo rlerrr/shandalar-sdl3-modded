@@ -1,4 +1,6 @@
+#include "magic/src/turn_control.h"
 #include "manalink.h"
+#include "../graveyard_deaths.h"
 
 // utility functions
 
@@ -1040,6 +1042,10 @@ int card_cobra_trap(int player, int card, event_t event){
 	 * If a noncreature permanent under your control was destroyed this turn by a spell or ability an opponent controlled, you may pay |G rather than pay ~'s mana cost.
 	 * Put four 1/1 |Sgreen Snake creature tokens onto the battlefield. */
 
+	if( event == EVENT_MODIFY_COST && get_trap_condition(player, TRAP_OPPONENT_DESTROYED_NONCREATURE) ){
+		COST_COLORLESS -= 4;
+		--COST_GREEN;
+	}
 	if( event == EVENT_RESOLVE_SPELL ){
 		generate_tokens_by_id(player, card, CARD_ID_SNAKE, 4 );
 		kill_card(player, card, KILL_DESTROY);
@@ -2586,32 +2592,6 @@ int card_sadistic_sacrament(int player, int card, event_t event){
 	return 0;
 }
 
-static int effect_sorin_markov2(int player, int card, event_t event){
-	if( eot_trigger(player, card, event) ){
-		draw_a_card(1-player);
-		kill_card(player, card, KILL_SACRIFICE );
-	}
-	return 0;
-}
-
-static int effect_sorin_markov(int player, int card, event_t event){
-	card_instance_t *instance = get_card_instance(player, card);
-	if( current_phase > PHASE_MAIN2 && instance->targets[0].player != 1 ){
-		instance->targets[0].player = 1;
-		int i;
-		int p = 1-player;
-		for(i=0;i<active_cards_count[p];i++){
-			card_data_t* card_d = get_card_data(p, i);
-			if((card_d->type & TYPE_LAND) && in_play(p, i)){
-				tap_card(p, i);
-			}
-		}
-		create_legacy_effect(player, card, &effect_sorin_markov2 );
-		card_time_walk(player, card, EVENT_RESOLVE_SPELL);
-	}
-	return 0;
-}
-
 int card_sorin_markov(int player, int card, event_t event){
 	/* Sorin Markov	|3|B|B|B	0x2001ccc
 	 * Legendary Planeswalker - Sorin (4)
@@ -2642,7 +2622,7 @@ int card_sorin_markov(int player, int card, event_t event){
 						DLG_RANDOM, DLG_PLANESWALKER,
 						"Damage & gain life", can_target(&td), 10, 2,
 						"Set life to 10", would_validate_arbitrary_target(&td2, 1-player, -1), (life[1-player]-10)*3, -3,
-						"Mindslaver (approx.)", would_validate_arbitrary_target(&td2, 1-player, -1), 20, -7);
+						"Control next turn", would_validate_arbitrary_target(&td2, 1-player, -1), 20, -7);
 
 	  if (event == EVENT_CAN_ACTIVATE)
 		{
@@ -2687,7 +2667,7 @@ int card_sorin_markov(int player, int card, event_t event){
 
 			case CHOICE_MINDSLAVER:
 				if ( valid_target(&td2) ){
-					create_legacy_effect(player, card, &effect_sorin_markov );
+					control_next_turn(instance->targets[0].player);
 				}
 				break;
 		}
@@ -4570,7 +4550,7 @@ int card_windborne_charge(int player, int card, event_t event){
 
 	target_definition_t td;
 	default_target_definition(player, card, &td, TYPE_CREATURE );
-	td.preferred_controller = player;
+	td.preferred_controller = td.allowed_controller = player;
 
 	if( event == EVENT_RESOLVE_SPELL ){
 		int i;

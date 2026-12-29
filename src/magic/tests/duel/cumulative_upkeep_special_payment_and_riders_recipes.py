@@ -224,7 +224,6 @@ class Board:
             prepare()
         if protect:
             self.emit('choose_priority', 'source')
-            self.emit('choose_damage_player', player=self.actor, value=self.actor)
         self.emit('resolve')
         self.emit('assert_unused_choices', value=0)
         self.emit('assert_choices_consumed')

@@ -1965,7 +1965,12 @@ int card_chance_encounter(int player, int card, event_t event){
 	if( event == EVENT_COIN_FLIP_WON_OR_LOST && affected_card_controller == player && affected_card == 1)
 		add_counter(player, card, player, card, COUNTER_LUCK);
 
-	if( current_turn == player && upkeep_trigger(player, card, event) ){
+	// Another upkeep trigger can supply the tenth counter before ours is polled.
+	card_instance_t *instance = get_card_instance(player, card);
+	if( event == EVENT_PHASE_CHANGED && current_phase == PHASE_BEGIN_UPKEEP ){
+		instance->info_slot = current_turn == player && count_counters(player, card, COUNTER_LUCK) >= 10;
+	}
+	if( current_turn == player && instance->info_slot && upkeep_trigger(player, card, event) ){
 		if( count_counters(player, card, COUNTER_LUCK) >= 10 ){
 			lose_the_game(1-player);
 		}
@@ -1977,9 +1982,6 @@ int card_chance_encounter(int player, int card, event_t event){
 			ai_modifier += counters * counters * counters;
 		} else if (counters >= 7){
 			ai_modifier -= counters * counters * counters;
-		}
-		if (counters >= 10){
-			lose_the_game(1-player);
 		}
 	}
 
@@ -6400,9 +6402,8 @@ int card_squirrel_nest(int player, int card, event_t event){
 	target_definition_t td;
 	default_target_definition(player, card, &td, TYPE_LAND );
 	td.preferred_controller = player;
-	td.allowed_controller = player;
 
-	return targeted_aura_custom_prompt(player, card, event, &td, "Select target land you control.");
+	return targeted_aura_custom_prompt(player, card, event, &td, "Select target land.");
 }
 
 int card_stalking_bloodsucker(int player, int card, event_t event){

@@ -1344,6 +1344,14 @@ int card_mortarpod(int player, int card, event_t event){
 			if( charge_mana_for_activated_ability(p, c, MANACOST0) ){
 				if( select_target(player, card, &td1, "Select target creature, player, or planeswalker.", &instance->targets[0]) ){
 					instance->number_of_targets++;
+					// Snapshot the creature that deals the damage before paying the cost.
+					instance->targets[4].player = p;
+					instance->targets[4].card = c;
+					instance->targets[5].player = get_special_abilities(p, c);
+					instance->targets[5].card = get_color(p, c);
+					instance->targets[6].player = get_type(p, c);
+					instance->targets[6].card = get_id(p, c);
+					instance->targets[7].player = get_abilities(p, c, EVENT_ABILITIES, -1);
 					kill_card(p, c, KILL_SACRIFICE);
 				}
 				else{
@@ -1362,7 +1370,19 @@ int card_mortarpod(int player, int card, event_t event){
 			default_target_definition(player, card, &td1, TYPE_CREATURE|TARGET_TYPE_PLANESWALKER);
 			td1.zone = TARGET_ZONE_CREATURE_OR_PLAYER;
 			if( valid_target(&td1) ){
-				damage_target0(player, card, 1);
+				target_t to = instance->targets[0];
+				target_t from = instance->targets[4];
+				int packet = damage_creature(to.player, to.card, 1, player, card);
+				if( packet >= 0 ){
+					card_instance_t *damage = get_card_instance(to.card == -1 ? to.player : player, packet);
+					damage->damage_source_player = from.player;
+					damage->damage_source_card = from.card;
+					damage->ext->sp_keywords = instance->targets[5].player;
+					damage->initial_color = damage->color = instance->targets[5].card;
+					damage->targets[3].player = instance->targets[6].player;
+					damage->display_pic_csv_id = instance->targets[6].card;
+					damage->regen_status = instance->targets[7].player & ~KEYWORD_NONABILITIES;
+				}
 			}
 		}
 	}

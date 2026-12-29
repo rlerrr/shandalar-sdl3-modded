@@ -3529,10 +3529,6 @@ int card_gremlin_mine(int player, int card, event_t event){
 	target_definition_t td2;
 	default_target_definition(player, card, &td2, TYPE_ARTIFACT);
 	td2.illegal_type = TYPE_CREATURE;
-	if( player == AI ){
-		td2.special = TARGET_SPECIAL_REQUIRES_COUNTER;
-		td2.extra = COUNTER_CHARGE;
-	}
 
 	card_instance_t *instance = get_card_instance( player, card );
 
@@ -3571,7 +3567,7 @@ int card_gremlin_mine(int player, int card, event_t event){
 		}
 		if( choice == CHOICE_REMOVE_COUNTERS ){
 			if( charge_mana_for_activated_ability(player, card, MANACOST_X(1)) ){
-				if( new_pick_target(&td2, "Select target target noncreature artifact.", 0, 1 | GS_LITERAL_PROMPT) ){
+				if( new_pick_target(&td2, "Select target noncreature artifact.", 0, 1 | GS_LITERAL_PROMPT) ){
 					add_state(player, card, STATE_TAPPED);
 					tapped_for_mana_color = -1;
 					instance->info_slot = choice;
@@ -3586,7 +3582,15 @@ int card_gremlin_mine(int player, int card, event_t event){
 			damage_creature(instance->targets[0].player, instance->targets[0].card, 4, player, card);
 		}
 		if( instance->info_slot == CHOICE_REMOVE_COUNTERS && valid_target(&td2) ){
-			remove_counters(player, card, instance->targets[0].player, instance->targets[0].card, COUNTER_CHARGE, 4);
+			target_t target = instance->targets[0];
+			int maximum = MIN(4, count_counters(target.player, target.card, COUNTER_CHARGE));
+			int amount = maximum;
+			if( maximum > 0 && !IS_AI(player) ){
+				amount = choose_a_number(player, "How many charge counters do you want to remove?", maximum);
+			}
+			if( amount > 0 ){
+				remove_counters(player, card, target.player, target.card, COUNTER_CHARGE, MIN(maximum, amount));
+			}
 		}
 	}
 

@@ -887,6 +887,35 @@ int card_aerial_formation(int player, int card, event_t event){
 	return 0;
 }
 
+void settle_target_discount(int player, int card)
+{
+  card_instance_t *inst = get_card_instance(player, card);
+  inst_info_t discount = inst_info(inst, CARD_ID_BATTLEFIELD_THAUMATURGE);
+  int due = discount.data;
+  if (!due)
+    return;
+  clear_info(inst, CARD_ID_BATTLEFIELD_THAUMATURGE);
+  for (int i = 0; i < inst->number_of_targets && due > 0; ++i)
+    {
+      target_t t = inst->targets[i];
+      if (t.player < 0 || t.player > 1 || t.card < 0 || t.card >= active_cards_count[t.player]
+          || !in_play(t.player, t.card) || !is_what(t.player, t.card, TYPE_CREATURE))
+        continue;
+      int j = 0;
+      while (j < i && (inst->targets[j].player != t.player || inst->targets[j].card != t.card))
+        ++j;
+      if (j == i)
+        due -= discount.data2;
+    }
+  if (due > 0)
+    {
+      if (!has_mana(player, COLOR_COLORLESS, due))
+        spell_fizzled = 1;
+      else
+        charge_mana(player, COLOR_COLORLESS, due);
+    }
+}
+
 int card_battlefield_thaumaturge(int player, int card, event_t event){
 
 	/* Battlefield Thaumaturge	|1|U
@@ -898,9 +927,7 @@ int card_battlefield_thaumaturge(int player, int card, event_t event){
 		pump_ability_until_eot(player, card, player, card, 0, 0, 0, SP_KEYWORD_HEXPROOF);
 	}
 
-	// Does the other ability is codeble at all ?
-
-	// Maybe for just strive cards, at least.  Or maybe refund mana after a spell's put on the stack?
+	// The stack settles the generic reduction after target selection.
 
 	return 0;
 }
@@ -1205,7 +1232,9 @@ int card_hypnotic_siren(int player, int card, event_t event){
 			return generic_stealing_aura(player, card, event, &td, "TARGET_CREATURE");
 		}
 		leaves_play(player, card, event, 0, 0);
-		if( event == EVENT_LEAVES_PLAY_ABILITY ){
+		// Bestow also dispatches this event when the host leaves. Moving
+		// a dying host back to its owner would process its death twice.
+		if( event == EVENT_LEAVES_PLAY_ABILITY && trigger_cause_controller == player && trigger_cause == card ){
 	        end_of_stealing_aura_effect(player, card);
 	    }
 	}

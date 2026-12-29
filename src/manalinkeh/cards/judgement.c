@@ -373,7 +373,7 @@ int card_battlefield_scrounger(int player, int card, event_t event){
 				for(i = 2; i > -1; i--){
 					from_graveyard_to_deck(player, instance->targets[i].player, 2);
 				}
-				instance->targets[2].player = 66;
+				instance->targets[2].player = 1 << player;
 			}
 			else{
 				spell_fizzled = 1;

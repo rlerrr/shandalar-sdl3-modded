@@ -1799,7 +1799,7 @@ int card_undead_alchemist(int player, int card, event_t event)
   card_instance_t* instance = get_card_instance(player, card);
   card_instance_t* damage = combat_damage_being_dealt(event);
 
-  if (damage
+  if (damage && damage->damage_source_player == player && !is_humiliated(player, card, AL_STATIC)
 	  && damage->damage_target_card == -1 && !damage_is_to_planeswalker(damage)
 	  && (damage->targets[3].player & TYPE_CREATURE)	// probably redundant to combat check
 	  && has_subtype(damage->damage_source_player, damage->damage_source_card, SUBTYPE_ZOMBIE))
@@ -3675,7 +3675,8 @@ int card_creepy_doll(int player, int card, event_t event ){
 	if( event == EVENT_DEAL_DAMAGE ){
 		card_instance_t *instance = get_card_instance(player, card);
 		card_instance_t *damage= get_card_instance( affected_card_controller, affected_card);
-		if( damage->internal_card_id == damage_card ){
+		if( damage->internal_card_id == damage_card && instance->info_slot < 19 &&
+			(damage->token_status & (STATUS_COMBAT_DAMAGE | STATUS_FIRST_STRIKE_DAMAGE)) ){
 			if( damage->damage_target_card != -1 && damage->damage_source_player == player &&
 				damage->damage_source_card == card && damage->info_slot > 0
 			  ){
@@ -4380,8 +4381,8 @@ int card_galvanic_juggernaut(int player, int card, event_t event){
 
 	attack_if_able(player, card, event);
 
-	if( event == EVENT_GRAVEYARD_FROM_PLAY ){
-		count_for_gfp_ability(player, card, event, player, TYPE_CREATURE, 0);
+	if( event == EVENT_GRAVEYARD_FROM_PLAY && !affect_me(player, card) ){
+		count_for_gfp_ability(player, card, event, ANYBODY, TYPE_CREATURE, 0);
 	}
 
 	if(	resolve_gfp_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY) ){

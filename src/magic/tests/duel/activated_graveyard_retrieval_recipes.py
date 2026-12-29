@@ -205,7 +205,6 @@ MODES.update({FENGRAF:('mana','one','mixed_random','empty'),RESERVOIR:('return',
  MULTANI:('stats','trample','reach','return','return_tapped','return_short','one_land','foreign_owner','offturn')})
 HUMAN_ONLY|={(NISSA,'emblem_decline'),*( (SEER,'mana_'+color) for color in ('white','blue','black','red'))}
 GAPS.update({str(FENGRAF):['Mixed distinct creature identities use exact total returns, per-card hand/grave conservation and type exclusion rather than a guessed random outcome. Distribution fairness is not inferred from one seeded game.'],
- str(RESERVOIR):['The native mana mode is explicitly uncoded. Correct Oracle availability gates precede real Myr casting, non-Myr rejection and paid Myr Propagator activation. A failing required availability receipt stops before fabricating mana or forcing a nonexistent selector.'],
  str(SEER):['Human0 chooses each of the five actual colored outputs. The automated mana path chooses a native legal green output; unoffered AI color strategies are held. Fresh and already-tapped sacrifice branches show that the separate return has no tap cost.'],
  str(TITAN):['Normal paid cast and actual alternate three-artifact sacrifice are independent. Graveyard costs select three other artifact cards; exiling the returning Titan itself remains an additional uncalibrated branch.'],
  str(MULTANI):['Actual land movement proves controlled battlefield and owned graveyard contributions. A foreign-owned controlled land is returned to its true owner as a real graveyard-ability cost. The graveyard source is a declared initial card; no live-card reference is repurposed as an unrelated grave index.'],
@@ -291,9 +290,15 @@ class FollowerBoard(Board):
     else:self.state([2,0,0,0,0,0])
    return
   self.add('target',BOOK if self.mode=='wrong_type' else 'Myr Retriever',self.owner,'graveyard');self.add('foreign','Myr Retriever',self.foe,'graveyard');self.play();pool=[2 if self.mode=='short' else 3,0,0,0,0,0];self.fund(self.owner,pool)
-  allowed=self.mode=='return';self.emit('can_activate',ref='source',value=int(allowed))
-  if not allowed:self.state(pool);return
-  self.emit('choose_zone_card',player=self.owner,value=self.rows['Myr Retriever']['csvid']);self.emit('activate',ref='source',value=1);self.observe('source','tapped',1);self.pending();self.state();self.resolve();self.returned('target');self.state()
+  # The tap-for-mana ability remains legal when retrieval isn't offered.
+  allowed=self.mode=='return'
+  self.emit('can_activate',ref='source',value=1)
+  self.choose_mode('Return a Myr')
+  if allowed:self.emit('choose_zone_card',player=self.owner,value=self.rows['Myr Retriever']['csvid'])
+  self.emit('activate',ref='source',value=1);self.require(int(allowed));self.observe('source','tapped',1)
+  if not allowed:
+   pool[0]+=2;self.emit('assert_stack',value=0);self.state(pool);return
+  self.pending();self.state();self.resolve();self.returned('target');self.state()
  def advocate_destroy(self):
   attack=self.csvid==SPURNMAGE
   for i in range(1 if self.mode=='one_grave' else 2):self.add(f'foreign_{i}',FOREST,self.foe,'graveyard')

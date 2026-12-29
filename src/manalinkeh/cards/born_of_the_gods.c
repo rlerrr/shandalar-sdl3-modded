@@ -2356,10 +2356,10 @@ int card_spiteful_returned(int player, int card, event_t event)
 		store_attackers(player, card, event, 0, instance->damage_target_player, instance->damage_target_card, NULL);
 	}
 
-	dat_ability(player, card, event, DAT_RESOLVE_TRIGGER_MANDATORY, 0);
+	dat_ability(player, card, event, DAT_RESOLVE_TRIGGER_MANDATORY | DAT_DONT_REPORT_VALUE, 0);
 
 	if ( event == EVENT_DAT_ABILITY) {
-		lose_life(1-player, 2);
+		lose_life(1-current_turn, 2);
 	}
 
   return generic_creature_with_bestow(player, card, event, MANACOST_XB(3,1), 1,1, 0, 0);
@@ -3070,15 +3070,16 @@ static int effect_searing_blood(int player, int card, event_t event)
 
 		if( event == EVENT_GRAVEYARD_FROM_PLAY && affect_me(p, c) && !check_for_death_trigger_removal(p, c) ){
 			if( is_this_dying(p, c) ){
+				instance->targets[0].player = p;
 				instance->damage_target_player = instance->damage_target_card = -1;
-				instance->targets[11].player = 66;
+				instance->targets[11].player = 1;
 			}
 		}
 	}
 
 	if( resolve_gfp_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY) ){  // Not a permanent, so don't honor Teysa Karlov
 		card_instance_t *instance = get_card_instance( player, card);
-		damage_player(instance->damage_target_player, 3, instance->damage_source_player, instance->damage_source_card);
+		damage_player(instance->targets[0].player, 3, player, card);
 		kill_card(player, card, KILL_EXILE);
 	}
 
@@ -3993,7 +3994,7 @@ int card_epharas_enlightenment(int player, int card, event_t event)
 			test_definition_t test;
 			default_test_definition(&test, TYPE_CREATURE);
 
-			int trigger_mode = player == AI ? ( ! is_stolen(player, card) ? 0 : RESOLVE_TRIGGER_MANDATORY) : RESOLVE_TRIGGER_OPTIONAL;
+			int trigger_mode = RESOLVE_TRIGGER_AI(player);
 
 			if( new_specific_cip(player, card, event, player, trigger_mode, &test) ){
 				bounce_permanent(player, card);

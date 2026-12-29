@@ -1,4 +1,5 @@
 #include "manalink.h"
+#include "../restricted_mana.h"
 #include "../graveyard_deaths.h"
 #include "../wish_pool.h"
 #include "magic/src/manalink_runtime.h"
@@ -44,6 +45,11 @@ void manalinkeh_capture_runtime_snapshot(ManalinkRuntimeSnapshot *snapshot)
   memcpy(snapshot->graveyard_sources, graveyard_source, sizeof(snapshot->graveyard_sources));
   memcpy(snapshot->graveyard_death_sources, graveyard_death_sources, sizeof(snapshot->graveyard_death_sources));
   snapshot->graveyard_death_turn = graveyard_death_turn;
+  snapshot->first_graveyard_source_this_turn = first_graveyard_source_this_turn;
+  snapshot->turn_control = duel_turn_control;
+  memcpy(snapshot->snow_pool, snow_pool, sizeof(snow_pool));
+  memcpy(snapshot->myr_mana, myr_mana, sizeof(myr_mana));
+  memcpy(snapshot->artifact_ability_mana, artifact_ability_mana, sizeof(artifact_ability_mana));
   snapshot->next_graveyard_source = next_graveyard_source_id;
   snapshot->turns = turn_count;
   snapshot->prompt_for_color = always_prompt_for_color;
@@ -83,6 +89,11 @@ void manalinkeh_restore_runtime_snapshot(const ManalinkRuntimeSnapshot *snapshot
   memcpy(graveyard_source, snapshot->graveyard_sources, sizeof(snapshot->graveyard_sources));
   memcpy(graveyard_death_sources, snapshot->graveyard_death_sources, sizeof(snapshot->graveyard_death_sources));
   graveyard_death_turn = snapshot->graveyard_death_turn;
+  first_graveyard_source_this_turn = snapshot->first_graveyard_source_this_turn;
+  duel_turn_control = snapshot->turn_control;
+  memcpy(snow_pool, snapshot->snow_pool, sizeof(snow_pool));
+  memcpy(myr_mana, snapshot->myr_mana, sizeof(myr_mana));
+  memcpy(artifact_ability_mana, snapshot->artifact_ability_mana, sizeof(artifact_ability_mana));
   next_graveyard_source_id = snapshot->next_graveyard_source;
   turn_count = snapshot->turns;
   always_prompt_for_color = snapshot->prompt_for_color;

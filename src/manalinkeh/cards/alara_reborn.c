@@ -800,7 +800,7 @@ int card_demonspine_whip(int player, int card, event_t event){
 	card_instance_t *instance = get_card_instance(player, card);
 
 	if( event == EVENT_CAN_ACTIVATE ){
-		if( is_equipping(player, card) && generic_activated_ability(player, card, event, 0, MANACOST_X(1), 0, NULL, NULL) ){
+		if( is_equipping(player, card) && generic_activated_ability(player, card, event, 0, MANACOST0, 0, NULL, NULL) ){
 			return 1;
 		}
 		return basic_equipment(player, card, event, 1);
@@ -809,7 +809,7 @@ int card_demonspine_whip(int player, int card, event_t event){
 	if( event == EVENT_ACTIVATE ){
 		instance->info_slot = instance->number_of_targets = instance->targets[2].player = 0;
 		int can_equip = can_activate_basic_equipment(player, card, event, 1);
-		int can_pump = (is_equipping(player, card) && generic_activated_ability(player, card, EVENT_CAN_ACTIVATE, 0, MANACOST_X(1), 0, NULL, NULL) ? 1 : 0);
+		int can_pump = (is_equipping(player, card) && generic_activated_ability(player, card, EVENT_CAN_ACTIVATE, 0, MANACOST0, 0, NULL, NULL) ? 1 : 0);
 
 		int choice = DIALOG(player, card, event, DLG_RANDOM, DLG_NO_STORAGE,
 						  "Equip", can_equip, 5,

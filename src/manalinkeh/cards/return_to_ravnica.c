@@ -300,7 +300,7 @@ int card_angel_of_serenity(int player, int card, event_t event){
 			return 0;
 		}
 		int i;
-		int cg[2];
+		int cg[2] = {0, 0};
 		for(i=0; i<2; i++){
 			if( ! graveyard_has_shroud(i) ){
 				cg[i] = count_graveyard_by_type(i, TYPE_CREATURE);
@@ -318,6 +318,7 @@ int card_angel_of_serenity(int player, int card, event_t event){
 					}
 					exiledby_remember(player, card, player, get_grave(player)[selected], &leg, &idx);
 					rfg_card_from_grave(player, selected);
+					--trgts;
 			}
 		}
 		if( cg[1-player] ){
@@ -328,6 +329,7 @@ int card_angel_of_serenity(int player, int card, event_t event){
 					}
 					exiledby_remember(player, card, 1-player, get_grave(1-player)[selected], &leg, &idx);
 					rfg_card_from_grave(1-player, selected);
+					--trgts;
 			}
 		}
 	}
@@ -3522,7 +3524,7 @@ int card_urban_burgeoning(int player, int card, event_t event){
 		card_instance_t *instance = get_card_instance(player, card);
 		int p = instance->damage_target_player;
 		int c = instance->damage_target_card;
-		if( current_turn != player && current_phase == PHASE_UNTAP && is_tapped(p, c) ){
+		if( current_turn != p && current_phase == PHASE_UNTAP && is_tapped(p, c) ){
 		untap_card(p, c);
 
 		}

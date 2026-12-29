@@ -1,4 +1,5 @@
 #include "manalink.h"
+#include "../restricted_mana.h"
 #include "../base_characteristics.h"
 
 // Functions
@@ -1634,7 +1635,9 @@ int card_renowned_weaponsmith(int player, int card, event_t event){
 		}
 		instance->info_slot = choice;
 		if( choice == 0 ){
+			int before = mana_pool[player][COLOR_ARTIFACT];
 			produce_mana_tapped(player, card, COLOR_ARTIFACT, 2);
+			artifact_ability_mana[player] += mana_pool[player][COLOR_ARTIFACT] - before;
 		}
 		else if( choice == 1 ){
 				if( charge_mana_for_activated_ability(player, card, MANACOST_U(1)) ){
@@ -1760,44 +1763,33 @@ int card_shifting_loyalties(int player, int card, event_t event){
 
 	card_instance_t *instance = get_card_instance(player, card);
 
-	if( event == EVENT_CAN_CAST ){
-		if( generic_spell(player, card, event, 0, NULL, NULL, 0, NULL) ){
-			int types[5] = {TYPE_ARTIFACT, TYPE_LAND, TYPE_CREATURE, TYPE_ENCHANTMENT, TARGET_TYPE_PLANESWALKER};
-			int i;
-			for(i=0; i<5; i++){
-				target_definition_t td;
-				default_target_definition(player, card, &td, types[i] );
-				td.preferred_controller = player;
-				td.allowed_controller = player;
-
-				target_definition_t td1;
-				default_target_definition(player, card, &td1, types[i] );
-				td1.preferred_controller = 1-player;
-				td1.allowed_controller = 1-player;
-
-				if( can_target(&td) && can_target(&td1) ){
-					return 1;
-				}
+	int paired_types = 0;
+	if( event == EVENT_CAN_CAST || (event == EVENT_CAST_SPELL && affect_me(player, card)) ){
+		int types[] = { TYPE_ARTIFACT, TYPE_LAND, TYPE_CREATURE, TYPE_ENCHANTMENT, TARGET_TYPE_PLANESWALKER };
+		for( int i = 0; i < 5; ++i ){
+			target_definition_t td;
+			default_target_definition(player, card, &td, types[i]);
+			if( target_available(player, card, &td) >= 2 ){
+				paired_types |= types[i];
 			}
 		}
-	}
+		if( event == EVENT_CAN_CAST ){
+			return paired_types && generic_spell(player, card, event, 0, NULL, NULL, 0, NULL);
+		}
 
-	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
 		target_definition_t td;
-		default_target_definition(player, card, &td, TYPE_PERMANENT );
+		default_target_definition(player, card, &td, paired_types);
 		td.preferred_controller = player;
-		td.allowed_controller = player;
 
 		instance->number_of_targets = 0;
 
-		if( new_pick_target(&td, "Select target permanent you control.", 0, 1 | GS_LITERAL_PROMPT) ){
-			add_state(instance->targets[0].player, instance->targets[0].card, STATE_TARGETTED);
+		if( new_pick_target(&td, "Select target permanent.", 0, 1 | GS_LITERAL_PROMPT) ){
+			add_state(instance->targets[0].player, instance->targets[0].card, STATE_TARGETTED | STATE_CANNOT_TARGET);
 			target_definition_t td1;
-			default_target_definition(player, card, &td1, get_type(instance->targets[0].player, instance->targets[0].card));
-			td1.preferred_controller = 1-player;
-			td1.allowed_controller = 1-player;
-			new_pick_target(&td1, "Select target permanent an opponent controls that shares a type with the first target.", 1, 1 | GS_LITERAL_PROMPT);
-			remove_state(instance->targets[0].player, instance->targets[0].card, STATE_TARGETTED);
+			default_target_definition(player, card, &td1, get_type(instance->targets[0].player, instance->targets[0].card) & paired_types);
+			td1.preferred_controller = 1-instance->targets[0].player;
+			new_pick_target(&td1, "Select another target permanent that shares a type with the first.", 1, 1 | GS_LITERAL_PROMPT);
+			remove_state(instance->targets[0].player, instance->targets[0].card, STATE_TARGETTED | STATE_CANNOT_TARGET);
 		}
 	}
 
@@ -1805,14 +1797,12 @@ int card_shifting_loyalties(int player, int card, event_t event){
 		target_definition_t td;
 		default_target_definition(player, card, &td, TYPE_PERMANENT);
 		td.preferred_controller = player;
-		td.allowed_controller = player;
 
 		target_definition_t td1;
 		default_target_definition(player, card, &td1, TYPE_PERMANENT);
 		td1.preferred_controller = 1-player;
-		td1.allowed_controller = 1-player;
 
-		if( validate_target(player, card, &td, 0) && validate_target(player, card, &td1, 1)
+		if( instance->targets[0].player != instance->targets[1].player && validate_target(player, card, &td, 0) && validate_target(player, card, &td1, 1)
 			&& (get_type(instance->targets[0].player, instance->targets[0].card) & get_type(instance->targets[1].player, instance->targets[1].card))){
 			exchange_control_of_target_permanents(player, card, instance->targets[0].player, instance->targets[0].card,
 												  instance->targets[1].player, instance->targets[1].card);

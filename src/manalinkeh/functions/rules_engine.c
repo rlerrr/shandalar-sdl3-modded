@@ -1,7 +1,9 @@
+#include "magic/src/turn_control.h"
 #include <ctype.h>
 #include <limits.h>
 
 #include "manalink.h"
+#include "../restricted_mana.h"
 #include "../graveyard_deaths.h"
 #include "../zone_actions.h"
 #include "platform/file_io.h"
@@ -2244,6 +2246,14 @@ static void keep_turn_count(int player, int card, event_t event)
 	increase_trap_condition(player, TRAP_TURN_COUNT, 1);
 }
 
+static int sphinx_first_upkeep(int player, int card, event_t event){
+	if( current_turn == player && upkeep_trigger(player, card, event) ){
+		scry(player, 3);
+		kill_card(player, card, KILL_EXILE);
+	}
+	return 0;
+}
+
 static int initial_upkeep_triggers(int player, int card, event_t event ){
 
 	if( player == HUMAN && ! get_trap_condition(HUMAN, TRAP_FIRST_TURN_UPKEEP) && upkeep_trigger(player, card, event) ){
@@ -2406,7 +2416,11 @@ static int initial_upkeep_triggers(int player, int card, event_t event ){
 						if( id == CARD_ID_SPHINX_OF_FORESIGHT ){
 							int choice2 = do_dialog(i, i, count, -1, -1, " Reveal Sphinx of Foresight\n Pass", 0);
 							if( choice2 == 0 ){
-								scry(player, 3);
+								if( i == current_turn ){
+									scry(i, 3);
+								} else {
+									create_legacy_effect(i, count, &sphinx_first_upkeep);
+								}
 							}
 						}
 					}
@@ -2767,7 +2781,7 @@ int check_card_for_rules_engine(int card){
 		}
 	// Traps
 		if( cards_data[card].id == CARD_ID_MANA_MAZE || cards_data[card].id == CARD_ID_ROCK_JOCKEY
-		  || cards_data[card].id == CARD_ID_KELDON_TWILIGHT ){ result |= REF_TRAP_CONDITIONS; }
+		  || cards_data[card].id == CARD_ID_COBRA_TRAP || cards_data[card].id == CARD_ID_KELDON_TWILIGHT ){ result |= REF_TRAP_CONDITIONS; }
 		if( cards_data[card].cc[2] == 13 || cards_data[card].id == CARD_ID_BATTERING_WURM || cards_data[card].id == CARD_ID_BLOODSCALE_PROWLER || cards_data[card].id == CARD_ID_GHOR_CLAN_SAVAGE || cards_data[card].id == CARD_ID_RABBLE_ROUSER || 
 			(cards_data[card].id != CARD_ID_MINDBREAK_TRAP && cards_data[card].id != CARD_ID_RUNEFLARE_TRAP && has_subtype_by_id(-1, cards_data[card].id, SUBTYPE_TRAP)) ||
 			cards_data[card].id == CARD_ID_SEARING_BLAZE ||
@@ -2822,6 +2836,7 @@ int check_card_for_rules_engine(int card){
 			cards_data[card].id == CARD_ID_PATRICIANS_SCORN ||
 			cards_data[card].id == CARD_ID_LAMBHOLT_ELDER ||
 			cards_data[card].id == CARD_ID_SAGE_OF_ANCIENT_LORE ||
+			cards_data[card].id == CARD_ID_CURSE_OF_EXHAUSTION ||
 			cards_data[card].id == CARD_ID_VOLCANIC_TORRENT
 			
 		  ){
@@ -3073,8 +3088,12 @@ void game_startup(void){
 
 	memset(graveyard_source, -1, sizeof(graveyard_source));
 	memset(graveyard_death_sources, -1, sizeof(graveyard_death_sources));
+	duel_turn_control.pending = duel_turn_control.active = 0;
+	memset(snow_pool, 0, sizeof(snow_pool));
+	myr_mana[0] = myr_mana[1] = 0;
+	artifact_ability_mana[0] = artifact_ability_mana[1] = 0;
 	graveyard_death_turn = -1;
-	next_graveyard_source_id = 1;
+	next_graveyard_source_id = first_graveyard_source_this_turn = 1;
 
 	int re_infos = 0;
 
@@ -3418,6 +3437,11 @@ static void check_trap_conditions(int player, int card, event_t event){
 
 	if(trigger_condition == TRIGGER_LEAVE_PLAY && is_what(trigger_cause_controller, trigger_cause, TYPE_PERMANENT)){
 		set_trap_condition(trigger_cause_controller, TRAP_REVOLT, 1);
+		card_instance_t* leaving = get_card_instance(trigger_cause_controller, trigger_cause);
+		if( (leaving->kill_code == KILL_DESTROY || leaving->kill_code == KILL_BURY) &&
+			inst_info(leaving, CARD_ID_COBRA_TRAP).data ){
+			set_trap_condition(trigger_cause_controller, TRAP_OPPONENT_DESTROYED_NONCREATURE, 1);
+		}
 	}
 
 	if( event == EVENT_CLEANUP ){

@@ -1,4 +1,5 @@
 #include "manalink.h"
+#include "../restricted_mana.h"
 
 // ---- General functions
 
@@ -434,7 +435,8 @@ int card_wurmcoil_engine(int player, int card, event_t event){
 		default_token_definition(player, card, CARD_ID_WURM, &token);
 		token.pow = token.tou = 3;
 		token.color_forced = COLOR_TEST_COLORLESS;
-		token.action = TOKEN_ACTION_CONVERT_INTO_ARTIFACT;
+		token.action = TOKEN_ACTION_CONVERT_INTO_ARTIFACT | TOKEN_ACTION_ADD_SUBTYPE;
+		token.action_argument = SUBTYPE_PHYREXIAN;
 		token.s_key_plus = SP_KEYWORD_DEATHTOUCH;
 		generate_token(&token);
 
@@ -4758,26 +4760,44 @@ int card_myr_reservoir(int player, int card, event_t event){
 	 * |T: Add |C|C to your mana pool. Spend this mana only to cast Myr spells or activate abilities of Myr.
 	 * |3, |T: Return target Myr card from your graveyard to your hand. */
 
-	// 13/1/2017: Mana restriction usage is impossible right now in Manalink, so the first ability is uncoded
-
-
-	if( ! IS_GAA_EVENT(event) ){
+	if( !IS_GAA_EVENT(event) ){
+		return 0;
+	}
+	test_definition_t test;
+	new_default_test_definition(&test, TYPE_ANY, "Select target Myr card.");
+	test.subtype = SUBTYPE_MYR;
+	card_instance_t* instance = get_card_instance(player, card);
+	if( event == EVENT_RESOLVE_ACTIVATION ){
+		if( instance->info_slot == 2 ){
+			int selected = validate_target_from_grave_source(player, card, player, 0);
+			if( selected >= 0 ){
+				from_grave_to_hand(player, selected, TUTOR_HAND);
+			}
+		}
 		return 0;
 	}
 
-	test_definition_t this_test;
-	new_default_test_definition(&this_test, TYPE_ANY, "Select target Myr card.");
-	this_test.subtype = SUBTYPE_MYR;
-
-	if( event == EVENT_RESOLVE_ACTIVATION ){
-		int selected = validate_target_from_grave_source(player, card, player, 0);
-		if( selected != -1 ){
-			from_grave_to_hand(player, selected, TUTOR_HAND);
+	int mana = CAN_TAP_FOR_MANA(player, card);
+	int retrieve = !paying_mana() && generic_activated_ability_with_target_in_grave(player, card, EVENT_CAN_ACTIVATE,
+		GAA_UNTAPPED, MANACOST_X(3), 0, NULL, NULL, 0, &test, GS_GRAVE_RECYCLER);
+	if( event == EVENT_CAN_ACTIVATE ){
+		return mana || retrieve;
+	}
+	if( event == EVENT_ACTIVATE ){
+		int choice = mana && !retrieve ? 1 : DIALOG(player, card, event, DLG_RANDOM, DLG_AUTOCHOOSE_IF_1,
+			"Produce mana", mana, 1, "Return a Myr", retrieve, 5);
+		if( choice == 1 ){
+			int before = mana_pool[player][COLOR_COLORLESS];
+			produce_mana_tapped(player, card, COLOR_COLORLESS, 2);
+			myr_mana[player] += mana_pool[player][COLOR_COLORLESS] - before;
+		} else if( choice == 2 ){
+			return generic_activated_ability_with_target_in_grave(player, card, event, GAA_UNTAPPED,
+				MANACOST_X(3), 0, NULL, NULL, 0, &test, GS_GRAVE_RECYCLER);
+		} else {
+			spell_fizzled = 1;
 		}
 	}
-
-	return generic_activated_ability_with_target_in_grave(player, card, event, GAA_UNTAPPED, MANACOST_X(3), 0, NULL, NULL,
-															0, &this_test, GS_GRAVE_RECYCLER);
+	return 0;
 }
 
 int card_myrsmith(int player, int card, event_t event){
@@ -5087,10 +5107,8 @@ int card_platinum_emperion(int player, int card, event_t event){
 	 * Artifact Creature - Golem 8/8
 	 * Your life total can't change. */
 
-	if( in_play(player, card) && ! is_humiliated(player, card, AL_STATIC) ){
-		player_bits[player] |= PB_CANT_GAIN_LIFE;
-	}
-
+	// life_total_can_change() checks this ability for both gains and losses,
+	// including whether the Emperion has lost its abilities.
 	return 0;
 }
 

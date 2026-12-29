@@ -13,8 +13,8 @@ POTION,ENERGY,RITH,CONSULT,INVOKE,FURY,ODD=560,2465,5289,7805,8076,8784,18050
 MODES={POTION:('gain_own','gain_foe','xzero','prevent_player','prevent_creature','prevent_walker','carry','expiry','proactive','countered','short','replay'),ENERGY:('damage_own','damage_foe','gain_own','gain_foe','walker','lost_walker','xzero','countered','short','replay'),RITH:('land','own_land','lost_land','tokens','token_combat','prevent_player','prevent_creature','same_source','other_source','expiry','proactive','countered','short','replay'),CONSULT:('draw_own','draw_foe','discard_own','discard_foe','one','zero','short_library','countered','short','replay'),INVOKE:('draw','player','own_player','creature','lethal','walker','lost_creature','xzero','short_library','countered','short','replay'),FURY:('artifact','lost_artifact','pump','trample','expiry','time','time_zero','countered','short','replay'),ODD:('odd','even','tokens','countered','short','replay')}
 HUMAN_ONLY={(POTION,'proactive'),(RITH,'proactive'),(FURY,'trample'),(FURY,'expiry')}
 GAPS={c:['Whole Oracle record is pinned; source-specific choice annotations await actual root calibration. Actual paid casts, generic X, targets, source logical in_hand0 and raw pending Zone0 are separate. No arbitrary multiplayer or unrestricted priority claim.'] for c in MODES}
-GAPS[POTION]+=['AI skips native mode DIALOG; no unoffered actor1 dialog is queued. Reactive prevention uses real damage packet selection, not a spawned Damage901. Proactive selected-mode admission is a bounded human probe ending after cast and strict consumption, with no fabricated future damage/source target; it is certifiable only if actual failure is ordinary and input-clean. Full unsupported proactive continuation remains held.']
-GAPS[RITH]+=['Printed third mode chooses a source without targeting it. Native instead requires a targetable current packet; reactive real-source repetition plus an independent source and cleanup prove its scope. Proactive continuation has the same explicit capability hold as Alabaster. Saproling characteristics derive from Rith creator Oracle, never generic token-name stats.']
+GAPS[POTION]+=['AI skips native mode DIALOG; no unoffered actor1 dialog is queued. Reactive prevention uses real damage packet selection, not a spawned Damage901. The proactive case chooses the recipient before a real Sorcerer activation and checks that damage is prevented.']
+GAPS[RITH]+=['Printed third mode chooses a source without targeting it. The proactive case chooses a permanent at resolution, then checks its later damage. Reactive cases check repetition, other sources and cleanup. Saproling characteristics derive from Rith creator Oracle, never generic token-name stats.']
 GAPS[ENERGY]+=['Damage targets player or actual planeswalker; gain targets a player only. This pilot does not fabricate an illegal PW gain selection before a real offered-mode legality observer is calibrated. Printed restriction is retained, with that negative route an explicit observation gap.']
 GAPS[FURY]+=['Real paid Chronozoa enters with3 time counters; Fury removes2 to1. A zero-counter legal permanent is independently exercised. Suspended-card target is held until exact native Suspend legacy identity can be bound; no arbitrary903 effect is substituted. Chronozoa ends with one time counter and stays alive, so its printed death/copy trigger remains dormant. Trample single-blocker assignment is human0 only; both actors prove actual buff/typed modes.','The source predicate is_permanent_or_suspend_legacy has3 arguments but TARGET_SPECIAL_EXTRA_FUNCTION is called through5; this is prospective engine platform evidence only, never an inferred crash or reason to weaken Oracle.']
 GAPS[ODD]+=['Expected English-name word parity derives from pinned names, with hyphenated Lat-Nam counting one word. Native word localization and arbitrary name-changing effects are unobserved. All noncreatures survive both modes under Oracle, independent of native filter.']
@@ -78,11 +78,15 @@ class Board(ModalBoard):
   if self.current!=self.owner:self.ready(self.owner)
  def terminal_draw(self,seat):self.emit('resolve_duel_result',value=seat)
  def proactive(self):
-  # No dependent choice is queued for an unoffered proactive native mode.
-  # Actual clean ordinary admission failure is required before certification.
-  self.fund(self.owner,self.payment())
-  if self.csvid==POTION:self.emit('choose_x',player=self.owner,value=self.x)
-  self.emit('choose_dialog',player=self.owner,value=1 if self.csvid==POTION else 2);self.emit('cast',ref='source',value=1);self.emit('assert_unused_choices',value=0);self.emit('assert_choices_consumed')
+  p=self.owner
+  self.fund(p,self.payment())
+  if self.csvid==POTION:self.emit('choose_x',player=p,value=self.x)
+  self.emit('choose_dialog',player=p,value=1 if self.csvid==POTION else 2)
+  if self.csvid==POTION:self.emit('choose_player',player=p,value=p)
+  self.emit('cast',ref='source',value=1);self.emit('assert_stack',value=1);self.emit('assert_choices_consumed')
+  if self.csvid==RITH:self.emit('choose_target',ref='pinger',player=p)
+  self.resolve_plain();self.move('source','graveyard');self.wallet[p]=list(ZERO);self.done()
+  self.hurt(p,pinger='pinger');self.damage_receipt(p,0);self.done()
  def hurt(self,recipient,*,pinger=None,protect=False):
   p,q=self.owner,self.foe
   if protect:self.fund(p,self.payment())

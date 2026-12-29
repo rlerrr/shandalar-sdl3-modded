@@ -2042,7 +2042,9 @@ int card_goblin_assault(int player, int card, event_t event){
 		generate_token(&token);
 	}
 
-	all_must_attack_if_able(player, event, SUBTYPE_GOBLIN);
+	if( !is_humiliated(player, card, AL_STATIC) ){
+		all_must_attack_if_able(current_turn, event, SUBTYPE_GOBLIN);
+	}
 
 	return global_enchantment(player, card, event);
 }
@@ -4555,6 +4557,7 @@ int card_sigil_of_distinction(int player, int card, event_t event){
 
 	target_definition_t td;
 	default_target_definition(player, card, &td, TYPE_CREATURE);
+	td.allowed_controller = td.preferred_controller = player;
 
 	return generic_activated_ability(player, card, event, GAA_EQUIPMENT|GAA_LITERAL_PROMPT, MANACOST0, GVC_COUNTER(COUNTER_CHARGE),
 	                                  &td, "Select target creature you control.");
@@ -5313,7 +5316,7 @@ int card_worldheart_phoenix(int player, int card, event_t event){
 
 	if(event == EVENT_GRAVEYARD_ABILITY){
 		if( has_mana_multi( player, 0, 1, 1, 1, 1, 1) && can_sorcery_be_played(player, event) ){
-			return GA_RETURN_TO_PLAY_MODIFIED;
+			return GA_PLAYABLE_FROM_GRAVE;
 		}
 	}
 	if( event == EVENT_PAY_FLASHBACK_COSTS ){
@@ -5322,7 +5325,7 @@ int card_worldheart_phoenix(int player, int card, event_t event){
 			return GAPAID_REMOVE;
 		}
 	}
-	if( event == EVENT_RETURN_TO_PLAY_FROM_GRAVE_MODIFIED ){
+	if( event == EVENT_RESOLVE_SPELL && check_special_flags(player, card, SF_PLAYED_FROM_GRAVE) && !check_special_flags(player, card, SF_NOT_CAST) ){
 		add_1_1_counters(player, card, player, card, 2);
 	}
 	return 0;

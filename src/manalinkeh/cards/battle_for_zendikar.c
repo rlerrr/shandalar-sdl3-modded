@@ -4610,8 +4610,6 @@ int card_kiora_master_of_the_depths(int player, int card, event_t event)
 	  default_target_definition(player, card, &td_land, TYPE_LAND);
 	  td_creature.preferred_controller = td_land.preferred_controller = player;
 	  td_creature.allow_cancel = td_land.allow_cancel = 3;	// Cancel and Done buttons
-	  if (IS_AI(player))
-		td_creature.illegal_state = td_land.illegal_state = TARGET_STATE_TAPPED;
 
 	  enum
 	  {

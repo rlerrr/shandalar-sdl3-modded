@@ -1,6 +1,20 @@
 #include "manalink.h"
 
+// Decide skipped and additional upkeeps once, before either player's
+// triggers can change hand size or remove an upkeep modifier.
+static int resolving_upkeeps[2] = {-1, -1};
+
+void dispatch_begin_upkeep(int player, const char* prompt){
+	int saved = resolving_upkeeps[player];
+	resolving_upkeeps[player] = count_upkeeps(player);
+	dispatch_trigger2(player, TRIGGER_UPKEEP, prompt, 0, 0, 0);
+	resolving_upkeeps[player] = saved;
+}
+
 int count_upkeeps(int player){
+	if( player >= 0 && player < 2 && resolving_upkeeps[player] >= 0 ){
+		return resolving_upkeeps[player];
+	}
 	int result = 1;
 	APNAP(p,{
 				int c;
@@ -91,7 +105,7 @@ void fading(int player, int card, event_t event, int fading_counters){
 }
 
 // As basic_upkeep(), but allows a different card to trigger.
-void basic_upkeep_arbitrary(int triggering_player, int triggering_card, int player, int card, event_t event, int colorless, int black, int blue, int green, int red, int white)
+void basic_upkeep_arbitrary(int triggering_player, int triggering_card, int player, int card, event_t event, int kill_mode, int colorless, int black, int blue, int green, int red, int white)
 {
   upkeep_trigger_ability(triggering_player, triggering_card, event, player);
 
@@ -115,14 +129,14 @@ void basic_upkeep_arbitrary(int triggering_player, int triggering_card, int play
 			&& charge_mana_multi_while_resolving(player, card, EVENT_RESOLVE_TRIGGER, player, colorless, black, blue, green, red, white)))
 		{
 		  cancel = 0;
-		  kill_card(player, card, KILL_SACRIFICE);
+		  kill_card(player, card, kill_mode);
 		}
 	}
 }
 
 void basic_upkeep(int player, int card, event_t event, int colorless, int black, int blue, int green, int red, int white)
 {
-  basic_upkeep_arbitrary(player, card, player, card, event, colorless, black, blue, green, red, white);
+  basic_upkeep_arbitrary(player, card, player, card, event, KILL_SACRIFICE, colorless, black, blue, green, red, white);
 }
 
 // As basic_upkeep(), but returns true if upkeep is unpaid instead of sacrificing.

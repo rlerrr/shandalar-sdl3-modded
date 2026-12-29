@@ -52,8 +52,6 @@ BOOK, MURDER, SPIDER, ORNI = "Spellbook", "Murder", "Giant Spider", "Ornithopter
 WITNESSES |= {AIR, DRAKE, KOBOLDS, CRIMSON, BOOK, MURDER, SPIDER, ORNI}
 ZONE_NAMES = {code:name for name,code in ZONES.items()}
 GAPS = {
-    MIRROR: ["The AI activation uses live slots incorrectly; the original lawful X/payment/filter/copy receipts stay exact."],
-    HAVEN: ["Actual exile is exercised in the production regeneration window because the AI handler restricts its targets to destroyed creatures. Ordinary activation availability is independently asserted."],
     EVOCATION: ["Each seeded hand contains one eligible card, making the actual random selection seed-independent. Public versus private reveal presentation is unobserved."],
     KOW: ["Human-controller die outcomes use the independently traced first host RNG draw and seeds 2/48. The AI controller's own-upkeep die path reads the network result packet instead of sampling RNG, so that path remains unobserved; its opposing-upkeep control is exercised."],
 }

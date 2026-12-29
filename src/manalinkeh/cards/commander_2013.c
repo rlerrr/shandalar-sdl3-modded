@@ -81,15 +81,15 @@ int card_tempt_with_immortality(int player, int card, event_t event){
 	if( event == EVENT_RESOLVE_SPELL ){
 		test_definition_t this_test;
 		new_default_test_definition(&this_test, TYPE_CREATURE, "Select a creature card.");
-		int returned[2] = {-1};
+		int returned[2] = {-1, -1};
 		APNAP(p,{
 					if( count_graveyard_by_type(p, TYPE_CREATURE) ){
-						returned[p] = new_global_tutor(p, p, TUTOR_FROM_GRAVE, TUTOR_PLAY, p == player, AI_MAX_CMC, &this_test);
+						returned[p] = new_global_tutor(p, p, TUTOR_FROM_GRAVE_NOTARGET, TUTOR_PLAY, p == player, AI_MAX_CMC, &this_test);
 					}
 				};
 		);
 		if( returned[1-player] > -1 && count_graveyard_by_type(player, TYPE_CREATURE) ){
-			new_global_tutor(player, player, TUTOR_FROM_GRAVE, TUTOR_PLAY, 1, AI_MAX_CMC, &this_test);
+			new_global_tutor(player, player, TUTOR_FROM_GRAVE_NOTARGET, TUTOR_PLAY, 1, AI_MAX_CMC, &this_test);
 		}
 		kill_card(player, card, KILL_DESTROY);
 	}
@@ -222,9 +222,7 @@ int card_toxic_deluge(int player, int card, event_t event){
 	card_instance_t *instance = get_card_instance(player, card);
 
 	if( event == EVENT_CAN_CAST ){
-		if( basic_spell(player, card, event) ){
-			return can_pay_life_as_cost_for_spells_or_activated_abilities(player, 1);
-		}
+		return basic_spell(player, card, event);
 	}
 
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
@@ -232,17 +230,17 @@ int card_toxic_deluge(int player, int card, event_t event){
 			test_definition_t this_test;
 			default_test_definition(&this_test, TYPE_CREATURE);
 			int ltp = check_battlefield_for_special_card(player, card, 1-player, CBFSC_GET_MAX_TOU, &this_test);
-			while( life[player]-ltp < 6 ){
+			while( ltp > 0 && life[player]-ltp < 6 ){
 					ltp--;
 			}
 			if( player == HUMAN ){
 				ltp = choose_a_number(player, "Pay how much life?", life[player]);
 			}
-			if( ltp < 1 || ltp > life[player] ){
+			if( ltp < 0 || (ltp > 0 && !can_pay_life_as_cost_for_spells_or_activated_abilities(player, ltp)) ){
 				spell_fizzled = 1;
 			}
 			else{
-				lose_life(player, ltp);
+				if( ltp > 0 ) lose_life(player, ltp);
 				instance->info_slot = ltp;
 			}
 		}
@@ -388,7 +386,7 @@ int card_order_of_succession(int player, int card, event_t event){
 	*/
 
 	if( event == EVENT_RESOLVE_SPELL ){
-		int targetted[2] = {-1};
+		int targetted[2] = {-1, -1};
 		APNAP(p,{
 					target_definition_t td;
 					default_target_definition(player, card, &td, TYPE_CREATURE );
@@ -653,9 +651,9 @@ int card_spawning_grounds(int player, int card, event_t event){
 
 	target_definition_t td;
 	default_target_definition(player, card, &td, LAND);
-	td.preferred_controller = td.allowed_controller = player;
+	td.preferred_controller = player;
 
-	return targeted_aura_custom_prompt(player, card, event, &td, "Select target land you control.");
+	return targeted_aura_custom_prompt(player, card, event, &td, "Select target land.");
 }
 
 int card_tempt_with_discovery(int player, int card, event_t event){
@@ -885,8 +883,11 @@ int card_act_of_authority(int player, int card, event_t event ){
 		card_instance_t *instance = get_card_instance(player, card);
 
 		if( can_target(&td) && pick_target(&td, "DISENCHANT") ){
-			kill_card(instance->targets[0].player, instance->targets[0].card, KILL_EXILE);
-			give_control_of_self(player, card);
+			int controller = instance->targets[0].player;
+			kill_card(controller, instance->targets[0].card, KILL_EXILE);
+			if( controller != player ){
+				give_control_of_self(player, card);
+			}
 		}
 		instance->number_of_targets = 0;
 	}
@@ -1367,7 +1368,7 @@ int card_oloro_ageless_ascetic(int player, int card, event_t event){
 	}
 
 	int amount;
-	if( (amount = trigger_gain_life(player, card, event, 1-player, RESOLVE_TRIGGER_MANDATORY)) && in_play(player, card) && has_mana(player, COLOR_COLORLESS, 1) ){
+	if( (amount = trigger_gain_life(player, card, event, player, RESOLVE_TRIGGER_MANDATORY)) && in_play(player, card) && has_mana(player, COLOR_COLORLESS, 1) ){
 		int choice = do_dialog(player, player, card, -1, -1, " Activate Oloro\n Pass", 0);
 		if( choice == 0 && charge_mana_while_resolving(player, card, EVENT_RESOLVE_TRIGGER, player, COLOR_COLORLESS, 1)){
 			draw_cards(player, 1);

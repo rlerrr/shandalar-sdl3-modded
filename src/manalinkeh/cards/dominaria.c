@@ -1,4 +1,5 @@
 #include "manalink.h"
+#include "../graveyard_deaths.h"
 
 static int is_historic_by_internal_id(int iid, intptr_t unused, int player, int card){
 	return ((cards_data[iid].type & TYPE_ARTIFACT) || (is_legendary(-1, iid) || has_subtype_by_id(player, cards_data[iid].id, SUBTYPE_SAGA)));
@@ -1223,7 +1224,12 @@ int card_garna_the_bloodflame(int player, int card, event_t event){
 	boost_subtype(player, card, event, -1, 0,0, 0,SP_KEYWORD_HASTE, BCT_CONTROLLER_ONLY);
 
 	if( event == EVENT_ETB_ABILITY ){
-		return_all_dead_this_turn_to_hand(player, TYPE_CREATURE);
+		const int* grave = get_grave(player);
+		for( int pos = count_graveyard(player) - 1; pos >= 0; --pos ){
+			if( entered_graveyard_this_turn(player, pos) && is_what(-1, grave[pos], TYPE_CREATURE) ){
+				from_grave_to_hand(player, pos, 0);
+			}
+		}
 	}
 
 	return flash(player, card, event);

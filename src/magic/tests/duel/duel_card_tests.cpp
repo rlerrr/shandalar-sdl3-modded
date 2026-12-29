@@ -1,3 +1,4 @@
+#include "magic/src/turn_control.h"
 #include <gtest/gtest.h>
 #if defined(_WIN32) && !defined(__EMSCRIPTEN__)
 #include <crtdbg.h>
@@ -49,6 +50,7 @@ extern "C" int g_duel_ai_mode_state, g_ai_speculation_depth;
 extern "C" int g_current_phase;
 extern "C" int tapped_for_mana_color;
 extern "C" int graveyard_source[2][500];
+extern "C" int entered_graveyard_this_turn(int player, int position);
 extern "C" int manalinkeh_find_in_owners_graveyard(int, int, int*, int*);
 extern "C" int manalinkeh_turn_card_in_grave_face_down(int, int);
 extern "C" void manalinkeh_turn_card_in_grave_face_up(int, int, int);
@@ -504,6 +506,45 @@ TEST(HandExchangeInput, ExplicitAiModeInputIsOptInAndSurvivesSnapshots) {
   EXPECT_EQ(duel_test_finish_choice_plan(),0);
   EXPECT_EQ(duel_test_stack_size(),0); EXPECT_EQ(duel_test_mana(1,0),1);
   EXPECT_FALSE(duel_test_inspect(source).tapped);
+}
+TEST(RestrictedMana, WorkshopAndReservoirCannotPayForIcyManipulator) {
+  for (int source_id : {510, 11315}) {
+    SCOPED_TRACE(source_id);
+    Refs refs;
+    load_fixture(refs, "empty_main", 123);
+    auto source = duel_test_add(0, DUEL_ZONE_BATTLEFIELD, source_id, DUEL_STATE_UNTAPPED);
+    auto icy = duel_test_add(0, DUEL_ZONE_BATTLEFIELD, 119, DUEL_STATE_UNTAPPED);
+    auto myr = duel_test_add(0, DUEL_ZONE_HAND, 6736, 0);
+    duel_test_prepare_fixture();
+    for (int color = 0; color < 6; ++color) duel_test_set_mana(0, color, 0);
+    ASSERT_TRUE(duel_test_activate(source));
+    ASSERT_EQ(duel_test_stack_size(), 0);
+    std::unique_ptr<DuelTestSnapshot, decltype(&duel_test_free_snapshot)> saved(duel_test_capture(), duel_test_free_snapshot);
+    EXPECT_FALSE(duel_test_can_activate(icy));
+    ASSERT_TRUE(duel_test_cast(myr));
+    duel_test_resolve();
+    duel_test_restore(saved.get());
+    EXPECT_FALSE(duel_test_can_activate(icy));
+    EXPECT_EQ(duel_test_mana(0, source_id == 510 ? 6 : 0), source_id == 510 ? 3 : 2);
+  }
+}
+TEST(GraveyardProvenance, TurnBoundarySurvivesSnapshotRestore) {
+  for (int owner : {0, 1}) {
+    Refs refs;
+    load_fixture(refs, "empty_main", 123);
+    duel_test_add(owner, DUEL_ZONE_GRAVEYARD, 106, 0);
+    duel_test_reset_death_history();
+    duel_test_add(owner, DUEL_ZONE_GRAVEYARD, 106, 0);
+    duel_test_prepare_fixture();
+    ASSERT_FALSE(entered_graveyard_this_turn(owner, 0));
+    ASSERT_TRUE(entered_graveyard_this_turn(owner, 1));
+    std::unique_ptr<DuelTestSnapshot, decltype(&duel_test_free_snapshot)> saved(duel_test_capture(), duel_test_free_snapshot);
+    duel_test_reset_death_history();
+    EXPECT_FALSE(entered_graveyard_this_turn(owner, 1));
+    duel_test_restore(saved.get());
+    EXPECT_FALSE(entered_graveyard_this_turn(owner, 0));
+    EXPECT_TRUE(entered_graveyard_this_turn(owner, 1));
+  }
 }
 TEST(GraveyardProvenance, LookupIgnoresUnusedSlotsIncludingSourceZero) {
   for(int owner:{0,1})for(int size:{0,1,3}) {
@@ -3272,6 +3313,25 @@ TEST(ScheduledTurn, ExtraTurnPreservesTheNormalRotationAcrossRestore) {
     duel_test_restore(extra_turn);
     EXPECT_EQ(duel_test_advance_scheduled_turn(), 1-player);
     duel_test_free_snapshot(extra_turn);
+  }
+}
+
+TEST(TurnControl, RoutesBothSeatsToControllerForOneTurnOnly) {
+  for (int controller : {0, 1}) {
+    Refs refs;
+    load_fixture(refs, "empty_main", 123);
+    duel_test_prepare_fixture();
+    duel_test_set_turn(controller, 0);
+    int target = 1 - controller;
+    control_next_turn(target);
+    EXPECT_EQ(decision_player(target), target);
+    ASSERT_EQ(duel_test_advance_scheduled_turn(), target);
+    EXPECT_EQ(decision_player(target), controller);
+    EXPECT_EQ(decision_player(controller), controller);
+    ASSERT_EQ(duel_test_advance_scheduled_turn(), controller);
+    EXPECT_EQ(decision_player(target), target);
+    ASSERT_EQ(duel_test_advance_scheduled_turn(), target);
+    EXPECT_EQ(decision_player(target), target);
   }
 }
 

@@ -612,6 +612,8 @@ class FollowerBoard(Board):
    self.fund(q,self.cost('bolt'));self.emit('choose_player',player=q,value=p);self.emit('cast',ref='bolt',value=1);self.emit('require_card',ref='bolt',prop='in_hand',value=0);self.pools[q]=list(ZERO);source='bolt'
   else:
    self.emit('choose_player',player=q,value=p);self.emit('activate',ref='pinger',value=1);self.tapped['pinger']=True;source='pinger'
+  # Shoal can now be cast before damage. Wait for the packet in these reactive cases.
+  if p==0:self.emit('choose_priority',player=p,value=-2)
   self.emit('choose_priority',ref='source');self.emit('choose_dialog',player=p,value=int(paid))
   if paid:self.emit('choose_x',player=p,value=1)
   else:self.pitch()

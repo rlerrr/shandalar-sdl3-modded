@@ -1148,8 +1148,12 @@ int card_corrupt2(int player, int card, event_t event){
 	if( event == EVENT_RESOLVE_SPELL ){
 		if( valid_target(&td) ){
 			int amount = count_subtype(player, TYPE_LAND, get_hacked_subtype(player, card, SUBTYPE_SWAMP));
-			damage_target0(player, card, amount);
-			gain_life(player, amount);
+			int dmg = damage_target0(player, card, amount);
+			if( dmg >= 0 ){
+				target_t target = get_card_instance(player, card)->targets[0];
+				int damage_controller = target.card == -1 ? target.player : player;
+				get_card_instance(damage_controller, dmg)->targets[10].card = CARD_ID_CORRUPT;
+			}
 		}
 		kill_card(player, card, KILL_DESTROY);
 	}
@@ -5556,15 +5560,15 @@ int card_umbilicus(int player, int card, event_t event){
 
 		card_instance_t *instance = get_card_instance(player, card);
 
-		int choice = 0;
-		if( can_pay_life(player, 2) ){
-			int ai_choice = life[player]-2 < 6 ? 1 : 0;
+		int choice = 1;
+		if( can_pay_life(current_turn, 2) ){
+			int ai_choice = life[current_turn]-2 < 6 ? 1 : 0;
 			choice = do_dialog(current_turn, player, card, -1, -1, " Pay 2 life\n Bounce permanent", ai_choice);
 		}
 		if( choice == 0 ){
 			lose_life(current_turn, 2);
 		}
-		if( choice == 1 ){
+		if( choice == 1 && can_target(&td) ){
 			if( pick_target(&td, "TARGET_PERMANENT") ){
 				bounce_permanent(instance->targets[0].player, instance->targets[0].card);
 			}

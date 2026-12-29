@@ -91,10 +91,34 @@ static int count_snow_landtype(int player, subtype_t subt)
 
 // Inaccurate: it assumes each mana source produces exactly one mana.
 // We need to be able to reliably interpret declare_mana_available() and declare_mana_available_hex()'s results in order to fix.
+#include "../restricted_mana.h"
+
+// Spend floating snow first. Keep its color for cancellation and for
+// determining how much of the pool remains available for generic costs.
+static int floating_snow(int player, int snow, int *spent)
+{
+  int paid = 0;
+  for (int i = COLOR_COLORLESS; i <= COLOR_WHITE && paid < snow; ++i)
+    {
+      int amount = MIN(snow - paid, MIN(snow_pool[player][i], mana_pool[player][i]));
+      if (spent)
+        {
+          spent[i] = amount;
+          snow_pool[player][i] -= amount;
+          mana_pool[player][i] -= amount;
+          mana_pool[player][COLOR_ANY] -= amount;
+        }
+      paid += amount;
+    }
+  return paid;
+}
+
 int has_snow_mana(int player, int snow, int cless)
 {
   // Floating mana can pay the generic part without tapping another source.
-  cless -= mana_pool[player][COLOR_ANY];
+  int paid = floating_snow(player, snow, NULL);
+  snow -= paid;
+  cless -= mana_pool[player][COLOR_ANY] - paid;
   if (snow <= 0 && cless <= 0)
     return 1;
   card_instance_t* instance;
@@ -153,6 +177,7 @@ int charge_snow_mana(int player, int card, int snow, int cless)
   *prompt = 0;
 
   int mana_spent[8] = {0};
+  snow -= floating_snow(player, snow, mana_spent);
   while (snow > 0)
 	{
 	  // Construct rest of prompt
@@ -193,6 +218,7 @@ int charge_snow_mana(int player, int card, int snow, int cless)
 		  int i;
 		  for (i = COLOR_COLORLESS; i <= COLOR_WHITE; ++i)
 			{
+			  snow_pool[player][i] += mana_spent[i];
 			  mana_pool[player][i] += mana_spent[i];
 			  mana_pool[player][COLOR_ANY] += mana_spent[i];
 			}
@@ -216,6 +242,7 @@ int charge_snow_mana(int player, int card, int snow, int cless)
 			  int amt_to_pay = MIN(snow, generated);
 			  mana_pool[player][i] -= amt_to_pay;
 			  mana_pool[player][COLOR_ANY] -= amt_to_pay;
+			  snow_pool[player][i] = MAX(0, snow_pool[player][i] - amt_to_pay);
 			  mana_spent[i] += amt_to_pay;
 			  snow -= amt_to_pay;
 			}
@@ -231,6 +258,7 @@ int charge_snow_mana(int player, int card, int snow, int cless)
 		  int i;
 		  for (i = COLOR_COLORLESS; i <= COLOR_WHITE; ++i)
 			{
+			  snow_pool[player][i] += mana_spent[i];
 			  mana_pool[player][i] += mana_spent[i];
 			  mana_pool[player][COLOR_ANY] += mana_spent[i];
 			}
@@ -1616,14 +1644,7 @@ int card_brine_shaman(int player, int card, event_t event){
 		if( generic_activated_ability(player, card, event, GAA_SPELL_ON_STACK | GAA_SACRIFICE_CREATURE, MANACOST_XU(1, 2), 0, &td1, NULL) ){
 			return 99;
 		}
-		if( player == HUMAN ){
-			return generic_activated_ability(player, card, event, GAA_UNTAPPED | GAA_SACRIFICE_CREATURE | GAA_CAN_TARGET, MANACOST0, 0, &td, NULL);
-		}
-		else{
-			if( count_subtype(player, TYPE_CREATURE, -1) > 1 ){
-				return generic_activated_ability(player, card, event, GAA_UNTAPPED | GAA_SACRIFICE_CREATURE | GAA_CAN_TARGET, MANACOST0, 0, &td, NULL);
-			}
-		}
+		return generic_activated_ability(player, card, event, GAA_UNTAPPED | GAA_SACRIFICE_CREATURE | GAA_CAN_TARGET, MANACOST0, 0, &td, NULL);
 	}
 
 	if(event == EVENT_ACTIVATE ){
@@ -1650,10 +1671,10 @@ int card_brine_shaman(int player, int card, event_t event){
 				}
 				instance->number_of_targets = 0;
 				if( pick_target(&td, "TARGET_CREATURE") ){
-					kill_card(BYTE2(sac), BYTE3(sac), KILL_SACRIFICE);
 					tap_card(player, card);
 					instance->number_of_targets = 1;
 					instance->info_slot = 66;
+					kill_card(BYTE2(sac), BYTE3(sac), KILL_SACRIFICE);
 				}
 				else{
 					state_untargettable(BYTE2(sac), BYTE3(sac), 0);
@@ -6989,7 +7010,7 @@ static int effect_musician(int player, int card, event_t event)
 		  || !in_play(instance->damage_target_player, instance->damage_target_card))
 		kill_card(player, card, KILL_EXILE);
 	  else
-		basic_upkeep_arbitrary(player, card, instance->damage_target_player, instance->damage_target_card, event,
+		basic_upkeep_arbitrary(player, card, instance->damage_target_player, instance->damage_target_card, event, KILL_DESTROY,
 							   MANACOST_X(count_counters(instance->damage_target_player, instance->damage_target_card, COUNTER_MUSIC)));
 	}
 
@@ -9719,7 +9740,7 @@ int card_urzas_bauble(int player, int card, event_t event){
 		}
 	}
 
-	return generic_activated_ability(player, card, event, GAA_SACRIFICE_ME | GAA_CAN_TARGET, MANACOST0, 0, &td, "TARGET_PLAYER");
+	return generic_activated_ability(player, card, event, GAA_UNTAPPED | GAA_SACRIFICE_ME | GAA_CAN_TARGET, MANACOST0, 0, &td, "TARGET_PLAYER");
 }
 
 /* Veldt	""	=>card_land_cap

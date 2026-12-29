@@ -3478,8 +3478,9 @@ int card_lilianas_indignation(int player, int card, event_t event){
 	card_instance_t *instance = get_card_instance( player, card);
 
 	if( event == EVENT_RESOLVE_SPELL ){
-		if( valid_target(&td) ){
-            int legacy = create_legacy_effect(player, card, &lilianas_indignation_legacy);
+		if( valid_target(&td) && instance->info_slot > 0 && count_deck(player) > 0 ){
+			enable_xtrigger_flags |= ENABLE_XTRIGGER_MILLED;
+			int legacy = create_legacy_effect(player, card, &lilianas_indignation_legacy);
 			get_card_instance(player, legacy)->targets[0].player = instance->targets[0].player;
 			mill(player, instance->info_slot);
 		}
@@ -3882,7 +3883,7 @@ int card_sinister_concoction(int player, int card, event_t event){
 		default_target_definition(player, card, &td, TYPE_CREATURE);
 
 		if( event == EVENT_CAN_ACTIVATE ){
-			return generic_activated_ability(player, card, event, GAA_CAN_TARGET | GAA_SACRIFICE_ME | GAA_DISCARD, MANACOST_B(1), 1, &td, NULL);
+			return count_deck(player) > 0 && generic_activated_ability(player, card, event, GAA_CAN_TARGET | GAA_SACRIFICE_ME | GAA_DISCARD, MANACOST_B(1), 1, &td, NULL);
 		}
 
 		if( event == EVENT_ACTIVATE ){
@@ -4520,7 +4521,12 @@ int card_harness_the_storm(int player, int card, event_t event){
 		this_test.id = name;
 		int selected = new_select_a_card(player, player, TUTOR_FROM_GRAVE, 0, AI_FIRST_FOUND, -1, &this_test);
 		if( selected != -1 ){
-			play_card_in_grave_for_free(player, player, selected);
+			int iid = get_grave(player)[selected];
+			// The trigger grants permission to cast, but doesn't waive the mana cost.
+			if( has_mana_to_cast_iid(player, event, iid) &&
+				charge_mana_from_id(player, -1, event, cards_data[iid].id) ){
+				play_card_in_grave_for_free(player, player, selected);
+			}
 		}
 	}
 
@@ -5925,6 +5931,10 @@ int card_sage_of_ancient_lore(int player, int card, event_t event)
 	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
 
 	if( event == EVENT_ETB_ABILITY ){
+		// Check toughness before the queued draw can change the Sage's size.
+		if( in_play(player, card) && get_toughness(player, card) <= 0 ){
+			kill_card(player, card, KILL_STATE_BASED_ACTION);
+		}
 		draw_cards(player, 1);
 	}
 
@@ -7232,9 +7242,8 @@ int card_epitaph_golem(int player, int card, event_t event){
 
 		if( event == EVENT_RESOLVE_ACTIVATION ){
 			int selected = validate_target_from_grave_source(player, card, player, 0);
-			if( spell_fizzled != 1 ){
-				deck_ptr[player][count_deck(player)] = get_grave(player)[selected];
-				remove_card_from_grave(player, selected);
+			if( selected >= 0 ){
+				from_graveyard_to_deck(player, selected, 2);
 			}
 		}
 

@@ -129,20 +129,7 @@ int card_containment_priest(int player, int card, event_t event){
 	  If a nontoken creature would enter the battlefield and it wasn't cast, exile it instead.
 	  2/2
 	*/
-	if( in_play(player, card) && !(is_humiliated(player, card, AL_STATIC)) ){
-		if( trigger_condition == TRIGGER_SPELL_CAST && affect_me(player, card) && reason_for_trigger_controller == player ){
-			if( ! is_token(trigger_cause_controller, trigger_cause) &&
-				check_special_flags(trigger_cause_controller, trigger_cause, SF_NOT_CAST) )
-			{
-				test_definition_t this_test;
-				default_test_definition(&this_test, TYPE_CREATURE);
-				if( new_specific_spell_played(player, card, event, ANYBODY, RESOLVE_TRIGGER_MANDATORY, &this_test) ){
-					kill_card(trigger_cause_controller, trigger_cause, KILL_EXILE);
-				}
-			}
-		}
-	}
-
+	// Direct battlefield entries are replaced in put_into_play_impl().
 	return flash(player, card, event);
 }
 
@@ -1378,7 +1365,7 @@ int card_wake_the_dead(int player, int card, event_t event){
 
 	if( event == EVENT_CAN_CAST ){
 		if( current_turn != player && current_phase > PHASE_MAIN1 && current_phase < PHASE_MAIN2 ){
-			return generic_spell(player, card, event, GS_GRAVE_RECYCLER | GS_X_SPELL, NULL, NULL, 1, &this_test);
+			return generic_spell(player, card, event, GS_X_SPELL, NULL, NULL, 0, NULL);
 		}
 	}
 

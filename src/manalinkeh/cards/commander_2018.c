@@ -588,7 +588,7 @@ int card_entreat_the_dead(int player, int card, event_t event){
 	card_instance_t* instance = get_card_instance(player, card);
 
 	if(event == EVENT_CAN_CAST ){
-		return generic_spell(player, card, event, GS_GRAVE_RECYCLER | GS_X_SPELL, NULL, NULL, 1, &this_test);
+		return generic_spell(player, card, event, GS_X_SPELL, NULL, NULL, 0, NULL);
 	}
 
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
@@ -1611,8 +1611,8 @@ int card_saheelis_directive(int player, int card, event_t event){
 					mill(player, amount);
 				}
 			}
-			kill_card(player, card, KILL_DESTROY);
 		}
+		kill_card(player, card, KILL_DESTROY);
 	}
 
 	return generic_spell(player, card, event, GS_X_SPELL, NULL, NULL, 0, NULL);

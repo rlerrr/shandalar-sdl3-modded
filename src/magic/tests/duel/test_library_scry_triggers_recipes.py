@@ -41,7 +41,9 @@ class ScryTriggerTests(unittest.TestCase):
         self.assertEqual(game.library[1][-1], model.ARTIFACT)
         upkeep = [step['player'] for step in game.steps if step['op'] == 'upkeep_step']
         self.assertEqual(upkeep, [0, 1])
-        self.assertIn(dict(op='assert_unused_choices', value=2), game.steps)
+        first = next(i for i, step in enumerate(game.steps) if step['op'] == 'upkeep_step')
+        self.assertFalse(any(step['op'] == 'choose_zone' for step in game.steps[:first]))
+        self.assertEqual(game.steps[first + 1], dict(op='assert_unused_choices', value=0))
 
     def test_scarab_copy_and_return_keep_owner_zone(self):
         for seat in (0, 1):

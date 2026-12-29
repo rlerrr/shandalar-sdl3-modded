@@ -79,6 +79,17 @@ void shandalar_initialize_modded_card_database(void)
   memset(card_coded, 0, 30000 / 8);
   for (int iid = 0; iid < SHANDALAR_CARD_DATA_ACTIVE_COUNT; ++iid) {
     int csvid = global_cards_data[iid].id;
+    if (csvid == CARD_ID_MYR_RESERVOIR)
+      global_cards_data[iid].extra_ability |= EA_MANA_SOURCE;
+    // Cards.dat lists Shrine Keeper as 1W. Keep the displayed and payable costs in sync.
+    if (csvid == CARD_ID_SHRINE_KEEPER && csvid < global_available_slots) {
+      card_ptr_t *keeper = &global_raw_cards_storage[csvid];
+      keeper->req.req_colorless = 0;
+      keeper->req.req_white = 2;
+      keeper->mana_cost_text = "|W|W";
+      global_cards_data[iid].cc[0] = 2;
+      global_cards_data[iid].cc[1] = 0;
+    }
     if (csvid >= 0 && csvid < global_available_slots && csvid < 30000 &&
         global_cards_data[iid].code_pointer && (global_cards_data[iid].type & 0x7f))
       card_coded[csvid / 8] |= 1 << (csvid % 8);

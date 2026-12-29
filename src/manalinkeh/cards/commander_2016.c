@@ -611,14 +611,14 @@ int card_frenzied_fugue(int player, int card, event_t event){
 	}
 
 	target_definition_t td;
-	default_target_definition(player, card, &td, TYPE_CREATURE);
+	default_target_definition(player, card, &td, TYPE_PERMANENT);
 	td.preferred_controller = ANYBODY;
 
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
-		return aot_like_spell(player, card, event, &td, "TARGET_CREATURE", 0);
+		return aot_like_spell(player, card, event, &td, "TARGET_PERMANENT", 0);
 	}
 
-	return generic_stealing_aura(player, card, event, &td, "TARGET_CREATURE");
+	return generic_stealing_aura(player, card, event, &td, "TARGET_PERMANENT");
 }
 
 int card_goblin_spymaster(int player, int card, event_t event){
@@ -1865,7 +1865,8 @@ int card_conquerors_flail(int player, int card, event_t event){
 	As long as ~ is attached to a creature, your opponents can't cast spells during your turn.
 	Equip 2
 	*/
-	if( event == EVENT_MODIFY_COST && player > -1 && current_turn == player && affected_card_controller == 1-player &&
+	if( event == EVENT_MODIFY_COST_GLOBAL && current_turn == player && affected_card_controller == 1-player &&
+		!is_what(affected_card_controller, affected_card, TYPE_LAND) && !is_humiliated(player, card, AL_STATIC) &&
 		is_equipping(player, card) )
 	{
 		infinite_casting_cost();

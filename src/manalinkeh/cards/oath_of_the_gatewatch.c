@@ -703,10 +703,11 @@ int card_walker_of_the_wastes(int player, int card, event_t event){
 
 	if( in_play(player, card) && ! is_humiliated(player, card, AL_STATIC) ){
 		if( (event == EVENT_POWER || event == EVENT_TOUGHNESS) && affect_me(player, card) ){
-			test_definition_t test;
-			default_test_definition(&test, TYPE_ANY);
-			test.id = CARD_ID_WASTES;
-			event_result += check_battlefield_for_special_card(player, card, player, CBFSC_GET_COUNT, &test);
+			for( int c = 0; c < active_cards_count[player]; ++c ){
+				if( in_play(player, c) && is_what(player, c, TYPE_LAND) && get_original_id(player, c) == CARD_ID_WASTES ){
+					++event_result;
+				}
+			}
 		}
 	}
 
@@ -2278,7 +2279,7 @@ int card_roiling_waters(int player, int card, event_t event){
 	card_instance_t *instance = get_card_instance( player, card);
 
 	if( event == EVENT_CAN_CAST ){
-		return generic_spell(player, card, event, GS_CAN_TARGET, &td, NULL, 1, NULL);
+		return generic_spell(player, card, event, GS_CAN_TARGET, &td2, NULL, 1, NULL);
 	}
 
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
@@ -2992,7 +2993,7 @@ int card_visions_of_brutality(int player, int card, event_t event){
 			lose_life(instance->damage_target_player, instance->targets[16].player);
 			instance->targets[16].player = 0;
 		}
-		if( event == EVENT_ABILITIES && affect_me(player, card) ){
+		if( event == EVENT_ABILITIES && affect_me(p, c) ){
 			cannot_block(p, c, event);
 		}
 	}
@@ -3602,20 +3603,9 @@ int card_eldrazi_obligator(int player, int card, event_t event){
 
 static int immobilizer_eldrazi_legacy(int player, int card, event_t event){
 
-	card_instance_t *instance = get_card_instance(player, card);
-
-	if( instance->damage_target_player < 0 ){
-		return 0;
-	}
-
-	if( event == EVENT_BLOCK_LEGALITY && affect_me(instance->damage_target_player, instance->damage_target_card) ){
-		if( attacking_card_controller == instance->targets[0].player && attacking_card == instance->targets[0].card ){
-			if( get_toughness(instance->damage_target_player, instance->damage_target_card) >
-				get_power(instance->damage_target_player, instance->damage_target_card) )
-			{
-				event_result = 1;
-			}
-		}
+	if( event == EVENT_BLOCK_LEGALITY &&
+		get_toughness(affected_card_controller, affected_card) > get_power(affected_card_controller, affected_card) ){
+		event_result = 1;
 	}
 
 	if( event == EVENT_CLEANUP ){
@@ -3653,17 +3643,7 @@ int card_immobilizer_eldrazi(int player, int card, event_t event){
 
 	if( event == EVENT_RESOLVE_ACTIVATION ){
 		card_instance_t *instance = get_card_instance(player, card);
-		int c;
-		for(c=active_cards_count[1-player]; c>-1; c--){
-			if( in_play(1-player, c) && is_what(1-player, c, TYPE_CREATURE) ){
-				int legacy = create_targetted_legacy_effect(instance->parent_controller, instance->parent_card, &immobilizer_eldrazi_legacy,
-															1-player, c);
-				card_instance_t *leg = get_card_instance(instance->parent_controller, legacy);
-				leg->targets[0].player = instance->parent_controller;
-				leg->targets[0].card = instance->parent_card;
-				leg->number_of_targets = 1;
-			}
-		}
+		create_legacy_effect(instance->parent_controller, instance->parent_card, &immobilizer_eldrazi_legacy);
 	}
 
 	return 0;
@@ -5294,6 +5274,10 @@ int card_zendikar_resurgent(int player, int card, event_t event){
 
 	if( event == EVENT_SP_ABILITY ) 
 		draw_cards(player, 1);
+
+	if( event == EVENT_CAN_CAST ){
+		return global_enchantment(player, card, event);
+	}
 
 	if( ! in_play(player, card) ||  is_humiliated(player, card, AL_TRIG) || affected_card_controller != player ){
 		return 0;

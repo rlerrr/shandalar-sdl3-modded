@@ -141,7 +141,7 @@ class ReleasedFollowerContracts(unittest.TestCase):
 class FinalInputRevisionContracts(unittest.TestCase):
  setUpClass=FullPilotContracts.__dict__['setUpClass']
  board=FullPilotContracts.board
- def test_single_actual_combined_offer_and_ceased_token_Oracle_accounting(self):
-  b=self.board(m.KITSUNE,'own_attack');self.assertEqual(sum(s[0]=='choose_trigger_source' for s in b.steps),1);self.assertEqual(b.life,[22,13])
+ def test_separate_attack_offers_and_ceased_token_Oracle_accounting(self):
+  b=self.board(m.KITSUNE,'own_attack');self.assertEqual(sum(s[0]=='choose_trigger_source' for s in b.steps),2);self.assertEqual(b.life,[22,13])
   for mode in ('token_air','token_ground'):
    b=self.board(m.SWARM,mode);self.assertEqual(b.objects['insect0']['zone'],'ceased');self.assertEqual(sum(o['zone']=='graveyard' and o['name']=='Insect' for o in b.objects.values()),0)

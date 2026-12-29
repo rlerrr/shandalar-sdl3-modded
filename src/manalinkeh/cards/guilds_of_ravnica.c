@@ -3993,6 +3993,7 @@ int card_unmoored_ego(int player, int card, event_t event){
 	target_definition_t td;
 	default_target_definition(player, card, &td, 0);
 	td.zone = TARGET_ZONE_PLAYERS;
+	td.allowed_controller = 1-player;
 
 	card_instance_t *instance = get_card_instance( player, card );
 

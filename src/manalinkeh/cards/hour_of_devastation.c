@@ -139,7 +139,7 @@ static int counter_activated_or_triggered_ability_cycling(int player, int card, 
 		else if( stack_size >= 2 &&
 				would_validate_arbitrary_target(&td1, stack_cards[stack_size - 2].player, stack_cards[stack_size - 2].card) &&
 				(stack_data[stack_size - 2].generating_event == EVENT_ACTIVATE ||
-				stack_data[stack_size - 2].generating_event == EVENT_CAST_SPELL) &&
+				stack_data[stack_size - 2].generating_event == EVENT_RESOLVE_ACTIVATION) &&
 				stack_cards[stack_size-2].player == 1-player
 		){
 			if( do_dialog(player, player, card, -1, -1, " Counter activated ability\n Pass", 0) == 0 )
@@ -175,7 +175,7 @@ static int counter_activated_or_triggered_ability_cycling(int player, int card, 
 			return 2;
 		}
 	}
-	if( event == EVENT_RESOLVE_ACTIVATION_FROM_HAND && spell_fizzled != 1 && !(player_bits[player] & PB_GY_ABILITIES_DISABLED) ){
+	if( event == EVENT_RESOLVE_ACTIVATION_FROM_HAND && spell_fizzled != 1 ){
 		if( instance->info_slot == 1){
 			resolve_counter_activated_ability(player, card, NULL, 0);
 		}
@@ -3661,11 +3661,16 @@ int card_ipnu_rivulet(int player, int card, event_t event){
 
 	if( event == EVENT_ACTIVATE ){
 		int choice = CHOICE_MANA;
+		// Reserve the tap cost while checking for an independent blue source.
+		add_state(player, card, STATE_TAPPED);
+		count_mana();
 		if( ! paying_mana() &&
-			generic_activated_ability_with_sacrifice_as_cost(player, card, EVENT_CAN_ACTIVATE, GAA_CAN_TARGET, MANACOST_XU(1, 2), 0, &td, "TARGET_PLAYER", 0, &test, 0) )
+			generic_activated_ability_with_sacrifice_as_cost(player, card, EVENT_CAN_ACTIVATE, GAA_CAN_TARGET, MANACOST_XU(1, 1), 0, &td, "TARGET_PLAYER", 0, &test, 0) )
 		{
 			choice = CHOICE_SAC;
 		}
+		remove_state(player, card, STATE_TAPPED);
+		count_mana();
 		instance->info_slot = choice;
 		if( choice == CHOICE_SAC && ! IS_AI(player) ){
 			choice = DIALOG(player, card, event, DLG_RANDOM,

@@ -791,28 +791,13 @@ int card_cauldron_haze(int player, int card, event_t event){
 	card_instance_t *instance = get_card_instance(player, card);
 
 	if( event == EVENT_CAN_CAST ){
-		return generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_CREATURE", 1, NULL);
+		return 1;
 	}
 
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
-		int total = instance->number_of_targets = 0;
 		if( hybrid_casting(player, card, 0) ){
-			while( can_target(&td) ){
-					if( select_target(player, card, &td, "Select target creature.", &(instance->targets[total])) ){
-						state_untargettable(instance->targets[total].player, instance->targets[total].card, 1);
-						total++;
-					}
-					else{
-						break;
-					}
-			}
-			int i;
-			for(i=0; i<instance->number_of_targets; i++){
-				state_untargettable(instance->targets[i].player, instance->targets[i].card, 0);
-			}
-			if( instance->number_of_targets < 1 ){
-				spell_fizzled = 1;
-			}
+			td.allow_cancel = 3;
+			pick_up_to_n_targets(&td, "TARGET_CREATURE", sizeof(instance->targets) / sizeof(instance->targets[0]));
 		}
 		else{
 			spell_fizzled = 1;

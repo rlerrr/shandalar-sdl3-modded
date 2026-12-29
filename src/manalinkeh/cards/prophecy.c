@@ -822,7 +822,7 @@ int card_keldon_firebombers(int player, int card, event_t event){
 	if( event == EVENT_ETB_ABILITY ){
 		int lands_to_sacrifice[2] = {count_subtype(0, TYPE_LAND, -1)-3, count_subtype(1, TYPE_LAND, -1)-3};
 		APNAP(p,{
-					if( lands_to_sacrifice[p] ){
+					if( lands_to_sacrifice[p] > 0 ){
 						test_definition_t test;
 						default_test_definition(&test, TYPE_LAND);
 						test.qty = lands_to_sacrifice[p];

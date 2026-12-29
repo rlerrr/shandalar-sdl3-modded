@@ -216,7 +216,12 @@ class MatrixBoard(Board):
   if m=='normal_short':
    budget=list(budget);i=next(i for i,n in enumerate(budget) if n and (i>0 if c in (BONFIRE,ENTREAT) else True));budget[i]-=1;self.fund(p,budget);self.emit('cast',ref=r,value=0);self.observe(r,'in_hand',1);self.emit('assert_stack',value=0);self.state();return
   if m=='normal_foe_only':
-   self.fund(p,budget);self.emit('cast',ref=r,value=0);self.observe(r,'in_hand',1);self.emit('assert_stack',value=0);self.state();return
+   # Enough mana for X=1, but the opponent's creature isn't a legal target.
+   # X=0 still resolves and leaves both generic mana and the creature untouched.
+   self.x=0
+   self.fund(p,budget);self.emit('cast',ref=r,value=1)
+   self.pools[p]=[2,0,0,0,0,0];self.move(r,'pending');self.emit('assert_stack',value=1);self.state()
+   self.settle();self.apply(r);self.state();return
   self.fund(p,budget)
   if 'filter' in m:self.emit('observe_search_filters',value=1)
   self.target_inputs();self.emit('cast',ref=r,value=1);self.emit('require_card',ref=r,prop='in_hand',value=0);self.pools[p]=list(ZERO);self.move(r,'pending');self.emit('assert_stack',value=1);self.state()

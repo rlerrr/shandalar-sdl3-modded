@@ -1,12 +1,12 @@
 #include "manalink.h"
 
 // global functions
-static int empire_set(int player){
+static int empire_set(int player, int source){
 
-	int score = 0;
+	int score = source;
 	int count = 0;
 	while( count < active_cards_count[player] ){
-			if( in_play(player, count) ){
+			if( in_play(player, count) && is_what(player, count, TYPE_ARTIFACT) ){
 				if( get_card_name(player, count) == CARD_ID_CROWN_OF_EMPIRES ){
 					score |=1;
 				}
@@ -1263,7 +1263,7 @@ int card_crown_of_empires(int player, int card, event_t event){
 
 	if( event == EVENT_RESOLVE_ACTIVATION ){
 		if( valid_target(&td) ){
-			if( empire_set(player) ){
+			if( empire_set(player, 1) ){
 				gain_control_permanently(instance->parent_controller, instance->targets[0].player, instance->targets[0].card);
 			}
 			else{
@@ -1291,7 +1291,7 @@ int card_scepter_of_empires(int player, int card, event_t event){
 
 	if( event == EVENT_RESOLVE_ACTIVATION ){
 		if( valid_target(&td) ){
-			damage_target0(player, card, empire_set(player) ? 3 : 1);
+			damage_target0(player, card, empire_set(player, 2) ? 3 : 1);
 		}
 	}
 
@@ -1308,7 +1308,7 @@ int card_throne_of_empires(int player, int card, event_t event){
 		token_generation_t token;
 		default_token_definition(player, card, CARD_ID_SOLDIER, &token);
 		token.pow = token.tou = 1;
-		token.qty = empire_set(player) ? 5 : 1;
+		token.qty = empire_set(player, 4) ? 5 : 1;
 		token.color_forced = COLOR_TEST_WHITE;
 		generate_token(&token);
 	}

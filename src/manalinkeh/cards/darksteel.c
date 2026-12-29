@@ -2033,21 +2033,7 @@ int card_panoptic_mirror(int player, int card, event_t event){
 	card_instance_t *instance = get_card_instance(player, card);
 
 	if( event == EVENT_CAN_ACTIVATE ){
-		if( generic_activated_ability(player, card, event, GAA_UNTAPPED, MANACOST0, 0, NULL, NULL) ){
-			if( player == HUMAN ){
-				return 1;
-			}
-			else{
-				int i;
-				for(i=0; i<active_cards_count[player]; i++){
-					if( in_hand(player, i) && is_what(player, i, TYPE_SPELL) ){
-						if( has_mana_for_activated_ability(player, card, MANACOST_X(get_cmc(player, i))) ){
-							return 1;
-						}
-					}
-				}
-			}
-		}
+		return generic_activated_ability(player, card, event, GAA_UNTAPPED, MANACOST0, 0, NULL, NULL);
 	}
 
 	if( event == EVENT_ACTIVATE ){
@@ -2059,7 +2045,7 @@ int card_panoptic_mirror(int player, int card, event_t event){
 			default_test_definition(&this_test, TYPE_SPELL);
 			this_test.type_flag = F1_NO_CREATURE;
 
-			int imprintable[hand_count[player]];
+			int imprintable[151];
 			int ic = 0;
 			int i;
 			for(i=0; i<active_cards_count[player]; i++){
@@ -2070,18 +2056,11 @@ int card_panoptic_mirror(int player, int card, event_t event){
 					}
 				}
 			}
-			int selected = select_card_from_zone(player, player, imprintable, ic, 0, AI_MAX_CMC, -1, &this_test);
-			if( selected != -1 ){
-				if( charge_mana_for_activated_ability(player, card, MANACOST_X(get_cmc(player, i))) ){
-					instance->info_slot = get_cmc(player, selected);
-					tap_card(player, card);
-				}
-				else{
-					spell_fizzled = 1;
-				}
-			}
-			else{
-				spell_fizzled = 1;
+			int selected = ic ? select_card_from_zone(player, player, imprintable, ic, 0, AI_MAX_CMC, -1, &this_test) : -1;
+			int amount = selected < 0 ? 0 : get_cmc_by_id(cards_data[imprintable[selected]].id);
+			if( charge_mana_for_activated_ability(player, card, MANACOST_X(amount)) ){
+				instance->info_slot = amount;
+				tap_card(player, card);
 			}
 		}
 	}
@@ -2420,7 +2399,11 @@ int card_reap_and_sow(int player, int card, event_t event){
 	}
 	if(event == EVENT_RESOLVE_SPELL ){
 		if( instance->info_slot & 1 ){
-			if(validate_target(player, card, &td, 0)){
+			if( !validate_target(player, card, &td, 0) ){
+				// The land is the only target even when entwined.
+				kill_card(player, card, KILL_SACRIFICE);
+				return 0;
+			} else {
 				kill_card( instance->targets[0].player, instance->targets[0].card, KILL_DESTROY );
 			}
 		}
@@ -2910,7 +2893,17 @@ int card_spellbinder(int player, int card, event_t event){
 													DDBM_TRIGGER_OPTIONAL)) )
 	{
 		for (; packets > 0; --packets){
-			copy_spell(player, get_card_instance(player, card)->targets[2].card);
+			int id = get_card_instance(player, card)->targets[2].card;
+			if( check_rfg(player, id) ){
+				// Cast the copy from exile, keeping the imprinted card in place.
+				int copy = add_card_to_hand(player, get_internal_card_id_from_csv_id(id));
+				if( copy >= 0 ){
+					convert_to_token(player, copy);
+					if( !real_play_spell_for_free(player, copy, SF_PLAYED_FROM_EXILE) ){
+						obliterate_card(player, copy);
+					}
+				}
+			}
 		}
 	}
 
@@ -3393,6 +3386,15 @@ int card_trinisphere(int player, int card, event_t event){
 
 	if( ! is_tapped(player, card) && ! is_humiliated(player, card, AL_STATIC) ){
 		if( event == EVENT_MODIFY_COST_GLOBAL && ! is_what(affected_card_controller, affected_card, TYPE_LAND) ){
+			// A single untapped Sphere imposes the minimum for all copies.
+			for( int p = 0; p <= player; ++p ){
+				for( int c = 0; c < (p == player ? card : active_cards_count[p]); ++c ){
+					if( in_play(p, c) && get_id(p, c) == CARD_ID_TRINISPHERE &&
+						!is_tapped(p, c) && !is_humiliated(p, c, AL_STATIC) ){
+						return 0;
+					}
+				}
+			}
 			++dont_account_for_trinisphere;
 			int cless = get_updated_casting_cost(affected_card_controller, affected_card, -1, event, -1);
 			--dont_account_for_trinisphere;

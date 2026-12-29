@@ -2370,7 +2370,7 @@ int card_grab_the_reins(int player, int card, event_t event){
 	if(event == EVENT_RESOLVE_SPELL ){
 	   if( instance->info_slot == CHOICE_ENTWINE ){
 		   if( validate_target(player, card, &td, 0) ){
-			   effect_act_of_treason(player, card, instance->targets[0].player, instance->targets[0].card);
+			   gain_control_until_eot_haste(player, card, instance->targets[0].player, instance->targets[0].card);
 		   }
 		   if( validate_target(player, card, &td2, 1) ){
 				int sac = new_sacrifice(player, card, player, SAC_JUST_MARK | SAC_RETURN_CHOICE | SAC_NO_CANCEL, &test);
@@ -2384,7 +2384,7 @@ int card_grab_the_reins(int player, int card, event_t event){
 	     else{
 		       if( instance->info_slot & CHOICE_AOT ){
 			       if( validate_target(player, card, &td, 0) ){
-				       effect_act_of_treason(player, card, instance->targets[0].player, instance->targets[0].card);
+				       gain_control_until_eot_haste(player, card, instance->targets[0].player, instance->targets[0].card);
 			       }
 		       }
 		       if( instance->info_slot & CHOICE_SAC_DAMAGE ){

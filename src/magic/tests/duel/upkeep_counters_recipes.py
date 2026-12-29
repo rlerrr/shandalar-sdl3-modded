@@ -648,7 +648,8 @@ class Board:
         if self.mode=='terminal':
             self.own_next(terminal=True)
             self.win_receipt()
-            self.count('source',9)
+            # CR 104.1 and 104.2a end this duel before the player-loss trigger can resolve.
+            self.count('source',4)
             return
         if self.mode=='repeat':
             self.own_next()

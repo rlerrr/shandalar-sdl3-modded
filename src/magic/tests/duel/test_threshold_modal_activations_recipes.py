@@ -58,11 +58,11 @@ class ThresholdModalTest(TestCase):
         self.assertIn(dict(op='assert_mana', player=0, color=3, value=1), board.steps)
         self.assertIn(dict(op='can_target_creature', ref='land_probe', other='source', value=0), board.steps)
 
-    def test_restorer_one_named_land_and_two_safe_cancellations(self):
+    def test_restorer_done_after_one_named_land(self):
         board = self.board('Krosan Restorer', 'choose_one', 1)
         after_can_activate = next(i for i,s in enumerate(board.steps) if s['op']=='can_activate') + 1
         self.assertEqual(board.steps[after_can_activate:after_can_activate+3], [
             dict(op='choose_target', player=1, ref='land_0'),
             dict(op='choose_cancel_target', player=1),
-            dict(op='choose_cancel_target', player=1),
+            dict(op='activate', ref='source', value=1),
         ])

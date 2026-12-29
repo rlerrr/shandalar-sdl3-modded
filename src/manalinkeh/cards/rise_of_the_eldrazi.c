@@ -320,7 +320,7 @@ int card_artisan_of_kozilek(int player, int card, event_t event){
 		if( count_graveyard_by_type(player, TYPE_CREATURE) > 0 && ! graveyard_has_shroud(player) ){
 			test_definition_t test;
 			new_default_test_definition(&test, TYPE_CREATURE, "Select target creature card.");
-			new_global_tutor(player, player, TUTOR_FROM_GRAVE, TUTOR_PLAY, 1, AI_MAX_CMC, &test);
+			new_global_tutor(player, player, TUTOR_FROM_GRAVE, TUTOR_PLAY, 0, AI_MAX_CMC, &test);
 		}
 	}
 
@@ -3954,6 +3954,7 @@ int card_splinter_twin(int player, int card, event_t event){
 
 		token_generation_t token;
 		copy_token_definition(instance->parent_controller, instance->parent_card, &token, t_player, t_card);
+		token.t_player = t_player;
 		token.special_code_on_generation = &haste_and_remove_token_at_end_of_next_turn;
 		generate_token(&token);
 	}
@@ -3964,9 +3965,9 @@ int card_splinter_twin(int player, int card, event_t event){
 
 	target_definition_t td;
 	default_target_definition(player, card, &td, TYPE_CREATURE);
-	td.allowed_controller = td.preferred_controller = player;
+	td.preferred_controller = player;
 
-	return targeted_aura_custom_prompt(player, card, event, &td, "Select target creature you control.");
+	return targeted_aura_custom_prompt(player, card, event, &td, "Select target creature.");
 }
 
 int card_staggershock(int player, int card, event_t event){

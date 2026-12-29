@@ -1232,7 +1232,7 @@ int new_select_a_card(int player, int targ_player, int search_location, int must
 
 	// Check tutoring denial. This is less efficient than doing it in new_global_tutor but should catch all cards doing library search	
 	if( search_location == TUTOR_FROM_DECK && this_test->create_minideck < 1 ){
-		if( get_tutoring_denial(targ_player) ){
+		if( get_tutoring_denial(player) ){
 			return -1;
 		}
 	}
@@ -1246,7 +1246,7 @@ int new_select_a_card(int player, int targ_player, int search_location, int must
 	}
 
 	// Check for Aven Mindcensor effect
-	if( search_location == TUTOR_FROM_DECK && check_battlefield_for_id(1-targ_player, CARD_ID_AVEN_MINDCENSOR) ){
+	if( search_location == TUTOR_FROM_DECK && !zone_count && check_battlefield_for_id(1-player, CARD_ID_AVEN_MINDCENSOR) ){
 		zone_count = 4;
 		if( zone_count > count_deck(targ_player) ){
 			zone_count = count_deck(targ_player);
@@ -1336,19 +1336,19 @@ int select_a_card(int player, int targ_player, int search_location, int must_sel
 static int select_a_card_from_deck_automatic(int player, int targ_player, int test_type, test_definition_t *this_test) {
 
 	// Check separately whether player can tutor, otherwise done inside new_select_a_card
-	if( get_tutoring_denial(player) ){
+	if( this_test->create_minideck < 1 && get_tutoring_denial(player) ){
 		return -1;
 	}
 	// If Aven Mindcensor is in play use the top 4 cards or the whole deck if less than 4 cards remain
-	int starting_card = 0;			
-	if( check_battlefield_for_id(1-targ_player, CARD_ID_AVEN_MINDCENSOR) ){
-		if( count_deck(targ_player) >= 4 ){
-			starting_card = count_deck(targ_player) - 4;
-		}
+	int limit = count_deck(targ_player);
+	if( this_test->create_minideck > 0 ){
+		limit = MIN(limit, this_test->create_minideck);
+	} else if( check_battlefield_for_id(1-player, CARD_ID_AVEN_MINDCENSOR) ){
+		limit = MIN(limit, 4);
 	}
 	int selected;
 	// Pick the first card that passes the test
-	for( selected = starting_card; selected < count_deck(player); selected++ ){
+	for( selected = 0; selected < limit; selected++ ){
 		if ( new_make_test( targ_player, deck_ptr[targ_player][selected], test_type, this_test) ) {
 			return selected;
 		}

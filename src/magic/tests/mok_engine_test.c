@@ -98,9 +98,11 @@ int score_current_ai_block_assignment(void)
 }
 void human_assign_blockers(int player) { (void)player; }
 int graveyard_death_sources[2][500];
-int graveyard_death_turn;
+int myr_mana[2], artifact_ability_mana[2];
+int graveyard_death_turn, first_graveyard_source_this_turn;
 unsigned char manalinkeh_wish_collection_used[500];
 int duel_stack_resolution_depth;
+void manalinkeh_dispatch_pending_library_shuffles(void) {}
 void manalinkeh_dispatch_pending_inspired(void) {}
 void manalinkeh_dispatch_pending_blocked(void) {}
 void manalinkeh_hostabi_request_duel_display_refresh(void) {}

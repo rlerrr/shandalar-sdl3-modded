@@ -2879,11 +2879,17 @@ int card_primitive_justice(int player, int card, event_t event){
 	}
 
 	if( event == EVENT_RESOLVE_SPELL){
-		int i;
-		for(i=0; i<instance->number_of_targets; i++){
+		int resolved = 0;
+		for( int i = 0; i < instance->number_of_targets; ++i ){
 			if( validate_target(player, card, &td, i) ){
+				resolved = 1;
 				kill_card(instance->targets[i].player, instance->targets[i].card, KILL_DESTROY);
-				if( instance->info_slot & (1<<i) ){
+			}
+		}
+		// Life gain depends on green payments, even for now-illegal targets.
+		if( resolved ){
+			for( int i = 1; i < instance->number_of_targets; ++i ){
+				if( instance->info_slot & (1 << i) ){
 					gain_life(player, 1);
 				}
 			}
@@ -3234,8 +3240,9 @@ int card_soldevi_digger(int player, int card, event_t event){
 
 	if( event == EVENT_RESOLVE_ACTIVATION ){
 		int top_grave = count_graveyard(player)-1;
-		deck_ptr[player][count_deck(player)] = get_grave(player)[top_grave];
-		remove_card_from_grave(player, top_grave);
+		if( top_grave >= 0 ){
+			from_graveyard_to_deck(player, top_grave, 2);
+		}
 	}
 
 	return generic_activated_ability(player, card, event, 0, MANACOST_X(2), 0, NULL, NULL);
@@ -3641,34 +3648,21 @@ int card_thought_lash(int player, int card, event_t event)
 		return global_enchantment(player, card, event);
 	}
 
-	target_definition_t td;
-	default_target_definition(player, card, &td, 0);
-	td.extra = damage_card;
-	td.special = TARGET_SPECIAL_DAMAGE_PLAYER;
-
-	card_instance_t *instance= get_card_instance(player, card);
-
-	if( event == EVENT_CAN_ACTIVATE ){
-		if( deck_ptr[player][0] != -1 ){
-			return generic_activated_ability(player, card, event, GAA_DAMAGE_PREVENTION | GAA_CAN_TARGET, MANACOST0, 0, &td, NULL);
-		}
+	if( event == EVENT_CAN_ACTIVATE && deck_ptr[player][0] == -1 ){
+		return 0;
 	}
-
-	if( event == EVENT_ACTIVATE ){
-		generic_activated_ability(player, card, event, GAA_DAMAGE_PREVENTION | GAA_CAN_TARGET | GAA_LITERAL_PROMPT,
-									MANACOST0, 0, &td, "Select target damage card attached to you");
-		if( spell_fizzled != 1 ){
-			rfg_top_card_of_deck(player);
-		}
-	}
-
 	if( event == EVENT_RESOLVE_ACTIVATION ){
-		if( valid_target(&td) ){
-			prevent_damage(instance->targets[0].player, instance->targets[0].card, 1);
-		}
+		prevent_the_next_n_damage(player, card, player, -1, 1, 0, 0, 0);
+		return 0;
 	}
-
-	return 0;
+	int result = generic_activated_ability(player, card, event, 0, MANACOST0, 0, NULL, NULL);
+	if( event == EVENT_CAN_ACTIVATE && result && (land_can_be_played & LCBP_DAMAGE_PREVENTION) ){
+		return 99;
+	}
+	if( event == EVENT_ACTIVATE && !spell_fizzled ){
+		rfg_top_card_of_deck(player);
+	}
+	return result;
 }
 
 int card_tornado(int player, int card, event_t event)

@@ -1248,7 +1248,7 @@ Vigilance
 /* Shorecomber Crab	|U == 0x401000 vanilla
  * Creature - Crab 0/4 */
 
-/* Shrine Keeper	|1|W == 0x401000 vanilla
+/* Shrine Keeper	|W|W == 0x401000 vanilla
  * Creature - Human Cleric 2/2 */
 
 /* Soulhunter Rakshasa	|3|B|B

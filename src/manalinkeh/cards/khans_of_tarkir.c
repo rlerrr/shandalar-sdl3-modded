@@ -1772,12 +1772,7 @@ int card_grim_haruspex(int player, int card, event_t event){
 		}
 	}
 
-	if( this_dies_trigger(player, card, event, RESOLVE_TRIGGER_MANDATORY) ){
-		if( instance->targets[11].player > 0 ){
-			draw_cards(player, instance->targets[11].player);
-		}
-	}
-
+	// The detached watcher handles deaths in the same batch as Haruspex.
 	return morph(player, card, event, MANACOST_B(1));
 }
 
@@ -2546,25 +2541,6 @@ int card_arrow_storm(int player, int card, event_t event){
 	return generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_ANY", 1, NULL);
 }
 
-int ashcloud_phoenix_legacy(int player, int card, event_t event){
-	card_instance_t *instance = get_card_instance(player, card);
-	if( event == EVENT_CHANGE_TYPE && instance->targets[0].player > -1 && affect_me(instance->targets[0].player, instance->targets[0].card) &&
-		instance->targets[1].player != 66
-	  ){
-		if( instance->targets[1].card == -1 ){
-			instance->targets[1].card = get_internal_card_id_from_csv_id(CARD_ID_FACE_DOWN_CREATURE);
-		}
-		event_result = instance->targets[1].card;
-	}
-	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
-	if( event == EVENT_ETB_ABILITY ){
-		turn_face_down(instance->targets[0].player, instance->targets[0].card);
-		instance->targets[1].player = 66;
-		kill_card(player, card, KILL_EXILE);
-	}
-	return 0;
-}
-
 int card_ashcloud_phoenix(int player, int card, event_t event){
 	/*
 	  Ashcloud Phoenix |2|R|R
@@ -2587,11 +2563,7 @@ int card_ashcloud_phoenix(int player, int card, event_t event){
 		const int *grave = get_grave(owner);
 		int card_added = add_card_to_hand(owner, grave[position]);
 		remove_card_from_grave(owner, position);
-		int legacy = create_legacy_effect(player, card, &ashcloud_phoenix_legacy);
-		card_instance_t *instance = get_card_instance(player, legacy);
-		instance->targets[0].player = owner;
-		instance->targets[0].card = card_added;
-		instance->number_of_targets = 1;
+		turn_face_down(owner, card_added);
 		set_special_flags3(owner, card_added, SF3_REANIMATED);
 		put_into_play(owner, card_added);
 	}

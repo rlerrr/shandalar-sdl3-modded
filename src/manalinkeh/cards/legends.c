@@ -454,6 +454,11 @@ int card_alabaster_potion(int player, int card, event_t event){
 	default_target_definition(player, card, &td2, 0);
 	td2.extra = damage_card;
 
+	target_definition_t recipient;
+	default_target_definition(player, card, &recipient, TYPE_CREATURE|TARGET_TYPE_PLANESWALKER);
+	recipient.zone = TARGET_ZONE_CREATURE_OR_PLAYER;
+	recipient.preferred_controller = player;
+
 	card_instance_t *instance = get_card_instance(player, card);
 
 	enum{
@@ -488,7 +493,7 @@ int card_alabaster_potion(int player, int card, event_t event){
 			if( player == HUMAN ){
 				int choice = DIALOG(player, card, event, DLG_NO_STORAGE,
 									"Gain X life", modes[1], 1,
-									"Prevent X damage", modes[2], 1);
+									"Prevent X damage", modes[2] || can_target(&recipient), 1);
 				if( ! choice ){
 					spell_fizzled = 1;
 					return 0;
@@ -500,7 +505,12 @@ int card_alabaster_potion(int player, int card, event_t event){
 			pick_target(&td, "TARGET_PLAYER");
 		}
 		if( instance->targets[1].player == CHOICE_PREVENT_DAMAGE ){
-			pick_target(&td2, "TARGET_DAMAGE");
+			instance->targets[1].card = can_target(&td2);
+			if( instance->targets[1].card ){
+				pick_target(&td2, "TARGET_DAMAGE");
+			} else {
+				pick_target(&recipient, "TARGET_ANY");
+			}
 		}
 	}
 
@@ -508,8 +518,20 @@ int card_alabaster_potion(int player, int card, event_t event){
 		if( instance->targets[1].player == CHOICE_GAIN_LIFE && valid_target(&td) ){
 			gain_life(instance->targets[0].player, instance->info_slot);
 		}
-		if( instance->targets[1].player == CHOICE_PREVENT_DAMAGE && valid_target(&td2) ){
-			prevent_damage(instance->targets[0].player, instance->targets[0].card, instance->info_slot);
+		if( instance->targets[1].player == CHOICE_PREVENT_DAMAGE ){
+			int remaining = instance->info_slot;
+			target_t to = instance->targets[0];
+			if( instance->targets[1].card && valid_target(&td2) ){
+				card_instance_t* packet = get_card_instance(to.player, to.card);
+				remaining -= prevent_damage(to.player, to.card, remaining);
+				to.player = packet->damage_target_player;
+				to.card = packet->damage_target_card;
+			} else if( instance->targets[1].card || !valid_target(&recipient) ){
+				remaining = 0;
+			}
+			if( remaining > 0 ){
+				prevent_the_next_n_damage(player, card, to.player, to.card, remaining, 0, -1, -1);
+			}
 		}
 		kill_card(player, card, KILL_DESTROY);
 	}
@@ -1578,8 +1600,12 @@ int card_cosmic_horror(int player, int card, event_t event){
 	At the beginning of your upkeep, destroy ~ unless you pay |3|B|B|B. If ~ is destroyed this way, it deals 7 damage to you. */
 
 	if( basic_upkeep_unpaid(player, card, event, MANACOST_XB(3, 3)) ){
-		damage_player(player, 7, player, card);
+		legacy_permanents_destroyed_this_way_accumulate(player, card, NULL, player, card);
 		kill_card(player, card, KILL_DESTROY);
+	}
+
+	if( event == EVENT_RESOLVE_GENERAL_EFFECT && HIWORD(get_card_instance(player, card)->eot_toughness) ){
+		damage_player(player, 7, player, card);
 	}
 	return 0;
 }
@@ -1853,10 +1879,6 @@ int card_dream_coat(int player, int card, event_t event){
 	card_instance_t *instance = get_card_instance(player, card);
 
 	if( in_play(player, card) && instance->damage_target_player != -1 ){
-		if( instance->targets[1].card > -1 && event == EVENT_SET_COLOR && affect_me(instance->damage_target_player, instance->damage_target_card) ){
-			event_result = instance->targets[1].card;
-		}
-
 		if( event == EVENT_CLEANUP ){
 			instance->targets[2].player = 0;
 		}
@@ -1884,7 +1906,8 @@ int card_dream_coat(int player, int card, event_t event){
 						}
 				}
 			}
-			get_card_instance(instance->parent_controller, instance->parent_card)->targets[1].card = clr;
+			change_color(instance->parent_controller, instance->parent_card, instance->damage_target_player,
+						 instance->damage_target_card, clr, CHANGE_COLOR_SET);
 		}
 	}
 
@@ -2181,7 +2204,7 @@ int card_eureka(int player, int card, event_t event){
 
 		int cancel0 = 0;
 		int cancel1 = 0;
-		while( cancel0 > -1 && cancel1 > -1){
+		while( cancel0 >= 0 || cancel1 >= 0){
 				cancel0 = new_global_tutor(player, player, TUTOR_FROM_HAND, TUTOR_PLAY, 0, AI_MAX_CMC, &this_test);
 				cancel1 = new_global_tutor(1-player, 1-player, TUTOR_FROM_HAND, TUTOR_PLAY, 0, AI_MAX_CMC, &this_test);
 		}
@@ -3792,15 +3815,23 @@ int card_imprison(int player, int card, event_t event){
 				kill_card(player, card, KILL_DESTROY);
 			}
 		}
-		/* It's possibile to find the activation card of (p,c) and kill it in rensponse of EVENT_PLAY_ABILITY ?
-		if( event == EVENT_PLAY_ABILITY && affect_me(p, c) ){
-			if( imprison_ability(player, card) ){
-			}
-			else{
-				kill_card(player, card, KILL_DESTROY);
+		if( event == EVENT_TAPPED_TO_PLAY_ABILITY && affect_me(p, c) &&
+			(tapped_for_mana_color < 0 || !(cards_data[get_card_instance(p, c)->internal_card_id].extra_ability & EA_MANA_SOURCE)) ){
+			// Save the activation before the optional payment can activate mana abilities.
+			for( int i = stack_size - 1; i >= 0; --i ){
+				target_t target = stack_cards[i];
+				card_instance_t* activation = get_card_instance(target.player, target.card);
+				if( activation->internal_card_id == activation_card &&
+					activation->parent_controller == p && activation->parent_card == c ){
+					if( imprison_ability(player, card) ){
+						raw_counter_activated_ability(target.player, target.card);
+					} else {
+						kill_card(player, card, KILL_DESTROY);
+					}
+					break;
+				}
 			}
 		}
-		*/
 
 	}
 
@@ -4208,19 +4239,14 @@ int card_juxtapose(int player, int card, event_t event){
 	td.zone = TARGET_ZONE_PLAYERS;
 
 	if( event == EVENT_RESOLVE_SPELL){
-		int result[2] = { 	get_permanent_with_highest_cmc(player, card, TYPE_CREATURE, player),
-							get_permanent_with_highest_cmc(player, card, TYPE_CREATURE, 1-player)
-		};
-		if( result[0] != -1 && result[1] != -1 ){
-			gain_control_permanently(player, 1-player, result[1]);
-			gain_control_permanently(1-player, player, result[0]);
-		}
-
-		result[player] = get_permanent_with_highest_cmc(player, card, TYPE_ARTIFACT, player);
-		result[1-player] =	get_permanent_with_highest_cmc(player, card, TYPE_ARTIFACT, 1-player);
-		if( result[0] != -1 && result[1] != -1 ){
-			gain_control_permanently(player, 1-player, result[1]);
-			gain_control_permanently(1-player, player, result[0]);
+		int types[] = { TYPE_CREATURE, TYPE_ARTIFACT };
+		for( int i = 0; i < 2; ++i ){
+			int mine = get_permanent_with_highest_cmc(player, card, types[i], player);
+			int theirs = get_permanent_with_highest_cmc(player, card, types[i], 1-player);
+			if( mine != -1 && theirs != -1 ){
+				gain_control_permanently(player, 1-player, theirs);
+				gain_control_permanently(1-player, player, mine);
+			}
 		}
 
 		kill_card(player, card, KILL_DESTROY);

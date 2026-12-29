@@ -3547,7 +3547,6 @@ int card_walker_of_the_grove(int player, int card, event_t event){
 		token.color_forced = COLOR_TEST_GREEN;
 		token.pow = token.tou = 4;
 		generate_token(&token);
-		kill_card(player, card, KILL_EXILE);
 	}
 
 	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);

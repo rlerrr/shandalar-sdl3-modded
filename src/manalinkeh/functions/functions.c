@@ -1,4 +1,5 @@
 #include "manalink.h"
+#include "../restricted_mana.h"
 #include "../zone_actions.h"
 #include "../base_characteristics.h"
 static int get_updated_casting_cost_with_cost_mod(int player, int card, int iid, event_t event, int cless, int cost_mod);
@@ -4490,7 +4491,7 @@ int true_get_updated_casting_cost(int player, int card, int iid, event_t event, 
 
 						case CARD_ID_CURSE_OF_EXHAUSTION:
 						{
-							if( player == instance->targets[0].player && instance->targets[1].player == 66 ){
+							if( player == instance->targets[0].player && get_specific_storm_count(player) > 0 ){
 								return 49;
 							}
 							break;
@@ -4829,14 +4830,6 @@ int true_get_updated_casting_cost(int player, int card, int iid, event_t event, 
 						{
 							if( i == player && is_what(-1, iid, TYPE_CREATURE) && (clr & get_sleighted_color_test(i, count, COLOR_TEST_WHITE)) ){
 							    cless--;
-							}
-							break;
-						}
-
-						case CARD_ID_OMNISCIENCE:
-						{
-							if( i == player){
-								cless-=c->req.req_colorless;
 							}
 							break;
 						}
@@ -7268,7 +7261,9 @@ int twincast(int player, int card, int event, target_definition_t* td /*optional
 	  if (counterspell_validate(player, card, td, 0))
 		{
 		  card_instance_t* instance = get_card_instance(player, card);
-		  int copy = copy_spell_from_stack(player, instance->targets[0].player, instance->targets[0].card);
+		  extern int copy_spell_from_stack_in_color(int, int, int, int);
+		  int color = get_id(player, card) == CARD_ID_FORK ? COLOR_TEST_RED : 0;
+		  int copy = copy_spell_from_stack_in_color(player, instance->targets[0].player, instance->targets[0].card, color);
 		  if (ret_copy)
 			*ret_copy = copy;
 		}
@@ -9713,7 +9708,7 @@ int recycling_land(int player, int card, event_t event, int recycling_type, int 
 		else if( choice == 1 ){
 				tap_card(player, card);
 				if( charge_mana_for_activated_ability(player, card, cless, black, blue, green, red, white) ){
-					if( new_select_target_from_grave(player, card, player, 0, AI_MAX_VALUE, &this_test, 0) != -1 ){
+					if( select_target_from_grave_source(player, card, player, 0, AI_MAX_VALUE, &this_test, 0) != -1 ){
 						instance->info_slot = 1;
 					}
 					else{
@@ -9732,7 +9727,7 @@ int recycling_land(int player, int card, event_t event, int recycling_type, int 
 	}
 	else if( event == EVENT_RESOLVE_ACTIVATION ){
 			if( instance->info_slot > 0 ){
-				int selected = validate_target_from_grave(player, card, player, 0);
+				int selected = validate_target_from_grave_source(player, card, player, 0);
 				if( selected != -1 ){
 					from_graveyard_to_deck(player, selected, 1);
 				}
@@ -10604,10 +10599,7 @@ void discard(int player, int flags, int player_who_controls_effect)
 		  if (!(trace_mode & 2) && player == 1 && ai_is_speculating != 1)
 			{
 			  load_text(0, "PROMPT_DISCARDACARD");
-			  if (random)
-				v5 = text_lines[1];
-			  else
-				v5 = text_lines[2];
+			  v5 = text_lines[random ? 1 : 2];
 			  do_dialog(1, 1, card, -1, -1, v5, 0);
 			}
 		  // result = discard_card(player, card);
@@ -13108,7 +13100,7 @@ int declare_attackers_trigger_test(int player, int card, event_t event, declare_
 
 /* Attacker/keyword helpers. */
 
-static int charge_mana_for_activated_ability_impl(int player, int card, int cless, int black, int blue, int green, int red, int white, int mana_ability){
+static int charge_mana_for_activated_ability_cost(int player, int card, int cless, int black, int blue, int green, int red, int white, int mana_ability){
 	if( check_special_flags2(player, card, SF2_MYCOSYNTH_LATTICE) ){
 		cless+=(black+blue+green+red+white);
 		black = blue = green = red = white = 0;
@@ -13131,12 +13123,29 @@ static int charge_mana_for_activated_ability_impl(int player, int card, int cles
 		if( c1 == 0 && black == 0 && blue == 0 && green == 0 && red == 0 && white == 0 ){
 			return 1;
 		}
-		charge_mana_multi(player, c1, black, blue, green, red, white);
+		if( c1 > 0 && artifact_ability_mana[player] > 0 && card >= 0 && is_what(player, card, TYPE_ARTIFACT) ){
+			int eligible = MIN(mana_pool[player][COLOR_ARTIFACT], artifact_ability_mana[player]);
+			int allowed = MIN(c1, eligible);
+			charge_mana_multi_a(player, c1 - allowed, black, blue, green, red, white, allowed);
+			if( !spell_fizzled ){
+				artifact_ability_mana[player] = MAX(0, eligible - mana_paid[COLOR_ARTIFACT]);
+			}
+		} else {
+			charge_mana_multi(player, c1, black, blue, green, red, white);
+		}
 		if( spell_fizzled != 1 ){
 			return 1;
 		}
 	}
 	return 0;
+}
+
+static int charge_mana_for_activated_ability_impl(int player, int card, int cless, int black, int blue, int green, int red, int white, int mana_ability){
+	int released = release_myr_mana(player, card);
+	int before = released ? mana_pool[player][COLOR_COLORLESS] : 0;
+	int result = charge_mana_for_activated_ability_cost(player, card, cless, black, blue, green, red, white, mana_ability);
+	finish_myr_payment(player, released, before);
+	return result;
 }
 
 static int paying_for_ability[2][151];
@@ -13186,7 +13195,7 @@ int charge_mana_for_activated_ability_while_resolving(int player, int card, even
   return result;
 }
 
-static int has_mana_for_activated_ability_impl(int player, int card, int cless, int black, int blue, int green, int red, int white, int mana_ability){
+static int has_mana_for_activated_ability_cost(int player, int card, int cless, int black, int blue, int green, int red, int white, int mana_ability){
 	// This will break if any of these are -1 to indicate {X}
 	if( check_special_flags2(player, card, SF2_MYCOSYNTH_LATTICE) ){
 		cless+=(black+blue+green+red+white);
@@ -13200,10 +13209,20 @@ static int has_mana_for_activated_ability_impl(int player, int card, int cless, 
 	if( c1 == 0 && black == 0 && blue == 0 && green == 0 && red == 0 && white == 0 ){
 		return 1;
 	}
+	if( c1 > 0 && artifact_ability_mana[player] > 0 && card >= 0 && is_what(player, card, TYPE_ARTIFACT) ){
+		return has_mana_multi(player, MAX(0, c1 - MIN(mana_pool[player][COLOR_ARTIFACT], artifact_ability_mana[player])), black, blue, green, red, white);
+	}
 	if( has_mana_multi(player, c1, black, blue, green, red, white) ){
 		return 1;
 	}
 	return 0;
+}
+
+static int has_mana_for_activated_ability_impl(int player, int card, int cless, int black, int blue, int green, int red, int white, int mana_ability){
+	int reserved = reserve_myr_mana(player, card);
+	int result = has_mana_for_activated_ability_cost(player, card, cless, black, blue, green, red, white, mana_ability);
+	restore_myr_mana(player, reserved);
+	return result;
 }
 
 int has_mana_for_activated_ability(int player, int card, int cless, int black, int blue, int green, int red, int white){
@@ -21383,9 +21402,9 @@ int prevent_damage_until_eot_legacy(int player, int card, event_t event){
 	if( event == EVENT_PREVENT_DAMAGE ){
 		card_instance_t *damage= get_card_instance( affected_card_controller, affected_card);
 		if( damage->internal_card_id == damage_card && damage->info_slot > 0 ){
-			if( damage->damage_target_player == instance->targets[0].player && damage->damage_target_card == instance->targets[0].card ){
+			if( damage->damage_source_player == instance->targets[0].player && damage->damage_source_card == instance->targets[0].card ){
 				if( instance->targets[1].player == -1 ){
-					damage->info_slot = 0;
+					prevent_damage(affected_card_controller, affected_card, -1);
 				}
 				else{
 					if( damage->info_slot > instance->targets[1].player ){

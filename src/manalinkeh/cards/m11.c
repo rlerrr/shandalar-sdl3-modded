@@ -93,6 +93,7 @@ int card_angelic_arbiter(int player, int card, event_t event){
 
 		//CHECK IF OPPONENT IS CASTING A SPELL
 		if( event == EVENT_CAST_SPELL && affected_card_controller == 1-player &&
+			!check_special_flags(affected_card_controller, affected_card, SF_NOT_CAST) &&
 			! is_what(affected_card_controller, affected_card, TYPE_LAND) )
 		{
 			if( instance->targets[1].card < 0 ){

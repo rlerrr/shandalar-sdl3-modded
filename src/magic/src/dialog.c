@@ -1,3 +1,4 @@
+#include "magic/src/turn_control.h"
 #include "duel_host.h"
 #include <stddef.h>
 #include <string.h>
@@ -705,6 +706,7 @@ int do_dialog(int who_chooses,
   }
 
 
+  who_chooses = decision_player(who_chooses);
   int dialog_mode;
   int unused_padding;
   char displayed_options[600];

@@ -785,7 +785,7 @@ int card_mana_charged_dragon(int player, int card, event_t event)
 
 	if( blocking(player, card, event) && !is_humiliated(player, card, AL_TRIG) )
 	{
-		int amt = join_forces(player, 1);
+		int amt = join_forces(player, 0);
 		if (amt > 0)
 			pump_until_eot(player, card, player, card, amt, 0);
 	}
@@ -793,7 +793,7 @@ int card_mana_charged_dragon(int player, int card, event_t event)
 	dat_ability(player, card, event, DAT_RESOLVE_TRIGGER_AI(player), 0);
 
 	if ( event == EVENT_DAT_ABILITY ) {
-		int amt = join_forces(player, 1);
+		int amt = join_forces(player, 0);
 		if (amt > 0)
 			pump_until_eot(player, card, player, card, amt, 0);
 	}

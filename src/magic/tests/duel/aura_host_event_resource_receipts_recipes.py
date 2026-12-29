@@ -168,6 +168,18 @@ class ControlBoard:
             self.pool(0,[1,0,0,0,0,0],fund=True);self.attack_open();self.emit('choose_dialog',player=0,value=0);self.emit('finish_attackers');self.mana[0]=ZERO.copy();self.choices();self.settle()
             self.emit('assert_card','host',prop='attacking',value=0);self.state();self.damage(lambda:None)
             self.visit(1);self.visit(0)
+            # Pay once to counter the ping. The tap cost stays paid and the Aura remains.
+            self.pool(0,[1,0,0,0,0,0],fund=True)
+            self.emit('require_can_activate','host',value=1)
+            self.emit('choose_player',player=0,value=1)
+            self.emit('choose_dialog',player=0,value=0)
+            self.emit('activate','host',value=1)
+            self.choices()
+            self.settle()
+            self.mana[0]=ZERO.copy()
+            self.tapped['host']=True
+            self.state()
+            self.visit(1);self.visit(0)
             # No mana to pay the printed optional1: destruction is mandatory,
             # independent of any absent funded payment dialog or AI intent.
             self.emit('require_can_activate','host',value=1);self.emit('choose_player',player=0,value=1);self.emit('activate','host',value=1);self.choices();self.emit('assert_stack',value=1);self.settle();self.tapped['host']=True;self.life[1]-=1;self.zone('source','graveyard');self.state();return

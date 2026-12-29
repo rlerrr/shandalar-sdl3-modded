@@ -355,7 +355,7 @@ class FollowerBoard(VariantBoard):
   self.emit('begin_attackers')
   for r in refs:self.emit('attack',ref=r,value=1);self.tapped[r]=True
   if m!='source_removed' and p==0:
-   self.emit('choose_trigger_source',ref='source',player=p) # One actually offered combined request; Oracle life still counts both attackers.
+   for _ in refs:self.emit('choose_trigger_source',ref='source',player=p)
   self.emit('finish_attackers');self.settle()
   if m!='source_removed':self.life[p]+=len(refs)
   self.state();self.emit('begin_blockers');self.emit('advance_combat');self.emit('combat_damage');self.settle();self.emit('end_combat')

@@ -2414,8 +2414,7 @@ int card_fungus_sliver(int player, int card, event_t event){
 			damage->damage_target_card != -1 && is_what(damage->damage_target_player, damage->damage_target_card, TYPE_CREATURE) &&
 			has_subtype(damage->damage_target_player, damage->damage_target_card, SUBTYPE_SLIVER) &&
 			!is_humiliated(damage->damage_target_player, damage->damage_target_card, AL_TRIG) &&
-			(damage->info_slot > 0 ||
-			 damage->targets[16].card & SP_KEYWORD_WITHER || damage->regen_status & KEYWORD_INFECT)	// wither/infect damage
+			damage->info_slot > 0
 		  ){
 			// Fungusaur ruling: 10/4/2004 If more than one creature damages it at one time, it only gets one counter.
 			// Fungus Sliver has the same wording, so apply that here as well.
@@ -2423,7 +2422,7 @@ int card_fungus_sliver(int player, int card, event_t event){
 			// Search for existing legacies originating from this Fungus Sliver attached to target.
 			int p, c;
 			for (p = 0; p <= 1; ++p){
-				for (c = 0; c < active_cards_count[player]; ++c){
+				for (c = 0; c < active_cards_count[p]; ++c){
 					card_instance_t* instance = get_card_instance(p, c);
 					if (instance->damage_source_card == card && instance->damage_source_player == player
 						&& instance->damage_target_card == damage->damage_target_card && instance->damage_target_player == damage->damage_target_player
@@ -4736,6 +4735,10 @@ int card_psychotic_episode(int player, int card, event_t event){
 	That player puts the chosen card on the bottom of his or her library.
 	Madness |1|B (If you discard this card, discard it into exile. When you do, cast it for its madness cost or put it into your graveyard.) */
 
+	if( event == EVENT_CAN_PAY_MADNESS_COST || event == EVENT_PAY_MADNESS_COST ){
+		return madness(player, card, event, MANACOST_XB(1, 1));
+	}
+
 	if( ! IS_GS_EVENT(player, card, event) ){
 		return 0;
 	}
@@ -6048,7 +6051,8 @@ int card_subterranean_shambler(int player, int card, event_t event){
 
 	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
 
-	if( event == EVENT_ETB_ABILITY || this_dies_trigger(player, card, event, RESOLVE_TRIGGER_MANDATORY) ){
+	leaves_play(player, card, event, 1, 1);
+	if( event == EVENT_ETB_ABILITY || event == EVENT_LEAVES_PLAY_ABILITY ){
 		test_definition_t this_test;
 		default_test_definition(&this_test, TYPE_CREATURE);
 		this_test.keyword = KEYWORD_FLYING;
@@ -7290,30 +7294,18 @@ int card_walk_the_aeons(int player, int card, event_t event){
 		test_definition_t test;
 		new_default_test_definition(&test, TYPE_LAND, "Select an Island to sacrifice.");
 		test.subtype = SUBTYPE_ISLAND;
-		test.qty = 2;
-		if( ! is_token(player, card) && new_can_sacrifice_as_cost(player, card, &test) ){
+		test.qty = 3;
+		instance->info_slot = 0;
+		if( !is_token(player, card) && new_can_sacrifice_as_cost(player, card, &test) ){
 			int ai_choice = count_subtype(player, TYPE_LAND, SUBTYPE_ISLAND) >= 4 ? 1 : 0;
 			int choice = do_dialog(player, player, card, -1, -1," Play normally\n Buyback", ai_choice);
 			if( choice == 1 ){
-				int sacs[2] = {0};
-				int i;
-				for(i=0; i<2; i++){
-					sacs[i] = new_sacrifice(player, card, player, SAC_AS_COST | SAC_JUST_MARK | SAC_RETURN_CHOICE, &test);
-					if( ! sacs[i] ){
-						spell_fizzled = 1;
-						break;
-					}
+				if( !new_sacrifice(player, card, player, SAC_AS_COST, &test) ){
+					spell_fizzled = 1;
+					return 0;
 				}
-				for(i=0; i<2; i++){
-					if( sacs[i] ){
-						state_untargettable(BYTE2(sacs[i]), BYTE3(sacs[i]), 0);
-						if( spell_fizzled != 1 ){
-							kill_card(BYTE2(sacs[i]), BYTE3(sacs[i]), KILL_SACRIFICE);
-						}
-					}
-				}
+				instance->info_slot = 1;
 			}
-			instance->info_slot = choice;
 		}
 		instance->number_of_targets = 1;
 		instance->targets[0].player = tgt_player;

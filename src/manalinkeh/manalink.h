@@ -436,7 +436,7 @@ int show_bottom_of_deck(int player, int* deck, int num_cards, const char* prompt
 unsigned int num_bits_set(unsigned int v);
 int select_card_from_graveyard(int, int, int, int);
 void basic_upkeep(int player, int card, event_t event, int colorless, int black, int blue, int green, int red, int white);
-void basic_upkeep_arbitrary(int triggering_player, int triggering_card, int player, int card, event_t event, int colorless, int black, int blue, int green, int red, int white);	// As basic_upkeep(), but allows a different card to trigger.
+void basic_upkeep_arbitrary(int triggering_player, int triggering_card, int player, int card, event_t event, int kill_mode, int colorless, int black, int blue, int green, int red, int white);	// As basic_upkeep(), but allows a different card to trigger.
 int basic_upkeep_unpaid(int player, int card, event_t event, int colorless, int black, int blue, int green, int red, int white);	// As basic_upkeep(), but returns true if upkeep is unpaid instead of sacrificing.
 int cumulative_upkeep(int player, int card, event_t event, int colorless, int black, int blue, int green, int red, int white);	// Returns 1 if upkeep is unpaid.
 int cumulative_upkeep_arbitrary(int triggering_player, int triggering_card, int player, int card, event_t event, int colorless, int black, int blue, int green, int red, int white);	// As cumulative_upkeep(), but allows a different card to trigger.

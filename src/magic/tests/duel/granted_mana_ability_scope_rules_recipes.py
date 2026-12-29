@@ -95,6 +95,7 @@ class Board(GrantBase):
    # Both actor turns are legal MAIN phases for the actual creature/artifact casts.
    self.emit('turn',player=actor);self.current=actor
    if c==3725:self.fund(actor,[1,0,0,0,0,0])
+   if c in (8484,8559) and actor==0:self.emit('choose_mana_source','subject')
    if c==3862 and k=='own' and actor==0:self.emit('choose_mana_source','native_carrier');self.emit('choose_target','subject',player=actor)
    self.emit('cast','payment',value=int(allowed))
    if allowed:
@@ -264,7 +265,9 @@ class GrantMatrix(_PilotBoard):
  def tap_named(self,r,tool='tapper'):
   q=self.objects[tool]['player'];fee=[0,0,0,0,0,1] if self.objects[tool]['name']=='Scepter of Dominance' else [1,0,0,0,0,0];self.fund(q,fee);self.emit('choose_target',r,player=q);self.emit('activate',tool,value=1);self.wallet[q]=list(ZERO);self.tapped[tool]=1;self.emit('assert_stack',value=1);self.settle();self.tapped[r]=1;self.done()
  def type_change(self,r,added=False):
-  q=self.foe;self.emit('choose_target',r,player=q);self.emit('choose_dialog',player=q,value=0 if added else 1);self.emit('activate','typechanger',value=1);self.tapped['typechanger']=1;self.emit('assert_stack',value=1);self.settle();self.type_overrides[r]={'ALL'} if added else set();self.done()
+  q=self.foe
+  if self.csvid in (8484,8559):self.emit('choose_dialog',player=q,value=0)
+  self.emit('choose_target',r,player=q);self.emit('choose_dialog',player=q,value=0 if added else 1);self.emit('activate','typechanger',value=1);self.tapped['typechanger']=1;self.emit('assert_stack',value=1);self.settle();self.type_overrides[r]={'ALL'} if added else set();self.done()
  def blank_target(self,r='source'):
   self.cast_paid('blank',targets=() if self.objects['blank']['name']=='Humility' else (r,));self.settle();self.enter('blank')
   if self.objects['blank']['name']=='Humility':self.humility=True

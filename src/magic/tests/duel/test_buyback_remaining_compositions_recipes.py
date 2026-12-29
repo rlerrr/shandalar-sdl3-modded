@@ -66,12 +66,12 @@ class BuybackContracts(unittest.TestCase):
   b=self.board(m.HAZE,'storm_not_cast');self.assertEqual(b.boost['target'],4);self.assertEqual(b.life[1],16);self.assertEqual(b.objects['observer']['zone'],'battlefield')
   self.assertEqual(self.board(m.HAZE,'expiry').boost,{})
  def test_three_Islands_nonbasic_and_actual_turn_scheduler(self):
-  b=self.board(m.AEONS,'nonbasic');self.assertEqual(b.objects['island0']['name'],'Volcanic Island');self.assertEqual(sum(o['zone']=='graveyard' for r,o in b.objects.items() if r.startswith('island')),3);self.assertEqual(b.objects['enemy_island']['zone'],'battlefield');self.assertEqual([s[5] for s in b.steps if s[0]=='advance_scheduled_turn'],[0,1]);self.assertEqual(sum(s[0]=='choose_target' and s[1].startswith('island') for s in b.steps),4)
+  b=self.board(m.AEONS,'nonbasic');self.assertEqual(b.objects['island0']['name'],'Volcanic Island');self.assertEqual(sum(o['zone']=='graveyard' for r,o in b.objects.items() if r.startswith('island')),3);self.assertEqual(b.objects['enemy_island']['zone'],'battlefield');self.assertEqual([s[5] for s in b.steps if s[0]=='advance_scheduled_turn'],[0,1]);self.assertEqual(sum(s[0]=='choose_target' and s[1].startswith('island') for s in b.steps),3)
   b=self.board(m.AEONS,'opponent');self.assertEqual([s[5] for s in b.steps if s[0]=='advance_scheduled_turn'],[1,1]);b=self.board(m.AEONS,'normal',1);self.assertEqual([s[5] for s in b.steps if s[0]=='advance_scheduled_turn'],[1,0])
- def test_actual_two_counter_dialogs_and_measured_fourth_land_input(self):
+ def test_actual_two_counter_dialogs_and_three_island_payment(self):
   b=self.board(m.CLOCK,'remove');self.assertEqual([s[5] for s in b.steps if s[0]=='choose_dialog'],[0,0,1])
   b=self.board(m.CLOCK,'normal');self.assertEqual([s[5] for s in b.steps if s[0]=='choose_dialog'],[0,0])
-  b=self.board(m.AEONS,'nonbasic');self.assertFalse(any(s[0]=='choose_optional_target' for s in b.steps));self.assertEqual([s[1] for s in b.steps if s[0]=='choose_target'],['island0','island1','island2','island3']);self.assertEqual(b.objects['island3']['zone'],'battlefield')
+  b=self.board(m.AEONS,'nonbasic');self.assertFalse(any(s[0]=='choose_optional_target' for s in b.steps));self.assertEqual([s[1] for s in b.steps if s[0]=='choose_target'],['island0','island1','island2']);self.assertEqual(b.objects['island3']['zone'],'battlefield')
  def test_counter_observer_requires_real_battlefield_provider(self):
   b=self.board(m.CLOCK,'plus');play=next(i for i,s in enumerate(b.steps) if s[0]=='cast' and s[1]=='target');self.assertFalse(any(s[0]=='assert_counter' and s[1]=='target' for s in b.steps[:play]));self.assertEqual([s[5] for s in b.steps if s[0]=='assert_counter' and s[1]=='target'],[1,1,2])
 if __name__=='__main__':unittest.main()

@@ -970,7 +970,7 @@ int card_heliods_emissary(int player, int card, event_t event)
 			store_attackers(player, card, event, 0, player, card, NULL);
 	}
 
-	dat_ability(player, card, event, DAT_RESOLVE_TRIGGER_MANDATORY, 1);
+	dat_ability(player, card, event, DAT_RESOLVE_TRIGGER_MANDATORY | DAT_DONT_REPORT_VALUE, 1);
 	if ( event == EVENT_DAT_ABILITY )
 	{
 	  target_definition_t td;
@@ -3653,7 +3653,10 @@ int card_anthousa_setessan_hero(int player, int card, event_t event){
 		int trgs;
 		for (trgs = 0; trgs < 3 && can_target(&td) && pick_target(&td, "TARGET_LAND"); ++trgs){
 			int legacy = land_animation2(player, card, instance->targets[0].player, instance->targets[0].card, 1, 2, 2, 0, 0, 0, NULL);
-			get_card_instance(player, legacy)->targets[9].card = SUBTYPE_WARRIOR;
+			if( legacy >= 0 ){
+				get_card_instance(player, legacy)->targets[9].player = 2; // additional subtype
+				get_card_instance(player, legacy)->targets[9].card = SUBTYPE_WARRIOR;
+			}
 		}
 		instance->number_of_targets = 0;
 	}

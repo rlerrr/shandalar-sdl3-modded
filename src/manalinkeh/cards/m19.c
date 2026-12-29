@@ -1013,7 +1013,9 @@ int card_hungering_hydra(int player, int card, event_t event){
 	  if (trigger_condition == TRIGGER_DEAL_DAMAGE && affect_me(player, card) && reason_for_trigger_controller == player)
 		{
 		  card_instance_t* instance = get_card_instance(player, card);
-		  if (instance->info_slot > 1)
+		  if (instance->info_slot > 1 && in_play(player, card) &&
+			  (instance->damage_on_card < get_toughness(player, card) ||
+			   check_for_special_ability(player, card, SP_KEYWORD_INDESTRUCTIBLE)))
 			{
 			  if (event == EVENT_TRIGGER)
 				event_result |= RESOLVE_TRIGGER_MANDATORY;
@@ -1441,7 +1443,11 @@ int card_liliana_untouched_by_death(int player, int card, event_t event){
 		if( choice == CHOICE_MILL ){
 			int legacy = create_legacy_effect(player, card, &liliana_mill_legacy);
 			get_card_instance(player, legacy)->targets[0].player = instance->parent_controller;
+			enable_xtrigger_flags |= ENABLE_XTRIGGER_MILLED;
 			mill(player, 3);
+			if( in_play(player, legacy) && get_card_instance(player, legacy)->info_slot_fn == liliana_mill_legacy ){
+				kill_card(player, legacy, KILL_EXILE);
+			}
 		}
 
 		if( choice == CHOICE_DEBUFF ){
@@ -2743,6 +2749,8 @@ int card_vengeant_vampire(int player, int card, event_t event){
 	 * Creature - Vampire 4/4
 	 * Lifelink
 	 * When ~ dies, destroy target creature an opponent controls and you gain 4 life. */
+
+	lifelink(player, card, event);
 
 	if( this_dies_trigger(player, card, event, RESOLVE_TRIGGER_MANDATORY) ){
 		target_definition_t td;

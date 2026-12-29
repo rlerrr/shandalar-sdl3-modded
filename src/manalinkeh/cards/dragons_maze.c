@@ -2602,36 +2602,20 @@ int card_scab_clan_giant(int player, int card, event_t event){
 		default_target_definition(player, card, &td, TYPE_CREATURE);
 		td.allowed_controller = td.preferred_controller = 1-player;
 
-		int marked[151] = {0};
-		int found = -1;
-		int num_founded = 0;
-		CYCLE_ALL_CARDS(p, c, 	{
-									if( p == 1-player && in_play(p, c) && is_what(p, c, TYPE_CREATURE) ){
-										if( would_validate_arbitrary_target(&td, p, c) ){
-											marked[c] = 1;
-											found = c;
-											num_founded++;
-										}
-									}
-								};
-		);
-
-		if( found > -1 ){
-			int rnd = found;
-			if( num_founded > 1 ){
-				rnd = internal_rand(150);
-				while( marked[rnd] == 0 ){
-						rnd++;
-						if( rnd == 151 ){
-							rnd = 0;
-						}
-				}
+		int candidates[151];
+		int count = 0;
+		for( int c = 0; c < active_cards_count[1-player]; ++c ){
+			if( in_play(1-player, c) && would_validate_arbitrary_target(&td, 1-player, c) ){
+				candidates[count++] = c;
 			}
+		}
+		if( count ){
+			int chosen = candidates[count == 1 ? 0 : internal_rand(count)];
 			card_instance_t *instance = get_card_instance(player, card);
 			instance->targets[0].player = 1-player;
-			instance->targets[0].card = marked[rnd];
+			instance->targets[0].card = chosen;
 			instance->number_of_targets = 1;
-			fight(player, card, 1-player, marked[rnd]);
+			fight(player, card, 1-player, chosen);
 			instance->number_of_targets = 0;
 		}
 	}

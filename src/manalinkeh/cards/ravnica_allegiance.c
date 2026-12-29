@@ -6,49 +6,41 @@ static int biomancers_familiar_legacy(int player, int card, event_t event){
 	return 0;
 }
 
-static int find_bf_legacy_effect(int target_player_id, int target_card){
-	card_instance_t* inst;
-	int eff;
-	for (eff = 0; eff < active_cards_count[target_player_id]; ++eff){
-		if( (inst = in_play(target_player_id, eff))
-			&& inst->internal_card_id == LEGACY_EFFECT_CUSTOM && inst->info_slot_fn == biomancers_familiar_legacy
-			&& inst->damage_target_player == target_player_id && inst->damage_target_card == target_card
-		  ){
-			return eff;
+static int can_adapt(int player, int card, int consume){
+	int allowed = count_counters(player, card, COUNTER_P1_P1) == 0;
+	// Each Familiar permission applies to the next adaptation, even across controllers.
+	for( int p = 0; p < 2; ++p ){
+		for( int c = 0; c < active_cards_count[p]; ++c ){
+			card_instance_t* inst = in_play(p, c);
+			if( inst && inst->internal_card_id == LEGACY_EFFECT_CUSTOM && inst->info_slot_fn == biomancers_familiar_legacy
+				&& inst->damage_target_player == player && inst->damage_target_card == card ){
+				if( !consume ){
+					return 1;
+				}
+				allowed = 1;
+				kill_card(p, c, KILL_EXILE);
+			}
 		}
 	}
-	return -1;
-}
-
-static int can_adapt(int player, int card, int* fx){
-	if( ! fx ){
-		// avoid searching for the effect if we're not asked for it and the card has counters
-		return count_counters(player, card, COUNTER_P1_P1) < 1 || find_bf_legacy_effect(player, card) != -1;
-	}
-	else{
-		*fx = find_bf_legacy_effect(player, card);
-		return count_counters(player, card, COUNTER_P1_P1) < 1 || *fx != -1;
-	}
+	return allowed;
 }
 
 int adapt(int player, int card, event_t event, int number, int cl, int b, int u, int g, int r, int w){
 	if( event == EVENT_CAN_ACTIVATE && player == AI){
-		if( !can_adapt(player, card, NULL) || has_activation_on_stack(player, card) ){
+		if( !can_adapt(player, card, 0) || has_activation_on_stack(player, card) ){
 			ai_modifier -= 99;
 		}
 	}
 
 	if( event == EVENT_RESOLVE_ACTIVATION ){
-		int p = get_card_instance(player, card)->parent_controller, c = get_card_instance(player, card)->parent_card, leg;
-		if( can_adapt(p, c, &leg) ){
+		int p = get_card_instance(player, card)->parent_controller, c = get_card_instance(player, card)->parent_card;
+		if( can_adapt(p, c, 1) ){
 			add_counters(p, c, p, c, COUNTER_P1_P1, number);
-			if( leg != -1)
-				kill_card(p, leg, KILL_EXILE);
 		}
 	}
 
 	if((event == EVENT_POW_BOOST || event == EVENT_TOU_BOOST)
-	   && can_adapt(player, card, NULL)
+	   && can_adapt(player, card, 0)
 	   && generic_activated_ability(player, card, EVENT_CAN_ACTIVATE, 0, cl, b, u, g, r, w, 0, NULL, NULL)){
 		return number;
 	}
@@ -399,7 +391,7 @@ int card_biomancers_familiar(int player, int card, event_t event){
 	default_target_definition(player, card, &td, TYPE_CREATURE );
 	td.preferred_controller = player;
 
-	if( event == EVENT_RESOLVE_ACTIVATION )
+	if( event == EVENT_RESOLVE_ACTIVATION && valid_target(&td) )
 		create_targetted_legacy_effect(player, card, &biomancers_familiar_legacy, get_card_instance(player, card)->targets[0].player, get_card_instance(player, card)->targets[0].card); 
 
 	return generic_activated_ability(player, card, event, GAA_UNTAPPED | GAA_CAN_TARGET, MANACOST0, 0, &td, "TARGET_CREATURE");
@@ -2350,8 +2342,13 @@ int card_lavinia_azorius_renegade(int player, int card, event_t event){
 	  }
 	}
 	if( trigger_condition == TRIGGER_SPELL_CAST && affect_me(player, card) ){
-		if( played_for_free(trigger_cause_controller, trigger_cause) )
-			sp_ability_trigger(1-player, event, RESOLVE_TRIGGER_MANDATORY, TYPE_ANY, 0, player, card);	
+		card_instance_t* spell = get_card_instance(trigger_cause_controller, trigger_cause);
+		int spent = 0;
+		for( int color = 0; color <= COLOR_ARTIFACT; ++color ){
+			spent += spell->ext->mana_paid_to_cast[color];
+		}
+		if( !spent && trigger_cause_controller == 1-player && !check_special_flags(trigger_cause_controller, trigger_cause, SF_NOT_CAST) )
+			sp_ability_trigger(1-player, event, RESOLVE_TRIGGER_MANDATORY, TYPE_ANY, 0, player, card);
 	}
 
 	if( event == EVENT_SP_ABILITY )
@@ -3456,7 +3453,7 @@ int card_simic_ascendancy(int player, int card, event_t event){
 	td.preferred_controller = player;
 	td.allow_cancel = 0;
 
-	if( event == EVENT_RESOLVE_ACTIVATION )
+	if( event == EVENT_RESOLVE_ACTIVATION && valid_target(&td) )
 		add_1_1_counter(player, card, get_card_instance(player, card)->targets[0].player, get_card_instance(player, card)->targets[0].card);
 
 	return generic_activated_ability(player, card, event, GAA_CAN_TARGET, MANACOST_XGU(1,1,1), 0, &td, "TARGET_CREATURE_YOU_CONTROL");

@@ -2,6 +2,8 @@
 // Low-level event, trigger, and card function handling.
 
 #include "manalink.h"
+#include "../granted_mana.h"
+#include "../restricted_mana.h"
 #include "../zone_actions.h"
 #include "../damage_prevention.h"
 #include "../base_characteristics.h"
@@ -37,6 +39,86 @@ int call_card_function_i(card_instance_t* instance, int player, int card, event_
   return call_card_fn(fn, instance, player, card, event);
 }
 
+static int grants_ability(int player, int id, int levels)
+{
+  for (int i = 0; i < active_cards_count[player]; ++i)
+    if (in_play(player, i) && get_id(player, i) == id && !is_humiliated(player, i, AL_STATIC)
+        && (!levels || count_counters(player, i, COUNTER_LEVEL) >= levels))
+      return 1;
+  return 0;
+}
+
+enum { GEMHIDE = 1, BASAL = 2, TREESPEAKER = 4, SPOROLOTH = 8 };
+
+static int creature_grants(int player, int card, int mana_only)
+{
+  if (!in_play(player, card) || !is_what(player, card, TYPE_CREATURE))
+    return 0;
+  int grants = 0;
+  int id = get_id(player, card);
+  if (!mana_only && id != CARD_ID_SPOROLOTH_ANCIENT && count_counters(player, card, COUNTER_SPORE) >= 2
+      && grants_ability(player, CARD_ID_SPOROLOTH_ANCIENT, 0) && CAN_ACTIVATE0(player, card))
+    grants |= SPOROLOTH;
+  if (!can_produce_mana(player, card))
+    return grants;
+  int taps = !is_tapped(player, card) && !is_sick(player, card);
+  if (taps && id != CARD_ID_JORAGA_TREESPEAKER && has_subtype(player, card, SUBTYPE_ELF)
+      && grants_ability(player, CARD_ID_JORAGA_TREESPEAKER, 5))
+    grants |= TREESPEAKER;
+  if (has_subtype(player, card, SUBTYPE_SLIVER))
+    {
+      if (taps && id != CARD_ID_GEMHIDE_SLIVER
+          && (grants_ability(player, CARD_ID_GEMHIDE_SLIVER, 0) || grants_ability(1-player, CARD_ID_GEMHIDE_SLIVER, 0)))
+        grants |= GEMHIDE;
+      if (id != CARD_ID_BASAL_SLIVER && (grants_ability(player, CARD_ID_BASAL_SLIVER, 0)
+          || grants_ability(1-player, CARD_ID_BASAL_SLIVER, 0)) && can_sacrifice_this_as_cost(player, card))
+        grants |= BASAL;
+    }
+  return grants;
+}
+
+int granted_mana_colors(int player, int card)
+{
+  int grants = creature_grants(player, card, 1);
+  return (grants & GEMHIDE ? COLOR_TEST_ANY_COLORED : 0)
+       | (grants & TREESPEAKER ? COLOR_TEST_GREEN : 0)
+       | (grants & BASAL ? COLOR_TEST_BLACK : 0);
+}
+
+// Friendly providers already declare their recipients through EVENT_COUNT_MANA.
+void count_opposing_sliver_grants(int player)
+{
+  int gemhide = grants_ability(1-player, CARD_ID_GEMHIDE_SLIVER, 0) && !grants_ability(player, CARD_ID_GEMHIDE_SLIVER, 0);
+  int basal = grants_ability(1-player, CARD_ID_BASAL_SLIVER, 0) && !grants_ability(player, CARD_ID_BASAL_SLIVER, 0);
+  if (gemhide || basal)
+    for (int i = 0; i < active_cards_count[player]; ++i)
+      {
+        int grants = creature_grants(player, i, 1);
+        if (gemhide && (grants & GEMHIDE))
+          declare_mana_available_hex(player, COLOR_TEST_ANY_COLORED, 1);
+        if (basal && (grants & BASAL))
+          declare_mana_available(player, COLOR_BLACK, 2);
+      }
+}
+
+static void activate_grant(int player, int card, int grants)
+{
+  if (grants & SPOROLOTH)
+    {
+      remove_counters(player, card, player, card, COUNTER_SPORE, 2);
+      set_inst_info(get_card_instance(player, card), CARD_ID_SPOROLOTH_ANCIENT, 1, 0);
+    }
+  else if (grants & TREESPEAKER)
+    produce_mana_tapped(player, card, COLOR_GREEN, 2);
+  else if (grants & GEMHIDE)
+    produce_mana_tapped_all_one_color(player, card, COLOR_TEST_ANY_COLORED, 1);
+  else if (grants & BASAL)
+    {
+      kill_card(player, card, KILL_SACRIFICE);
+      produce_mana(player, COLOR_BLACK, 2);
+    }
+}
+
 int call_card_fn_impl(CardFunction address, card_instance_t* instance, int player, int card, event_t event);	// never call directly
 // Puts instance into esi, then calls address(player, card, event).
 int call_card_fn(CardFunction address, card_instance_t *instance, int player, int card,
@@ -58,7 +140,33 @@ int call_card_fn(CardFunction address, card_instance_t *instance, int player, in
             break;
           }
     }
-  int rval = call_card_fn_impl(address, instance, player, card, event);
+  int rval = 0;
+  if (event == EVENT_RESOLVE_ACTIVATION && inst_info(instance, CARD_ID_SPOROLOTH_ANCIENT).data)
+    generate_token_by_id(player, card, CARD_ID_SAPROLING);
+  else if (event == EVENT_ACTIVATE)
+    {
+      int snow = in_play(player, card) && has_subtype(player, card, SUBTYPE_SNOW);
+      int before[7];
+      if (snow)
+        memcpy(before, mana_pool[player], sizeof(before));
+      clear_info(instance, CARD_ID_SPOROLOTH_ANCIENT);
+      int grants = creature_grants(player, card, paying_mana());
+      if (grants && (paying_mana() || !call_card_fn_impl(address, instance, player, card, EVENT_CAN_ACTIVATE)
+                     || do_dialog(player, player, card, -1, -1, " Printed ability\n Granted ability", 0) == 1))
+        activate_grant(player, card, grants);
+      else
+        rval = call_card_fn_impl(address, instance, player, card, event);
+      if (snow)
+        for (int i = 0; i < 7; ++i)
+          if (mana_pool[player][i] > before[i])
+            snow_pool[player][i] += mana_pool[player][i] - before[i];
+    }
+  else
+    {
+      rval = call_card_fn_impl(address, instance, player, card, event);
+      if (!rval && event == EVENT_CAN_ACTIVATE && creature_grants(player, card, paying_mana()))
+        rval = 1;
+    }
   trigger_condition = old_trigger_condition;
   return rval;
 }

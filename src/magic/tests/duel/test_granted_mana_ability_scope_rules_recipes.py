@@ -65,7 +65,7 @@ class Guards(unittest.TestCase):
  def test_mana_source_transport_uses_actual_reference_without_fixed_chooser(self):
   for b in self.boards():
    for s in m.operations(b.steps):
-    if s['op']=='choose_mana_source':self.assertEqual(s,dict(op='choose_mana_source',ref='native_carrier'))
+    if s['op']=='choose_mana_source':self.assertEqual(s,dict(op='choose_mana_source',ref='subject' if b.csvid in (8484,8559) else 'native_carrier'))
 
  def matrix_boards(self,ids=None,modes=None):
   for n,pin in m.profiles()['sources'].items():

@@ -592,8 +592,7 @@ class FollowOnBoard(Board):
             self.tapped = True
             self.observations()
             return
-        # The handler's mode offer checks {1}{U}{U}; the paid activation must
-        # still cost the printed {1}{U}. Observe the extra blue left unspent.
+        # Verify that the printed {1}{U} payment leaves the extra blue unspent.
         self.fund(self.owner, [1, 0, 2, 0, 0, 0])
         self.declare_rivulet_mode(True)
         self.emit('choose_player', player=self.owner, value=self.target)

@@ -237,7 +237,10 @@ static int cast_spell_with_improvise(int player, int card, event_t event){
 	}
 
 	if( choice == 1 ){
-		if(x_spell){
+		if(!x_spell){
+			charge_mana_multi(player, cless, c->req.req_black, c->req.req_blue, c->req.req_green, c->req.req_red, c->req.req_white);
+		}
+		else{
 			if( cless != 0 ){
 				charge_mana_multi(player, cless, c->req.req_black, c->req.req_blue, c->req.req_green, c->req.req_red, c->req.req_white);
 				charge_mana(player, COLOR_COLORLESS, -1);
@@ -3571,7 +3574,10 @@ int card_narnam_renegade(int player, int card, event_t event){
 	Deathtouch
 	Revolt - ~ enters the battlefield with a +1/+1 counter on it if a permanent you controlled left the battlefield this turn.
 	*/
-	deathtouch(player, card, event);
+	// Night Market Aeronaut shares this revolt handler.
+	if( event == EVENT_ABILITIES && affect_me(player, card) && get_id(player, card) != CARD_ID_NIGHT_MARKET_AERONAUT ){
+		deathtouch(player, card, event);
+	}
 
 	if ( revolt( player ) ){
 		enters_the_battlefield_with_counters(player, card, event, COUNTER_P1_P1, 1);
@@ -4729,7 +4735,7 @@ static int scrap_trawler_legacy(int player, int card, event_t event){
 	}
 
 	if( event == EVENT_GRAVEYARD_FROM_PLAY && affected_card_controller == player && 
-			is_what(affected_card_controller, affected_card, TYPE_ARTIFACT) && !is_humiliated(instance->damage_target_player, instance->damage_target_card, AL_TRIG) &&
+			is_what(affected_card_controller, affected_card, TYPE_ARTIFACT) && (instance->damage_target_player < 0 || !is_humiliated(instance->damage_target_player, instance->damage_target_card, AL_TRIG)) &&
 			!check_for_death_trigger_removal(affected_card_controller, affected_card) ){
 		if( in_play(affected_card_controller, affected_card) ){
 			int kill_code = get_card_instance(affected_card_controller, affected_card)->kill_code;
@@ -4743,7 +4749,6 @@ static int scrap_trawler_legacy(int player, int card, event_t event){
 						if( instance->targets[11].player < 0 ){
 							instance->targets[11].player = 0;
 						}
-						SET_BYTE2(instance->targets[11].player) = 1;
 					}
 				}
 			}
@@ -4753,13 +4758,14 @@ static int scrap_trawler_legacy(int player, int card, event_t event){
 					if( instance->targets[11].player < 0 ){
 						instance->targets[11].player = 0;
 					}
+					// Slot 0 links the source. Slots 1 through 10 hold mana values.
 					int pointer = instance->targets[11].player;
-					if( pointer < 11 ){
+					if( pointer < 10 ){
 						instance->targets[pointer+1].card = get_cmc(affected_card_controller, affected_card);
 						instance->targets[11].player++;
-						if( card_counts[player][CCOUNTS_TEYSA_KARLOV] && is_what(affected_card_controller, affected_card, TYPE_CREATURE) && instance->targets[11].player < 11 ){
+						if( card_counts[player][CCOUNTS_TEYSA_KARLOV] && is_what(affected_card_controller, affected_card, TYPE_CREATURE) && instance->targets[11].player < 10 ){
 							int amount = card_counts[player][CCOUNTS_TEYSA_KARLOV];
-							while(amount && instance->targets[11].player < 11){
+							while(amount && instance->targets[11].player < 10){
 								instance->targets[instance->targets[11].player+1].card = get_cmc(affected_card_controller, affected_card);
 								instance->targets[11].player++;
 								amount--;
@@ -4778,11 +4784,11 @@ static int scrap_trawler_legacy(int player, int card, event_t event){
 		while(count){
 			test_definition_t this_test;
 			default_test_definition(&this_test, TYPE_ARTIFACT);
-			scnprintf(this_test.message, 100, "Select an artifact card with CMC %d or less.", instance->targets[count+1].card-1);
-			this_test.cmc = instance->targets[count+1].card;
+			scnprintf(this_test.message, 100, "Select an artifact card with CMC %d or less.", instance->targets[count].card-1);
+			this_test.cmc = instance->targets[count].card;
 			this_test.cmc_flag = F5_CMC_LESSER_THAN_VALUE;
 			if( new_special_count_grave(player, &this_test) ){
-					new_global_tutor(player, player, TUTOR_FROM_GRAVE, TUTOR_HAND, 0, AI_MAX_VALUE, &this_test);
+					new_global_tutor(player, player, TUTOR_FROM_GRAVE, TUTOR_HAND, 1, AI_MAX_VALUE, &this_test);
 			}
 			count--;
 		}
@@ -4861,11 +4867,11 @@ int card_scrap_trawler(int player, int card, event_t event){
 		while(count){
 			test_definition_t this_test;
 			default_test_definition(&this_test, TYPE_ARTIFACT);
-			scnprintf(this_test.message, 100, "Select an artifact card with CMC %d or less.", instance->targets[count].card-1);
-			this_test.cmc = instance->targets[count].card;
+			scnprintf(this_test.message, 100, "Select an artifact card with CMC %d or less.", instance->targets[count-1].card-1);
+			this_test.cmc = instance->targets[count-1].card;
 			this_test.cmc_flag = F5_CMC_LESSER_THAN_VALUE;
 			if( new_special_count_grave(player, &this_test) ){
-					new_global_tutor(player, player, TUTOR_FROM_GRAVE, TUTOR_HAND, 0, AI_MAX_VALUE, &this_test);
+					new_global_tutor(player, player, TUTOR_FROM_GRAVE, TUTOR_HAND, 1, AI_MAX_VALUE, &this_test);
 			}
 			count--;
 		}
@@ -5786,7 +5792,6 @@ int card_unbridled_growth(int player, int card, event_t event){
 	target_definition_t td;
 	default_target_definition(player, card, &td, TYPE_LAND);
 	td.preferred_controller = player;
-	td.allowed_controller = player;
 
 	card_instance_t *instance = get_card_instance( player, card );
 
@@ -5797,7 +5802,7 @@ int card_unbridled_growth(int player, int card, event_t event){
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
 		instance->number_of_targets = 0;
 		ai_modifier+=100;
-		new_pick_target(&td, "Select target land you control.", 0, 1 | GS_LITERAL_PROMPT);
+		new_pick_target(&td, "Select target land.", 0, 1 | GS_LITERAL_PROMPT);
 	}
 
 	if( event == EVENT_RESOLVE_SPELL ){

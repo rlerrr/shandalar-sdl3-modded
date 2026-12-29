@@ -409,15 +409,15 @@ class Scene:
         if mode == 'foe_upkeep':
             return
 
-        def choose():
-            for ref in targets:
-                self.emit('choose_target', ref, player=self.actor)
-
         phase = mode not in ('equal', 'foe_shroud')
-        # If the engine bypasses a shrouded player gate, drain its real legal
-        # land selection. The Oracle-correct path leaves the plan unused.
-        self.upkeep(self.actor, choose if phase or mode == 'foe_shroud' else None,
-                    unused=int(mode == 'foe_shroud'))
+
+        def choose():
+            self.emit('choose_player', player=self.actor, value=self.actor if mode == 'foe_shroud' else self.foe)
+            if phase:
+                for ref in targets:
+                    self.emit('choose_target', ref, player=self.actor)
+
+        self.upkeep(self.actor, choose)
         for ref in targets:
             self.prop(ref, 'in_play', int(not phase))
         if mode == 'indirect_aura':
@@ -893,7 +893,6 @@ VALUES = {
 BY_INDEX = {'assert_matching_permanents', 'assert_offered_legal_card', 'assert_zone_card', 'assert_zone_multiplicity', 'bind_hand', 'bind_permanent', 'bind_permanent_copy'}
 ZONE_OPS = {'assert_zone', 'assert_zone_card', 'assert_zone_multiplicity'}
 GAPS = {
-    EQUIPOISE: ['Production offers no player chooser for the elective self-target. Opposing shroud tests the missing target gate.'],
     NETHER: ['The automatic seat accepts the optional trigger. Decline uses the actual offered human input.'],
     SQUEE: ['The automatic seat accepts the optional trigger. Decline uses the actual offered human input.'],
     MORTAL: ['The host encodes an actual game-loss call as life -99. The fixture ends at that receipt.'],

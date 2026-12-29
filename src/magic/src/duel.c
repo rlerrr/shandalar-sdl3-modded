@@ -1,3 +1,4 @@
+#include "magic/src/turn_control.h"
 #include "manalinkeh/inspired_trigger.h"
 #include "magic/src/duel_host.h"
 #include <windows.h>
@@ -339,6 +340,7 @@ int duel_select_scheduled_turn(int normal_player, int *is_extra)
 
 int duel_finish_scheduled_turn(int normal_player, int was_extra)
 {
+  duel_turn_control.active = 0;
   if (was_extra)
   {
     g_duel_extra_turn_player = -1;
@@ -572,6 +574,7 @@ int init_turn(int player)
 // FUNCTION: SHANDALAR 0x004047ef
 int TENTATIVE_start_turn(int player)
 {
+  duel_turn_control.active = 0;
   int trace_counter;
   char trace[100];
   int card;
@@ -607,6 +610,9 @@ int TENTATIVE_start_turn(int player)
     C_dispatch_event_raw(EVENT_CLEANUP);
     return 1;
   }
+  // A skipped turn must not consume the pending effect.
+  duel_turn_control.active = duel_turn_control.pending & (1u << player);
+  duel_turn_control.pending &= ~duel_turn_control.active;
   g_duel_winner = 0;
   g_attacking_creature_count = 0;
   g_land_can_be_played &= ~LCBP_FLAGS_CLEARED_EACH_TURN;
@@ -1186,6 +1192,8 @@ int draw_phase(unsigned int player)
     }
 
     C_dispatch_event_raw(EVENT_AFTER_TURN_DRAW);
+    // Resolve damage queued by draw-step effects before leaving the phase.
+    process_damage_prevention(player);
     g_phase_response_window_open = 1;
     g_phase_was_skipped = 0;
     allow_response(-1, g_current_phase, gs_draw_phase_0091c100, g_current_phase);

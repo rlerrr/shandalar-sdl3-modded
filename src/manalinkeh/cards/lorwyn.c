@@ -501,14 +501,13 @@ int buddy_creature(int player, int card, event_t event, subtype_t type, int cles
 		}
 
 		int choice = 1;
-		int diff = true_get_updated_casting_cost(player, card, -1, event, -1);
-		int amount = MAX(cless + diff, 0);
+		// The normal casting cost has already been paid.
 		if( count_subtype_in_hand(player, type) ){
 			if( has_mana(player, COLOR_ANY, cless) ){
 				char msg[100];
 				scnprintf(msg, 100, "%s", get_subtype_text("Reveal %a card", type));
 				char msg2[100];
-				scnprintf(msg2, 100, "Pay %d", amount);
+				scnprintf(msg2, 100, "Pay %d", cless);
 				choice = DIALOG(player, card, event, DLG_RANDOM, DLG_NO_STORAGE,
 								msg, 1, 5,
 								msg2, 1, 1);
@@ -538,7 +537,7 @@ int buddy_creature(int player, int card, event_t event, subtype_t type, int cles
 			}
 		}
 		if( choice == 2 ){
-			charge_mana(player, COLOR_COLORLESS, amount);
+			charge_mana(player, COLOR_COLORLESS, cless);
 		}
 	}
 

@@ -2926,7 +2926,7 @@ int card_shade_of_trokair(int player, int card, event_t event){
 	 * |W: ~ gets +1/+1 until end of turn.
 	 * Suspend 3-|W */
 	if( IS_GAA_EVENT(event) || event == EVENT_POW_BOOST || event == EVENT_TOU_BOOST ){
-		generic_shade_merge_pt(player, card, event, 0, MANACOST_W(1), 1, 1);
+		return generic_shade_merge_pt(player, card, event, 0, MANACOST_W(1), 1, 1);
 	}
 	return suspend(player, card, event, 3, MANACOST_W(1), NULL, NULL);
 }
@@ -3323,7 +3323,7 @@ int card_timbermare(int player, int card, event_t event){
 	Echo |5|G (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)
 	When ~ enters the battlefield, tap all other creatures. */
 
-	echo(player, card, event, MANACOST_XR(5, 1));
+	echo(player, card, event, MANACOST_XG(5, 1));
 
 	return card_thundermare(player, card, event);
 }
@@ -3779,7 +3779,6 @@ int card_volcano_hellion(int player, int card, event_t event){
 	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
 
 	if( event == EVENT_ETB_ABILITY ){
-		my_damage_cannot_be_prevented(player, card, event);
 
 		target_definition_t td;
 		default_target_definition(player, card, &td, TYPE_CREATURE);
@@ -3799,8 +3798,15 @@ int card_volcano_hellion(int player, int card, event_t event){
 				}
 			}
 			if( new_pick_target(&td, "TARGET_CREATURE", 0, 0) ){
-				damage_target0(player, card, dmg);
-				damage_player(player, dmg, player, card);
+				// Only these two packets are unpreventable, not later combat damage.
+				int creature_damage = damage_target0(player, card, dmg);
+				int self_damage = damage_player(player, dmg, player, card);
+				if( creature_damage >= 0 ){
+					state_untargettable(player, creature_damage, 1);
+				}
+				if( self_damage >= 0 ){
+					state_untargettable(player, self_damage, 1);
+				}
 			}
 		}
 		get_card_instance(player, card)->number_of_targets = 0;

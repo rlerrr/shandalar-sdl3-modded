@@ -2027,11 +2027,13 @@ int card_mana_vortex(int player, int card, event_t event){
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
 		test_definition_t test;
 		new_default_test_definition(&test, TYPE_LAND, "Select a land to sacrifice.");
-		get_card_instance(player, card)->info_slot = new_sacrifice(player, card, player, SAC_AS_COST, &test);
+		// Declining the sacrifice counters the spell instead of cancelling the cast.
+		get_card_instance(player, card)->info_slot = new_can_sacrifice(player, card, player, &test)
+			&& new_sacrifice(player, card, player, 0, &test);
 	}
 
 	if( event == EVENT_RESOLVE_SPELL ){
-		if( get_card_instance(player, card)->info_slot == 0 ){
+		if( !check_special_flags(player, card, SF_NOT_CAST) && get_card_instance(player, card)->info_slot == 0 ){
 			real_counter_a_spell(player, card, player, card);
 		}
 	}
@@ -2044,8 +2046,8 @@ int card_mana_vortex(int player, int card, event_t event){
 		new_sacrifice(player, card, current_turn, SAC_CAUSED | SAC_NO_CANCEL, &test);
 	}
 
-	if( event == EVENT_STATIC_EFFECTS && count_permanents_by_type(ANYBODY, TYPE_LAND) == 0 ){
-		kill_card(player, card, KILL_DESTROY);
+	if( event == EVENT_STATIC_EFFECTS && in_play(player, card) && count_permanents_by_type(ANYBODY, TYPE_LAND) == 0 ){
+		kill_card(player, card, KILL_SACRIFICE);
 	}
 
 	return global_enchantment(player, card, event);
@@ -2333,7 +2335,10 @@ int card_murk_dwellers(int player, int card, event_t event){
 	*/
 
 	if( ! is_humiliated(player, card, AL_TRIG) && event == EVENT_DECLARE_BLOCKERS && is_unblocked(player, card) ){
-		pump_until_eot(player, card, player, card, 2, 0);
+		int effect = pump_ability_until_eot(player, card, player, card, 2, 0, 0, 0);
+		if( effect >= 0 ){
+			get_card_instance(player, effect)->targets[3].player = PAUE_END_AT_END_OF_COMBAT;
+		}
 	}
 
 	return 0;
@@ -2654,7 +2659,7 @@ int card_rag_man(int player, int card, event_t event){
 		}
 	}
 
-	return generic_activated_ability(player, card, event, GAA_UNTAPPED|GAA_CAN_ONLY_TARGET_OPPONENT, MANACOST_B(3), 0, &td, "TARGET_PLAYER");
+	return generic_activated_ability(player, card, event, GAA_IN_YOUR_TURN | GAA_UNTAPPED | GAA_CAN_ONLY_TARGET_OPPONENT, MANACOST_B(3), 0, &td, "TARGET_PLAYER");
 }
 
 static const char *spell_is_targeting_me(int who_chooses, int player, int card, int unused_source_player, int unused_source_card)
@@ -2880,30 +2885,13 @@ int card_safe_haven(int player, int card, event_t event){
 	default_target_definition(player, card, &td, TYPE_CREATURE);
 	td.allowed_controller = player;
 	td.preferred_controller = player;
-	if( player == AI ){
-		td.required_state = TARGET_STATE_DESTROYED;
-	}
-
 	card_instance_t *instance = get_card_instance(player, card);
 
 	if( event == EVENT_CAN_ACTIVATE ){
-
-		if( mana_colors_added[player] ){
-			return mana_producer(player, card, event);
+		if( mana_colors_added[player] && mana_producer(player, card, event) ){
+			return 1;
 		}
-
-		else{
-			if( generic_activated_ability(player, card, event, GAA_UNTAPPED | GAA_CAN_TARGET, MANACOST_X(2), 0, &td, "TARGET_CREATURE") ){
-				if( player == HUMAN ){
-					return 1;
-				}
-				else{
-					if( land_can_be_played & LCBP_REGENERATION ){
-						return 0x63;
-					}
-				}
-			}
-		}
+		return !paying_mana() && generic_activated_ability(player, card, event, GAA_UNTAPPED | GAA_CAN_TARGET, MANACOST_X(2), 0, &td, "TARGET_CREATURE");
 	}
 
 	enum{
@@ -2915,7 +2903,7 @@ int card_safe_haven(int player, int card, event_t event){
 		if( mana_colors_added[player] ){
 			int choice = CHOICE_MANA;
 			if( ! paying_mana() &&
-				generic_activated_ability(player, card, event, GAA_UNTAPPED | GAA_CAN_TARGET, MANACOST_X(3), 0, &td, "TARGET_CREATURE") )
+				generic_activated_ability(player, card, EVENT_CAN_ACTIVATE, GAA_UNTAPPED | GAA_CAN_TARGET, MANACOST_X(3), 0, &td, "TARGET_CREATURE") )
 			{
 				choice = CHOICE_ABILITY;
 			}
@@ -2945,14 +2933,11 @@ int card_safe_haven(int player, int card, event_t event){
 	if( event == EVENT_RESOLVE_ACTIVATION ){
 		if( instance->info_slot == CHOICE_ABILITY ){
 			if( valid_target(&td) ){
-				if( player == AI ){
-					regenerate_target(instance->targets[0].player, instance->targets[0].card);
-				}
 				create_card_name_legacy(instance->parent_controller, instance->parent_card,
 										get_id(instance->targets[0].player, instance->targets[0].card));
 				exile_card_and_remember_it_on_exiledby(instance->parent_controller, instance->parent_card,
 														instance->targets[0].player, instance->targets[0].card);
-				get_card_instance(instance->parent_controller, instance->parent_card)->info_slot++;
+				get_card_instance(instance->parent_controller, instance->parent_card)->info_slot = 2;
 			}
 		}
 	}
@@ -3193,6 +3178,10 @@ int card_season_of_the_witch(int player, int card, event_t event){
 		}
 	}
 
+	// Record eligible creatures even when combat needs no forced attackers.
+	if( event == EVENT_CHANGE_TYPE && !is_humiliated(player, card, AL_TRIG) ){
+		event_flags |= EA_FORCE_ATTACK;
+	}
 	if( beginning_of_combat(player, card, event, ANYBODY) ){
 		card_instance_t *instance = get_card_instance(player, card);
 		instance->info_slot = 0;
@@ -3217,27 +3206,16 @@ int card_season_of_the_witch(int player, int card, event_t event){
 
 	if( eot_trigger(player, card, event) ){
 		card_instance_t *instance = get_card_instance(player, card);
-		int i = 0;
-		while( i < 19 ){
-				if( instance->targets[i].player != -1 ){
-					if( ! check_state(current_turn, instance->targets[i].player, STATE_ATTACKED)){
-						kill_card(current_turn, instance->targets[i].player, KILL_DESTROY);
-					}
-					instance->targets[i].player = -1;
+		for( int i = 0; i < 19 && instance->targets[i].player != -1; ++i ){
+			int candidates[] = { instance->targets[i].player, instance->targets[i].card };
+			instance->targets[i].player = instance->targets[i].card = -1;
+			for( int j = 0; j < 2; ++j ){
+				int c = candidates[j];
+				if( c >= 0 && in_play(current_turn, c) && is_what(current_turn, c, TYPE_CREATURE)
+					&& !check_state(current_turn, c, STATE_ATTACKED | STATE_TAPPED) ){
+					kill_card(current_turn, c, KILL_DESTROY);
 				}
-				else{
-					break;
-				}
-				if( instance->targets[i].card != -1 ){
-					if( ! check_state(current_turn, instance->targets[i].card, STATE_ATTACKED)){
-						kill_card(current_turn, instance->targets[i].card, KILL_DESTROY);
-					}
-					instance->targets[i].card = -1;
-				}
-				else{
-					break;
-				}
-				i++;
+			}
 		}
 		instance->info_slot = 0;
 	}

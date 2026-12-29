@@ -42,7 +42,7 @@ class Board(Ledger):
   p,c=self.owner,self.csvid;self.emit('turn',player=p);self.emit('present_ai_dialogs',value=1);self.fund(0,ZERO);self.fund(1,ZERO);self.done()
   self.emit('play_land','source',value=1);self.move('source','battlefield');self.tapped['source']=0;self.emit('bind_permanent','source',player=p,value=c,index=-1);self.emit('assert_stack',value=0);self.resource_state();self.done()
   if c!=15176:self.emit('choose_color',player=p,value=4)
-  elif p==1:self.emit('choose_dialog',player=p,value=0)
+  else:self.emit('choose_dialog',player=p,value=0)
   self.emit('activate','source',value=1);self.tapped['source']=1;self.wallet[p][0 if c==15176 else 4]+=1
   if c in (2981,7574):self.resource-=1
   self.emit('assert_stack',value=0);self.emit('assert_unused_choices',value=0);self.emit('assert_choices_consumed');self.settle();self.resource_state();self.done()
@@ -117,7 +117,7 @@ class ExpandedBoard(_PilotBoard):
  def produce(self,color):
   p,c=self.owner,self.csvid
   if c==15176:
-   if p==1:self.emit('choose_dialog',player=p,value=0)
+   self.emit('choose_dialog',player=p,value=0)
   elif c!=7574 or self.resource>0:self.emit('choose_color',player=p,value=color)
   self.emit('activate','source',value=1);self.emit('assert_stack',value=0);self.tapped['source']=1;self.wallet[p][color]+=1
   if c==2981:

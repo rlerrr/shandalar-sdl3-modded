@@ -921,38 +921,20 @@ int card_cauldron_of_souls(int player, int card, event_t event){
 	card_instance_t *instance = get_card_instance(player, card);
 
 	if( event == EVENT_CAN_ACTIVATE ){
-		return generic_activated_ability(player, card, event, GAA_UNTAPPED | GAA_CAN_TARGET, MANACOST0, 0, &td, NULL);
+		return generic_activated_ability(player, card, event, GAA_UNTAPPED, MANACOST0, 0, NULL, NULL);
 	}
 
-	if(event == EVENT_ACTIVATE ){
-		if( charge_mana_for_activated_ability(player, card, MANACOST0) ){
-			int total = 0;
-			while( can_target(&td) ){
-					if( select_target(player, card, &td, "Select target Creature.", &(instance->targets[total])) ){
-						state_untargettable(instance->targets[total].player, instance->targets[total].card, 1);
-						total++;
-					}
-					else{
-						break;
-					}
-			}
-			int i;
-			for(i=0; i<total; i++){
-				state_untargettable(instance->targets[i].player, instance->targets[i].card, 0);
-			}
-			if( total > 0 ){
-				tap_card(player, card);
-				instance->info_slot = total;
-			}
-			else{
-				spell_fizzled = 1;
-			}
+	if( event == EVENT_ACTIVATE && charge_mana_for_activated_ability(player, card, MANACOST0) ){
+		td.allow_cancel = 3;
+		pick_up_to_n_targets(&td, "TARGET_CREATURE", sizeof(instance->targets) / sizeof(instance->targets[0]));
+		if( !spell_fizzled && !cancel ){
+			tap_card(player, card);
 		}
 	}
 
 	if( event == EVENT_RESOLVE_ACTIVATION ){
 		int i;
-		for(i=0; i<instance->info_slot; i++){
+		for(i=0; i<instance->number_of_targets; i++){
 			if( validate_target(player, card, &td, i) ){
 				create_targetted_legacy_effect(instance->parent_controller, instance->parent_card, &persist_granted,
 												instance->targets[i].player, instance->targets[i].card);
@@ -1064,8 +1046,6 @@ int card_chainbreaker(int player, int card, event_t event){
 	target_definition_t td;
 	default_target_definition(player, card, &td, TYPE_CREATURE);
 	td.preferred_controller = player;
-	td.special = TARGET_SPECIAL_REQUIRES_COUNTER;
-	td.extra = COUNTER_M1_M1;
 
 	card_instance_t *instance = get_card_instance(player, card);
 
@@ -2513,6 +2493,7 @@ int card_grim_poppet(int player, int card, event_t event){
 
 	target_definition_t td;
 	default_target_definition(player, card, &td, TYPE_CREATURE);
+	td.special = TARGET_SPECIAL_NOT_ME;
 
 	card_instance_t *instance = get_card_instance(player, card);
 
@@ -2608,16 +2589,18 @@ int card_helm_of_the_ghastlord(int player, int card, event_t event)
 		  int clr = get_color(instance->damage_target_player, instance->damage_target_card);
 		  int blue = get_sleighted_color_test(player, card, COLOR_TEST_BLUE);
 		  int black = get_sleighted_color_test(player, card, COLOR_TEST_BLACK);
+		  int controller = instance->damage_target_player;
+		  ddbm_flags_t opponent = controller == player ? DDBM_MUST_DAMAGE_OPPONENT : DDBM_MUST_DAMAGE_TRIGGERING_PLAYER;
 		  int packets;
 		  if ((clr & (blue|black))
-			  && (packets = attached_creature_deals_damage(player, card, event, DDBM_MUST_DAMAGE_OPPONENT)))
+			  && (packets = attached_creature_deals_damage(player, card, event, opponent)))
 			for (; packets > 0; --packets)
 			  {
 				if (clr & blue)
-				  draw_a_card(player);
+				  draw_a_card(controller);
 
 				if (clr & black)
-				  discard(1-player, 0, player);
+				  discard(1-controller, 0, controller);
 			  }
 		}
 	}
@@ -4561,22 +4544,32 @@ int card_put_away(int player, int card, event_t event){
 	Instant
 	Counter target spell. You may shuffle up to one target card from your graveyard into your library. */
 
+	card_instance_t *instance = get_card_instance(player, card);
+	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
+		card_counterspell(player, card, event);
+		instance->number_of_targets = 1;
+		if( count_graveyard(player) && !graveyard_has_shroud(player) ){
+			test_definition_t test;
+			new_default_test_definition(&test, TYPE_ANY, "Select a card to shuffle into your library.");
+			if( select_target_from_grave_source(player, card, player, SFG_NO_SPELL_FIZZLED, AI_MAX_VALUE, &test, 1) >= 0 ){
+				instance->number_of_targets = 2;
+			}
+		}
+		return 0;
+	}
 	if( event == EVENT_RESOLVE_SPELL ){
 		if( counterspell_validate(player, card, NULL, 0) ){
-			card_instance_t *instance = get_card_instance(player, card);
 			real_counter_a_spell(player, card, instance->targets[0].player, instance->targets[0].card);
-
-			test_definition_t this_test;
-			new_default_test_definition(&this_test, TYPE_ANY, "Select a card.");
-			int result = new_global_tutor(player, player, TUTOR_FROM_GRAVE, TUTOR_DECK, 0, AI_MAX_VALUE, &this_test);
-			if( result > -1 ){
-				shuffle(player);
+		}
+		if( instance->number_of_targets > 1 ){
+			int selected = validate_target_from_grave_source(player, card, player, 1);
+			if( selected >= 0 ){
+				from_graveyard_to_deck(player, selected, 3);
 			}
 		}
 		kill_card(player, card, KILL_DESTROY);
 		return 0;
 	}
-
 	return card_counterspell(player, card, event);
 }
 
@@ -6375,7 +6368,6 @@ int card_umbral_mantle(int player, int card, event_t event){
 
 #define CAN_PUMP	(!is_humiliated(player, card, AL_NM_NL_ACT)																				\
 					 && is_equipping(player, card)																				\
-					 && player == instance->damage_target_player	/* engine limitation - other player won't be able to click */	\
 					 && can_use_activated_abilities(instance->damage_target_player, instance->damage_target_card)						\
 					 && has_mana_for_activated_ability(instance->damage_target_player, instance->damage_target_card, MANACOST_X(3))	\
 					 && is_tapped(instance->damage_target_player, instance->damage_target_card)										\

@@ -29,7 +29,11 @@ class Guards(unittest.TestCase):
   b=board(m.POTION,'gain_own',1);b.run();self.assertFalse(any(x[0]=='choose_dialog' for x in b.steps));self.assertEqual(b.life[1],22);self.assertNotIn('proactive_1',m.variants({'csvid':m.POTION}))
  def test_proactive_admission_has_no_dependent_fabricated_packet(self):
   for c in (m.POTION,m.RITH):
-   b=board(c,'proactive');b.run();self.assertEqual([x[0] for x in b.steps[-3:]],['cast','assert_unused_choices','assert_choices_consumed']);self.assertEqual(b.steps[-3][5],1);self.assertFalse(any(x[0].startswith('choose_damage') or x[0]=='activate' for x in b.steps))
+   b=board(c,'proactive');b.run()
+   ops=[x[0] for x in b.steps]
+   self.assertLess(ops.index('cast'),ops.index('activate'))
+   self.assertFalse(any(op.startswith('choose_damage') for op in ops))
+   self.assertEqual(b.life,[20,20])
  def test_reactive_prevention_uses_real_damage_priority(self):
   b=board(m.POTION,'prevent_player');b.run();ops=[x[0] for x in b.steps];self.assertLess(ops.index('cast'),ops.index('choose_priority'));self.assertIn('choose_damage_player',ops);self.assertEqual(b.objects['hit']['zone'],'graveyard');self.assertEqual(b.objects['source']['zone'],'graveyard');self.assertEqual(b.life,[20,20])
  def test_carry_uses_two_distinct_real_sources(self):
@@ -60,7 +64,7 @@ class Guards(unittest.TestCase):
   for c in (m.POTION,m.ENERGY,m.INVOKE):
    b=board(c,'short');b.run();self.assertFalse(any(x[0]=='choose_x' for x in b.steps));self.assertEqual(b.objects['source']['zone'],'hand')
  def test_capability_holds_are_explicit(self):
-  self.assertIn('Suspended-card target is held',' '.join(m.GAPS[m.FURY]));self.assertIn('Proactive selected-mode admission',' '.join(m.GAPS[m.POTION]))
+  self.assertIn('Suspended-card target is held',' '.join(m.GAPS[m.FURY]));self.assertIn('checks that damage is prevented',' '.join(m.GAPS[m.POTION]))
  def test_replay_restores_actual_paid_action(self):
   b=board(m.ENERGY);b.run();ops=[x[0] for x in b.steps];self.assertEqual(ops.count('cast'),2);self.assertTrue(all(k in ops for k in ('capture','restore','record_state','ai_roundtrip','assert_recorded_state')))
  def test_profile_whole_source_matches_live_records(self):

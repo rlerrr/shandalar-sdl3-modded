@@ -1,4 +1,5 @@
 #include "manalink.h"
+#include "../restricted_mana.h"
 static int free_spell_card = -1;
 static int free_spell_player = -1;
 
@@ -44,7 +45,7 @@ int not_played_from_hand(int player, int card){
 	return 0;
 }
 
-static int real_copy_spell(int player, int internal_id, int special_flags, int special_flags3, card_instance_t* copied, target_t* forced_target){
+static int real_copy_spell(int player, int internal_id, int special_flags, int special_flags3, card_instance_t* copied, target_t* forced_target, int copy_color){
 
 	int card_added = add_card_to_hand( player, internal_id );
 	card_instance_t* inst = get_card_instance(player, card_added);
@@ -73,6 +74,10 @@ static int real_copy_spell(int player, int internal_id, int special_flags, int s
 	free_spell_card = card_added;
 	card_data_t* card_d = &cards_data[ internal_id ];
 	convert_to_token(player, card_added);
+	if( copy_color ){
+		// Fork's color exception belongs to the copy from its creation.
+		inst->initial_color = inst->color = inst->card_color = copy_color;
+	}
 	//set_special_flags(player, card_added, special_flags);
 	//set_special_flags3(player, card_added, special_flags3);
 
@@ -111,21 +116,25 @@ static int real_copy_spell(int player, int internal_id, int special_flags, int s
 
 int copy_spell(int player, int csvid)
 {
-  return real_copy_spell(player, get_internal_card_id_from_csv_id(csvid), SF_NOT_CAST|SF_PLAYED_FOR_FREE, SF3_0, NULL, NULL);
+  return real_copy_spell(player, get_internal_card_id_from_csv_id(csvid), SF_NOT_CAST|SF_PLAYED_FOR_FREE, SF3_0, NULL, NULL, 0);
 }
 
-int copy_spell_from_stack(int player, int t_player, int t_card){
+int copy_spell_from_stack_in_color(int player, int t_player, int t_card, int color){
 	card_instance_t* instance = get_card_instance(t_player, t_card);
 	int iid = instance->internal_card_id;
 	if (iid == -1){
 		iid = instance->backup_internal_card_id;
 	}
-	return real_copy_spell(player, iid, SF_NOT_CAST | SF_PLAYED_FOR_FREE, SF3_0, instance, NULL);
+	return real_copy_spell(player, iid, SF_NOT_CAST | SF_PLAYED_FOR_FREE, SF3_0, instance, NULL, color);
+}
+
+int copy_spell_from_stack(int player, int t_player, int t_card){
+	return copy_spell_from_stack_in_color(player, t_player, t_card, 0);
 }
 
 int copy_spell_from_stack_set_target0(int player, int iid, card_instance_t* copied, int target0_player, int target0_card){
 	target_t targ = {target0_player, target0_card};
-	return real_copy_spell(player, iid, SF_NOT_CAST | SF_PLAYED_FOR_FREE | SF_TARGETS_ALREADY_SET, SF3_0, copied, &targ);
+	return real_copy_spell(player, iid, SF_NOT_CAST | SF_PLAYED_FOR_FREE | SF_TARGETS_ALREADY_SET, SF3_0, copied, &targ, 0);
 }
 
 target_t totally_bletcherous_hack_dont_reset_x_value = {-1, -1};
@@ -425,6 +434,17 @@ static int put_into_play_impl(int player, int card, int defer_etb){
 	if(player < 0 || card < 0){
 		return -1;
 	}
+	if( !is_token(player, card) && is_what(player, card, TYPE_CREATURE) &&
+		check_battlefield_for_id(ANYBODY, CARD_ID_CONTAINMENT_PRIEST) ){
+		for( int p = 0; p < 2; ++p ){
+			for( int c = 0; c < active_cards_count[p]; ++c ){
+				if( in_play(p, c) && get_id(p, c) == CARD_ID_CONTAINMENT_PRIEST && !is_humiliated(p, c, AL_STATIC) ){
+					rfg_card_in_hand(player, card);
+					return -1;
+				}
+			}
+		}
+	}
 	set_special_flags(player, card, SF_NOT_CAST|SF_PLAYED_FOR_FREE);
 	if (player >= 0 && card >= 0 && in_hand(player, card)){
 		--hand_count[player];
@@ -481,11 +501,18 @@ int compute_and_check_casting_cost(int player, int unused, int card)
 
   card_instance_t *inst;
   int p, c;
+  int engineer = 0, reducers = 0;
+  clear_info(instance, CARD_ID_CHIEF_ENGINEER);
+  clear_info(instance, CARD_ID_BATTLEFIELD_THAUMATURGE);
   for (p = 0; p <= 1; ++p)
     for (c = 0; c < active_cards_count[p]; ++c)
       if ((inst = in_play(p, c)))
       {
         card_data_t *cd = &cards_data[inst->internal_card_id];
+        if (p == player && cd->id == CARD_ID_CHIEF_ENGINEER && !is_humiliated(p, c, AL_STATIC))
+          engineer = 1;
+        if (p == player && cd->id == CARD_ID_BATTLEFIELD_THAUMATURGE && !is_humiliated(p, c, AL_STATIC))
+          ++reducers;
         if (cd->extra_ability & EA_PLAY_COST)
           call_card_fn(cd->code_pointer, inst, p, c, EVENT_MODIFY_COST_GLOBAL);
       }
@@ -530,6 +557,18 @@ int compute_and_check_casting_cost(int player, int unused, int card)
 #undef COMPUTE_COLOR
 
   cost_xbugrwaU[COLOR_ARTIFACT] = 0;
+  // The stack announces targets after paying mana. Defer only the portion
+  // of the generic cost that could be reduced until targets are known.
+  if (reducers && COST_COLORLESS > 0 && (cd->type & (TYPE_INSTANT | TYPE_SORCERY | TYPE_INTERRUPT)))
+  {
+    int deferred = MIN(COST_COLORLESS, reducers * count_permanents_by_type(ANYBODY, TYPE_CREATURE));
+    if (deferred)
+    {
+      set_inst_info(instance, CARD_ID_BATTLEFIELD_THAUMATURGE, deferred, reducers);
+      COST_COLORLESS -= deferred;
+    }
+  }
+  int reserved = reserve_myr_mana(player, card);
 
   if (cd->type & TYPE_ARTIFACT)
     result = has_mana_multi_a(player, cost_xbugrwaU[COLOR_COLORLESS], cost_xbugrwaU[COLOR_BLACK],
@@ -553,6 +592,14 @@ int compute_and_check_casting_cost(int player, int unused, int card)
       result = check_mana_multi(player);
     }
   }
+  if (!result && engineer && (cd->type & TYPE_ARTIFACT)
+      && has_convoked_mana_extended_generic(player, card, EVENT_CAN_CAST, COST_COLORLESS,
+                                          COST_BLACK, COST_BLUE, COST_GREEN, COST_RED, COST_WHITE, 0))
+  {
+    set_inst_info(instance, CARD_ID_CHIEF_ENGINEER, 1, 0);
+    result = 1;
+  }
+  restore_myr_mana(player, reserved);
 
 epilogue:
   if (TENTATIVE_next_spell_always_castable ==
@@ -925,7 +972,7 @@ int card_special_effect(int player, int card, event_t event ){
 	if( flags > -1 ){
 		if( flags & SE_EPIC ){
 			if( instance->targets[1].card > -1 && current_turn == instance->targets[0].player && upkeep_trigger(player, card, event) ){
-				real_copy_spell(player, instance->targets[1].card, SF_NOT_CAST | SF_PLAYED_FOR_FREE, SF3_EPIC, NULL, NULL);
+				real_copy_spell(player, instance->targets[1].card, SF_NOT_CAST | SF_PLAYED_FOR_FREE, SF3_EPIC, NULL, NULL, 0);
 			}
 		}
 		if( event == EVENT_MODIFY_COST_GLOBAL ){

@@ -1,14 +1,17 @@
+#include "magic/src/turn_control.h"
 #include "duel_host.h"
 #include "duel_engine.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
+TurnControl duel_turn_control;
 static DuelHost host;
 static DuelHostState state;
 void duel_host_install(const DuelHost *value, uint32_t seed, uint32_t steps)
 {
   host = *value;
+  duel_turn_control.pending = duel_turn_control.active = 0;
   state.random_state = seed ? seed : 1;
   state.ticks = 0;
   state.remaining_steps = steps;
@@ -31,10 +34,10 @@ int duel_host_scripted_input(void) {
   return duel_host_is_headless() && !state.ai_choices && g_duel_ai_mode_state != 1;
 }
 int duel_host_choice_ready(DuelChoiceKind kind, int player) {
-  return duel_host_scripted_input() && host.choice_ready && host.choice_ready(host.context,kind,player);
+  return duel_host_scripted_input() && host.choice_ready && host.choice_ready(host.context,kind,decision_player(player));
 }
 int duel_host_spell_response_ready(int player) {
-  return duel_host_scripted_input() && host.spell_response_ready && host.spell_response_ready(host.context,player);
+  return duel_host_scripted_input() && host.spell_response_ready && host.spell_response_ready(host.context,decision_player(player));
 }
 int duel_host_choose_x(int player, int maximum) {
   int value=duel_host_choose(DUEL_CHOICE_X,player,"Choose X",maximum,NULL,NULL);
@@ -78,6 +81,7 @@ void duel_host_checkpoint(const char *operation)
 static int choose_with_policy(DuelChoiceKind kind, int player, const char *prompt,
                      int count, const int *cards, int *card, int must_select, const int *legal, int allow_cancel, int source_csvid)
 {
+  player = decision_player(player);
   DuelChoiceRequest request = {kind, player, prompt, count, cards, must_select, legal, allow_cancel, source_csvid};
   DuelChoiceAnswer answer = {-1, -1};
   duel_host_checkpoint("execution budget exhausted during input");

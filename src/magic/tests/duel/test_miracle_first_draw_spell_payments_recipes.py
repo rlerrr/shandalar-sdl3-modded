@@ -113,4 +113,11 @@ class MiracleControls(unittest.TestCase):
   b=m.trial(m.MASTERY,self.names[m.MASTERY],'opponent_turn_0',self.rows,self.o);i=next(i for i,s in enumerate(b.steps) if s[0]=='choose_dialog');self.assertFalse(any(s[0] in ('turn','untap_step') for s in b.steps[i:]));self.assertEqual([s[5] for s in b.steps if s[0]=='advance_scheduled_turn'],[1,0,1,0,0,1])
  def test_empty_own_graveyard_X0_stays_legal_with_BBB(self):
   b=m.trial(m.ENTREAT,self.names[m.ENTREAT],'normal_zero_empty_0',self.rows,self.o);self.assertEqual(self.wallet(b,'source'),[0,3,0,0,0,0]);self.assertFalse(any(s[0] in ('choose_x','choose_zone_card') for s in b.steps));self.assertTrue(any(s[0]=='cast' and s[1]=='source' and s[5]==1 for s in b.steps))
+ def test_opponents_creature_cannot_increase_entreat_x(self):
+  b=m.trial(m.ENTREAT,self.names[m.ENTREAT],'normal_foe_only_0',self.rows,self.o)
+  self.assertEqual(self.wallet(b,'source'),[2,3,0,0,0,0])
+  self.assertEqual(b.pools[0],[2,0,0,0,0,0])
+  self.assertEqual(b.objects['foreign']['zone'],'graveyard')
+  self.assertEqual(b.objects['source']['zone'],'graveyard')
+  self.assertFalse(any(s[0]=='choose_zone_card' for s in b.steps))
 if __name__=='__main__':unittest.main()

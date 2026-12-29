@@ -878,11 +878,11 @@ cost cases. Temporary paging-file/process failures pass on low-concurrency retry
 and are absent from the baselines. All 4,512 observed states match across
 platforms; the existing case manifest entries remain unchanged.
 
-Shrine Keeper's exact payment is authored with a white-pool click to pay the
-incorrect imported generic requirement using its legal WW pool. This preserves
-a successful cast scenario while separate assertions catch the incorrect color
-charge and insufficient-color acceptance. Remove that temporary choice when the
-metadata is repaired. Twenty Flash creatures have an explicit timing gap; hybrid
+Shrine Keeper now uses the generated exact-payment case. The database loader
+corrects its imported cost to WW. Two authored cases verify that it spends two
+white mana and that one generic plus one white is insufficient.
+
+Twenty Flash creatures have an explicit timing gap; hybrid
 and zero-cost creatures and 231 eligible-syntax keyword no-op records remain
 in the deferred inventory. The full suite now has 10,053 behavior cases.
 

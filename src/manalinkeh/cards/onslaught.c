@@ -179,7 +179,8 @@ void check_for_turned_face_up_card_interactions(int player, int card, int new_id
 		int i, count;
 		for(i=0;i<2;i++){
 			for (count = 0; count < active_cards_count[i]; ++count){
-					if( in_play(i, count) && is_what(i, count, TYPE_PERMANENT) && ! is_humiliated(i, count, AL_TRIG) ){
+					// The revealed permanent handles its own EVENT_TURNED_FACE_UP.
+					if( (i != player || count != card) && in_play(i, count) && is_what(i, count, TYPE_PERMANENT) && ! is_humiliated(i, count, AL_TRIG) ){
 						int csvid = get_id(i, count);
 						switch( csvid ){
 								case CARD_ID_APHETTO_RUNECASTER:
@@ -287,15 +288,15 @@ void flip_card(int player, int card){
 
 	int new_identity = get_internal_card_id_from_csv_id( instance->targets[12].player );
 	if( instance->targets[12].player != -1 ){
-		check_for_turned_face_up_card_interactions(player, card, new_identity);
-
 		instance->targets[12].card = new_identity;
 
-		dispatch_event_to_single_card_overriding_function(player, card, EVENT_TURNED_FACE_UP, new_identity);
-
 		// See also cloning_and_verify_legend(), which should parallel this.
-		instance->regen_status |= KEYWORD_RECALC_CHANGE_TYPE;
+		instance->regen_status |= KEYWORD_RECALC_CHANGE_TYPE | KEYWORD_RECALC_SET_COLOR | KEYWORD_RECALC_POWER | KEYWORD_RECALC_TOUGHNESS | KEYWORD_RECALC_ABILITIES;
 		get_abilities(player, card, EVENT_CHANGE_TYPE, -1);
+		get_abilities(player, card, EVENT_SET_COLOR, -1);
+
+		check_for_turned_face_up_card_interactions(player, card, new_identity);
+		dispatch_event_to_single_card_overriding_function(player, card, EVENT_TURNED_FACE_UP, new_identity);
 
 		if( ! is_what(player, card, TYPE_CREATURE) ){
 			remove_from_combat(player, card) ;
@@ -1316,11 +1317,7 @@ int card_blistering_firecat(int player, int card, event_t event){
 	Morph {R}{R} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)
 	*/
 
-	if( event == EVENT_TURNED_FACE_UP ){
-		get_card_instance(player, card)->targets[1].player = 66;
-	}
-
-	if( get_card_instance(player, card)->targets[1].player == 66  ){
+	if( in_play(player, card) && get_id(player, card) != CARD_ID_FACE_DOWN_CREATURE ){
 		haste(player, card, event);
 		if( eot_trigger(player, card, event) && ! check_state(player, card, STATE_OUBLIETTED) ){
 			kill_card(player, card, KILL_SACRIFICE);
@@ -2382,7 +2379,7 @@ int card_elvish_vanguard(int player, int card, event_t event){
 		this_test.subtype = SUBTYPE_ELF;
 		this_test.not_me = 1;
 
-		etb_ability_global(player, event, RESOLVE_TRIGGER_MANDATORY, 0, &this_test, player, card);
+		etb_ability_global(ANYBODY, event, RESOLVE_TRIGGER_MANDATORY, 0, &this_test, player, card);
 	}
 
 	if( event == EVENT_ETB_ABILITY ){
@@ -5947,7 +5944,7 @@ int card_unholy_grotto(int player, int card, event_t event){
 	}
 
 	test_definition_t test;
-	new_default_test_definition(&test, TYPE_PERMANENT, "Select target Zombie card.");
+	new_default_test_definition(&test, TYPE_ANY, "Select target Zombie card.");
 	test.subtype = SUBTYPE_ZOMBIE;
 
 	card_instance_t *instance = get_card_instance( player, card );

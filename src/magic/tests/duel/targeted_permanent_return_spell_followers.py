@@ -165,10 +165,8 @@ class Board(_PilotBoard):
   self.done()
  def waters(self):
   k=self.mode_key
-  if k=='empty_enemy':
-   self.fund(self.owner,self.payment());self.emit('cast',ref='source',value=1);self.emit('assert_unused_choices',value=0);self.emit('assert_choices_consumed');return
-  refs=[] if k=='zero' else ['first'] if k=='one' else ['first','second'];recipient=self.foe if k=='draw_foe' else self.owner
-  if not self.pending_optional(refs,stop=len(refs)<2,player_target=recipient):return
+  refs=[] if k in ('zero','empty_enemy') else ['first'] if k=='one' else ['first','second'];recipient=self.foe if k=='draw_foe' else self.owner
+  if not self.pending_optional(refs,stop=k!='empty_enemy' and len(refs)<2,player_target=recipient):return
   lost='first' if k=='lost_first' else None
   if lost:self.answer_return(lost)
   else:self.settle_source()

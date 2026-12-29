@@ -830,35 +830,27 @@ int card_equipoise(int player, int card, event_t event){
 	if( event == EVENT_UPKEEP_TRIGGER_ABILITY ){
 		card_instance_t *instance = get_card_instance(player, card);
 
-		int types[3];
-		types[0] = TYPE_LAND;
-		types[1] = TYPE_ARTIFACT;
-		types[2] = TYPE_CREATURE;
+		target_definition_t player_td;
+		default_target_definition(player, card, &player_td, 0);
+		player_td.zone = TARGET_ZONE_PLAYERS;
+		player_td.allow_cancel = 0;
+		instance->number_of_targets = 0;
+		if( can_target(&player_td) && pick_target(&player_td, "TARGET_PLAYER") ){
+			int chosen = instance->targets[0].player;
+			instance->number_of_targets = 0;
 
-		int k;
-		for(k=0; k < 3; k++){
-			target_definition_t td;
-			default_target_definition(player, card, &td, types[k]);
-			td.allowed_controller = td.preferred_controller = 1-player;
-			td.allow_cancel = 0;
-
-			int diff = count_permanents_by_type(1-player, types[k]) - count_permanents_by_type(player, types[k]);
-			if( diff > 0 ){
-				int z;
-				for(z=0; z < diff; z++){
-					if( k == 0 && can_target(&td) ){
-						pick_target(&td, "TARGET_LAND");
-						instance->number_of_targets = 0;
-					}
-					else if( k == 1 && can_target(&td) ){
-							pick_target(&td, "TARGET_ARTIFACT");
-							instance->number_of_targets = 0;
-					}
-					else if( k == 2 && can_target(&td) ){
-							pick_target(&td, "TARGET_CREATURE");
-							instance->number_of_targets = 0;
-					}
-					phase_out(instance->targets[0].player, instance->targets[0].card);
+			// Only the player is targeted. Recount after each type phases out.
+			int types[] = { TYPE_LAND, TYPE_ARTIFACT, TYPE_CREATURE };
+			const char* prompts[] = { "TARGET_LAND", "TARGET_ARTIFACT", "TARGET_CREATURE" };
+			for( int k = 0; k < 3; ++k ){
+				target_definition_t td;
+				base_target_definition(player, card, &td, types[k]);
+				td.allowed_controller = td.preferred_controller = chosen;
+				td.allow_cancel = 0;
+				int diff = count_permanents_by_type(chosen, types[k]) - count_permanents_by_type(player, types[k]);
+				while( diff-- > 0 && can_target(&td) && pick_target(&td, prompts[k]) ){
+					instance->number_of_targets = 0;
+					phase_out(chosen, instance->targets[0].card);
 				}
 			}
 		}

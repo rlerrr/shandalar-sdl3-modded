@@ -135,6 +135,35 @@ void splice_onto_arcane(int player, int card)
   instance->number_of_targets = 0;
 }
 
+// A splice can supply the only targets of an otherwise untargeted spell.
+// Check all of them before applying even the carrier's untargeted text.
+static int arcane_can_resolve(int player, int card)
+{
+  card_instance_t* inst = get_card_instance(player, card);
+  if (inst->number_of_targets || !inst->eot_toughness)
+    return 1;
+  int* data = &inst->targets[7].player;
+  int targeted = 0;
+  for (int i = 0; i < inst->eot_toughness && i < 6; ++i)
+  {
+    int id = data[i] & 0x00FFFFFF;
+    target_definition_t td;
+    if (id == CARD_ID_GLACIAL_RAY)
+    {
+      default_target_definition(player, card, &td, TYPE_CREATURE | TARGET_TYPE_PLANESWALKER);
+      td.zone = TARGET_ZONE_CREATURE_OR_PLAYER;
+    }
+    else if (id == CARD_ID_CONSUMING_VORTEX)
+      default_target_definition(player, card, &td, TYPE_CREATURE);
+    else
+      continue;
+    targeted = 1;
+    if (would_validate_target(player, card, &td, i + 1))
+      return 1;
+  }
+  return !targeted;
+}
+
 void check_for_spliced_spells(int player, int card)
 {
   card_instance_t* instance = get_card_instance(player, card);
@@ -213,8 +242,11 @@ int arcane_with_splice(int player, int card, int event, int (*fn)(int,int,event_
 		return splice_rval;
 
 	  case EVENT_RESOLVE_SPELL:
-		fn(player, card, event);
-		check_for_spliced_spells(player, card);
+		if (arcane_can_resolve(player, card))
+		  {
+			fn(player, card, event);
+			check_for_spliced_spells(player, card);
+		  }
 		kill_card(player, card, KILL_DESTROY);
 		return 0;
 
@@ -245,8 +277,11 @@ int arcane(int player, int card, int event, int (*fn)(int,int,event_t))
 		return cast_rval;
 
 	  case EVENT_RESOLVE_SPELL:
-		fn(player, card, event);
-		check_for_spliced_spells(player, card);
+		if (arcane_can_resolve(player, card))
+		  {
+			fn(player, card, event);
+			check_for_spliced_spells(player, card);
+		  }
 		kill_card(player, card, KILL_DESTROY);
 		return 0;
 
@@ -5068,7 +5103,7 @@ int card_takeno_samurai_general(int player, int card, event_t event){
 	check_legend_rule(player, card, event);
 
 	if( (event == EVENT_POWER || event == EVENT_TOUGHNESS) && in_play(player, card) && !(is_humiliated(player, card, AL_STATIC)) ){
-		if( ! affect_me(player, card) && is_what(affected_card_controller, affected_card, TYPE_CREATURE) ){
+		if( affected_card_controller == player && ! affect_me(player, card) && is_what(affected_card_controller, affected_card, TYPE_CREATURE) ){
 			if( has_subtype(affected_card_controller, affected_card, SUBTYPE_SAMURAI) &&
 				check_for_special_ability(affected_card_controller, affected_card, SP_KEYWORD_BUSHIDO) )
 			{

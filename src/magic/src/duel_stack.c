@@ -1,3 +1,4 @@
+#include "magic/src/turn_control.h"
 #include <stdlib.h>
 #include <stddef.h>
 #include <string.h>
@@ -21,8 +22,11 @@
 #include "manalinkeh/blocked_trigger.h"
 #include "manalinkeh/zone_actions.h"
 
+extern void manalinkeh_dispatch_pending_library_shuffles(void);
 extern void manalinkeh_increase_trap_condition(int player, int trap, int amount);
 extern void manalinkeh_discard_card(int player, int card);
+extern void settle_target_discount(int player, int card);
+extern void manalinkeh_pay_casting_cost(int player, int card);
 
 int duel_stack_resolution_depth;
 
@@ -188,25 +192,25 @@ int put_card_on_stack(int player, int card, int mode)
       g_mana_charge[6] = g_mana_charge[0];
       g_mana_charge[0] = 0;
     }
-    if ((player == g_active_player || (g_duel_network_flags & 2) != 0) && g_duel_ai_mode_state != 1)
+    if ((decision_player(player) == g_active_player || (g_duel_network_flags & 2) != 0) && g_duel_ai_mode_state != 1)
     {
       if ((char)card_data->cc[1] == -1)
         g_mana_charge[(card_data->type & TYPE_ARTIFACT) ? 6 : 0] = -1;
 
-      charge_mana_w_global_cost_mod(player, card, 0, 0);
+      manalinkeh_pay_casting_cost(player, card);
     }
     else if ((card_data->type & 0x40) != 0)
     {
-      charge_mana_w_global_cost_mod(player, card, 0, 0);
+      manalinkeh_pay_casting_cost(player, card);
     }
     else
     {
 
-      charge_mana_w_global_cost_mod(player, card, 0, 0);
+      manalinkeh_pay_casting_cost(player, card);
 
       if ((char)card_data->cc[1] == -1)
       {
-        if (player != g_active_player && !duel_host_choice_ready(DUEL_CHOICE_X,player))
+        if (decision_player(player) != g_active_player && !duel_host_choice_ready(DUEL_CHOICE_X,player))
         {
           if (g_duel_ai_mode_state == 1)
           {
@@ -291,7 +295,7 @@ int put_card_on_stack(int player, int card, int mode)
     PLAYER_CARD_INSTANCE(player, card).state |= STATE_INVISIBLE;
     g_land_can_be_played |= LCBP_SPELL_BEING_PLAYED;
 
-    if (player == g_active_player || (g_duel_network_flags & 2) != 0 || g_duel_ai_mode_state != 1)
+    if (decision_player(player) == g_active_player || (g_duel_network_flags & 2) != 0 || g_duel_ai_mode_state != 1)
     {
       PLAYER_CARD_INSTANCE(player, card).state |= STATE_SUMMONSICK_BOTH;
     }
@@ -314,9 +318,18 @@ int put_card_on_stack(int player, int card, int mode)
     {
       g_spell_fizzled = 1;
     }
+    if (g_spell_fizzled != 1 && PLAYER_CARD_INSTANCE(player, card).internal_card_id >= 0)
+      settle_target_discount(player, card);
     if (g_spell_fizzled == 1)
     {
       restore_recorded_mana_to_pool(player);
+    }
+    else if (g_mana_payment_record_depth > 0)
+    {
+      // Preserve the payment before another cast or activation replaces the frame.
+      for (int color = 0; color <= COLOR_ARTIFACT; ++color)
+        PLAYER_CARD_INSTANCE(player, card).ext->mana_paid_to_cast[color] =
+            g_recorded_mana_payments[g_mana_payment_record_depth - 1][color];
     }
     end_mana_payment_record();
 
@@ -335,7 +348,7 @@ int put_card_on_stack(int player, int card, int mode)
       return 0;
     }
 
-    if (player == g_other_player && (g_duel_network_flags & 2) == 0 && g_duel_ai_mode_state == 1 && card_data->cc[1] == -1)
+    if (decision_player(player) == g_other_player && (g_duel_network_flags & 2) == 0 && g_duel_ai_mode_state == 1 && card_data->cc[1] == -1)
     {
       g_ai_modifier -= count_colored_cards_in_hand(player) * 12;
     }
@@ -394,7 +407,7 @@ int put_card_on_stack(int player, int card, int mode)
       goto finish_put_card_on_stack;
     }
 
-    if (player == g_other_player && g_duel_ai_mode_state != 1 && g_battlefield_ui_flags == 0 && (((unsigned char)card_data->type & 0x7e) != 0))
+    if (decision_player(player) == g_other_player && g_duel_ai_mode_state != 1 && g_battlefield_ui_flags == 0 && (((unsigned char)card_data->type & 0x7e) != 0))
     {
       LoadTextSectionLines(global_ui_strings_filename, "PROMPT_CAST1");
       sprintf(prompt_text, g_text_lines[0], g_duel_message_text);
@@ -456,7 +469,7 @@ finish_put_card_on_stack:
     *(unsigned int *)&PLAYER_CARD_INSTANCE(player, card).state &= 0xffffff5d;
     *(unsigned int *)&PLAYER_CARD_INSTANCE(player, card).state &= 0xfffcffff;
 
-    if (player == g_other_player && (g_duel_network_flags & 2) == 0)
+    if (decision_player(player) == g_other_player && (g_duel_network_flags & 2) == 0)
     {
       g_recorded_action_cursor = 1;
     }
@@ -517,7 +530,7 @@ int activate(int who_activates, int player, int card)
   {
     who_pays = g_event_player;
   }
-  if (who_pays == g_other_player && (g_duel_network_flags & 2) == 0 && g_duel_ai_mode_state != 1)
+  if (decision_player(who_pays) == g_other_player && (g_duel_network_flags & 2) == 0 && g_duel_ai_mode_state != 1)
   {
     g_ai_recorded_action = -1;
     dispatch_event_to_single_card(player, card, EVENT_GET_SELECTED_CARD, 1 - player, -1);
@@ -620,7 +633,7 @@ int activate(int who_activates, int player, int card)
     if (g_spell_fizzled != 0)
     {
       g_spell_fizzled = 0;
-      if (who_pays == g_other_player && (g_duel_network_flags & 2) == 0)
+      if (decision_player(who_pays) == g_other_player && (g_duel_network_flags & 2) == 0)
       {
         /* A failed automatic payment must finish as an unpaid upkeep. Leaving
          * it pending lets the AI choose the same failing payment indefinitely. */
@@ -663,7 +676,7 @@ int activate(int who_activates, int player, int card)
     if (g_spell_fizzled != 0)
     {
       g_spell_fizzled = 0;
-      if (player == g_other_player && (g_duel_network_flags & 2) == 0)
+      if (decision_player(player) == g_other_player && (g_duel_network_flags & 2) == 0)
       {
         /* A failed automatic untap payment leaves the permanent tapped and
          * completes this attempt instead of reopening it indefinitely. */
@@ -697,7 +710,7 @@ int activate(int who_activates, int player, int card)
     was_tapped = instance->state & STATE_TAPPED;
     dispatch_event_to_single_card(player, card, EVENT_ACTIVATE, 1 - player, -1);
 
-    if ((g_duel_network_flags & 2) != 0 && g_other_player == who_activates && g_battlefield_ui_flags == 0 &&
+    if ((g_duel_network_flags & 2) != 0 && g_other_player == decision_player(who_activates) && g_battlefield_ui_flags == 0 &&
         instance->internal_card_id != g_draw_card_placeholder_internal_card_id)
     {
       LoadTextSectionLines(global_ui_strings_filename, "PROMPT_TAP1");
@@ -1091,6 +1104,7 @@ int resolve_top_card_on_stack(void)
   }
 
   --duel_stack_resolution_depth;
+  manalinkeh_dispatch_pending_library_shuffles();
   manalinkeh_dispatch_pending_inspired();
   manalinkeh_dispatch_pending_blocked();
 
@@ -1176,6 +1190,7 @@ void reset_trigger_dispatch_state(void)
 // FUNCTION: SHANDALAR 0x004105e0
 int allow_response(int response_player, int phase, char *prompt, int event_code)
 {
+  manalinkeh_dispatch_pending_library_shuffles();
   manalinkeh_dispatch_pending_inspired();
   manalinkeh_dispatch_pending_blocked();
   int saved_allow_response_flag = g_phase_stop_suppressed;
@@ -1688,7 +1703,7 @@ int should_skip_phase(int player)
       return 0;
     }
 
-    if (g_previous_stop_phase == -1 && player == g_other_player)
+    if (g_previous_stop_phase == -1 && decision_player(player) == g_other_player)
     {
       if (((char)g_duel_phase_stop_settings[g_current_player].phase_flags[g_current_phase] & PHASE_STOP_OPPONENT) != 0)
       {
@@ -1696,7 +1711,7 @@ int should_skip_phase(int player)
       }
     }
 
-    if (g_stop_phase == -1 && player == g_active_player)
+    if (g_stop_phase == -1 && decision_player(player) == g_active_player)
     {
       if (((char)g_duel_phase_stop_settings[g_current_player].phase_flags[g_current_phase] & PHASE_STOP_ENABLED) != 0)
       {
@@ -1817,9 +1832,9 @@ int player_can_stop_at_phase(int player, phase_t phase)
   {
     if (g_current_player == player)
     {
-      if ((g_active_player == player &&
+      if ((g_active_player == decision_player(player) &&
            (((int)(char)g_duel_phase_stop_settings[g_active_player].phase_flags[g_current_phase]) & PHASE_STOP_ENABLED) != 0) ||
-          (g_other_player == player &&
+          (g_other_player == decision_player(player) &&
            (((int)(char)g_duel_phase_stop_settings[g_other_player].phase_flags[g_current_phase]) & PHASE_STOP_OPPONENT) != 0))
       {
         result = 1;
@@ -1827,9 +1842,9 @@ int player_can_stop_at_phase(int player, phase_t phase)
     }
     else
     {
-      if ((g_other_player == player &&
+      if ((g_other_player == decision_player(player) &&
            (((int)(char)g_duel_phase_stop_settings[g_active_player].phase_flags[g_current_phase]) & PHASE_STOP_OPPONENT) != 0) ||
-          (g_active_player == player &&
+          (g_active_player == decision_player(player) &&
            (((int)(char)g_duel_phase_stop_settings[g_other_player].phase_flags[g_current_phase]) & PHASE_STOP_ENABLED) != 0))
       {
         result = 1;
@@ -1843,7 +1858,7 @@ int player_can_stop_at_phase(int player, phase_t phase)
       result = 1;
     }
 
-    if (g_stop_phase == -1 && g_active_player == player &&
+    if (g_stop_phase == -1 && g_active_player == decision_player(player) &&
         (((int)(char)g_duel_phase_stop_settings[g_current_player].phase_flags[mapped_phase]) & PHASE_STOP_ENABLED) != 0)
     {
       result = 1;
@@ -2481,7 +2496,7 @@ int process_response_actions(int reason_for_trigger_controller, const char *prom
               player = reason_for_trigger_controller;
             }
 
-            if (g_active_player == player)
+            if (g_active_player == decision_player(player))
             {
               g_stop_phase = g_stop_phase_player = -1;
             }
@@ -2695,7 +2710,7 @@ unsigned int choose_response_card(int player)
 
   // A trigger window can forbid spell responses while still offering optional
   // triggers. Let scripted AI choices reach the ordinary candidate validation.
-  if (((g_response_processing_flags & 2) == 0) || (player == g_active_player) ||
+  if (((g_response_processing_flags & 2) == 0) || (decision_player(player) == g_active_player) ||
       (g_response_action_mask == 0 &&
        !(g_trigger_condition != -1 && duel_host_choice_ready(DUEL_CHOICE_PRIORITY, player))))
   {
@@ -2923,7 +2938,7 @@ int get_card_response_action_type(int player, int card)
     {
       g_activation_dispatch_flags |= 2;
 
-      if (g_other_player == player && (g_duel_network_flags & 2) == 0)
+      if (g_other_player == decision_player(player) && (g_duel_network_flags & 2) == 0)
       {
         return 2;
       }

@@ -865,7 +865,7 @@ int card_herald_of_war(int player, int card, event_t event){
 	}
 
 	// Angel spells and Human spells you cast cost |1 less to cast for each +1/+1 counter on ~.
-	if( event == EVENT_MODIFY_COST_GLOBAL && !(is_humiliated(player, card, AL_STATIC)) ){
+	if( event == EVENT_MODIFY_COST_GLOBAL && affected_card_controller == player && !(is_humiliated(player, card, AL_STATIC)) ){
 		if( has_subtype(affected_card_controller, affected_card, SUBTYPE_ANGEL) ||
 			has_subtype(affected_card_controller, affected_card, SUBTYPE_HUMAN)
 		  ){
@@ -1968,7 +1968,7 @@ int card_lone_revenant(int player, int card, event_t event){
 
 	hexproof(player, card, event);
 
-	if (creature_count[player] == 1 && has_combat_damage_been_inflicted_to_a_player(player, card, event) ){
+	if (count_subtype(player, TYPE_CREATURE, -1) == 1 && has_combat_damage_been_inflicted_to_a_player(player, card, event) ){
 		impulse_effect(player, 4, 0);
 	}
 
@@ -2735,6 +2735,7 @@ int card_corpse_traders(int player, int card, event_t event){
 	target_definition_t td;
 	default_target_definition(player, card, &td, TYPE_CREATURE);
 	td.zone = TARGET_ZONE_PLAYERS;
+	td.allowed_controller = 1-player;
 
 	card_instance_t *instance = get_card_instance(player, card);
 
@@ -2749,7 +2750,7 @@ int card_corpse_traders(int player, int card, event_t event){
 		}
 	}
 
-	return generic_activated_ability(player, card, event, GAA_CAN_TARGET | GAA_SACRIFICE_CREATURE, MANACOST_XB(2, 1), 0,
+	return generic_activated_ability(player, card, event, GAA_CAN_SORCERY_BE_PLAYED | GAA_CAN_TARGET | GAA_SACRIFICE_CREATURE, MANACOST_XB(2, 1), 0,
 									&td, "TARGET_PLAYER");
 }
 
@@ -3897,26 +3898,31 @@ int card_dual_casting(int player, int card, event_t event){
 	Enchant creature
 	Enchanted creature has "{R}, {T}: Copy target instant or sorcery spell you control. You may choose new targets for the copy."
 	*/
-	if( in_play(player, card) && get_card_instance(player, card)->damage_target_player > -1 ){
-		card_instance_t *instance = get_card_instance(player, card);
-		int t_player = instance->damage_target_player;
-		int t_card = instance->damage_target_card;
-
-		card_instance_t *trg = get_card_instance(t_player, t_card);
-
+	card_instance_t *instance = get_card_instance(player, card);
+	if( event == EVENT_RESOLVE_ACTIVATION ){
+		// The ability on the stack owns its target even if the creature leaves.
 		target_definition_t td_fork;
-		counterspell_target_definition(t_player, t_card, &td_fork, TYPE_INSTANT|TYPE_SORCERY);
-		td_fork.allowed_controller = td_fork.preferred_controller = t_player;
-
-		if( event == EVENT_CAN_ACTIVATE || event == EVENT_ACTIVATE ){
-			return generic_activated_ability(t_player, t_card, event, GAA_UNTAPPED | GAA_SPELL_ON_STACK, MANACOST_R(1), 0, &td_fork, NULL);
+		counterspell_target_definition(player, card, &td_fork, TYPE_INSTANT|TYPE_SORCERY);
+		td_fork.allowed_controller = td_fork.preferred_controller = instance->targets[1].player;
+		if( counterspell_validate(player, card, &td_fork, 0) ){
+			copy_spell_from_stack(instance->targets[1].player, instance->targets[0].player, instance->targets[0].card);
 		}
+		return 0;
+	}
 
-		if( event == EVENT_RESOLVE_ACTIVATION ){
-			if( validate_target(t_player, t_card, &td_fork, 0) ){
-				copy_spell_from_stack(player, trg->targets[0].player, trg->targets[0].card);
-			}
+	if( (event == EVENT_CAN_ACTIVATE || event == EVENT_ACTIVATE) && in_play(player, card) && instance->damage_target_card >= 0 ){
+		int p = instance->damage_target_player;
+		int c = instance->damage_target_card;
+		target_definition_t td_fork;
+		counterspell_target_definition(p, c, &td_fork, TYPE_INSTANT|TYPE_SORCERY);
+		td_fork.allowed_controller = td_fork.preferred_controller = p;
+		int result = generic_activated_ability(p, c, event, GAA_UNTAPPED | GAA_SPELL_ON_STACK, MANACOST_R(1), 0, &td_fork, NULL);
+		if( event == EVENT_ACTIVATE && !spell_fizzled ){
+			instance->targets[0] = get_card_instance(p, c)->targets[0];
+			instance->targets[1].player = p;
+			instance->number_of_targets = 1;
 		}
+		return result;
 	}
 
 	if( ! IS_AURA_EVENT(player, card, event) ){
@@ -4924,9 +4930,20 @@ int card_flowering_lumberknot(int player, int card, event_t event)
 	Creature - Treefolk 5/5
 	~ can't attack or block unless it's paired with a creature with soulbond. */
 
-	if( (event == EVENT_ATTACK_LEGALITY || event == EVENT_BLOCK_LEGALITY) && affect_me(player, card) && !is_paired(player, card) &&
-		!(is_humiliated(player, card, AL_STATIC)) )
+	if( (event == EVENT_ATTACK_LEGALITY || event == EVENT_BLOCK_LEGALITY) && affect_me(player, card) &&
+		!is_humiliated(player, card, AL_STATIC) )
 	{
+		// Losing soulbond suspends permission without ending the pair.
+		if( is_paired(player, card) ){
+			for( int c = 0; c < active_cards_count[player]; ++c ){
+				if( in_play(player, c) && check_special_flags2(player, c, SF2_SOULBOND) && is_paired(player, c) ){
+					target_t partner = get_card_instance(player, c)->targets[3];
+					if( partner.player == player && partner.card == card && !is_humiliated(player, c, AL_TRIG) ){
+						return 0;
+					}
+				}
+			}
+		}
 		event_result = 1;
 	}
 
@@ -4970,8 +4987,6 @@ int card_grounded(int player, int card, event_t event){
 
 	target_definition_t td;
 	default_target_definition(player, card, &td, TYPE_CREATURE);
-	if( IS_AI(player) && get_card_instance(player, card)->damage_target_player == 1-player )
-	td.required_abilities = KEYWORD_FLYING;
 
 	return aura(player, card, event, &td, "TARGET_CREATURE");
 }
@@ -5545,7 +5560,7 @@ int card_ulvenwald_tracker(int player, int card, event_t event){
 
 	card_instance_t *instance = get_card_instance(player, card);
 
-	if( event == EVENT_CAN_ACTIVATE && can_target(&td) ){
+	if( event == EVENT_CAN_ACTIVATE && can_target(&td) && target_available(player, card, &td2) >= 2 ){
 		return generic_activated_ability(player, card, event, GAA_UNTAPPED | GAA_CAN_TARGET, MANACOST_XG(1, 1), 0, &td2, NULL);
 	}
 
@@ -5553,10 +5568,12 @@ int card_ulvenwald_tracker(int player, int card, event_t event){
 		instance->number_of_targets = 0;
 		charge_mana_for_activated_ability(player, card, MANACOST_XG(1, 1));
 		if( new_pick_target(&td, "Select target creature you control.", 0, 1 | GS_LITERAL_PROMPT) ){
+			state_untargettable(instance->targets[0].player, instance->targets[0].card, 1);
 			if( new_pick_target(&td2, "TARGET_CREATURE", 1, 1) ){
 				add_state(player, card, STATE_TAPPED);
 				tapped_for_mana_color = -1;
 			}
+			state_untargettable(instance->targets[0].player, instance->targets[0].card, 0);
 		}
 	}
 

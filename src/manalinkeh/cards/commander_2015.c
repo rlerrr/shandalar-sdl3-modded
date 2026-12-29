@@ -845,9 +845,6 @@ int card_wretched_confluence(int player, int card, event_t event)
 			}
 			if( choice == CHOICE_M2_M2){
 				if( new_pick_target(&td2, "TARGET_CREATURE", base_target, 0) ){
-					if( player == AI ){
-						state_untargettable(instance->targets[base_target].player, instance->targets[base_target].card, 1);
-					}
 					base_target++;
 				}
 				else{

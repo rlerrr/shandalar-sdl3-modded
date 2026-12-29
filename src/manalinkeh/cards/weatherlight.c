@@ -1367,7 +1367,6 @@ int card_downdraft(int player, int card, event_t event){
 
 	target_definition_t td;
 	default_target_definition(player, card, &td, TYPE_CREATURE);
-	td.required_abilities = KEYWORD_FLYING;
 
 	card_instance_t *instance = get_card_instance(player, card);
 
@@ -1398,7 +1397,7 @@ int card_downdraft(int player, int card, event_t event){
 							check_battlefield_for_special_card(player, card, player, CBFSC_GET_COUNT, &test)) * 2;
 
 		int choice = DIALOG(player, card, event, DLG_RANDOM,
-							"Target loses fling", abils[1], 5,
+							"Target loses flying", abils[1], 5,
 							"Sac & damage flyers", abils[2], priority_sac);
 		if( ! choice ){
 			spell_fizzled = 1;
@@ -2103,8 +2102,9 @@ int card_harvest_wurm(int player, int card, event_t event){
 		int kill_me = 1;
 		if( any_in_graveyard_by_type(player, TYPE_LAND) ){
 			test_definition_t test;
-			new_default_test_definition(&test, TYPE_LAND, "Select a land card.");
-			int result = new_global_tutor(player, player, TUTOR_FROM_GRAVE, TUTOR_HAND, 0, AI_MAX_VALUE, &test);
+			new_default_test_definition(&test, TYPE_LAND, "Select a basic land card.");
+			test.subtype = SUBTYPE_BASIC;
+			int result = new_global_tutor(player, player, TUTOR_FROM_GRAVE_NOTARGET, TUTOR_HAND, 0, AI_MAX_VALUE, &test);
 			kill_me = result > -1 ? 0 : 1;
 		}
 		if( kill_me ){

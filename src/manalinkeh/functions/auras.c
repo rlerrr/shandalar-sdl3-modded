@@ -816,6 +816,15 @@ int generic_stealing_aura(int player, int card, event_t event, target_definition
 		return 0;
 	}
 
+	if( event == EVENT_STATIC_EFFECTS && in_play(player, card) && check_special_flags3(player, card, SF3_IS_STEALING_AURA) ){
+		card_instance_t *aura = get_card_instance(player, card);
+		if( aura->damage_target_player < 0 || aura->damage_target_card < 0 ||
+			!in_play(aura->damage_target_player, aura->damage_target_card) ){
+			kill_card(player, card, KILL_STATE_BASED_ACTION);
+			return 0;
+		}
+	}
+
 	if(event == EVENT_RESOLVE_SPELL){
 		card_instance_t *instance = get_card_instance(player, card);
 		if( valid_target(td) ){

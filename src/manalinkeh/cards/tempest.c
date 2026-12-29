@@ -4407,6 +4407,7 @@ int card_scorched_earth(int player, int card, event_t event){
 
 	target_definition_t td;
 	default_target_definition(player, card, &td, TYPE_LAND );
+	td.allow_cancel = 2; // Done, including X = 0
 
 	test_definition_t this_test;
 	new_default_test_definition(&this_test, TYPE_LAND, "Select a land card to discard.");
@@ -4415,9 +4416,7 @@ int card_scorched_earth(int player, int card, event_t event){
 	card_instance_t *instance = get_card_instance( player, card );
 
 	if( event == EVENT_CAN_CAST ){
-		if( generic_spell(player, card, event, GS_X_SPELL | GS_CAN_TARGET, &td, NULL, 1, NULL) ){
-			return check_battlefield_for_special_card(player, card, player, 0, &this_test);
-		}
+		return generic_spell(player, card, event, GS_X_SPELL, NULL, NULL, 0, NULL);
 	}
 
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
@@ -4430,7 +4429,7 @@ int card_scorched_earth(int player, int card, event_t event){
 			instance->info_slot = check_battlefield_for_special_card(player, card, player, CBFSC_GET_COUNT, &this_test);
 		}
 		int trgs = 0;
-		while( trgs < instance->info_slot && can_target(&td) ){
+		while( trgs < instance->info_slot && trgs < 19 && can_target(&td) ){
 				if( ! check_special_flags2(player, card, SF2_COPIED_FROM_STACK) && ! has_mana(player, COLOR_COLORLESS, trgs+1) ){
 					break;
 				}
@@ -4447,6 +4446,10 @@ int card_scorched_earth(int player, int card, event_t event){
 			state_untargettable(instance->targets[i].player, instance->targets[i].card, 0);
 		}
 		if( ! check_special_flags2(player, card, SF2_COPIED_FROM_STACK) ){
+			instance->info_slot = instance->number_of_targets;
+			if( !instance->number_of_targets ){
+				return 0;
+			}
 			int original_hand[2][hand_count[player]];
 			int ohc = 0;
 			for(i=0; i<active_cards_count[player]; i++){
@@ -4463,7 +4466,7 @@ int card_scorched_earth(int player, int card, event_t event){
 					if( selected != -1 ){
 						to_discard[tdc] = original_hand[1][selected];
 						tdc++;
-						for(i=selected; i<ohc; i++){
+						for(i=selected; i+1<ohc; i++){
 							original_hand[0][i] = original_hand[0][i+1];
 							original_hand[1][i] = original_hand[1][i+1];
 						}
@@ -4511,7 +4514,7 @@ int card_scroll_rack(int player, int card, event_t event){
 		test_definition_t this_test;
 		new_default_test_definition(&this_test, TYPE_ANY, msg);
 
-		int my_hand[100];
+		int my_hand[150];
 		int mhc = 0;
 		while( hand_count[player] > 0 ){
 				int selected = new_select_a_card(player, player, TUTOR_FROM_HAND, 0, AI_MIN_VALUE, -1, &this_test);
@@ -4526,7 +4529,11 @@ int card_scroll_rack(int player, int card, event_t event){
 				}
 		}
 		if( mhc > 0 ){
-			draw_cards(player, mhc);
+			// Moving cards directly into hand does not trigger draw effects.
+			for( int n = 0; n < mhc && deck_ptr[player][0] != -1; ++n ){
+				if( add_card_to_hand(player, deck_ptr[player][0]) < 0 ) break;
+				remove_card_from_deck(player, 0);
+			}
 			int i;
 			for(i = 0; i < mhc; i++){
 				int card_added = add_card_to_hand(player, my_hand[i]);

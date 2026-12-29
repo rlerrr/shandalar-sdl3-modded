@@ -375,7 +375,25 @@ int card_artifact_ward(int player, int card, event_t event){
 	Prevent all damage that would be dealt to enchanted creature by artifact sources.
 	Enchanted creature can't be the target of abilities from artifact sources. */
 
-	return generic_aura(player, card, event, player, 0, 0, KEYWORD_PROT_ARTIFACTS, 0, 0, 0, 0);
+	// These restrictions don't make existing Equipment or Auras illegal.
+	attached_gets_sp_kw2(player, card, event, SP_KEYWORD2_GRANTED_PROT_MISC);
+	if( event == EVENT_PROT_MISC && attacking_card >= 0 && in_play(player, card) &&
+		!is_humiliated(player, card, AL_STATIC) ){
+		card_instance_t* ward = get_card_instance(player, card);
+		if( affect_me(ward->damage_target_player, ward->damage_target_card) ){
+			int mode = BYTE3(event_result);
+			if( mode == IPF_DAMAGE ){
+				card_instance_t* damage = get_card_instance(attacking_card_controller, attacking_card);
+				if( damage->targets[3].player & TYPE_ARTIFACT ){
+					event_result |= 1;
+				}
+			} else if( (mode == IPF_BLOCK || mode == IPF_TARGET) &&
+					   is_what(attacking_card_controller, attacking_card, TYPE_ARTIFACT) ){
+				event_result |= 1;
+			}
+		}
+	}
+	return vanilla_aura(player, card, event, player);
 }
 
 int card_ashnods_altar(int player, int card, event_t event){
@@ -3074,7 +3092,7 @@ int card_yawgmoths_demon(int player, int card, event_t event){
 		int kill = 1;
 		test_definition_t this_test;
 		default_test_definition(&this_test, TYPE_ARTIFACT);
-		if( new_can_sacrifice(player, card, 1, &this_test) ){
+		if( new_can_sacrifice(player, card, player, &this_test) ){
 			int ai_choice = 0;
 			if( (! can_attack(player, card) && life[player] > 5) || count_subtype(player, TYPE_ARTIFACT, -1) < count_upkeeps(player) ){
 				ai_choice = 1;

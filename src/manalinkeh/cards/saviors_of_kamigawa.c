@@ -501,6 +501,7 @@ ARCANE(card_death_of_a_thousand_stings){
 			int choice = do_dialog(player, player, card, -1, -1," Return Death of a Thousand Stings\n Pass", 0);
 			if( choice == 0 ){
 				remove_state(player, card, STATE_INVISIBLE);
+				++hand_count[player];
 				return -1;
 			}
 		}
@@ -559,7 +560,7 @@ int card_descendant_of_kiyomaro(int player, int card, event_t event){
 
 	if( in_play(player, card) && ! is_humiliated(player, card, AL_STATIC) ){
 		if( hand_count[player] > hand_count[1-player] ){
-			switch( event ){
+			if( affect_me(player, card) ) switch( event ){
 					case EVENT_POWER:
 						event_result++;
 						break;
@@ -2547,6 +2548,10 @@ int card_oboro_palace_in_the_clouds(int player, int card, event_t event){
 
 	check_legend_rule(player, card, event);
 
+	if( event == EVENT_CAN_ACTIVATE && !paying_mana() &&
+		generic_activated_ability(player, card, event, 0, MANACOST_X(1), 0, NULL, NULL) ){
+		return 1;
+	}
 	if( ! IS_GAA_EVENT(event) || event == EVENT_CAN_ACTIVATE ){
 		return mana_producer(player, card, event);
 	}
@@ -2561,14 +2566,14 @@ int card_oboro_palace_in_the_clouds(int player, int card, event_t event){
 	if( event == EVENT_ACTIVATE ){
 		int choice = CHOICE_MANA;
 		if( ! paying_mana() &&
-			generic_activated_ability(player, card, EVENT_CAN_ACTIVATE, 0, MANACOST_X(2), 0, NULL, NULL) )
+			generic_activated_ability(player, card, EVENT_CAN_ACTIVATE, 0, MANACOST_X(is_tapped(player, card) ? 1 : 2), 0, NULL, NULL) )
 		{
 			choice = CHOICE_BOUNCE;
 		}
 		instance->info_slot = choice;
-		if( ! IS_AI(player) ){
+		if( ! IS_AI(player) && !paying_mana() ){
 			choice = DIALOG(player, card, event, DLG_RANDOM,
-							"Get mana", 1, 1,
+							"Get mana", !is_tapped(player, card), 1,
 							"Bounce Oboro", 1, 1);
 			if( ! choice ){
 				spell_fizzled = 1;
@@ -2581,9 +2586,7 @@ int card_oboro_palace_in_the_clouds(int player, int card, event_t event){
 		}
 
 		if( choice == CHOICE_BOUNCE ){
-			add_state(player, card, STATE_TAPPED);
 			generic_activated_ability(player, card, event, 0, MANACOST_X(1), 0, NULL, NULL);
-			remove_state(player, card, STATE_TAPPED);
 		}
 	}
 

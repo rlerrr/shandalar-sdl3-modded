@@ -103,7 +103,9 @@ class Guards(unittest.TestCase):
  def test_roiling_optional_then_mandatory_player_order(self):
   b=board(m.followers.WATERS,'one');b.run();self.assertEqual([s[0] for s in b.steps if s[0].startswith('choose_')],['choose_target','choose_done_target','choose_player']);self.assertEqual(len(b.library[0]),8)
  def test_roiling_empty_enemy_is_input_clean_admission(self):
-  b=board(m.followers.WATERS,'empty_enemy');b.run();self.assertEqual([s[0] for s in b.steps[-3:]],['cast','assert_unused_choices','assert_choices_consumed']);self.assertEqual(b.steps[-3][5],1);self.assertFalse(any(s[0].startswith('choose_') for s in b.steps))
+  b=board(m.followers.WATERS,'empty_enemy');b.run()
+  self.assertEqual([s[0] for s in b.steps if s[0].startswith('choose_')],['choose_player'])
+  self.assertEqual(b.objects['source']['zone'],'graveyard')
  def test_unsub_actual_stack_context_has_no_unoffered_picker(self):
   b=board(m.followers.UNSUB,'spell');b.run();ops=[s[0] for s in b.steps];self.assertIn('cast_response',ops);self.assertIn('resolve_response',ops);self.assertFalse(any(s[0]=='choose_target' for s in b.steps));self.assertEqual(b.objects['parent']['zone'],'hand');self.assertEqual(b.objects['source']['zone'],'graveyard')
 

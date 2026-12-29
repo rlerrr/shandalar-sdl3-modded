@@ -124,27 +124,13 @@ int card_curse_of_exhaustion(int player, int card, event_t event){
 	Enchant player
 	Enchanted player can't cast more than one spell each turn. */
 
-	if( in_play(player, card) && ! is_humiliated(player, card, AL_STATIC) ){
-		card_instance_t *instance = get_card_instance( player, card );
-		int cursed_player = instance->targets[0].player;
-
-		if( event == EVENT_CAST_SPELL && affected_card_controller == cursed_player ){
-			if( ! is_what(affected_card_controller, affected_card, TYPE_LAND) ){
-				instance->targets[1].player = 66;
-			}
-		}
-
-		if( event == EVENT_MODIFY_COST_GLOBAL && affected_card_controller == cursed_player && instance->targets[1].player == 66
-              && ! is_what(affected_card_controller, affected_card, TYPE_LAND) ){
+	if( event == EVENT_MODIFY_COST_GLOBAL && in_play(player, card) && !is_humiliated(player, card, AL_STATIC) ){
+		int cursed = get_card_instance(player, card)->targets[0].player;
+		if( cursed >= 0 && affected_card_controller == cursed && get_specific_storm_count(cursed) > 0 &&
+			!is_what(affected_card_controller, affected_card, TYPE_LAND) ){
 			infinite_casting_cost();
 		}
-
 	}
-
-	if( event == EVENT_CLEANUP ){
-		get_card_instance( player, card )->targets[1].player = 0;
-	}
-
 	return curse(player, card, event);
 }
 
@@ -1492,18 +1478,15 @@ int card_curse_of_thirst(int player, int card, event_t event){
 		upkeep_trigger_ability(player, card, event, instance->targets[0].player);
 
 		if( event == EVENT_UPKEEP_TRIGGER_ABILITY ){
-			int count = 0;
 			int amount = 0;
-			while( count < active_cards_count[player] ){
-					if( in_play(player, count) && is_what(player, count, TYPE_ENCHANTMENT) &&
-						has_subtype(player, count, SUBTYPE_CURSE)
-					  ){
-						card_instance_t *target = get_card_instance(player, count);
-						if( target->targets[0].player == instance->targets[0].player ){
-							amount++;
-						}
+			for( int p = 0; p < 2; ++p ){
+				for( int c = 0; c < active_cards_count[p]; ++c ){
+					if( in_play(p, c) && is_what(p, c, TYPE_ENCHANTMENT) &&
+						has_subtype(p, c, SUBTYPE_CURSE) &&
+						get_card_instance(p, c)->targets[0].player == instance->targets[0].player ){
+						++amount;
 					}
-					count++;
+				}
 			}
 			if( amount > 0 ){
 				damage_player(instance->targets[0].player, amount, player, card);
@@ -3129,12 +3112,11 @@ int card_gravetiller_wurm(int player, int card, event_t event){
 	 * Trample
 	 * Morbid - ~ enters the battlefield with four +1/+1 counters on it if a creature died this turn. */
 
-	if( (event == EVENT_CAST_SPELL && affect_me(player, card)) || event == EVENT_ENTERING_THE_BATTLEFIELD_AS_CLONE ){
-		if( morbid() ){
-			enters_the_battlefield_with_counters(player, card, event, COUNTER_P1_P1, 4);
-		}
+	if( event == EVENT_RESOLVE_SPELL && morbid() ){
+		add_1_1_counters(player, card, player, card, 4);
+	} else if( event == EVENT_ENTERING_THE_BATTLEFIELD_AS_CLONE && morbid() ){
+		enters_the_battlefield_with_counters(player, card, event, COUNTER_P1_P1, 4);
 	}
-
 	return 0;
 }
 

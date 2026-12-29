@@ -1944,27 +1944,26 @@ int card_krosan_restorer(int player, int card, event_t event){
 
 	card_instance_t *instance = get_card_instance(player, card);
 
-	if( event == EVENT_CAN_ACTIVATE ){
-		return generic_activated_ability(player, card, event, GAA_UNTAPPED | GAA_CAN_TARGET, MANACOST0, 0, &td, "TARGET_LAND");
-	}
+	if( event == EVENT_CAN_ACTIVATE || event == EVENT_ACTIVATE ){
+		if( !has_threshold(player) ){
+			return generic_activated_ability(player, card, event, GAA_UNTAPPED | GAA_CAN_TARGET, MANACOST0, 0, &td, "TARGET_LAND");
+		}
+		int result = generic_activated_ability(player, card, event, GAA_UNTAPPED, MANACOST0, 0, NULL, NULL);
+		if( event == EVENT_CAN_ACTIVATE || spell_fizzled ){
+			return result;
+		}
 
-	if(event == EVENT_ACTIVATE ){
-		generic_activated_ability(player, card, event, GAA_UNTAPPED | GAA_CAN_TARGET, MANACOST0, 0, &td, "TARGET_LAND");
-		if( spell_fizzled != 1 ){
-			ai_mod_for_untap_effects(player, card, 0, 0);
-			if( has_threshold(player) ){
-				state_untargettable(instance->targets[0].player, instance->targets[0].card, 1);
-				int i;
-				for(i=1; i<3; i++){
-					if( new_pick_target(&td, "TARGET_LAND", i, 0) ){
-						ai_mod_for_untap_effects(player, card, i, 0);
-					}
-				}
+		instance->number_of_targets = 0;
+		td.allow_cancel = 2;
+		for( int i = 0; i < 3 && can_target(&td); ++i ){
+			if( !new_pick_target(&td, "TARGET_LAND", i, 0) ){
+				break;
 			}
-			int i;
-			for(i=0; i<instance->number_of_targets; i++){
-				state_untargettable(instance->targets[i].player, instance->targets[i].card, 0);
-			}
+			ai_mod_for_untap_effects(player, card, i, 0);
+			state_untargettable(instance->targets[i].player, instance->targets[i].card, 1);
+		}
+		for( int i = 0; i < instance->number_of_targets; ++i ){
+			state_untargettable(instance->targets[i].player, instance->targets[i].card, 0);
 		}
 	}
 
@@ -3629,7 +3628,7 @@ int card_turbulent_dreams(int player, int card, event_t event){
 	card_instance_t *instance= get_card_instance(player, card);
 
 	if( event == EVENT_CAN_CAST ){
-		return generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_CREATURE", 1, NULL);
+		return 1; // X may be zero.
 	}
 
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
@@ -3716,7 +3715,7 @@ int card_vengeful_dreams(int player, int card, event_t event){
 	card_instance_t *instance= get_card_instance(player, card);
 
 	if( event == EVENT_CAN_CAST ){
-		return generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_CREATURE", 1, NULL);
+		return 1; // X may be zero.
 	}
 
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){

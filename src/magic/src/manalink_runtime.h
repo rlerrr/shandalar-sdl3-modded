@@ -1,3 +1,4 @@
+#include "magic/src/turn_control.h"
 #ifndef SHANDALAR_MANALINK_RUNTIME_H
 #define SHANDALAR_MANALINK_RUNTIME_H
 
@@ -19,7 +20,11 @@ typedef struct ManalinkRuntimeSnapshot {
   int graveyard_sources[2][500];
   int graveyard_death_sources[2][500];
   int graveyard_death_turn;
+  TurnControl turn_control;
+  int snow_pool[2][7];
+  int myr_mana[2], artifact_ability_mana[2];
   int next_graveyard_source;
+  int first_graveyard_source_this_turn;
   int turns;
   char prompt_for_color;
   int mulligans[2];

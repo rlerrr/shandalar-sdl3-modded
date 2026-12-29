@@ -297,7 +297,9 @@ class CountMatrix(MatrixLifecycle,_CountPilotBoard):
  def source_resolved(self):
   self.move('source','battlefield');self.tapped['source']=0;self.account_death()
   if self.objects['source']['zone']!='battlefield':self.done();return False
-  self.emit('bind_permanent','source',player=self.owner,value=self.csvid,index=-1);self.done();return True
+  # The cast reference survives resolution. Rebinding by copy ordinal can
+  # select a pre-existing creature that received a pump while this was pending.
+  self.emit('require_card','source',prop='in_play',value=1);self.done();return True
  def receipts(self,pools=(ZERO,ZERO)):
   from collections import Counter
   start=len(self.steps);super().receipts(pools);actual=Counter((o['player'],self.rows['Swamp']['csvid'] if r in self.land_overrides else self.rows[self.effective_name(r)]['csvid']) for r,o in self.objects.items() if o['zone']=='battlefield');seen=set()

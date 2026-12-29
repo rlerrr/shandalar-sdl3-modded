@@ -1,3 +1,4 @@
+#include "manalinkeh/granted_mana.h"
 #include <stdlib.h>
 #include <stddef.h>
 #include <string.h>
@@ -342,11 +343,11 @@ int activate_mana_sources_for_payment(int player,
           can_activate = 0;
           for (color = 0; color < 7; ++color)
           {
-            if (g_mana_charge[color] > 0 && (((unsigned int)(1 << (unsigned char)color) & (unsigned int)(unsigned char)PLAYER_CARD_INSTANCE(player, current_card).mana_color) != 0))
+            if (g_mana_charge[color] > 0 && (((unsigned int)(1 << (unsigned char)color) & ((unsigned char)PLAYER_CARD_INSTANCE(player, current_card).mana_color | granted_mana_colors(player, current_card))) != 0))
             {
               can_activate = 1;
             }
-            else if (g_mana_charge[color] == -1 && g_x_value < g_max_x_value && g_max_x_value != -1 && (((unsigned int)(1 << (unsigned char)color) & (unsigned int)(unsigned char)PLAYER_CARD_INSTANCE(player, current_card).mana_color) != 0))
+            else if (g_mana_charge[color] == -1 && g_x_value < g_max_x_value && g_max_x_value != -1 && (((unsigned int)(1 << (unsigned char)color) & ((unsigned char)PLAYER_CARD_INSTANCE(player, current_card).mana_color | granted_mana_colors(player, current_card))) != 0))
             {
               can_activate = 1;
             }
@@ -357,11 +358,11 @@ int activate_mana_sources_for_payment(int player,
             while (dual_mana_slot < 10 && g_mana_color_conversions[player][dual_mana_slot] != -1)
             {
               produced_color = (unsigned short)g_mana_color_conversions[player][dual_mana_slot];
-              if (g_mana_charge[g_mana_color_conversions[player][dual_mana_slot] >> 16] > 0 && (((unsigned int)(1 << produced_color) & (unsigned int)(unsigned char)PLAYER_CARD_INSTANCE(player, current_card).mana_color) != 0))
+              if (g_mana_charge[g_mana_color_conversions[player][dual_mana_slot] >> 16] > 0 && (((unsigned int)(1 << produced_color) & ((unsigned char)PLAYER_CARD_INSTANCE(player, current_card).mana_color | granted_mana_colors(player, current_card))) != 0))
               {
                 can_activate = 1;
               }
-              else if (g_mana_charge[g_mana_color_conversions[player][dual_mana_slot] >> 16] == -1 && g_x_value < g_max_x_value && g_max_x_value != -1 && (((unsigned int)(1 << produced_color) & (unsigned int)(unsigned char)PLAYER_CARD_INSTANCE(player, current_card).mana_color) != 0))
+              else if (g_mana_charge[g_mana_color_conversions[player][dual_mana_slot] >> 16] == -1 && g_x_value < g_max_x_value && g_max_x_value != -1 && (((unsigned int)(1 << produced_color) & ((unsigned char)PLAYER_CARD_INSTANCE(player, current_card).mana_color | granted_mana_colors(player, current_card))) != 0))
               {
                 can_activate = 1;
               }
@@ -456,7 +457,7 @@ int activate_mana_sources_for_payment(int player,
           can_activate = 0;
           for (color = 1; color < 7; ++color)
           {
-            if (g_max_x_value == -1 && g_mana_charge[color] == -1 && (((unsigned int)(1 << (unsigned char)color) & (unsigned int)(unsigned char)PLAYER_CARD_INSTANCE(player, current_card).mana_color) != 0))
+            if (g_max_x_value == -1 && g_mana_charge[color] == -1 && (((unsigned int)(1 << (unsigned char)color) & ((unsigned char)PLAYER_CARD_INSTANCE(player, current_card).mana_color | granted_mana_colors(player, current_card))) != 0))
             {
               can_activate = 1;
             }
@@ -480,7 +481,7 @@ int activate_mana_sources_for_payment(int player,
             {
               produced_color = (unsigned short)g_mana_color_conversions[player][dual_mana_slot];
               special_color = ((unsigned int)g_mana_color_conversions[player][dual_mana_slot] >> 16) & 0xffff;
-              if (g_max_x_value == -1 && g_mana_charge[special_color] == -1 && (((unsigned int)(1 << produced_color) & (unsigned int)(unsigned char)PLAYER_CARD_INSTANCE(player, current_card).mana_color) != 0))
+              if (g_max_x_value == -1 && g_mana_charge[special_color] == -1 && (((unsigned int)(1 << produced_color) & ((unsigned char)PLAYER_CARD_INSTANCE(player, current_card).mana_color | granted_mana_colors(player, current_card))) != 0))
               {
                 can_activate = 1;
               }
@@ -535,7 +536,7 @@ int can_activate_mana_source(int player, int card, int activation_flags)
   csvid = global_cards_data[internal_card_id].id;
   result = 1;
 
-  if ((PLAYER_CARD_INSTANCE(player, card).state & (STATE_OUBLIETTED | STATE_IN_PLAY)) == STATE_IN_PLAY && (global_cards_data[internal_card_id].extra_ability & 0x1000) != 0 && (global_cards_data[internal_card_id].extra_ability & 0x10000) == 0)
+  if ((PLAYER_CARD_INSTANCE(player, card).state & (STATE_OUBLIETTED | STATE_IN_PLAY)) == STATE_IN_PLAY && (((global_cards_data[internal_card_id].extra_ability & 0x1000) != 0 && (global_cards_data[internal_card_id].extra_ability & 0x10000) == 0) || granted_mana_colors(player, card)))
   {
     if ((activation_flags & 1) && (internal_card_id <= 4 || csvid == 0x366 || PLAYER_CARD_INSTANCE(player, card).mana_color == '@'))
     {

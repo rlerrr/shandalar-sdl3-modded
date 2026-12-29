@@ -14,7 +14,7 @@ CHANGE,CLOCK,FANNING,FLOOD,SLAUGHTER,EVANGELIZE,HAZE,AEONS=3348,8504,1430,3493,3
 SOURCES={CHANGE:'stronghold.c',CLOCK:'time_spiral.c',FANNING:'stronghold.c',FLOOD:'exodus.c',SLAUGHTER:'exodus.c',EVANGELIZE:'time_spiral.c',HAZE:'future_sight.c',AEONS:'time_spiral.c'}
 COMMON=('paid_0','normal_0','decline_0','counter_0','recast_0','short_fee_0','normal_1')
 VARIANTS={CHANGE:COMMON,CLOCK:COMMON[:-1]+('remove_0','plus_0','suspended_add_0','suspended_remove_0','no_counter_0'),FANNING:COMMON+('zero_0','player_0','walker_0'),FLOOD:('paid_0','normal_0','counter_0','recast_0','normal_1','no_discard_0','nonbasic_0'),SLAUGHTER:('paid_0','normal_0','counter_0','recast_0','regeneration_0','black_only_0'),EVANGELIZE:COMMON+('choice_1','owner_return_0','wrong_color_fee_0'),HAZE:COMMON+('history_0','history_counter_0','storm_not_cast_0','expiry_0'),AEONS:('paid_0','normal_0','counter_0','opponent_0','nonbasic_0','normal_1')}
-GAPS=['Actual human Buyback/Add-or-Remove choices are scripted only on their production source paths. Clockspinning and Slaughter AI optional policy drafts remain held; no AI preference is a rules assertion.','Walk the Aeons pays from four real controlled Islands. Three ordinary legal cost selections plus one documented optional-target policy continue an erroneously offered fourth selector without inventing a compulsory fourth Oracle payment. Independent physical receipts still require exactly three sacrificed Islands. Repeat-land-payment draft remains held until native calibration.','No seeded counters, history, life, loyalty, Suspend legacy or extra-turn flags. Real casts establish Storm history, paid Suspend creates the linked legacy, and real scheduled-turn selection observes extra turns.','Unreachable pay-life-at-low-life/game-exit branches and arbitrary pause between nested Storm copies are held. Countering the exposed original does not undo already resolved copies.']
+GAPS=['Actual human Buyback/Add-or-Remove choices are scripted only on their production source paths. Clockspinning and Slaughter AI optional policy drafts remain held; no AI preference is a rules assertion.','Walk the Aeons buys back by sacrificing three of four controlled Islands. The fourth must remain on the battlefield.','No seeded counters, history, life, loyalty, Suspend legacy or extra-turn flags. Real casts establish Storm history, paid Suspend creates the linked legacy, and real scheduled-turn selection observes extra turns.','Unreachable pay-life-at-low-life/game-exit branches and arbitrary pause between nested Storm copies are held. Countering the exposed original does not undo already resolved copies.']
 @lru_cache(maxsize=1)
 def profiles():return json.loads(PROFILE.read_bytes())
 def classify(r,c):
@@ -130,7 +130,6 @@ class Board(ResourceBoard):
    self.emit('choose_dialog',player=p,value=int(paid))
    if c==AEONS and paid:
     for i in range(3):self.emit('choose_target',ref='island'+str(i),player=p)
-    self.emit('choose_target',ref='island3',player=p)
   elif c==SLAUGHTER:self.emit('choose_dialog',player=p,value=0 if paid else 1)
   elif paid or m=='decline':self.emit('choose_dialog',player=p,value=0 if paid else 1)
  def effect(self,r,*,copies=0):
@@ -241,8 +240,6 @@ def typed_action(row,zones):
  return action(row,zones)
 def case_gaps(cid,variant):
  gaps=list(GAPS)
- if cid==AEONS and variant not in ('normal_0','normal_1'):
-  gaps[1]='Walk the Aeons retains printed THREE controlled Islands and expected fourth-Island survival. The observed native qty2/two-helper implementation asks a fourth legal selection; four ordinary legal inputs continue that implementation only, not an Oracle fourth fee. The former optional-target Cancel draft remains held with original captures.'
  return gaps
 def expand(name,cid,d,s,v,rows,oracle):
  require_variants(s,v);validate_witnesses(oracle,rows);names={r['csvid']:n for n,r in rows.items()};zones={num:z for z,num in ZONES.items()};out=[]

@@ -3,6 +3,7 @@
 
 #include "manalink.h"
 #include "../graveyard_deaths.h"
+#include "../inspired_trigger.h"
 
 /* Capacities of the canonical source-owned extension banks. */
 #define EXT_MAX_INFO (sizeof(((card_ext_t*)0)->inst_info_data) / sizeof(inst_info_t))
@@ -1334,6 +1335,15 @@ static void kill_card_impl(int player, int card, kill_t kill_mode, int flags)
                || csvid == CARD_ID_HANWEIR_THE_WRITHING_TOWNSHIP;
   if (!(instance->state & STATE_IN_PLAY))
     kill_mode = KILL_SACRIFICE;
+  // Destruction can be regenerated. Remember the resolving controller
+  // now, then record the trap condition only when this permanent leaves.
+  if ((kill_mode == KILL_DESTROY || kill_mode == KILL_BURY) &&
+      in_play(player, card) && is_what(player, card, TYPE_PERMANENT) && !is_what(player, card, TYPE_CREATURE))
+    {
+      int opposing = duel_stack_resolution_depth && stack_size >= 0 && stack_size < 32 &&
+                     stack_cards[stack_size].player == 1-player;
+      set_inst_info(instance, CARD_ID_COBRA_TRAP, opposing, 0);
+    }
   instance->kill_code = kill_mode;
   if ((instance->state & STATE_IN_PLAY) && !(instance->token_status & STATUS_OBLITERATED)
       && kill_mode != KILL_SACRIFICE && kill_mode != KILL_EXILE
@@ -1598,6 +1608,17 @@ int manalinkeh_replace_graveyard_from_play(int player, int card)
   int iid = instance->original_internal_card_id;
   if (in_play(player, card) && is_what(player, card, TYPE_PERMANENT))
     {
+      if (is_what(player, card, TYPE_CREATURE) && check_battlefield_for_id(player, CARD_ID_NECROMANCERS_MAGEMARK)
+          && is_enchanted(player, card))
+        {
+          for (int c = 0; c < active_cards_count[player]; ++c)
+            if (in_play(player, c) && get_id(player, c) == CARD_ID_NECROMANCERS_MAGEMARK
+                && get_card_instance(player, c)->damage_target_player >= 0 && !is_humiliated(player, c, AL_STATIC))
+              {
+                add_card_to_hand(owner, iid);
+                return 1;
+              }
+        }
       if (get_id(player, card) == CARD_ID_NISSAS_CHOSEN && !is_humiliated(player, card, AL_STATIC))
         {
           deck_ptr[owner][count_deck(owner)] = iid;
@@ -1612,6 +1633,13 @@ int manalinkeh_replace_graveyard_from_play(int player, int card)
           return 1;
         }
     }
+  // Resolve the earlier destruction before replacing the spell's own move.
+  // Otherwise Wheel appends the spell before the permanent it destroyed.
+  if (pending_killed_card_handler && duel_stack_resolution_depth &&
+      (cards_data[iid].type & TYPE_SPELL) &&
+      check_battlefield_for_id(ANYBODY, CARD_ID_WHEEL_OF_SUN_AND_MOON))
+    regenerate_or_graveyard_triggers();
+
   return replace_graveyard_move(owner, iid);
 }
 
@@ -2048,6 +2076,25 @@ static int effect_replace_self_mill(int player, int card, event_t event)
   return 0;
 }
 
+#define XTRIGGER_PENDING_LIBRARY_SHUFFLE ((xtrigger_t)0x01008f00)
+
+void manalinkeh_dispatch_pending_library_shuffles(void)
+{
+  if (duel_stack_resolution_depth || xtrigger_condition() == XTRIGGER_PENDING_LIBRARY_SHUFFLE)
+    return;
+  for (int p = 0; p < 2; ++p)
+    for (int c = 0; c < active_cards_count[p]; ++c)
+    {
+      card_instance_t* effect = in_play(p, c);
+      if (effect && effect->info_slot_fn == effect_self_mill &&
+          effect->display_pic_csv_id == CARD_ID_GAEAS_BLESSING && effect->targets[1].player == 1)
+      {
+        dispatch_xtrigger2(current_turn, XTRIGGER_PENDING_LIBRARY_SHUFFLE, "Shuffle graveyard", 0, p, c);
+        break;
+      }
+    }
+}
+
 static int effect_self_mill(int player, int card, event_t event)
 {
   // When ~ is put into your graveyard from your library/anywhere, ...
@@ -2061,11 +2108,15 @@ static int effect_self_mill(int player, int card, event_t event)
    * that ability triggers from the graveyard. Yixlid Jailer stops those abilities from triggering at all. This includes abilities that trigger when a card is
    * put into a graveyard "from anywhere," even if that card was on the battlefield. (2021-03-19) */
 
-  if( (player_bits[player] & PB_GY_ABILITIES_DISABLED) && event != EVENT_END_TRIGGER )
+  card_instance_t* pending = get_card_instance(player, card);
+  int deferred = pending->display_pic_csv_id == CARD_ID_GAEAS_BLESSING && pending->targets[1].player == 1;
+  if (deferred != (xtrigger_condition() == XTRIGGER_PENDING_LIBRARY_SHUFFLE))
+    return 0;
+  if (!deferred && (player_bits[player] & PB_GY_ABILITIES_DISABLED) && event != EVENT_END_TRIGGER )
 	  return 0;
 
   enable_xtrigger_flags |= ENABLE_XTRIGGER_MILLED | ENABLE_XTRIGGER_CARD_TO_GY_FROM_ANYWHERE_BUT_LIBRARY;
-  if ((xtrigger_condition() == XTRIGGER_MILLED || xtrigger_condition() == XTRIGGER_CARD_TO_GY_FROM_ANYWHERE_BUT_LIBRARY)
+  if ((deferred || xtrigger_condition() == XTRIGGER_MILLED || xtrigger_condition() == XTRIGGER_CARD_TO_GY_FROM_ANYWHERE_BUT_LIBRARY)
 	  && affect_me(player, card) && reason_for_trigger_controller == player
 	  && trigger_cause_controller == player)
 	{
@@ -2302,6 +2353,10 @@ void special_mill(int player, int card, int source_csvid, int orig_t_player, int
 					enable_xtrigger_flags |= ENABLE_XTRIGGER_MILLED;
 					int leg = create_legacy_effect_from_iid(t_player, iid, effect_self_mill, -1, -1);
 					card_instance_t* legacy = get_card_instance(t_player, leg);
+					// Gaea's Blessing triggers now, but the milling spell must
+					// finish resolving before the graveyard is shuffled.
+					legacy->targets[1].player = csvid == CARD_ID_GAEAS_BLESSING &&
+						duel_stack_resolution_depth && !(player_bits[t_player] & PB_GY_ABILITIES_DISABLED);
 					legacy->targets[0].player = gy_position_hint;
 					legacy->targets[0].card = graveyard_source[t_player][gy_position_hint];
 					legacy->eot_toughness = 2;	// Always show the second alternate text if the text has alternates

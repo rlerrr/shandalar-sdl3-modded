@@ -580,8 +580,18 @@ int card_vela_the_night_clad(int player, int card, event_t event ){
 		default_test_definition(&test, TYPE_CREATURE);
 		test_leaves_play(player, card, event, player, &test, 1, 1);
 	}
-	if( event == EVENT_LEAVES_PLAY_ABILITY )
+	if( event == EVENT_LEAVES_PLAY_ABILITY ){
+		// The engine processes simultaneous departures one at a time. Once Vela
+		// leaves she won't receive the remaining leave-play notifications.
+		if( trigger_cause_controller == player && trigger_cause == card ){
+			for( int c = 0; c < active_cards_count[player]; ++c ){
+				if( c != card && in_play(player, c) && get_card_instance(player, c)->kill_code && is_what(player, c, TYPE_CREATURE) ){
+					lose_life(1-player, 1);
+				}
+			}
+		}
 		lose_life(1-player, 1);
+	}
 
 	return 0;
 }

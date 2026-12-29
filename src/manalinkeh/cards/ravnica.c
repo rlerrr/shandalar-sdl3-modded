@@ -2110,21 +2110,22 @@ int card_dimir_machinations(int player, int card, event_t event){
 		}
 		return 0;
 	}
-	int *deck = deck_ptr[player];
-    int total = MIN(3, count_deck(player));
 	if( event == EVENT_RESOLVE_SPELL ){
 		if( valid_target(&td) ){
+			int owner = instance->targets[0].player;
+			int *deck = deck_ptr[owner];
+			int total = MIN(3, count_deck(owner));
 			while( total ){
 					int selected = show_deck( player, deck, total, "Choose a card to remove", 0, str_Done);
 					if( selected != -1 ){
-						rfg_card_in_deck(player, selected);
+						rfg_card_in_deck(owner, selected);
 						total--;
 					}
 					else{
 						break;
 					}
 			}
-		rearrange_top_x(player, player, total);
+			rearrange_top_x(owner, player, total);
 	}
 
 		kill_card(player, card, KILL_DESTROY);
@@ -2717,9 +2718,9 @@ int card_firemane_angel(int player, int card, event_t event){
 	*/
 	if( current_turn == player && event == EVENT_GRAVEYARD_ABILITY_UPKEEP ){
 		int abils[3] = {0, 1, has_mana_multi(player, MANACOST_XWR(6, 2, 2))};
-		int choice = DIALOG(player, card, event, DLG_RANDOM, DLG_NO_STORAGE, DLG_AUTOCHOOSE_IF_1,
+		int choice = DIALOG(player, card, EVENT_ACTIVATE, DLG_RANDOM, DLG_NO_STORAGE,
 							"Gain 1 life", abils[1], 1,
-							"Return Firemane Angel to your hand", abils[2], 1,
+							"Return Firemane Angel to the battlefield", abils[2], 1,
 							"Do both", abils[1] && abils[2], 20);
 		if( ! choice ){
 			return -2;
@@ -2731,6 +2732,7 @@ int card_firemane_angel(int player, int card, event_t event){
 			charge_mana_multi(player, MANACOST_XWR(6, 2, 2));
 			if( spell_fizzled != 1 ){
 				remove_state(player, card, STATE_INVISIBLE);
+				++hand_count[player];
 				put_into_play(player, card);
 				return -1;
 			}
@@ -2738,6 +2740,7 @@ int card_firemane_angel(int player, int card, event_t event){
 				return -2;
 			}
 		}
+		return -2;
 	}
 
 	upkeep_trigger_ability_mode(player, card, event, player, RESOLVE_TRIGGER_AI(player));
@@ -6240,6 +6243,10 @@ int card_spawnbroker(int player, int card, event_t event){
 	return 0;
 }
 
+static void stinkweed_imp_destroy(intptr_t source_player, intptr_t source_card, int player, int card){
+	kill_card(player, card, KILL_DESTROY);
+}
+
 int card_stinkweed_imp(int player, int card, event_t event){
 	/* CARD_ID_STINKWEED_IMP	7967
 	Stinkweed Imp	|2|B
@@ -6252,7 +6259,9 @@ int card_stinkweed_imp(int player, int card, event_t event){
 	if( event == EVENT_DREDGE ){
 		return 5;
 	}
-	deathtouch(player, card, event);
+	if( !is_humiliated(player, card, AL_TRIG) ){
+		for_each_creature_damaged_by_me(player, card, event, DDBM_MUST_BE_COMBAT_DAMAGE, stinkweed_imp_destroy, player, card);
+	}
 	return 0;
 }
 
@@ -7102,9 +7111,9 @@ int card_tunnel_vision(int player, int card, event_t event){
 					}
 					count++;
 			}
-			APNAP(p,{show_deck(p, deck_ptr[instance->targets[0].player], count+1, "Target player revealed these cards", 0, str_Done );};);
-			if( milled == 1 && count > 0 ){
-				mill(instance->targets[0].player, count);
+			APNAP(p,{show_deck(p, deck_ptr[instance->targets[0].player], count+milled, "Target player revealed these cards", 0, str_Done );};);
+			if( milled ){
+				if( count > 0 ) mill(instance->targets[0].player, count);
 			}
 			else{
 				shuffle(instance->targets[0].player);

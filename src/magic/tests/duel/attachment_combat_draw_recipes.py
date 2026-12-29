@@ -187,11 +187,9 @@ class AttachmentWorld(World):
             trigger_controller = actor if self.model['ability']=='granted' else self.controller
             qualifies = self.host==attacker and power>0 and (self.model['recipient']=='player' or defender!=trigger_controller)
             if qualifies and self.mode!='decline':
-                # Mask/Robe highlight the attachment; Gloves highlights the
-                # damage source. The opposing-host grant is an independent
-                # controller probe and queues the creature's actual controller.
+                # A granted trigger belongs to the creature that dealt damage.
                 if trigger_controller==0:
-                    priority_ref = attacker if self.mode=='opposing_host' and self.model['ability']=='granted' else self.input_source
+                    priority_ref = attacker if self.model['ability']=='granted' else self.input_source
                     run += [step('choose_trigger_source',player=0,ref=priority_ref)]
                 self.zones['hand'][trigger_controller].append(self.zones['library'][trigger_controller].pop(0))
             elif self.host==attacker and self.model['recipient']=='opponent' and defender==trigger_controller==0:

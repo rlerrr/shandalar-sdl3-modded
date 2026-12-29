@@ -2072,6 +2072,7 @@ int card_orims_chant(int player, int card, event_t event){
 			                                           TARGET_TYPE_PLANESWALKER|TYPE_SPELL|TYPE_EFFECT);
 			if( kicked(player, card) && se_card > -1 ){
 				add_flag_to_special_effect(player, se_card, SE_CREATURES_CANT_ATTACK);
+				target_player_cant_attack(player, card, 1-instance->targets[0].player);
 			}
 		}
 		kill_card(player, card, KILL_DESTROY);
@@ -2408,7 +2409,7 @@ int card_rith_charm(int player, int card, event_t event){
 							0,
 							generic_spell(player, card, EVENT_CAN_CAST, GS_CAN_TARGET, &td, NULL, 1, NULL),
 							basic_spell(player, card, EVENT_CAN_CAST),
-							generic_spell(player, card, EVENT_CAN_CAST, GS_DAMAGE_PREVENTION | GS_CAN_TARGET, &td2, NULL, 1, NULL)
+							basic_spell(player, card, EVENT_CAN_CAST)
 			};
 			int choice = DIALOG(player, card, event, DLG_RANDOM,
 								"Destroy target nonbasic land", abils[1], 5,
@@ -2426,7 +2427,10 @@ int card_rith_charm(int player, int card, event_t event){
 			return basic_spell(player, card, event);
 		}
 		if( instance->info_slot == CHOICE_PREVENT ){
-			generic_spell(player, card, event, GS_DAMAGE_PREVENTION | GS_CAN_TARGET, &td2, "TARGET_DAMAGE", 1, NULL);
+			instance->number_of_targets = 0;
+			if( can_target(&td2) ){
+				generic_spell(player, card, event, GS_DAMAGE_PREVENTION | GS_CAN_TARGET, &td2, "TARGET_DAMAGE", 1, NULL);
+			}
 		}
 	}
 
@@ -2437,10 +2441,24 @@ int card_rith_charm(int player, int card, event_t event){
 		if( instance->info_slot == CHOICE_SAPROLINGS ){
 			generate_tokens_by_id(player, card, CARD_ID_SAPROLING, 3);
 		}
-		if( instance->info_slot == CHOICE_PREVENT && valid_target(&td2) ){
-			prevent_damage(instance->targets[0].player, instance->targets[0].card, -1);
-			card_instance_t *dmg = get_card_instance( instance->targets[0].player, instance->targets[0].card );
-			prevent_damage_until_eot(player, card, dmg->damage_source_player, dmg->damage_source_card, -1);
+		if( instance->info_slot == CHOICE_PREVENT ){
+			if( instance->number_of_targets ){
+				if( valid_target(&td2) ){
+					prevent_damage_until_eot(player, card, instance->targets[0].player, instance->targets[0].card, -1);
+				}
+			} else {
+				target_definition_t source;
+				base_target_definition(player, card, &source, TYPE_PERMANENT);
+				source.allow_cancel = 0;
+				target_t chosen;
+				if( can_target(&source) && select_target(player, card, &source, "Choose a damage source.", &chosen) ){
+					int leg = create_targetted_legacy_effect(player, card, prevent_damage_until_eot_legacy, chosen.player, chosen.card);
+					if( leg >= 0 ){
+						get_card_instance(player, leg)->targets[0] = chosen;
+						get_card_instance(player, leg)->targets[1].player = -1;
+					}
+				}
+			}
 		}
 		kill_card(player, card, KILL_DESTROY );
 	}

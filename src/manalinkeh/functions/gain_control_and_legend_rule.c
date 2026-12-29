@@ -16,11 +16,8 @@ int is_legendary(int player, int card){
 		if (get_original_id(player, card) == CARD_ID_SAKASHIMA_THE_IMPOSTOR){
 			return 1;
 		}
-		if (!has_subtype(player, card, SUBTYPE_LEGEND)){
-			return 0;
-		}
-		card_data_t* card_d = get_card_data(player, card);
-		value = card_d->subtype;
+		// Continuous effects can add legendary without changing the printed card.
+		return has_subtype(player, card, SUBTYPE_LEGEND);
 	}
 	else{
 		if( !has_subtype_by_id(-1, cards_data[card].id, SUBTYPE_LEGEND) ){
@@ -198,6 +195,17 @@ int gain_control_impl(int player, int card)
 
   if (event_flags & EA_CONTROLLED)
 	dispatch_event(1-player, new_card, EVENT_CARDCONTROLLED);
+
+  // A control Aura's continuous effect follows its controller.
+  if (new_card >= 0 && (typ & TYPE_ENCHANTMENT) &&
+      check_special_flags3(1-player, new_card, SF3_IS_STEALING_AURA)){
+    card_instance_t* aura = get_card_instance(1-player, new_card);
+    int host = aura->damage_target_card;
+    if (aura->damage_target_player == player && host >= 0 && in_play(player, host) &&
+        gain_control_permanently_no_sound(1-player, player, host) >= 0){
+      aura->state ^= STATE_POWER_STRUGGLE;
+    }
+  }
 
   return new_card;
 }

@@ -421,7 +421,7 @@ class FollowerBoard(Board):
    self.state();return
   if self.mode=='life_ten':self.act('Set life to 10',-3);self.life[self.foe]=10;self.state();return
   for _ in range(2):self.act('Damage & gain life',2,players=(self.foe,));self.life[self.owner]+=2;self.life[self.foe]-=2;self.state();self.next_own()
-  self.act('Mindslaver (approx.)',-7);self.state()
+  self.act('Control next turn',-7);self.state()
   # This exercises the real scheduled selector. Oracle does not award Sorin's
   # controller an extra turn or tap the target's lands before that next turn.
   self.emit('advance_scheduled_turn',value=self.foe);self.observe('foe_land','tapped',0);self.state()

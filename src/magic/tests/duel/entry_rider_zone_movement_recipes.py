@@ -538,7 +538,7 @@ class Scene:
         for ref in graves[:3]:
             self.pick_zone(ref)
         if mode == 'limit_grave':
-            self.pick_zone(graves[3], optional=True)
+            self.pick_zone(graves[3])  # The fourth selection must remain unused.
         self.resolve(unused=int(mode == 'limit_grave'))
         self.move('source', 'battlefield')
         self.stats('source')

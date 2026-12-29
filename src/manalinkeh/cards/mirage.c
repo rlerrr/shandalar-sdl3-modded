@@ -66,6 +66,34 @@ static void maybe_unattach_from_phasing(int player, int card, int mode){
 	}
 }
 
+// No player receives priority during untap. Keep the trigger independent
+// of the Imp, which can be phased out when the next upkeep begins.
+static int imp_phasing_trigger(int player, int card, event_t event){
+	upkeep_trigger_ability(player, card, event, ANYBODY);
+	if( event == EVENT_UPKEEP_TRIGGER_ABILITY ){
+		if( get_card_instance(player, card)->targets[0].player ){
+			draw_cards(player, 1);
+		} else {
+			discard(player, 0, player);
+		}
+		kill_card(player, card, KILL_EXILE);
+	}
+	return 0;
+}
+
+// untap_phasing runs before untap_phase_exe updates current_phase.
+static int processing_untap_phasing;
+static void imp_phased(int player, int card, int entering){
+	if( processing_untap_phasing || current_phase == PHASE_UNTAP ){
+		int trigger = create_legacy_effect(player, card, imp_phasing_trigger);
+		if( trigger >= 0 ) get_card_instance(player, trigger)->targets[0].player = entering;
+	} else if( entering ){
+		draw_cards(player, 1);
+	} else {
+		discard(player, 0, player);
+	}
+}
+
 void phase_in_impl(int player, int card, int sf2, int mode){
 	// mode = 0: phase in now with all attachments
 	// mode = 1: set both SF_PHASED_OUT and SF_PHASED_OUT_INDIRECTLY on this and all phased-out attachments
@@ -84,7 +112,7 @@ void phase_in_impl(int player, int card, int sf2, int mode){
 			instance->state &= ~STATE_OUBLIETTED;
 			remove_special_flags(player, card, SF_PHASED_OUT | SF_PHASED_OUT_INDIRECTLY);
 			if (get_id(player, card) == CARD_ID_TEFERIS_IMP){
-				draw_cards(player, 1);
+				imp_phased(player, card, 1);
 			}
 			if (get_id(player, card) == CARD_ID_WARPING_WURM){
 				add_1_1_counter(player, card, player, card);
@@ -137,7 +165,7 @@ int phase_out_impl(int player, int card, int sf2, int mode){
 			play_sound_effect(WAV_DESTROY);	// the exile sound, despite its name
 			instance->state |= STATE_OUBLIETTED;
 			if (get_id(player, card) == CARD_ID_TEFERIS_IMP){
-				discard(player, 0, player);
+				imp_phased(player, card, 0);
 			}
 			if (get_id(player, card) == CARD_ID_ERTAIS_FAMILIAR){
 				mill(player, 3);
@@ -257,6 +285,7 @@ void untap_phasing(int player, int shimmering_lands, int curse_flag){
 
 	if (any_phasing){
 		// Second pass - phase all marked cards
+		++processing_untap_phasing;
 		for (c = 0; c < active_cards_count[player]; ++c){
 			card_instance_t* instance = get_card_instance(player, c);
 			if (instance->internal_card_id >= 0){
@@ -277,6 +306,7 @@ void untap_phasing(int player, int shimmering_lands, int curse_flag){
 				}
 			}
 		}
+		--processing_untap_phasing;
 	}
 }
 
@@ -3756,10 +3786,13 @@ int card_phyrexian_dreadnought(int player, int card, event_t event){
 					}
 				}
 		}
-		int i;
-		for(i=0; i<sc; i++){
+		// Marking candidates doesn't pay the cost until their combined power is sufficient.
+		state_untargettable(player, card, 0);
+		for( int i = 0; i < sc; ++i ){
 			state_untargettable(BYTE2(sacced[i]), BYTE3(sacced[i]), 0);
-			kill_card(BYTE2(sacced[i]), BYTE3(sacced[i]), KILL_SACRIFICE);
+			if( sac_power >= 12 ){
+				kill_card(BYTE2(sacced[i]), BYTE3(sacced[i]), KILL_SACRIFICE);
+			}
 		}
 		if( sac_power < 12 ){
 			kill_card(player, card, KILL_SACRIFICE);
@@ -4417,7 +4450,9 @@ int card_reparations(int player, int card, event_t event){
 		int i;
 		card_instance_t *target = get_card_instance( trigger_cause_controller, trigger_cause);
 		for(i=0; i<target->number_of_targets; i++ ){
-			if( target->targets[i].player == player ){
+			if( target->targets[i].player == player &&
+				(target->targets[i].card == -1 || (in_play(player, target->targets[i].card) &&
+				 is_what(player, target->targets[i].card, TYPE_CREATURE))) ){
 				trig = 1;
 				break;
 			}
@@ -5508,7 +5543,7 @@ int card_ventifact_bottle(int player, int card, event_t event){
 	card_instance_t *instance = get_card_instance(player, card);
 
 	if( event == EVENT_CAN_ACTIVATE ){
-		return generic_activated_ability(player, card, event, GAA_UNTAPPED, MANACOST_X(1), 0, NULL, NULL);
+		return generic_activated_ability(player, card, event, GAA_UNTAPPED | GAA_CAN_SORCERY_BE_PLAYED, MANACOST_X(1), 0, NULL, NULL);
 	}
 
 	if( event == EVENT_ACTIVATE ){

@@ -1,3 +1,4 @@
+#include "magic/src/turn_control.h"
 #include <windows.h>
 #include <stdio.h>
 #include <string.h>
@@ -379,7 +380,7 @@ int main_phase(unsigned int player, int phase_mode, int *phase_value)
     g_phase_stop_suppressed = 0;
   }
 restart_active_main_phase_ai_prompt:
-  if ((player == g_other_player) && ((g_duel_network_flags & 2) == 0))
+  if ((decision_player(player) == g_other_player) && ((g_duel_network_flags & 2) == 0))
   {
     TENTATIVE_reassess_all_cards(0, 0xff);
     start_ai_decision_search(1, ((g_current_phase < PHASE_MAIN2) - 1 & 0xffffffd3) + 0x5a);
@@ -389,7 +390,7 @@ resume_main_phase_response_window:
 
   g_phase_response_window_open = 1;
   g_duel_action_pending = 0;
-  if ((player == g_other_player) && ((g_duel_network_flags & 2) == 0))
+  if ((decision_player(player) == g_other_player) && ((g_duel_network_flags & 2) == 0))
   {
     reset_ai_search_trial_state();
     g_ai_side_score_player_1 = 0;
@@ -410,7 +411,7 @@ restart_main_phase_action_loop:
   do
   {
     g_recorded_action_cursor = 0;
-    if ((((player == g_other_player) && ((g_duel_network_flags & 2) == 0)) && (g_duel_ai_mode_state != 1)) &&
+    if ((((decision_player(player) == g_other_player) && ((g_duel_network_flags & 2) == 0)) && (g_duel_ai_mode_state != 1)) &&
         ((g_duel_state_00925d30 & 2U) != 0))
     {
       g_duel_state_00925d30 = 0;
@@ -421,7 +422,7 @@ restart_main_phase_action_loop:
     {
       show_opponent_taunt(&g_duel_winner);
     }
-    if ((player == g_active_player) || ((g_duel_network_flags & 2) != 0))
+    if ((decision_player(player) == g_active_player) || ((g_duel_network_flags & 2) != 0))
     {
       if (g_spell_fizzled == 1)
       {
@@ -502,7 +503,7 @@ restart_main_phase_action_loop:
 
         if (main_phase_selected_card == 0xfffffffe)
         {
-          if (player == g_active_player)
+          if (decision_player(player) == g_active_player)
           {
             g_stop_phase_player = -1;
             g_stop_phase = g_stop_phase_player;
@@ -646,7 +647,7 @@ restart_main_phase_action_loop:
               break;
             }
             update_phase_display(player, g_current_phase);
-            if (((player == g_active_player) || ((g_duel_network_flags & 2) != 0)) && (g_duel_ai_mode_state != 1))
+            if (((decision_player(player) == g_active_player) || ((g_duel_network_flags & 2) != 0)) && (g_duel_ai_mode_state != 1))
             {
               strcpy(g_ui_message_buffer, gs_prompt_combat_choose_attackers_0093d990);
             }
@@ -820,7 +821,7 @@ restart_main_phase_action_loop:
         g_current_spell_player = -1;
         if (put_card_on_stack(player, main_phase_selected_card, 0) != 0)
         {
-          if (((player == g_active_player) && ((g_duel_network_flags & 2) == 0)) &&
+          if (((decision_player(player) == g_active_player) && ((g_duel_network_flags & 2) == 0)) &&
               ((g_current_phase != PHASE_DECLARE_ATTACKERS && ((global_cards_data[main_phase_selected_internal_card_id].type & 1) == 0))))
           {
             start_ai_decision_search(4, 0x1e);
@@ -842,7 +843,7 @@ restart_main_phase_action_loop:
               main_phase_resume_mode = 6;
               if ((global_cards_data[main_phase_selected_internal_card_id].type & 1) != 0)
               {
-                if (player == g_active_player)
+                if (decision_player(player) == g_active_player)
                 {
                   g_ai_search_time_limit = 0;
                 }
@@ -854,7 +855,7 @@ restart_main_phase_action_loop:
               }
             }
           }
-          if ((((player == g_other_player) && ((g_duel_network_flags & 2) == 0)) &&
+          if ((((decision_player(player) == g_other_player) && ((g_duel_network_flags & 2) == 0)) &&
                (g_duel_ai_mode_state != 1)) &&
               (g_ai_action_replay_available == 0))
             goto restart_active_main_phase_ai_prompt;
@@ -865,7 +866,7 @@ restart_main_phase_action_loop:
         }
       }
       else if (((g_current_phase <= PHASE_MAIN1) || (g_current_phase >= PHASE_MAIN2)) ||
-               ((g_other_player == player && ((g_duel_network_flags & 2) == 0))))
+               ((g_other_player == decision_player(player) && ((g_duel_network_flags & 2) == 0))))
       {
         g_max_x_value = -1;
         g_ai_recorded_action = -1;
@@ -874,7 +875,7 @@ restart_main_phase_action_loop:
              ((global_cards_data[main_phase_selected_internal_card_id].extra_ability & 0x1000) != 0)) &&
             (dispatch_event_to_single_card(player, main_phase_selected_card, 0x73, other_player, -1) != 0))
         {
-          if (((player == g_other_player) && ((g_duel_network_flags & 2) == 0)) &&
+          if (((decision_player(player) == g_other_player) && ((g_duel_network_flags & 2) == 0)) &&
               (g_duel_ai_mode_state != 1))
           {
             g_stop_phase_player = g_current_player;
@@ -889,7 +890,7 @@ restart_main_phase_action_loop:
           if (activation_result != 0)
           {
             if ((((g_duel_network_flags & 2) == 0) && (g_duel_ai_mode_state != 1)) &&
-                ((player == g_active_player &&
+                ((decision_player(player) == g_active_player &&
                   ((g_current_phase != PHASE_DECLARE_ATTACKERS &&
                     ((global_cards_data[global_card_instances[player][main_phase_selected_card].internal_card_id].extra_ability & 0x1000) == 0))))))
             {
@@ -916,7 +917,7 @@ restart_main_phase_action_loop:
           }
           if (g_spell_fizzled == 1)
           {
-            if ((player == g_other_player) && ((g_duel_network_flags & 2) == 0))
+            if ((decision_player(player) == g_other_player) && ((g_duel_network_flags & 2) == 0))
             {
               g_recorded_action_cursor = 1;
               *phase_value = 1;
@@ -925,7 +926,7 @@ restart_main_phase_action_loop:
             goto check_main_phase_abort;
           }
           g_spell_fizzled = 0;
-          if ((((player == g_other_player) && ((g_duel_network_flags & 2) == 0)) &&
+          if ((((decision_player(player) == g_other_player) && ((g_duel_network_flags & 2) == 0)) &&
                (g_duel_ai_mode_state != 1)) &&
               (g_ai_action_replay_available == 0))
             goto restart_active_main_phase_ai_prompt;
@@ -936,7 +937,7 @@ restart_main_phase_action_loop:
         }
         g_x_value = 0;
       }
-      else if ((((player == g_active_player) || ((g_duel_network_flags & 2) != 0)) &&
+      else if ((((decision_player(player) == g_active_player) || ((g_duel_network_flags & 2) != 0)) &&
                 (((global_cards_data[main_phase_selected_internal_card_id].type & 2) != 0 ||
                   ((global_card_instances[player][main_phase_selected_card].state & STATE_NONCREATURE_CAN_ATTACK) != 0)))) &&
                (((global_card_instances[player][main_phase_selected_card].state & (STATE_SUMMONSICK_NOATTACK | STATE_TAPPED | STATE_ATTACKING)) == 0 &&
@@ -1008,14 +1009,14 @@ restart_main_phase_action_loop:
   g_adventure_duel_internal_card_id = 4;
   g_response_processing_flags = 1;
   process_damage_prevention(player);
-  if ((((player == g_other_player) && ((g_duel_network_flags & 2) == 0)) &&
+  if ((((decision_player(player) == g_other_player) && ((g_duel_network_flags & 2) == 0)) &&
        ((g_duel_ai_mode_state != 1 || (g_ai_decision_code != 1)))) &&
       (g_current_phase == PHASE_MAIN2))
   {
     goto finish_main_phase;
   }
 
-  if (((player == g_other_player) && ((g_duel_network_flags & 2) == 0)) && (g_current_phase < PHASE_MAIN2))
+  if (((decision_player(player) == g_other_player) && ((g_duel_network_flags & 2) == 0)) && (g_current_phase < PHASE_MAIN2))
   {
     if ((g_battlefield_extra_ability_flags & 0x1000000) != 0)
     {
@@ -1106,7 +1107,7 @@ restart_main_phase_action_loop:
       g_attacking_creature_count = 1;
     }
   }
-  if (((player == g_active_player) || ((g_duel_network_flags & 2) != 0)) && (g_current_phase < PHASE_MAIN2))
+  if (((decision_player(player) == g_active_player) || ((g_duel_network_flags & 2) != 0)) && (g_current_phase < PHASE_MAIN2))
   {
     if ((should_skip_phase(player) != 0) &&
         (g_attacking_creature_count == 0) &&
@@ -1119,7 +1120,7 @@ restart_main_phase_action_loop:
       choose_attackers_ai(player);
     }
     if ((update_attacker_count_and_check_combat_done(player) != 0) &&
-        (((player == g_other_player) && ((g_duel_network_flags & 2) == 0)) ||
+        (((decision_player(player) == g_other_player) && ((g_duel_network_flags & 2) == 0)) ||
          (human_has_phase_stop(PHASE_DECLARE_ATTACKERS) == 0)))
       goto advance_to_postcombat_main;
     if (g_attacking_creature_count == 0)
@@ -1195,10 +1196,10 @@ resolve_combat_if_needed:
   // Mandatory blockers may have been assigned during the event.
   mark_blocked_attackers(player);
   if (((((0 < g_attacking_creature_count) ||
-         (((player == g_active_player) || ((g_duel_network_flags & 2) != 0)) &&
+         (((decision_player(player) == g_active_player) || ((g_duel_network_flags & 2) != 0)) &&
           (human_has_phase_stop(PHASE_AFTER_BLOCKING) != 0))) &&
         ((g_land_can_be_played & TENTATIVE_LCBP_DURING_COMBAT) == 0))) ||
-      (((player == g_active_player) || ((g_duel_network_flags & 2) != 0)) && (g_duel_ai_mode_state == 1)))
+      (((decision_player(player) == g_active_player) || ((g_duel_network_flags & 2) != 0)) && (g_duel_ai_mode_state == 1)))
   {
     do
     {
@@ -1247,7 +1248,7 @@ resolve_combat_if_needed:
   }
 
 advance_to_postcombat_main:
-  if (((player == g_active_player) || ((g_duel_network_flags & 2) != 0)) && (g_duel_ai_mode_state != 1))
+  if (((decision_player(player) == g_active_player) || ((g_duel_network_flags & 2) != 0)) && (g_duel_ai_mode_state != 1))
   {
     if (g_current_phase < PHASE_MAIN2)
     {
@@ -1267,7 +1268,7 @@ advance_to_postcombat_main:
       show_opponent_taunt("'Give up, you're doomed.'");
     }
   }
-  if (((player == g_other_player) && ((g_duel_network_flags & 2) == 0)) && (g_current_phase != PHASE_MAIN2))
+  if (((decision_player(player) == g_other_player) && ((g_duel_network_flags & 2) == 0)) && (g_current_phase != PHASE_MAIN2))
   {
     g_current_phase = PHASE_MAIN2;
     update_phase_display(player, g_current_phase);

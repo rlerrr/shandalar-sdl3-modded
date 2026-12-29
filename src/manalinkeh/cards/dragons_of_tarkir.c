@@ -38,15 +38,12 @@ static int exploit_allow_ai(int player, int card, event_t event, int allow_ai)
 static int formidable(int player)
 {
   // Returns true if creatures [player] controls have total power 8 or greater.
-  card_instance_t* inst;
-  int tot = 0, pow, c;
-  for (c = 0; c < active_cards_count[player]; ++c)
-	if ((inst = in_play(player, c)) && is_what(player, c, TYPE_CREATURE)
-		&& (pow = get_power(player, c)) > 0	// Having a -1/3 Char-Rumbler on the bf doesn't count against you
-		&& (tot += pow) >= 8)
-	  return 1;
+  int total = 0;
+  for (int c = 0; c < active_cards_count[player]; ++c)
+	if (in_play(player, c) && is_what(player, c, TYPE_CREATURE))
+	  total += get_power(player, c);
 
-  return 0;
+  return total >= 8;
 }
 
 static int megamorph(int player, int card, event_t event, int cless, int black, int blue, int green, int red, int white)

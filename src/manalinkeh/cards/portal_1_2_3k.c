@@ -805,7 +805,7 @@ int card_plant_elemental(int player, int card, event_t event){
 		scnprintf(test.message, 100, "%s", get_hacked_land_text(player, card, "Select a %s to sacrifice.", SUBTYPE_FOREST));
 
 		int kill_me = 1;
-		if( new_sacrifice(player, card, player, SAC_NO_CANCEL, &test) ){
+		if( new_sacrifice(player, card, player, 0, &test) ){
 			kill_me = 0;
 		}
 		if( kill_me ){

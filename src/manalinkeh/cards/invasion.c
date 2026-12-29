@@ -2733,9 +2733,7 @@ int card_overload(int player, int card, event_t event){
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
 		instance->number_of_targets = 0;
 		if( pick_target(&td, "TARGET_ARTIFACT") ){
-			if( get_cmc(instance->targets[0].player, instance->targets[0].card) > 2 ){
-				do_kicker(player, card, MANACOST_X(2));
-			}
+			do_kicker(player, card, MANACOST_X(2));
 		}
 	}
 
@@ -3255,7 +3253,7 @@ int card_reya_dawnbringer(int player, int card, event_t event){
 		if( count_graveyard_by_type(player, TYPE_CREATURE) && ! graveyard_has_shroud(player) ){
 			test_definition_t this_test;
 			new_default_test_definition(&this_test, TYPE_CREATURE, "Select target creature card.");
-			new_global_tutor(player, player, TUTOR_FROM_GRAVE, TUTOR_PLAY, 1, AI_MAX_CMC, &this_test);
+			new_global_tutor(player, player, TUTOR_FROM_GRAVE, TUTOR_PLAY, 0, AI_MAX_CMC, &this_test);
 		}
 	}
 

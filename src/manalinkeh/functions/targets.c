@@ -1,3 +1,4 @@
+#include "magic/src/turn_control.h"
 #include "manalink.h"
 static int has_misc_protection_from(int protected_player, int protected_card, int from_player, int from_card, is_protected_from_mode_t new_protection_mode, int allow_granted_protection);
 #include "platform/file_io.h"
@@ -794,11 +795,11 @@ static int validate_target_impl(int player, int card, int tgt_player, int tgt_ca
 
     if (zone && !(zone & TARGET_ZONE_PLAYERS))
       can_target_player_0 = can_target_player_1 = 0;
-    else if (((who_chooses == HUMAN || (trace_mode & 2)) && (allowed_controller & 2)) ||
-             (who_chooses == AI && (preferred_controller & 2)))
+    else if (((decision_player(who_chooses) == HUMAN || (trace_mode & 2)) && (allowed_controller & 2)) ||
+             (decision_player(who_chooses) == AI && (preferred_controller & 2)))
       can_target_player_0 = can_target_player_1 = 1;
-    else if (((who_chooses == HUMAN || (trace_mode & 2)) && (allowed_controller & 1)) ||
-             (who_chooses == AI && (preferred_controller & 1)))
+    else if (((decision_player(who_chooses) == HUMAN || (trace_mode & 2)) && (allowed_controller & 1)) ||
+             (decision_player(who_chooses) == AI && (preferred_controller & 1)))
     {
       can_target_player_0 = 0;
       can_target_player_1 = 1;
@@ -848,14 +849,14 @@ static int validate_target_impl(int player, int card, int tgt_player, int tgt_ca
 
     {
       int query_controller =
-          (who_chooses == HUMAN || (trace_mode & 2)) ? allowed_controller : preferred_controller;
+          (decision_player(who_chooses) == HUMAN || (trace_mode & 2)) ? allowed_controller : preferred_controller;
       int ok_controller;
       int ok_owner;
 
       if (extra == damage_card)
       {
         query_controller =
-            (who_chooses == HUMAN || (trace_mode & 2))
+            (decision_player(who_chooses) == HUMAN || (trace_mode & 2))
                 ? allowed_controller
                 : (preferred_controller = ANYBODY); // AI can prevent damage to itself.
       }
@@ -932,8 +933,10 @@ static int validate_target_impl(int player, int card, int tgt_player, int tgt_ca
         }
         else if (((flags & 2) &&
                   is_protected_from(tgt_player, tgt_card, player, card, IPF_ATTACH_AURA)) ||
-                 ((flags & 4) &&
-                  is_protected_from(tgt_player, tgt_card, player, card, IPF_ATTACH_EQUIPMENT)))
+                 // Equip targets the creature. Keeping an existing attachment only checks IPF_ATTACH_EQUIPMENT.
+                 ((flags & TARGET_FLAG_FROM_EQUIP) &&
+                  (is_protected_from(tgt_player, tgt_card, player, card, IPF_TARGET) ||
+                   is_protected_from(tgt_player, tgt_card, player, card, IPF_ATTACH_EQUIPMENT))))
           FAILURE(gs_target_error_abilities);
       }
     }
@@ -953,7 +956,12 @@ static int validate_target_impl(int player, int card, int tgt_player, int tgt_ca
     }
     else if (extra != -1)
     {
-      if (special & TARGET_SPECIAL_CMC_LESSER_OR_EQUAL)
+      if (special & TARGET_SPECIAL_CMC_EQUAL)
+      {
+        if (get_cmc(tgt_player, tgt_card) != extra)
+          FAILURE(",converted mana cost");
+      }
+      else if (special & TARGET_SPECIAL_CMC_LESSER_OR_EQUAL)
       {
         if (extra >= 0 && !(get_cmc(tgt_player, tgt_card) <= extra))
           FAILURE(",converted mana cost");
@@ -1108,14 +1116,6 @@ static int validate_target_impl(int player, int card, int tgt_player, int tgt_ca
 
       if ((special & TARGET_SPECIAL_DAMAGE_CREATURE) && tgt_instance->damage_target_card == -1)
         FAIL_STR("must damage creature");
-
-      if ((special & TARGET_SPECIAL_CMC_EQUAL) &&
-          get_cmc(tgt_instance->damage_target_player, tgt_instance->damage_target_card) != extra)
-      {
-        char buffer[100];
-        scnprintf(buffer, 100, "CMC must be %d", extra);
-        FAIL_STR(buffer);
-      }
 
       if ((special & TARGET_SPECIAL_ELEPHANT_MAMMOTH) &&
           !has_subtype(tgt_player, tgt_card, SUBTYPE_ELEPHANT))
@@ -1377,7 +1377,7 @@ target_available_impl(int player, int card,
 		++count;
 	  }
 
-  if (who_chooses == HUMAN || (trace_mode & 2))
+  if (decision_player(who_chooses) == HUMAN || (trace_mode & 2))
 	p = (allowed_controller & 2) ? HUMAN : AI;
   else
 	p = (preferred_controller & 3) ? AI : HUMAN;
@@ -1490,7 +1490,7 @@ target_available_maybe_force(int player, int card,
 									 illegal_state, flags);
 
   if (!result && !(allow_cancel & 1)
-	  && (who_chooses == AI || ai_is_speculating == 1)
+	  && (decision_player(who_chooses) == AI || ai_is_speculating == 1)
 	  && (allowed_controller & 2)
 	  && !(preferred_controller & 2))
 	{
@@ -1780,7 +1780,7 @@ static int select_target_maybe_force(
       illegal_state, flags, prompt, allow_cancel, ret_tgt);
   if ((result == 0) && ((allow_cancel & 1U) == 0))
   {
-    if (((who_chooses == AI) || (ai_is_speculating == 1)) &&
+    if (((decision_player(who_chooses) == AI) || (ai_is_speculating == 1)) &&
         (allowed_controller & 2U) && !(preferred_controller & 2U))
     {
       result = select_target_impl(

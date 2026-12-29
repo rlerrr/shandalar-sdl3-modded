@@ -279,13 +279,13 @@ class Board(LegacyBoard):
   if remove:self.counter(target,"charge",5 if charge else 0)
   self.pending([1,0,0,0,0,0],target=target,mode=1 if remove else 0)
   if self.mode=="partial_human":
-   # Real human quantity intent, after the actual activation and legal target.
-   # A native missing quantity choice is measured ordinarily, not forced.
+   # Remove only one of the five counters.
    self.emit("choose_number",player=0,value=1)
    self.emit("resolve");self.emit("refresh")
    self.emit("assert_unused_choices",value=0);self.emit("assert_stack")
    self.counter(target,"charge",4)
   else:
+   if charge and self.seat==0:self.emit("choose_number",player=0,value=4)
    self.resolve()
    if remove:self.counter(target,"charge",1 if charge else 0)
    else:self.finish_damage(target,4);self.printed_pt(target)

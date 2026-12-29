@@ -275,8 +275,7 @@ class ModalActivationCase:
         for index in range(count):
             self.emit('choose_target', f'land_{index}', player=self.actor)
         if self.mode in ('choose_one', 'choose_two'):
-            for _ in range(3-count):
-                self.emit('choose_cancel_target', player=self.actor)
+            self.emit('choose_cancel_target', player=self.actor)
         self.activate()
         self.observe('source', 'tapped', 1)
         for index in range(len(self.lands)):

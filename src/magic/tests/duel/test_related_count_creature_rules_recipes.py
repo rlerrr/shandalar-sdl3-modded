@@ -80,6 +80,12 @@ class Guards(unittest.TestCase):
  def test_nonbasic_forest_is_not_just_green_or_basic_land(self):
   for b in self.matrix_boards():
    if b.mode=='nonbasic_forest':self.assertEqual(b.objects['own0']['name'],'Taiga');self.assertTrue(b.qualifies('own0'));self.assertEqual(b.stats()[1],2)
+ def test_pending_shields_keeps_cast_mob_reference(self):
+  cases=[b for b in self.matrix_boards() if b.csvid==5713 and b.mode=='pending_add']
+  self.assertEqual(len(cases),2)
+  for b in cases:
+   self.assertFalse(any(s[0] in ('bind_permanent','bind_permanent_copy') and s[1]=='source' for s in b.steps))
+   self.assertTrue(any(s[0]=='require_card' and s[1]=='source' and s[3]=='in_play' and s[5]==1 for s in b.steps))
  def test_real_land_activation_adds_pending_forest(self):
   for b in self.matrix_boards():
    if b.mode=='pending_add' and b.csvid in (323,3931):self.assertEqual(b.stats()[1],3);self.assertEqual(b.tapped['scout'],1);self.assertTrue(any(s[0]=='activate_response' for s in b.steps))

@@ -715,10 +715,7 @@ class MaintenanceBoard(Board):
         self.start_paid_source()
         self.check_other_upkeep()
         self.prepare_upkeep(self.owner)
-        # Seat0's original nonpayment outcome is already correct. The
-        # callback's wrong-seat availability query offers no menu here;
-        # pay/first_strike independently retain that genuine payment defect.
-        if available and not (self.owner==0 and self.mode=='decline'):
+        if available:
             self.emit('choose_dialog',player=self.owner,value=int(not pay))
             if pay:
                 self.sacrifice('payment',self.owner)

@@ -2701,7 +2701,9 @@ int card_siegehorn_ceratops(int player, int card, event_t event){
 	 * Creature - Dinosaur 2/2
 	 * Enrage - Whenever ~ is dealt damage, put two +1/+1 counters on it. */
 
-	if( !is_humiliated(player, card, AL_TRIG) && damage_dealt_to_me_arbitrary(player, card, event, 0, player, card) )
+	if( !is_humiliated(player, card, AL_TRIG) && damage_dealt_to_me_arbitrary(player, card, event, 0, player, card) &&
+		in_play(player, card) && (get_card_instance(player, card)->damage_on_card < get_toughness(player, card) ||
+			check_for_special_ability(player, card, SP_KEYWORD_INDESTRUCTIBLE)) )
 		add_1_1_counters(player, card, player, card, 2);
 
 	return 0;

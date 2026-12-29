@@ -1,5 +1,8 @@
+#include "magic/src/turn_control.h"
+#include "../granted_mana.h"
 // -*- c-basic-offset:2 -*-
 #include "manalink.h"
+#include "../restricted_mana.h"
 #include "../zone_actions.h"
 #ifdef MANALINKEH_STATIC
 #include "magic/src/duel_host.h"
@@ -265,6 +268,8 @@ void count_mana(void)
 			mana_colors_added[player] |= COLOR_TEST_GREEN | COLOR_TEST_WHITE;
 	}
 
+	count_opposing_sliver_grants(0);
+	count_opposing_sliver_grants(1);
 	int src;
 	for(src=0;src<ms_count_0;src++)
 		dispatch_event(0, mana_sources[0][src], EVENT_COUNT_MANA);
@@ -391,7 +396,7 @@ int create_legacy_activate_from_iid(int player, int iid, int (*func_ptr)(int, in
 
 
 /* Pay through source-owned mana pools and keep the first payment for X-cost rollback. */
-int charge_spell_cost(card_data_t *cd, int player, int card)
+static int charge_spell_cost_impl(card_data_t *cd, int player, int card)
 {
   uint8_t printed_generic_cost;
   int8_t signed_mana_adjustment;
@@ -648,6 +653,39 @@ int charge_spell_cost(card_data_t *cd, int player, int card)
   return payment_result_or_mana_value;
 }
 
+
+int charge_spell_cost(card_data_t *cd, int player, int card)
+{
+  int before = mana_pool[player][COLOR_COLORLESS];
+  int released = release_myr_mana(player, card);
+  int result = charge_spell_cost_impl(cd, player, card);
+  finish_myr_payment(player, released, before);
+  return result;
+}
+
+// The native stack has already computed its cost and calls the payment frontend directly.
+void manalinkeh_pay_casting_cost(int player, int card)
+{
+  int before = mana_pool[player][COLOR_COLORLESS];
+  int released = release_myr_mana(player, card);
+  card_instance_t *inst = get_card_instance(player, card);
+  if (inst_info(inst, CARD_ID_CHIEF_ENGINEER).data)
+    {
+      clear_info(inst, CARD_ID_CHIEF_ENGINEER);
+      int cost[7];
+      for (int i = 0; i < 7; ++i)
+        {
+          cost[i] = g_mana_charge[i];
+          g_mana_charge[i] = 0;
+        }
+      if (!charge_convoked_mana_extended_generic(player, card, EVENT_CAST_SPELL, cost[6],
+              cost[1], cost[2], cost[3], cost[4], cost[5], 0))
+        spell_fizzled = 1;
+    }
+  else
+    charge_mana_w_global_cost_mod(player, card, 0, 0);
+  finish_myr_payment(player, released, before);
+}
 
 int minimum_blockers(int player, int card)
 {
@@ -1862,7 +1900,7 @@ int ai_choose_attackers(int player)
 #define payment_WILDGUESS_whose_phase_to_run_to g_stop_phase_player
 
 
-int charge_mana(int player, color_t color, int amount)
+static int charge_mana_impl(int player, color_t color, int amount)
 {
   int old_affected_card_controller = affected_card_controller;
   int old_affected_card = affected_card;
@@ -1931,7 +1969,7 @@ int charge_mana(int player, color_t color, int amount)
       autotap_sources_human = autotap_sources_ai = 0;
     }
 #endif
-    if (!scripted_x && player == AI && !(trace_mode & 2))
+    if (!scripted_x && decision_player(player) == AI && !(trace_mode & 2))
     {
       int any_x_cost = 0;
       int x = 0;
@@ -2123,7 +2161,7 @@ int charge_mana(int player, color_t color, int amount)
             card_instance_t *inst = get_card_instance(player, card);
             int iid = inst->internal_card_id;
             if (!mana_source_is_on_stack(player, card) &&
-                iid >= 0 && (cards_data[iid].extra_ability & EA_MANA_SOURCE) &&
+                iid >= 0 && ((cards_data[iid].extra_ability & EA_MANA_SOURCE) || granted_mana_colors(player, card)) &&
                 ((cards_data[iid].type & TYPE_INTERRUPT) ||
                  (inst->state & (STATE_IN_PLAY | STATE_OUBLIETTED)) == STATE_IN_PLAY))
             {
@@ -2367,7 +2405,18 @@ int charge_mana(int player, color_t color, int amount)
   affected_card_controller = old_affected_card_controller;
   affected_card = old_affected_card;
 
+  myr_mana[player] = MIN(myr_mana[player], mana_pool[player][COLOR_COLORLESS]);
+  artifact_ability_mana[player] = MIN(artifact_ability_mana[player], mana_pool[player][COLOR_ARTIFACT]);
   return total_paid;
+}
+
+int charge_mana(int player, color_t color, int amount)
+{
+  // Unrelated costs (including upkeep and payments during resolution) cannot use Myr mana.
+  int reserved = reserve_myr_mana(player, -1);
+  int result = charge_mana_impl(player, color, amount);
+  restore_myr_mana(player, reserved);
+  return result;
 }
 
 
@@ -2765,7 +2814,7 @@ int is_a_tappable_mana_source(int player, int card)
 #else
   // Begin additions
   card_instance_t* instance = in_play(player, card);
-  if (instance && (cards_data[instance->internal_card_id].extra_ability & EA_MANA_SOURCE))
+  if (instance && ((cards_data[instance->internal_card_id].extra_ability & EA_MANA_SOURCE) || granted_mana_colors(player, card)))
 	{
 	  dispatch_event_with_attacker_to_one_card(player, card, EVENT_CAN_ACTIVATE, 1-player, -1);
 	  return event_rval;
@@ -4043,7 +4092,8 @@ speculate_more:
 #endif
   current_phase = PHASE_BEGIN_UPKEEP;
   phase_changed(player, PHASE_BEGIN_UPKEEP);
-  dispatch_trigger2(player, TRIGGER_UPKEEP, gs_prompt_specialfephase_8, 0, 0, 0);
+  extern void dispatch_begin_upkeep(int player, const char* prompt);
+  dispatch_begin_upkeep(player, gs_prompt_specialfephase_8);
 
   g_phase_response_window_open = 1;
   current_phase = PHASE_UPKEEP;

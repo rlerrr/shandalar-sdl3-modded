@@ -2690,14 +2690,7 @@ int card_fork(int player, int card, event_t event)
 
   // original code : 0x4A28B0
 
-  card_instance_t* instance = get_card_instance(player, card);
-
-  if (event == EVENT_SET_COLOR
-	  && instance->targets[2].card != -1
-	  && affect_me(player, instance->targets[2].card))
-	event_result = COLOR_TEST_RED;
-
-  int rval = twincast(player, card, event, NULL, &instance->targets[2].card);
+  int rval = twincast(player, card, event, NULL, NULL);
 
   if (event == EVENT_RESOLVE_SPELL)
 	kill_card(player, card, KILL_DESTROY);
