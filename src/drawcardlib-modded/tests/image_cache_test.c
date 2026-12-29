@@ -1,6 +1,7 @@
 #include "drawcardlib-modded/drawcardlib.h"
 #include "platform/asset_manager.h"
 #include "platform/gdi_compat.h"
+#include "shandalar/src/adventure_imgui.h"
 #include <SDL3/SDL.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -18,6 +19,8 @@ void shandalar_host_end_deckbuilder(void) { abort(); }
 void shandalar_host_begin_duel(void) { abort(); }
 void shandalar_host_end_duel(void) { abort(); }
 void shandalar_host_pump(void) { }
+void adventure_run_dialog(AdventureDialogDraw draw, void* state) { abort(); }
+int adventure_draw_debug(void* state) { abort(); }
 static void unexpected_popup(const char* message) { fprintf(stderr, "%s\n", message); abort(); }
 
 int main(int argc, char** argv)
