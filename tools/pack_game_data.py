@@ -20,7 +20,7 @@ from pathlib import Path
 # place here, whatever they are called.
 EXTENSIONS = {
     ".avi", ".bmp", ".cat", ".csv", ".cv", ".dat", ".dck", ".hlp", ".ini", ".jat",
-    ".jpeg", ".jpg", ".pcx", ".pic", ".png", ".res", ".spr", ".tr", ".ttf", ".txt",
+    ".jpeg", ".jpg", ".pcx", ".pic", ".plogpal", ".png", ".res", ".spr", ".tr", ".ttf", ".txt",
     ".wav", ".webp",
 }
 # The portrait maker's parts (FaceArt/fb1 ...) and the draft's card lists.
