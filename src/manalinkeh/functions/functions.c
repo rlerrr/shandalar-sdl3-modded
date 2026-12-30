@@ -1512,6 +1512,84 @@ int legacy_effect_activated(int player, int card, event_t event){
 
 extern int regeneration_shield_legacy(int player, int card, event_t event);
 
+static int effect_does_not_untap(int, int, event_t);
+static int dnuimt_legacy(int, int, event_t);
+static int no_combat_damage_this_turn_to(int, int, event_t);
+static int timewalk_legacy(int, int, event_t);
+static int extra_combat_legacy(int, int, event_t);
+static int effect_creature1_cant_block_creature2_until_eot(int, int, event_t);
+int target_player_skips_untap(int, int, event_t);
+static int skip_next_turn_legacy(int, int, event_t);
+int exile_if_would_be_put_into_graveyard_legacy(int, int, event_t);
+
+// A pump can also change colors, types, duration or restrictions. Only
+// describe combinations we can express in full from the displayed snapshot.
+static void describe_turn_pump(const card_instance_t *inst, char *description)
+{
+  static const struct {
+    unsigned keyword, special;
+    const char *name;
+  } abilities[] = {
+    { KEYWORD_PROT_WHITE, 0, "protection from white" },
+    { KEYWORD_PROT_BLUE, 0, "protection from blue" },
+    { KEYWORD_PROT_BLACK, 0, "protection from black" },
+    { KEYWORD_PROT_RED, 0, "protection from red" },
+    { KEYWORD_PROT_GREEN, 0, "protection from green" },
+    { KEYWORD_FLYING, 0, "flying" },
+    { KEYWORD_FIRST_STRIKE, 0, "first strike" },
+    { KEYWORD_DOUBLE_STRIKE, 0, "double strike" },
+    { KEYWORD_TRAMPLE, 0, "trample" },
+    { KEYWORD_REACH, 0, "reach" },
+    { 0, SP_KEYWORD_DEATHTOUCH, "deathtouch" },
+    { 0, SP_KEYWORD_HASTE, "haste" },
+    { 0, SP_KEYWORD_HEXPROOF, "hexproof" },
+    { 0, SP_KEYWORD_INDESTRUCTIBLE, "indestructible" },
+    { 0, SP_KEYWORD_LIFELINK, "lifelink" },
+    { 0, SP_KEYWORD_MENACE, "menace" },
+    { 0, SP_KEYWORD_VIGILANCE, "vigilance" },
+  };
+  if (inst->targets[3].player != PAUE_END_AT_EOT)
+    return;
+  unsigned keys = inst->targets[1].player, special = inst->targets[1].card;
+  int extra = inst->targets[5].player;
+  int stats = inst->counter_power || inst->counter_toughness;
+  if (extra > 0 && !keys && !special && !stats)
+  {
+    if (extra == 1)
+      strcpy(description, "This creature can block an additional creature this turn.");
+    else
+      snprintf(description, 400, "This creature can block %d additional creatures this turn.", extra);
+    return;
+  }
+  if (extra || inst->targets[8].player != SUBTYPE_INVALID || inst->targets[8].card)
+    return;
+  if (keys & KEYWORD_DOUBLE_STRIKE)
+    keys &= ~KEYWORD_FIRST_STRIKE;
+  const char *names[sizeof(abilities) / sizeof(abilities[0])];
+  int count = 0;
+  for (size_t i = 0; i < sizeof(abilities) / sizeof(abilities[0]); ++i)
+    if ((keys & abilities[i].keyword) || (special & abilities[i].special))
+    {
+      names[count++] = abilities[i].name;
+      keys &= ~abilities[i].keyword;
+      special &= ~abilities[i].special;
+    }
+  if (keys || special || (!stats && !count))
+    return;
+
+  int pos = snprintf(description, 400, "This creature");
+  if (stats)
+    pos += scnprintf(description + pos, 400 - pos, " gets %+d/%+d", inst->counter_power, inst->counter_toughness);
+  if (count)
+    pos += scnprintf(description + pos, 400 - pos, "%s gains ", stats ? " and" : "");
+  for (int i = 0; i < count; ++i)
+  {
+    const char *join = !i ? "" : i < count - 1 ? ", " : count == 2 ? " and " : ", and ";
+    pos += scnprintf(description + pos, 400 - pos, "%s%s", join, names[i]);
+  }
+  scnprintf(description + pos, 400 - pos, " until end of turn.");
+}
+
 void describe_legacy_effect(const card_instance_t *inst, char *title, char *rules)
 {
   if (inst->internal_card_id != LEGACY_EFFECT_CUSTOM && inst->internal_card_id != LEGACY_EFFECT_ACTIVATED)
@@ -1523,10 +1601,129 @@ void describe_legacy_effect(const card_instance_t *inst, char *title, char *rule
   const char *label = NULL;
   char description[400] = "";
 
-  if (handler == regeneration_shield_legacy)
+  static const struct {
+    CardFunction handler;
+    const char *title;
+    const char *text;
+  } effects[] = {
+    { no_combat_damage_this_turn, "Combat Damage Prevention",
+      "Prevent all combat damage that would be dealt by this creature this turn." },
+    { no_damage_this_turn, "Damage Prevention",
+      "Prevent all damage that would be dealt by this source this turn." },
+    { haste_and_exile_your_upkeep, "Haste",
+      "This creature has haste. At the beginning of its controller's next upkeep, exile it." },
+    { target_player_skips_untap, "Skip Untap Step", "The chosen player skips their next untap step." },
+    { effect_creature1_cant_block_creature2_until_eot, "Blocking Restriction",
+      "This creature can't block the chosen creature this turn." },
+    { skip_next_turn_legacy, "Skip Turn", "The chosen player skips their next turn." },
+    { dnuimt_legacy, "Untap Restriction",
+      "This permanent doesn't untap during its controller's untap step for as long as the source remains tapped." },
+    { regeneration_shield_legacy, "Regeneration Shield",
+      "The next time this permanent would be destroyed this turn, instead tap it, remove all damage from it, and remove it from combat." },
+    { effect_defender_can_attack_until_eot, "Can Attack",
+      "This creature can attack this turn as though it didn't have defender." },
+    { effect_cannot_attack_until_eot, "Can't Attack", "This creature can't attack this turn." },
+    { die_at_end_of_combat, "Destroy at End of Combat", "At end of combat, destroy this creature." },
+    { sacrifice_at_end_of_combat, "Sacrifice at End of Combat", "At end of combat, sacrifice this creature." },
+    { remove_at_eot, "Exile at End Step", "At the beginning of the next end step, exile this permanent." },
+    { effect_unearth, "Unearth",
+      "This creature has haste. Exile it at the beginning of the next end step or if it would leave the battlefield." },
+    { my_damage_cannot_be_prevented, "Unpreventable Damage",
+      "Damage that would be dealt by this source this turn can't be prevented." },
+    { damage_cannot_be_prevented_until_eot_legacy, "Unpreventable Damage", "Damage can't be prevented this turn." },
+  };
+
+  for (size_t i = 0; i < sizeof(effects) / sizeof(effects[0]); ++i)
+    if (handler == effects[i].handler)
+    {
+      label = effects[i].title;
+      snprintf(description, sizeof(description), "%s", effects[i].text);
+      break;
+    }
+
+  if (handler == timewalk_legacy)
   {
-    label = "Regeneration Shield";
-    strcpy(description, "The next time this permanent would be destroyed this turn, instead tap it, remove all damage from it, and remove it from combat.");
+    // The same effect remains during a Last Chance turn to track its delayed loss.
+    if (inst->token_status & STATUS_TIMEWALK)
+    {
+      label = "Extra Turn";
+      strcpy(description, inst->targets[1].player == 1
+             ? "Take an extra turn after this one. At the beginning of that turn's end step, you lose the game."
+             : "Take an extra turn after this one.");
+    }
+    else
+    {
+      label = "Lose the Game";
+      strcpy(description, "At the beginning of this turn's end step, you lose the game.");
+    }
+  }
+  else if (handler == extra_combat_legacy && inst->targets[1].player > 65)
+  {
+    int remaining = inst->targets[1].player - 65;
+    label = "Additional Combat";
+    if (remaining == 1)
+      strcpy(description, "There is an additional combat phase this turn.");
+    else
+      snprintf(description, sizeof(description), "There are %d additional combat phases this turn.", remaining);
+  }
+  else if (handler == legacy_change_color)
+  {
+    const char *color = NULL;
+    switch (inst->targets[1].card)
+    {
+      case COLOR_TEST_WHITE: color = "white"; break;
+      case COLOR_TEST_BLUE: color = "blue"; break;
+      case COLOR_TEST_BLACK: color = "black"; break;
+      case COLOR_TEST_RED: color = "red"; break;
+      case COLOR_TEST_GREEN: color = "green"; break;
+    }
+    int mode = inst->targets[1].player;
+    if (color && (mode & (CHANGE_COLOR_ADD | CHANGE_COLOR_SET)))
+    {
+      label = "Color Change";
+      snprintf(description, sizeof(description), "This permanent becomes %s%s%s.", color,
+               mode & CHANGE_COLOR_ADD ? " in addition to its other colors" : "",
+               mode & CHANGE_COLOR_END_AT_EOT ? " until end of turn" : "");
+    }
+  }
+  else if (handler == legacy_effect_pump_ability_until_eot)
+  {
+    describe_turn_pump(inst, description);
+    if (*description)
+      label = "Temporary Effect";
+  }
+  else if (handler == set_pt_legacy && inst->counter_power >= 0 && inst->counter_toughness >= 0
+           && (inst->targets[1].player == SET_PT_END_AT_EOT || inst->targets[1].player == SET_PT_END_AT_END_OF_COMBAT))
+  {
+    label = "Base Power and Toughness";
+    snprintf(description, sizeof(description), "This creature has base power and toughness %d/%d until end of %s.",
+             inst->counter_power, inst->counter_toughness, inst->targets[1].player == SET_PT_END_AT_EOT ? "turn" : "combat");
+  }
+  else if (handler == effect_does_not_untap && !inst->targets[2].card && inst->targets[2].player > 0)
+  {
+    label = "Untap Restriction";
+    if (inst->targets[2].player == 1)
+      strcpy(description, "This permanent doesn't untap during its controller's next untap step.");
+    else
+      snprintf(description, sizeof(description), "This permanent doesn't untap during its controller's next %d untap steps.", inst->targets[2].player);
+  }
+  else if (handler == exile_if_would_be_put_into_graveyard_legacy)
+  {
+    label = "Exile Instead";
+    snprintf(description, sizeof(description), "If this permanent would be put into a graveyard%s, exile it instead.",
+             inst->targets[1].player & 1 ? " this turn" : "");
+  }
+  else if (handler == no_combat_damage_this_turn_to)
+  {
+    label = "Combat Damage Prevention";
+    snprintf(description, sizeof(description), "Prevent all combat damage that would be dealt to %s this turn.",
+             inst->targets[0].card < 0 ? "the chosen player" : "this permanent");
+  }
+  else if (handler == fog_effect_legacy && inst->targets[0].player == ANYBODY
+           && inst->targets[0].card == FOG_COMBAT_DAMAGE_ONLY && inst->targets[2].player < 0)
+  {
+    label = "Combat Damage Prevention";
+    strcpy(description, "Prevent all combat damage that would be dealt this turn.");
   }
   else if (handler == effect_pump_until_eot)
   {
@@ -1534,10 +1731,14 @@ void describe_legacy_effect(const card_instance_t *inst, char *title, char *rule
     snprintf(description, sizeof(description), "This creature gets %+d/%+d until end of turn.",
              inst->counter_power, inst->counter_toughness);
   }
-  else if (handler == damage_cannot_be_prevented_until_eot_legacy)
+  else if (handler == haste_and_remove_eot || handler == haste_and_sacrifice_eot)
   {
-    label = "Unpreventable Damage";
-    strcpy(description, "Damage can't be prevented this turn.");
+    label = "Haste";
+    if (inst->targets[1].player > 0)
+      strcpy(description, "This creature has haste.");
+    else
+      snprintf(description, sizeof(description), "This creature has haste. At the beginning of the next end step, %s it.",
+               handler == haste_and_remove_eot ? "exile" : "sacrifice");
   }
   else if (handler == prevent_damage_until_eot_legacy)
   {

@@ -3841,6 +3841,66 @@ TEST(DeferredTargetChoice, PaidCreationThenNativeTargetAndReplay) {
   }
 }
 
+TEST(LegacyDisplay, ExtraTurnAndDelayedLoss) {
+  for (int id : {249, 2888}) { // Time Walk and Last Chance
+    SCOPED_TRACE(id);
+    Refs refs;
+    load_fixture(refs, "empty_main", 123);
+    auto spell = duel_test_add(0, DUEL_ZONE_HAND, id, 0);
+    duel_test_prepare_fixture();
+    duel_test_set_turn(0, 0);
+    duel_test_set_mana(0, 0, 1);
+    duel_test_set_mana(0, id == 249 ? 2 : 4, 2);
+    ASSERT_TRUE(duel_test_cast(spell));
+    duel_test_resolve();
+    char title[52] = {}, rules[400] = {};
+    const DuelTestRef unattached{-1, -1};
+    ASSERT_TRUE(duel_test_describe_attachment(unattached, title, rules));
+    EXPECT_STREQ(title, "Extra Turn");
+    EXPECT_STREQ(rules, id == 249 ? "Take an extra turn after this one."
+                 : "Take an extra turn after this one. At the beginning of that turn's end step, you lose the game.");
+    ASSERT_EQ(duel_test_advance_scheduled_turn(), 0);
+    title[0] = rules[0] = 0;
+    if (id == 2888) {
+      ASSERT_TRUE(duel_test_describe_attachment(unattached, title, rules));
+      EXPECT_STREQ(rules, "At the beginning of this turn's end step, you lose the game.");
+    } else {
+      EXPECT_FALSE(duel_test_describe_attachment(unattached, title, rules));
+    }
+  }
+}
+
+TEST(LegacyDisplay, MightyLeapCombinesStatsAndFlying) {
+  duel_test_reset(9010);
+  duel_test_set_turn(0, 0);
+  auto bear = duel_test_add(0, DUEL_ZONE_BATTLEFIELD, 106, DUEL_STATE_UNTAPPED);
+  auto leap = duel_test_add(0, DUEL_ZONE_HAND, 11149, 0);
+  duel_test_prepare_fixture();
+  duel_test_set_mana(0, 0, 1);
+  duel_test_set_mana(0, 5, 1);
+  duel_test_decision(DUEL_CHOICE_TARGET, 0, bear.player, bear.card);
+  ASSERT_TRUE(duel_test_cast(leap));
+  duel_test_resolve();
+  char title[52] = {}, rules[400] = {};
+  ASSERT_TRUE(duel_test_describe_attachment(bear, title, rules));
+  EXPECT_STREQ(rules, "This creature gets +2/+2 and gains flying until end of turn.");
+}
+
+TEST(LegacyDisplay, ReturnedPhalanxExplainsTheDefenderException) {
+  duel_test_reset(9009);
+  duel_test_set_turn(0, 0);
+  auto phalanx = duel_test_add(0, DUEL_ZONE_BATTLEFIELD, 13536, DUEL_STATE_UNTAPPED);
+  duel_test_prepare_fixture();
+  duel_test_set_mana(0, 0, 1);
+  duel_test_set_mana(0, 2, 1);
+  ASSERT_TRUE(duel_test_activate(phalanx));
+  duel_test_resolve();
+  char title[52] = {}, rules[400] = {};
+  ASSERT_TRUE(duel_test_describe_attachment(phalanx, title, rules));
+  EXPECT_STREQ(title, "Can Attack");
+  EXPECT_STREQ(rules, "This creature can attack this turn as though it didn't have defender.");
+}
+
 TEST(LegacyDisplay, RegenerationShieldUsesSameTitleAtBothSizes) {
   duel_test_reset(9008);
   duel_test_set_turn(0, 0);
