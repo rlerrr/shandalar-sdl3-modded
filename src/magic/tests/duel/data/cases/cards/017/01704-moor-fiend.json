@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Moor Fiend",
+  "csvid": 1704,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{3}{B}",
+        "power": "3",
+        "toughness": "3",
+        "oracle_id": "ff1fd718-ee97-425c-b8bf-97fea192c631",
+        "keyword": "Swampwalk"
+      },
+      "oracle_text": "Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)",
+      "variants": [
+        "matching_land_0",
+        "matching_land_1",
+        "different_land_0",
+        "different_land_1"
+      ]
+    }
+  ]
+}

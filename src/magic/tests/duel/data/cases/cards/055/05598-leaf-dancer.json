@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Leaf Dancer",
+  "csvid": 5598,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{1}{G}{G}",
+        "power": "2",
+        "toughness": "2",
+        "oracle_id": "b2f92310-3725-44c2-8953-8b280437217e",
+        "keyword": "Forestwalk"
+      },
+      "oracle_text": "Forestwalk (This creature can't be blocked as long as defending player controls a Forest.)",
+      "variants": [
+        "matching_land_0",
+        "matching_land_1",
+        "different_land_0",
+        "different_land_1"
+      ]
+    }
+  ]
+}

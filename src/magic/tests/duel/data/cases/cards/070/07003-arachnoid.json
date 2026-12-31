@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Arachnoid",
+  "csvid": 7003,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{6}",
+        "power": "2",
+        "toughness": "6",
+        "oracle_id": "7116db6d-82ea-4675-a0cd-73aaf94be43f",
+        "keyword": "Reach"
+      },
+      "oracle_text": "Reach (This creature can block creatures with flying.)",
+      "variants": [
+        "attack_0",
+        "attack_1",
+        "defend_0",
+        "defend_1"
+      ]
+    }
+  ]
+}

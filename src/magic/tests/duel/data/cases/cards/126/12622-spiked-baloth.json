@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Spiked Baloth",
+  "csvid": 12622,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{3}{G}",
+        "power": "4",
+        "toughness": "2",
+        "oracle_id": "e873b9c2-1346-4f36-aa48-da58112792db",
+        "keyword": "Trample"
+      },
+      "oracle_text": "Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)",
+      "variants": [
+        "blocked_0",
+        "blocked_1",
+        "unblocked_0",
+        "unblocked_1"
+      ]
+    }
+  ]
+}

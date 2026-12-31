@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Wild Griffin",
+  "csvid": 1676,
+  "recipes": [
+    {
+      "family": "evasion_and_damage",
+      "version": 2,
+      "params": {
+        "mana_cost": "{2}{W}",
+        "power": "2",
+        "toughness": "2",
+        "oracle_id": "c643cfe1-5844-4eb1-b1f5-028382411773",
+        "keywords": [
+          "flying"
+        ]
+      },
+      "oracle_text": "Flying",
+      "variants": [
+        "open_0",
+        "open_1",
+        "flyer_0",
+        "flyer_1",
+        "ground_0",
+        "ground_1",
+        "reach_0",
+        "reach_1"
+      ]
+    }
+  ]
+}

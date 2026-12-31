@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Territorial Roc",
+  "csvid": 15051,
+  "recipes": [
+    {
+      "family": "evasion_and_damage",
+      "version": 2,
+      "params": {
+        "mana_cost": "{1}{W}",
+        "power": "1",
+        "toughness": "3",
+        "oracle_id": "adb5883d-44cc-455e-94dc-20e1c1f97d68",
+        "keywords": [
+          "flying"
+        ]
+      },
+      "oracle_text": "Flying",
+      "variants": [
+        "open_0",
+        "open_1",
+        "flyer_0",
+        "flyer_1",
+        "ground_0",
+        "ground_1",
+        "reach_0",
+        "reach_1"
+      ]
+    }
+  ]
+}

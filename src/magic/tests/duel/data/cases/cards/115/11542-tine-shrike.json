@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Tine Shrike",
+  "csvid": 11542,
+  "recipes": [
+    {
+      "family": "evasion_and_damage",
+      "version": 2,
+      "params": {
+        "mana_cost": "{3}{W}",
+        "power": "2",
+        "toughness": "1",
+        "oracle_id": "e20ad2f7-cb41-4e6e-8f3b-bd260f4a2ecf",
+        "keywords": [
+          "flying",
+          "infect"
+        ]
+      },
+      "oracle_text": "Flying\nInfect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)",
+      "variants": [
+        "open_0",
+        "open_1",
+        "flyer_0",
+        "flyer_1",
+        "ground_0",
+        "ground_1",
+        "reach_0",
+        "reach_1"
+      ]
+    }
+  ]
+}

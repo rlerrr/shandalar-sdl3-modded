@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Nacatl Outlander",
+  "csvid": 10178,
+  "recipes": [
+    {
+      "family": "evasion_and_damage",
+      "version": 2,
+      "params": {
+        "mana_cost": "{R}{G}",
+        "power": "2",
+        "toughness": "2",
+        "oracle_id": "333555d6-3fcc-4021-ab60-afc36d723877",
+        "keywords": [
+          "protection from blue"
+        ]
+      },
+      "oracle_text": "Protection from blue",
+      "variants": [
+        "open_0",
+        "open_1",
+        "flyer_0",
+        "flyer_1",
+        "protected_color_0",
+        "protected_color_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Two-Headed Cerberus",
+  "csvid": 13586,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{1}{R}{R}",
+        "power": "1",
+        "toughness": "2",
+        "oracle_id": "7b2bbd87-f288-44bd-a15c-1432a3e90cb3",
+        "keyword": "Double strike"
+      },
+      "oracle_text": "Double strike (This creature deals both first-strike and regular combat damage.)",
+      "variants": [
+        "blocked_0",
+        "blocked_1",
+        "unblocked_0",
+        "unblocked_1"
+      ]
+    }
+  ]
+}

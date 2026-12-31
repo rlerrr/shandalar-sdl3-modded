@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Valeron Outlander",
+  "csvid": 10221,
+  "recipes": [
+    {
+      "family": "evasion_and_damage",
+      "version": 2,
+      "params": {
+        "mana_cost": "{G}{W}",
+        "power": "2",
+        "toughness": "2",
+        "oracle_id": "01d70534-7c26-4a54-9eca-d0ebbefc2159",
+        "keywords": [
+          "protection from black"
+        ]
+      },
+      "oracle_text": "Protection from black",
+      "variants": [
+        "open_0",
+        "open_1",
+        "flyer_0",
+        "flyer_1",
+        "protected_color_0",
+        "protected_color_1"
+      ]
+    }
+  ]
+}

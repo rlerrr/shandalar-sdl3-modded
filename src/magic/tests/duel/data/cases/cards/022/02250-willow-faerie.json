@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Willow Faerie",
+  "csvid": 2250,
+  "recipes": [
+    {
+      "family": "evasion_and_damage",
+      "version": 2,
+      "params": {
+        "mana_cost": "{1}{G}",
+        "power": "1",
+        "toughness": "2",
+        "oracle_id": "5390bb44-985e-473b-883e-c9562c06f210",
+        "keywords": [
+          "flying"
+        ]
+      },
+      "oracle_text": "Flying",
+      "variants": [
+        "open_0",
+        "open_1",
+        "flyer_0",
+        "flyer_1",
+        "ground_0",
+        "ground_1",
+        "reach_0",
+        "reach_1"
+      ]
+    }
+  ]
+}

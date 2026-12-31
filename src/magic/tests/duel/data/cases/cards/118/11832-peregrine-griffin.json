@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Peregrine Griffin",
+  "csvid": 11832,
+  "recipes": [
+    {
+      "family": "evasion_and_damage",
+      "version": 2,
+      "params": {
+        "mana_cost": "{4}{W}",
+        "power": "2",
+        "toughness": "4",
+        "oracle_id": "f8848065-7075-41d8-82f6-67ace390625a",
+        "keywords": [
+          "flying",
+          "first strike"
+        ]
+      },
+      "oracle_text": "Flying\nFirst strike (This creature deals combat damage before creatures without first strike.)",
+      "variants": [
+        "open_0",
+        "open_1",
+        "flyer_0",
+        "flyer_1",
+        "ground_0",
+        "ground_1",
+        "reach_0",
+        "reach_1"
+      ]
+    }
+  ]
+}

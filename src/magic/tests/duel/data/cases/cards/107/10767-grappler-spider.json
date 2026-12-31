@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Grappler Spider",
+  "csvid": 10767,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{1}{G}",
+        "power": "2",
+        "toughness": "1",
+        "oracle_id": "0ae0c880-a508-471f-a90b-029c417f6b3b",
+        "keyword": "Reach"
+      },
+      "oracle_text": "Reach (This creature can block creatures with flying.)",
+      "variants": [
+        "attack_0",
+        "attack_1",
+        "defend_0",
+        "defend_1"
+      ]
+    }
+  ]
+}

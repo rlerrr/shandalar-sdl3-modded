@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Ornithopter",
+  "csvid": 514,
+  "recipes": [
+    {
+      "family": "evasion_and_damage",
+      "version": 2,
+      "params": {
+        "mana_cost": "{0}",
+        "power": "0",
+        "toughness": "2",
+        "oracle_id": "a3a98bc9-caa0-49b7-951c-fe4e4f54e4ba",
+        "keywords": [
+          "flying"
+        ]
+      },
+      "oracle_text": "Flying",
+      "variants": [
+        "open_0",
+        "open_1",
+        "flyer_0",
+        "flyer_1",
+        "ground_0",
+        "ground_1",
+        "reach_0",
+        "reach_1"
+      ]
+    }
+  ]
+}

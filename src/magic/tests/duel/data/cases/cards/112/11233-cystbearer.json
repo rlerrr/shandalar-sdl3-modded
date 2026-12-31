@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Cystbearer",
+  "csvid": 11233,
+  "recipes": [
+    {
+      "family": "evasion_and_damage",
+      "version": 2,
+      "params": {
+        "mana_cost": "{2}{G}",
+        "power": "2",
+        "toughness": "3",
+        "oracle_id": "81704164-bad9-4e52-9b69-3d49e92fe284",
+        "keywords": [
+          "infect"
+        ]
+      },
+      "oracle_text": "Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)",
+      "variants": [
+        "open_0",
+        "open_1",
+        "flyer_0",
+        "flyer_1",
+        "reach_0",
+        "reach_1"
+      ]
+    }
+  ]
+}

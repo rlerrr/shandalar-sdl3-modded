@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Skyblade of the Legion",
+  "csvid": 17535,
+  "recipes": [
+    {
+      "family": "evasion_and_damage",
+      "version": 2,
+      "params": {
+        "mana_cost": "{1}{W}",
+        "power": "1",
+        "toughness": "3",
+        "oracle_id": "678c76bf-fc31-47e4-8c19-712e15bba9e3",
+        "keywords": [
+          "flying"
+        ]
+      },
+      "oracle_text": "Flying",
+      "variants": [
+        "open_0",
+        "open_1",
+        "flyer_0",
+        "flyer_1",
+        "ground_0",
+        "ground_1",
+        "reach_0",
+        "reach_1"
+      ]
+    }
+  ]
+}

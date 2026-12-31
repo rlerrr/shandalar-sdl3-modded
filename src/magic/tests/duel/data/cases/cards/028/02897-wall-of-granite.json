@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Wall of Granite",
+  "csvid": 2897,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{2}{R}",
+        "power": "0",
+        "toughness": "7",
+        "oracle_id": "8445094f-008b-491a-977c-e8582d5ab72c",
+        "keyword": "Defender"
+      },
+      "oracle_text": "Defender (This creature can't attack.)",
+      "variants": [
+        "attack_0",
+        "attack_1",
+        "defend_0",
+        "defend_1"
+      ]
+    }
+  ]
+}

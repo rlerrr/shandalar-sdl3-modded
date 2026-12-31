@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Battle Hurda",
+  "csvid": 10728,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{4}{W}",
+        "power": "3",
+        "toughness": "3",
+        "oracle_id": "46762944-8364-45c4-8008-e693e97ddc46",
+        "keyword": "First strike"
+      },
+      "oracle_text": "First strike",
+      "variants": [
+        "blocked_0",
+        "blocked_1",
+        "unblocked_0",
+        "unblocked_1"
+      ]
+    }
+  ]
+}

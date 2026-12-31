@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Wall of Torches",
+  "csvid": 11866,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{1}{R}",
+        "power": "4",
+        "toughness": "1",
+        "oracle_id": "674a269c-61ed-4fb5-ad74-422e581a5a91",
+        "keyword": "Defender"
+      },
+      "oracle_text": "Defender (This creature can't attack.)",
+      "variants": [
+        "attack_0",
+        "attack_1",
+        "defend_0",
+        "defend_1"
+      ]
+    }
+  ]
+}

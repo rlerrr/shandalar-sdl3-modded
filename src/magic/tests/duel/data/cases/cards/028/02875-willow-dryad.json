@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Willow Dryad",
+  "csvid": 2875,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{G}",
+        "power": "1",
+        "toughness": "1",
+        "oracle_id": "19d5eb29-2d35-44e7-afa1-3ba8d812ed41",
+        "keyword": "Forestwalk"
+      },
+      "oracle_text": "Forestwalk (This creature can't be blocked as long as defending player controls a Forest.)",
+      "variants": [
+        "matching_land_0",
+        "matching_land_1",
+        "different_land_0",
+        "different_land_1"
+      ]
+    }
+  ]
+}

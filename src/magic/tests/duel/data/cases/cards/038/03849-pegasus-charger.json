@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Pegasus Charger",
+  "csvid": 3849,
+  "recipes": [
+    {
+      "family": "evasion_and_damage",
+      "version": 2,
+      "params": {
+        "mana_cost": "{2}{W}",
+        "power": "2",
+        "toughness": "1",
+        "oracle_id": "81a5ac8d-b904-4755-a5bc-650e95f4138f",
+        "keywords": [
+          "flying",
+          "first strike"
+        ]
+      },
+      "oracle_text": "Flying (This creature can't be blocked except by creatures with flying or reach.)\nFirst strike (This creature deals combat damage before creatures without first strike.)",
+      "variants": [
+        "open_0",
+        "open_1",
+        "flyer_0",
+        "flyer_1",
+        "ground_0",
+        "ground_1",
+        "reach_0",
+        "reach_1"
+      ]
+    }
+  ]
+}

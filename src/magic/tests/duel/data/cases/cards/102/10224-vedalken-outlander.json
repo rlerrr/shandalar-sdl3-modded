@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Vedalken Outlander",
+  "csvid": 10224,
+  "recipes": [
+    {
+      "family": "evasion_and_damage",
+      "version": 2,
+      "params": {
+        "mana_cost": "{W}{U}",
+        "power": "2",
+        "toughness": "2",
+        "oracle_id": "814a30dc-14e4-45cb-9320-b043e686b8ba",
+        "keywords": [
+          "protection from red"
+        ]
+      },
+      "oracle_text": "Protection from red",
+      "variants": [
+        "open_0",
+        "open_1",
+        "flyer_0",
+        "flyer_1",
+        "protected_color_0",
+        "protected_color_1"
+      ]
+    }
+  ]
+}

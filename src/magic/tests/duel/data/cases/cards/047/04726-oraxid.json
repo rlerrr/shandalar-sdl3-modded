@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Oraxid",
+  "csvid": 4726,
+  "recipes": [
+    {
+      "family": "evasion_and_damage",
+      "version": 2,
+      "params": {
+        "mana_cost": "{3}{U}",
+        "power": "2",
+        "toughness": "3",
+        "oracle_id": "7d086ae5-738c-4685-80ae-66bd9379d8f7",
+        "keywords": [
+          "protection from red"
+        ]
+      },
+      "oracle_text": "Protection from red",
+      "variants": [
+        "open_0",
+        "open_1",
+        "flyer_0",
+        "flyer_1",
+        "protected_color_0",
+        "protected_color_1"
+      ]
+    }
+  ]
+}

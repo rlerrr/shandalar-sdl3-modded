@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Goblin Spelunkers",
+  "csvid": 3783,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{2}{R}",
+        "power": "2",
+        "toughness": "2",
+        "oracle_id": "0534a514-2847-4dbc-8178-6a2886c75bf6",
+        "keyword": "Mountainwalk"
+      },
+      "oracle_text": "Mountainwalk (This creature can't be blocked as long as defending player controls a Mountain.)",
+      "variants": [
+        "matching_land_0",
+        "matching_land_1",
+        "different_land_0",
+        "different_land_1"
+      ]
+    }
+  ]
+}

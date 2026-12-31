@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Blistering Barrier",
+  "csvid": 2414,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{2}{R}",
+        "power": "5",
+        "toughness": "2",
+        "oracle_id": "8783533d-dd98-4b80-b348-29051e1b5c28",
+        "keyword": "Defender"
+      },
+      "oracle_text": "Defender (This creature can't attack.)",
+      "variants": [
+        "attack_0",
+        "attack_1",
+        "defend_0",
+        "defend_1"
+      ]
+    }
+  ]
+}

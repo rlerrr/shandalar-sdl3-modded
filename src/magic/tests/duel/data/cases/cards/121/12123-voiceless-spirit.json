@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Voiceless Spirit",
+  "csvid": 12123,
+  "recipes": [
+    {
+      "family": "evasion_and_damage",
+      "version": 2,
+      "params": {
+        "mana_cost": "{2}{W}",
+        "power": "2",
+        "toughness": "1",
+        "oracle_id": "56cb7592-ad58-42dc-b568-4b7754bba53d",
+        "keywords": [
+          "flying",
+          "first strike"
+        ]
+      },
+      "oracle_text": "Flying, first strike",
+      "variants": [
+        "open_0",
+        "open_1",
+        "flyer_0",
+        "flyer_1",
+        "ground_0",
+        "ground_1",
+        "reach_0",
+        "reach_1"
+      ]
+    }
+  ]
+}

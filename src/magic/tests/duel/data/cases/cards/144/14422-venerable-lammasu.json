@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Venerable Lammasu",
+  "csvid": 14422,
+  "recipes": [
+    {
+      "family": "evasion_and_damage",
+      "version": 2,
+      "params": {
+        "mana_cost": "{6}{W}",
+        "power": "5",
+        "toughness": "4",
+        "oracle_id": "359c6272-fcb5-4d3f-a4b5-4209e354a044",
+        "keywords": [
+          "flying"
+        ]
+      },
+      "oracle_text": "Flying",
+      "variants": [
+        "open_0",
+        "open_1",
+        "flyer_0",
+        "flyer_1",
+        "ground_0",
+        "ground_1",
+        "reach_0",
+        "reach_1"
+      ]
+    }
+  ]
+}

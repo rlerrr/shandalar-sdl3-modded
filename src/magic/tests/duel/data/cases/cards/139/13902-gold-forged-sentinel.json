@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Gold-Forged Sentinel",
+  "csvid": 13902,
+  "recipes": [
+    {
+      "family": "evasion_and_damage",
+      "version": 2,
+      "params": {
+        "mana_cost": "{6}",
+        "power": "4",
+        "toughness": "4",
+        "oracle_id": "c338fb29-2dd2-4f76-ba3d-fa6770adcce8",
+        "keywords": [
+          "flying"
+        ]
+      },
+      "oracle_text": "Flying",
+      "variants": [
+        "open_0",
+        "open_1",
+        "flyer_0",
+        "flyer_1",
+        "ground_0",
+        "ground_1",
+        "reach_0",
+        "reach_1"
+      ]
+    }
+  ]
+}

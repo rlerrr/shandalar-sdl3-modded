@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Glacial Wall",
+  "csvid": 1951,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{2}{U}",
+        "power": "0",
+        "toughness": "7",
+        "oracle_id": "7fcf8faa-2c93-4dc8-aa56-6fc40340e212",
+        "keyword": "Defender"
+      },
+      "oracle_text": "Defender (This creature can't attack.)",
+      "variants": [
+        "attack_0",
+        "attack_1",
+        "defend_0",
+        "defend_1"
+      ]
+    }
+  ]
+}

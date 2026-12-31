@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Djinn of the Lamp",
+  "csvid": 2850,
+  "recipes": [
+    {
+      "family": "evasion_and_damage",
+      "version": 2,
+      "params": {
+        "mana_cost": "{5}{U}{U}",
+        "power": "5",
+        "toughness": "6",
+        "oracle_id": "72b42c63-fe4d-4823-9692-30fb5bab384a",
+        "keywords": [
+          "flying"
+        ]
+      },
+      "oracle_text": "Flying",
+      "variants": [
+        "open_0",
+        "open_1",
+        "flyer_0",
+        "flyer_1",
+        "ground_0",
+        "ground_1",
+        "reach_0",
+        "reach_1"
+      ]
+    }
+  ]
+}

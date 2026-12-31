@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Righteous Avengers",
+  "csvid": 774,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{4}{W}",
+        "power": "3",
+        "toughness": "1",
+        "oracle_id": "e7c07e41-3654-47da-afe3-88aae4c034b6",
+        "keyword": "Plainswalk"
+      },
+      "oracle_text": "Plainswalk (This creature can't be blocked as long as defending player controls a Plains.)",
+      "variants": [
+        "matching_land_0",
+        "matching_land_1",
+        "different_land_0",
+        "different_land_1"
+      ]
+    }
+  ]
+}

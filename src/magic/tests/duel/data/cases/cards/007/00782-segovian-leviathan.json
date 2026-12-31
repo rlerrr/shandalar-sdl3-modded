@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Segovian Leviathan",
+  "csvid": 782,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{4}{U}",
+        "power": "3",
+        "toughness": "3",
+        "oracle_id": "853b02e1-fc0a-413b-8381-88596624440f",
+        "keyword": "Islandwalk"
+      },
+      "oracle_text": "Islandwalk (This creature can't be blocked as long as defending player controls an Island.)",
+      "variants": [
+        "matching_land_0",
+        "matching_land_1",
+        "different_land_0",
+        "different_land_1"
+      ]
+    }
+  ]
+}

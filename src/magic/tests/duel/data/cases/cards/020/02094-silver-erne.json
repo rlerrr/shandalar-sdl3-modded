@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Silver Erne",
+  "csvid": 2094,
+  "recipes": [
+    {
+      "family": "evasion_and_damage",
+      "version": 2,
+      "params": {
+        "mana_cost": "{3}{U}",
+        "power": "2",
+        "toughness": "2",
+        "oracle_id": "6ca90451-861d-4aa8-93e7-3f3e02385530",
+        "keywords": [
+          "flying",
+          "trample"
+        ]
+      },
+      "oracle_text": "Flying, trample",
+      "variants": [
+        "open_0",
+        "open_1",
+        "flyer_0",
+        "flyer_1",
+        "ground_0",
+        "ground_1",
+        "reach_0",
+        "reach_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Karoo Meerkat",
+  "csvid": 2523,
+  "recipes": [
+    {
+      "family": "evasion_and_damage",
+      "version": 2,
+      "params": {
+        "mana_cost": "{1}{G}",
+        "power": "2",
+        "toughness": "1",
+        "oracle_id": "871549e6-24c0-4fbd-8b71-ba8639b0ee47",
+        "keywords": [
+          "protection from blue"
+        ]
+      },
+      "oracle_text": "Protection from blue",
+      "variants": [
+        "open_0",
+        "open_1",
+        "flyer_0",
+        "flyer_1",
+        "protected_color_0",
+        "protected_color_1"
+      ]
+    }
+  ]
+}

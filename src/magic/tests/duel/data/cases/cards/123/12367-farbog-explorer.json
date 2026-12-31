@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Farbog Explorer",
+  "csvid": 12367,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{2}{W}",
+        "power": "2",
+        "toughness": "3",
+        "oracle_id": "f474c1f8-43bb-4e56-8131-27c71b3193d2",
+        "keyword": "Swampwalk"
+      },
+      "oracle_text": "Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)",
+      "variants": [
+        "matching_land_0",
+        "matching_land_1",
+        "different_land_0",
+        "different_land_1"
+      ]
+    }
+  ]
+}

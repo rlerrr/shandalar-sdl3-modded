@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Elvish Lookout",
+  "csvid": 4119,
+  "recipes": [
+    {
+      "family": "evasion_and_damage",
+      "version": 2,
+      "params": {
+        "mana_cost": "{G}",
+        "power": "1",
+        "toughness": "1",
+        "oracle_id": "9e9aea99-1eee-4bb6-9043-a1ac2884d071",
+        "keywords": [
+          "shroud"
+        ]
+      },
+      "oracle_text": "Shroud (This creature can't be the target of spells or abilities.)",
+      "variants": [
+        "open_0",
+        "open_1",
+        "flyer_0",
+        "flyer_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Ebony Rhino",
+  "csvid": 2200,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{7}",
+        "power": "4",
+        "toughness": "5",
+        "oracle_id": "3d2b5201-c2bf-4753-89ad-543795740216",
+        "keyword": "Trample"
+      },
+      "oracle_text": "Trample",
+      "variants": [
+        "blocked_0",
+        "blocked_1",
+        "unblocked_0",
+        "unblocked_1"
+      ]
+    }
+  ]
+}

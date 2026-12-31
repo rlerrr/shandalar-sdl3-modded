@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Glissa's Courier",
+  "csvid": 11448,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{1}{G}{G}",
+        "power": "2",
+        "toughness": "3",
+        "oracle_id": "25fb2a67-fd7f-4a06-bd59-118d82c86d6e",
+        "keyword": "Mountainwalk"
+      },
+      "oracle_text": "Mountainwalk (This creature can't be blocked as long as defending player controls a Mountain.)",
+      "variants": [
+        "matching_land_0",
+        "matching_land_1",
+        "different_land_0",
+        "different_land_1"
+      ]
+    }
+  ]
+}

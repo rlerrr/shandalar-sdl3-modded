@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Crash of Rhinos",
+  "csvid": 2438,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{6}{G}{G}",
+        "power": "8",
+        "toughness": "4",
+        "oracle_id": "b2d7251e-2848-4b85-8d99-7c43be163dfb",
+        "keyword": "Trample"
+      },
+      "oracle_text": "Trample",
+      "variants": [
+        "blocked_0",
+        "blocked_1",
+        "unblocked_0",
+        "unblocked_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Marsh Boa",
+  "csvid": 4854,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{G}",
+        "power": "1",
+        "toughness": "1",
+        "oracle_id": "246f7446-036d-469c-9583-5699ebdcec6d",
+        "keyword": "Swampwalk"
+      },
+      "oracle_text": "Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)",
+      "variants": [
+        "matching_land_0",
+        "matching_land_1",
+        "different_land_0",
+        "different_land_1"
+      ]
+    }
+  ]
+}

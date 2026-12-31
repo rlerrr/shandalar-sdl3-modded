@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Viashino Spearhunter",
+  "csvid": 10483,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{2}{R}",
+        "power": "2",
+        "toughness": "1",
+        "oracle_id": "bf302113-7f2e-4ceb-a26f-1fd6e010be8a",
+        "keyword": "First strike"
+      },
+      "oracle_text": "First strike (This creature deals combat damage before creatures without first strike.)",
+      "variants": [
+        "blocked_0",
+        "blocked_1",
+        "unblocked_0",
+        "unblocked_1"
+      ]
+    }
+  ]
+}

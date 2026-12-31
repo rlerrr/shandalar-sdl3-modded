@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Plague Stinger",
+  "csvid": 11334,
+  "recipes": [
+    {
+      "family": "evasion_and_damage",
+      "version": 2,
+      "params": {
+        "mana_cost": "{1}{B}",
+        "power": "1",
+        "toughness": "1",
+        "oracle_id": "047e761e-7bbe-403b-86d7-cb9fb0b20b21",
+        "keywords": [
+          "flying",
+          "infect"
+        ]
+      },
+      "oracle_text": "Flying\nInfect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)",
+      "variants": [
+        "open_0",
+        "open_1",
+        "flyer_0",
+        "flyer_1",
+        "ground_0",
+        "ground_1",
+        "reach_0",
+        "reach_1"
+      ]
+    }
+  ]
+}

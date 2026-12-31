@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Dwarven Grunt",
+  "csvid": 5549,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{R}",
+        "power": "1",
+        "toughness": "1",
+        "oracle_id": "6da00e2d-4287-48eb-8abe-d153318381fd",
+        "keyword": "Mountainwalk"
+      },
+      "oracle_text": "Mountainwalk (This creature can't be blocked as long as defending player controls a Mountain.)",
+      "variants": [
+        "matching_land_0",
+        "matching_land_1",
+        "different_land_0",
+        "different_land_1"
+      ]
+    }
+  ]
+}

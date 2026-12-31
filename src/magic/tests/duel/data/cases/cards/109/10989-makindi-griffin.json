@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Makindi Griffin",
+  "csvid": 10989,
+  "recipes": [
+    {
+      "family": "evasion_and_damage",
+      "version": 2,
+      "params": {
+        "mana_cost": "{3}{W}",
+        "power": "2",
+        "toughness": "4",
+        "oracle_id": "af2a951f-7630-48fe-bb37-273b66901eb6",
+        "keywords": [
+          "flying"
+        ]
+      },
+      "oracle_text": "Flying",
+      "variants": [
+        "open_0",
+        "open_1",
+        "flyer_0",
+        "flyer_1",
+        "ground_0",
+        "ground_1",
+        "reach_0",
+        "reach_1"
+      ]
+    }
+  ]
+}

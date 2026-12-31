@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Keen-Eyed Archers",
+  "csvid": 2907,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{2}{W}",
+        "power": "2",
+        "toughness": "2",
+        "oracle_id": "0ace32d6-7261-447c-9ee2-e03febaab91b",
+        "keyword": "Reach"
+      },
+      "oracle_text": "Reach (This creature can block creatures with flying.)",
+      "variants": [
+        "attack_0",
+        "attack_1",
+        "defend_0",
+        "defend_1"
+      ]
+    }
+  ]
+}

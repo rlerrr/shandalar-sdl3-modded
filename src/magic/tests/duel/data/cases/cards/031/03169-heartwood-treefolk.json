@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Heartwood Treefolk",
+  "csvid": 3169,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{2}{G}{G}",
+        "power": "3",
+        "toughness": "4",
+        "oracle_id": "27c21086-8d19-4379-af37-f251b2ec2502",
+        "keyword": "Forestwalk"
+      },
+      "oracle_text": "Forestwalk (This creature can't be blocked as long as defending player controls a Forest.)",
+      "variants": [
+        "matching_land_0",
+        "matching_land_1",
+        "different_land_0",
+        "different_land_1"
+      ]
+    }
+  ]
+}

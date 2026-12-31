@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Steel Wall",
+  "csvid": 1300,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{1}",
+        "power": "0",
+        "toughness": "4",
+        "oracle_id": "5ccb57e1-ca94-4b5a-8e5f-b8b5e692cfb9",
+        "keyword": "Defender"
+      },
+      "oracle_text": "Defender (This creature can't attack.)",
+      "variants": [
+        "attack_0",
+        "attack_1",
+        "defend_0",
+        "defend_1"
+      ]
+    }
+  ]
+}

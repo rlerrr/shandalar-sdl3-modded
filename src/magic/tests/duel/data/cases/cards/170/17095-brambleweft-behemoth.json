@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Brambleweft Behemoth",
+  "csvid": 17095,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{4}{G}{G}",
+        "power": "6",
+        "toughness": "6",
+        "oracle_id": "f5070528-cc4c-4910-8047-1ed17efd6496",
+        "keyword": "Trample"
+      },
+      "oracle_text": "Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)",
+      "variants": [
+        "blocked_0",
+        "blocked_1",
+        "unblocked_0",
+        "unblocked_1"
+      ]
+    }
+  ]
+}

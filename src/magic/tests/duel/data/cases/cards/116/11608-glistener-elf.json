@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Glistener Elf",
+  "csvid": 11608,
+  "recipes": [
+    {
+      "family": "evasion_and_damage",
+      "version": 2,
+      "params": {
+        "mana_cost": "{G}",
+        "power": "1",
+        "toughness": "1",
+        "oracle_id": "9d95d173-5c7f-4e0c-bcdc-9b90fcd7339b",
+        "keywords": [
+          "infect"
+        ]
+      },
+      "oracle_text": "Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)",
+      "variants": [
+        "open_0",
+        "open_1",
+        "flyer_0",
+        "flyer_1",
+        "reach_0",
+        "reach_1"
+      ]
+    }
+  ]
+}

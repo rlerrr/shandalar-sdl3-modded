@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Iroas's Champion",
+  "csvid": 15157,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{1}{R}{W}",
+        "power": "2",
+        "toughness": "2",
+        "oracle_id": "8f2252f6-69b9-4c56-b078-803db301a874",
+        "keyword": "Double strike"
+      },
+      "oracle_text": "Double strike (This creature deals both first-strike and regular combat damage.)",
+      "variants": [
+        "blocked_0",
+        "blocked_1",
+        "unblocked_0",
+        "unblocked_1"
+      ]
+    }
+  ]
+}

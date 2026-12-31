@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Deadly Insect",
+  "csvid": 1684,
+  "recipes": [
+    {
+      "family": "evasion_and_damage",
+      "version": 2,
+      "params": {
+        "mana_cost": "{4}{G}",
+        "power": "6",
+        "toughness": "1",
+        "oracle_id": "98273b0d-2b41-486b-9498-30a692c03982",
+        "keywords": [
+          "shroud"
+        ]
+      },
+      "oracle_text": "Shroud (This creature can't be the target of spells or abilities.)",
+      "variants": [
+        "open_0",
+        "open_1",
+        "flyer_0",
+        "flyer_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Alaborn Musketeer",
+  "csvid": 3663,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{1}{W}",
+        "power": "2",
+        "toughness": "1",
+        "oracle_id": "61daa88d-fca4-4019-97f3-568346157ba6",
+        "keyword": "Reach"
+      },
+      "oracle_text": "Reach (This creature can block creatures with flying.)",
+      "variants": [
+        "attack_0",
+        "attack_1",
+        "defend_0",
+        "defend_1"
+      ]
+    }
+  ]
+}

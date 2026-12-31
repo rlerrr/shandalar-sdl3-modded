@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Charging Badger",
+  "csvid": 13676,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{G}",
+        "power": "1",
+        "toughness": "1",
+        "oracle_id": "04be1e69-2d5c-4931-8906-a6807b5b08ca",
+        "keyword": "Trample"
+      },
+      "oracle_text": "Trample",
+      "variants": [
+        "blocked_0",
+        "blocked_1",
+        "unblocked_0",
+        "unblocked_1"
+      ]
+    }
+  ]
+}

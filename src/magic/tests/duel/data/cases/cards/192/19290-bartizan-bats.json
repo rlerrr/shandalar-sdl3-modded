@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Bartizan Bats",
+  "csvid": 19290,
+  "recipes": [
+    {
+      "family": "evasion_and_damage",
+      "version": 2,
+      "params": {
+        "mana_cost": "{3}{B}",
+        "power": "3",
+        "toughness": "1",
+        "oracle_id": "6987d5d4-0ef6-4326-a590-678ac160fe56",
+        "keywords": [
+          "flying"
+        ]
+      },
+      "oracle_text": "Flying (This creature can't be blocked except by creatures with flying or reach.)",
+      "variants": [
+        "open_0",
+        "open_1",
+        "flyer_0",
+        "flyer_1",
+        "ground_0",
+        "ground_1",
+        "reach_0",
+        "reach_1"
+      ]
+    }
+  ]
+}

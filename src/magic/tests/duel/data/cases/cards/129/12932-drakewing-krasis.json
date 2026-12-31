@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Drakewing Krasis",
+  "csvid": 12932,
+  "recipes": [
+    {
+      "family": "evasion_and_damage",
+      "version": 2,
+      "params": {
+        "mana_cost": "{1}{G}{U}",
+        "power": "3",
+        "toughness": "1",
+        "oracle_id": "782e8499-0714-4cee-869e-8ebd7dad0242",
+        "keywords": [
+          "flying",
+          "trample"
+        ]
+      },
+      "oracle_text": "Flying, trample",
+      "variants": [
+        "open_0",
+        "open_1",
+        "flyer_0",
+        "flyer_1",
+        "ground_0",
+        "ground_1",
+        "reach_0",
+        "reach_1"
+      ]
+    }
+  ]
+}

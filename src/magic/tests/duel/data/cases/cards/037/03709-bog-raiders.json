@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Bog Raiders",
+  "csvid": 3709,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{2}{B}",
+        "power": "2",
+        "toughness": "2",
+        "oracle_id": "60824fae-20ed-4122-82c9-e99a1b679c54",
+        "keyword": "Swampwalk"
+      },
+      "oracle_text": "Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)",
+      "variants": [
+        "matching_land_0",
+        "matching_land_1",
+        "different_land_0",
+        "different_land_1"
+      ]
+    }
+  ]
+}

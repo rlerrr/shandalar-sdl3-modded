@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Needlepeak Spider",
+  "csvid": 8814,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{3}{R}",
+        "power": "4",
+        "toughness": "2",
+        "oracle_id": "169429d8-aa98-46a8-8681-521c65dafbb4",
+        "keyword": "Reach"
+      },
+      "oracle_text": "Reach",
+      "variants": [
+        "attack_0",
+        "attack_1",
+        "defend_0",
+        "defend_1"
+      ]
+    }
+  ]
+}

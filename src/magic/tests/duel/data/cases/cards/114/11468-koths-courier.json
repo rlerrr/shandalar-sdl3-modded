@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Koth's Courier",
+  "csvid": 11468,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{1}{R}{R}",
+        "power": "2",
+        "toughness": "3",
+        "oracle_id": "59f57c25-ebb7-49df-8cdd-c6f069d1358d",
+        "keyword": "Forestwalk"
+      },
+      "oracle_text": "Forestwalk (This creature can't be blocked as long as defending player controls a Forest.)",
+      "variants": [
+        "matching_land_0",
+        "matching_land_1",
+        "different_land_0",
+        "different_land_1"
+      ]
+    }
+  ]
+}

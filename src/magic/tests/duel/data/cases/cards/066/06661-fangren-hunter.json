@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Fangren Hunter",
+  "csvid": 6661,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{3}{G}{G}",
+        "power": "4",
+        "toughness": "4",
+        "oracle_id": "c5dc5546-e9e5-4b5b-b812-5716d4bdee0e",
+        "keyword": "Trample"
+      },
+      "oracle_text": "Trample",
+      "variants": [
+        "blocked_0",
+        "blocked_1",
+        "unblocked_0",
+        "unblocked_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Shining Aerosaur",
+  "csvid": 17526,
+  "recipes": [
+    {
+      "family": "evasion_and_damage",
+      "version": 2,
+      "params": {
+        "mana_cost": "{4}{W}",
+        "power": "3",
+        "toughness": "4",
+        "oracle_id": "a7520962-46e0-4abd-bb19-569334913a05",
+        "keywords": [
+          "flying"
+        ]
+      },
+      "oracle_text": "Flying",
+      "variants": [
+        "open_0",
+        "open_1",
+        "flyer_0",
+        "flyer_1",
+        "ground_0",
+        "ground_1",
+        "reach_0",
+        "reach_1"
+      ]
+    }
+  ]
+}

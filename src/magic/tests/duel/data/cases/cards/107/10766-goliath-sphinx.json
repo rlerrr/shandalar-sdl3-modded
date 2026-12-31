@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Goliath Sphinx",
+  "csvid": 10766,
+  "recipes": [
+    {
+      "family": "evasion_and_damage",
+      "version": 2,
+      "params": {
+        "mana_cost": "{5}{U}{U}",
+        "power": "8",
+        "toughness": "7",
+        "oracle_id": "73115500-4468-43b3-9151-13e3da9050c5",
+        "keywords": [
+          "flying"
+        ]
+      },
+      "oracle_text": "Flying",
+      "variants": [
+        "open_0",
+        "open_1",
+        "flyer_0",
+        "flyer_1",
+        "ground_0",
+        "ground_1",
+        "reach_0",
+        "reach_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Colossal Dreadmaw",
+  "csvid": 17370,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{4}{G}{G}",
+        "power": "6",
+        "toughness": "6",
+        "oracle_id": "08c7db90-c0cf-4482-b7ee-bb033e5996d2",
+        "keyword": "Trample"
+      },
+      "oracle_text": "Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)",
+      "variants": [
+        "blocked_0",
+        "blocked_1",
+        "unblocked_0",
+        "unblocked_1"
+      ]
+    }
+  ]
+}

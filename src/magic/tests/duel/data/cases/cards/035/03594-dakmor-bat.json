@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Dakmor Bat",
+  "csvid": 3594,
+  "recipes": [
+    {
+      "family": "evasion_and_damage",
+      "version": 2,
+      "params": {
+        "mana_cost": "{1}{B}",
+        "power": "1",
+        "toughness": "1",
+        "oracle_id": "724d8247-33b1-42bf-a827-7b66e45504c1",
+        "keywords": [
+          "flying"
+        ]
+      },
+      "oracle_text": "Flying",
+      "variants": [
+        "open_0",
+        "open_1",
+        "flyer_0",
+        "flyer_1",
+        "ground_0",
+        "ground_1",
+        "reach_0",
+        "reach_1"
+      ]
+    }
+  ]
+}

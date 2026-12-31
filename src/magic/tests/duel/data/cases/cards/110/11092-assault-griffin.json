@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Assault Griffin",
+  "csvid": 11092,
+  "recipes": [
+    {
+      "family": "evasion_and_damage",
+      "version": 2,
+      "params": {
+        "mana_cost": "{3}{W}",
+        "power": "3",
+        "toughness": "2",
+        "oracle_id": "802b9333-c256-410a-a635-a22bfeda679f",
+        "keywords": [
+          "flying"
+        ]
+      },
+      "oracle_text": "Flying",
+      "variants": [
+        "open_0",
+        "open_1",
+        "flyer_0",
+        "flyer_1",
+        "ground_0",
+        "ground_1",
+        "reach_0",
+        "reach_1"
+      ]
+    }
+  ]
+}

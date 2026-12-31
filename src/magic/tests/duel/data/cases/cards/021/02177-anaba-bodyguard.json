@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Anaba Bodyguard",
+  "csvid": 2177,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{3}{R}",
+        "power": "2",
+        "toughness": "3",
+        "oracle_id": "8c64db66-879e-46ad-9d11-8a95b6cf5d19",
+        "keyword": "First strike"
+      },
+      "oracle_text": "First strike (This creature deals combat damage before creatures without first strike.)",
+      "variants": [
+        "blocked_0",
+        "blocked_1",
+        "unblocked_0",
+        "unblocked_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Halberdier",
+  "csvid": 5575,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{3}{R}",
+        "power": "3",
+        "toughness": "1",
+        "oracle_id": "1c3c23b5-b771-4117-83b5-febf7e96281a",
+        "keyword": "First strike"
+      },
+      "oracle_text": "First strike",
+      "variants": [
+        "blocked_0",
+        "blocked_1",
+        "unblocked_0",
+        "unblocked_1"
+      ]
+    }
+  ]
+}

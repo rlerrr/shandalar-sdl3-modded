@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Rib Cage Spider",
+  "csvid": 4880,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{2}{G}",
+        "power": "1",
+        "toughness": "4",
+        "oracle_id": "906cba93-3dac-4720-a482-987cf1b4e786",
+        "keyword": "Reach"
+      },
+      "oracle_text": "Reach (This creature can block creatures with flying.)",
+      "variants": [
+        "attack_0",
+        "attack_1",
+        "defend_0",
+        "defend_1"
+      ]
+    }
+  ]
+}

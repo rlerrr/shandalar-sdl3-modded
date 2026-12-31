@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Stomper Cub",
+  "csvid": 11055,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{3}{G}{G}",
+        "power": "5",
+        "toughness": "3",
+        "oracle_id": "9d448c85-9c93-4e9e-8aa0-0035fc94112e",
+        "keyword": "Trample"
+      },
+      "oracle_text": "Trample",
+      "variants": [
+        "blocked_0",
+        "blocked_1",
+        "unblocked_0",
+        "unblocked_1"
+      ]
+    }
+  ]
+}

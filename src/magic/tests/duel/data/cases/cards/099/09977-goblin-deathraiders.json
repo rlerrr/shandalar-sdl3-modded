@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Goblin Deathraiders",
+  "csvid": 9977,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{B}{R}",
+        "power": "3",
+        "toughness": "1",
+        "oracle_id": "d5142292-446a-413b-85a0-be8a59cec1f8",
+        "keyword": "Trample"
+      },
+      "oracle_text": "Trample",
+      "variants": [
+        "blocked_0",
+        "blocked_1",
+        "unblocked_0",
+        "unblocked_1"
+      ]
+    }
+  ]
+}

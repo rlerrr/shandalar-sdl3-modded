@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Land Leeches",
+  "csvid": 339,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{1}{G}{G}",
+        "power": "2",
+        "toughness": "2",
+        "oracle_id": "228f0afa-146b-4564-a380-71595cdf1ef4",
+        "keyword": "First strike"
+      },
+      "oracle_text": "First strike",
+      "variants": [
+        "blocked_0",
+        "blocked_1",
+        "unblocked_0",
+        "unblocked_1"
+      ]
+    }
+  ]
+}

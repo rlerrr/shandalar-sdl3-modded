@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Garruk's Companion",
+  "csvid": 11125,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{G}{G}",
+        "power": "3",
+        "toughness": "2",
+        "oracle_id": "32fc8fa7-7e0a-4d4e-85cf-2f98b3fc6ecf",
+        "keyword": "Trample"
+      },
+      "oracle_text": "Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)",
+      "variants": [
+        "blocked_0",
+        "blocked_1",
+        "unblocked_0",
+        "unblocked_1"
+      ]
+    }
+  ]
+}

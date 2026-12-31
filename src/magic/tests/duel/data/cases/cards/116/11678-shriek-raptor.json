@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Shriek Raptor",
+  "csvid": 11678,
+  "recipes": [
+    {
+      "family": "evasion_and_damage",
+      "version": 2,
+      "params": {
+        "mana_cost": "{3}{W}{W}",
+        "power": "2",
+        "toughness": "3",
+        "oracle_id": "426bfd00-e727-49f4-be2d-df5289d2cc61",
+        "keywords": [
+          "flying",
+          "infect"
+        ]
+      },
+      "oracle_text": "Flying\nInfect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)",
+      "variants": [
+        "open_0",
+        "open_1",
+        "flyer_0",
+        "flyer_1",
+        "ground_0",
+        "ground_1",
+        "reach_0",
+        "reach_1"
+      ]
+    }
+  ]
+}

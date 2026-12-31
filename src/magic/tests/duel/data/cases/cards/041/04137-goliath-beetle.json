@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Goliath Beetle",
+  "csvid": 4137,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{2}{G}",
+        "power": "3",
+        "toughness": "1",
+        "oracle_id": "86ab4400-fbdd-4c18-a893-441286a9d7d0",
+        "keyword": "Trample"
+      },
+      "oracle_text": "Trample",
+      "variants": [
+        "blocked_0",
+        "blocked_1",
+        "unblocked_0",
+        "unblocked_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Raiding Nightstalker",
+  "csvid": 3606,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{2}{B}",
+        "power": "2",
+        "toughness": "2",
+        "oracle_id": "5c4cb33d-2a79-4934-839f-d34e9ca284f8",
+        "keyword": "Swampwalk"
+      },
+      "oracle_text": "Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)",
+      "variants": [
+        "matching_land_0",
+        "matching_land_1",
+        "different_land_0",
+        "different_land_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Wild Elephant",
+  "csvid": 2661,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{3}{G}",
+        "power": "3",
+        "toughness": "3",
+        "oracle_id": "3b2ce431-7101-4256-827d-a14de9f867fd",
+        "keyword": "Trample"
+      },
+      "oracle_text": "Trample",
+      "variants": [
+        "blocked_0",
+        "blocked_1",
+        "unblocked_0",
+        "unblocked_1"
+      ]
+    }
+  ]
+}

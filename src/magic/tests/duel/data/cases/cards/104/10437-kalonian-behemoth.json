@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Kalonian Behemoth",
+  "csvid": 10437,
+  "recipes": [
+    {
+      "family": "evasion_and_damage",
+      "version": 2,
+      "params": {
+        "mana_cost": "{5}{G}{G}",
+        "power": "9",
+        "toughness": "9",
+        "oracle_id": "68d0b5c0-df6a-4eea-8dea-20358270f916",
+        "keywords": [
+          "shroud"
+        ]
+      },
+      "oracle_text": "Shroud (This creature can't be the target of spells or abilities.)",
+      "variants": [
+        "open_0",
+        "open_1",
+        "flyer_0",
+        "flyer_1"
+      ]
+    }
+  ]
+}

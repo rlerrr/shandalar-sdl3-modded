@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Eldrazi Devastator",
+  "csvid": 15316,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{8}",
+        "power": "8",
+        "toughness": "9",
+        "oracle_id": "bc08ac66-969c-4905-a2d6-16ff565be475",
+        "keyword": "Trample"
+      },
+      "oracle_text": "Trample",
+      "variants": [
+        "blocked_0",
+        "blocked_1",
+        "unblocked_0",
+        "unblocked_1"
+      ]
+    }
+  ]
+}

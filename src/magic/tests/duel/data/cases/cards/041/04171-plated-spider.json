@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Plated Spider",
+  "csvid": 4171,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{4}{G}",
+        "power": "4",
+        "toughness": "4",
+        "oracle_id": "15163c99-9388-4225-b707-4e057b2adfbc",
+        "keyword": "Reach"
+      },
+      "oracle_text": "Reach (This creature can block creatures with flying.)",
+      "variants": [
+        "attack_0",
+        "attack_1",
+        "defend_0",
+        "defend_1"
+      ]
+    }
+  ]
+}

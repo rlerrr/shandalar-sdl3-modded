@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Sunspire Griffin",
+  "csvid": 12842,
+  "recipes": [
+    {
+      "family": "evasion_and_damage",
+      "version": 2,
+      "params": {
+        "mana_cost": "{1}{W}{W}",
+        "power": "2",
+        "toughness": "3",
+        "oracle_id": "0f51ab3d-aae9-4d8d-a881-e8835dcd7866",
+        "keywords": [
+          "flying"
+        ]
+      },
+      "oracle_text": "Flying",
+      "variants": [
+        "open_0",
+        "open_1",
+        "flyer_0",
+        "flyer_1",
+        "ground_0",
+        "ground_1",
+        "reach_0",
+        "reach_1"
+      ]
+    }
+  ]
+}

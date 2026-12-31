@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Skyraker Giant",
+  "csvid": 15219,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{2}{R}{R}",
+        "power": "4",
+        "toughness": "3",
+        "oracle_id": "d481630c-83c4-47d2-a770-db331154d2b9",
+        "keyword": "Reach"
+      },
+      "oracle_text": "Reach (This creature can block creatures with flying.)",
+      "variants": [
+        "attack_0",
+        "attack_1",
+        "defend_0",
+        "defend_1"
+      ]
+    }
+  ]
+}

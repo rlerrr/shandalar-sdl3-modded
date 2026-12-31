@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Sky Spirit",
+  "csvid": 3278,
+  "recipes": [
+    {
+      "family": "evasion_and_damage",
+      "version": 2,
+      "params": {
+        "mana_cost": "{1}{W}{U}",
+        "power": "2",
+        "toughness": "2",
+        "oracle_id": "fc7e288f-ade2-4997-b3fe-f873c26990b0",
+        "keywords": [
+          "flying",
+          "first strike"
+        ]
+      },
+      "oracle_text": "Flying, first strike",
+      "variants": [
+        "open_0",
+        "open_1",
+        "flyer_0",
+        "flyer_1",
+        "ground_0",
+        "ground_1",
+        "reach_0",
+        "reach_1"
+      ]
+    }
+  ]
+}

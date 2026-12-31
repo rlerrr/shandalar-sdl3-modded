@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Bog Tatters",
+  "csvid": 10512,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{4}{B}",
+        "power": "4",
+        "toughness": "2",
+        "oracle_id": "e1e67a2f-61b6-49c5-8bcf-5d2b3f0df35d",
+        "keyword": "Swampwalk"
+      },
+      "oracle_text": "Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)",
+      "variants": [
+        "matching_land_0",
+        "matching_land_1",
+        "different_land_0",
+        "different_land_1"
+      ]
+    }
+  ]
+}

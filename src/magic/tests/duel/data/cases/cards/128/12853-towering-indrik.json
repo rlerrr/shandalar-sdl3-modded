@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Towering Indrik",
+  "csvid": 12853,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{3}{G}",
+        "power": "2",
+        "toughness": "4",
+        "oracle_id": "78bc8b7c-ca94-485c-b7bf-53c3724b7339",
+        "keyword": "Reach"
+      },
+      "oracle_text": "Reach (This creature can block creatures with flying.)",
+      "variants": [
+        "attack_0",
+        "attack_1",
+        "defend_0",
+        "defend_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Ekundu Griffin",
+  "csvid": 1674,
+  "recipes": [
+    {
+      "family": "evasion_and_damage",
+      "version": 2,
+      "params": {
+        "mana_cost": "{3}{W}",
+        "power": "2",
+        "toughness": "2",
+        "oracle_id": "852b6e19-4594-41ea-9267-0911df643af5",
+        "keywords": [
+          "flying",
+          "first strike"
+        ]
+      },
+      "oracle_text": "Flying, first strike",
+      "variants": [
+        "open_0",
+        "open_1",
+        "flyer_0",
+        "flyer_1",
+        "ground_0",
+        "ground_1",
+        "reach_0",
+        "reach_1"
+      ]
+    }
+  ]
+}

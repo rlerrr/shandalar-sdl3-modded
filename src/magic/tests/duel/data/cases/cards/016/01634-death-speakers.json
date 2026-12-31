@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Death Speakers",
+  "csvid": 1634,
+  "recipes": [
+    {
+      "family": "evasion_and_damage",
+      "version": 2,
+      "params": {
+        "mana_cost": "{W}",
+        "power": "1",
+        "toughness": "1",
+        "oracle_id": "4a1db129-cc7c-410a-a41e-d633e30cfdad",
+        "keywords": [
+          "protection from black"
+        ]
+      },
+      "oracle_text": "Protection from black",
+      "variants": [
+        "open_0",
+        "open_1",
+        "flyer_0",
+        "flyer_1",
+        "protected_color_0",
+        "protected_color_1"
+      ]
+    }
+  ]
+}

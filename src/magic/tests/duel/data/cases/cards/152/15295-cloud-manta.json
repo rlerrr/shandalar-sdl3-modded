@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Cloud Manta",
+  "csvid": 15295,
+  "recipes": [
+    {
+      "family": "evasion_and_damage",
+      "version": 2,
+      "params": {
+        "mana_cost": "{3}{U}",
+        "power": "3",
+        "toughness": "2",
+        "oracle_id": "59b6bf51-d15d-4032-85ac-29b234b59fc9",
+        "keywords": [
+          "flying"
+        ]
+      },
+      "oracle_text": "Flying",
+      "variants": [
+        "open_0",
+        "open_1",
+        "flyer_0",
+        "flyer_1",
+        "ground_0",
+        "ground_1",
+        "reach_0",
+        "reach_1"
+      ]
+    }
+  ]
+}

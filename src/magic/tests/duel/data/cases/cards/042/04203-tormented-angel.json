@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Tormented Angel",
+  "csvid": 4203,
+  "recipes": [
+    {
+      "family": "evasion_and_damage",
+      "version": 2,
+      "params": {
+        "mana_cost": "{3}{W}",
+        "power": "1",
+        "toughness": "5",
+        "oracle_id": "176eeafd-0482-4fa4-9174-10f8b9494d9b",
+        "keywords": [
+          "flying"
+        ]
+      },
+      "oracle_text": "Flying",
+      "variants": [
+        "open_0",
+        "open_1",
+        "flyer_0",
+        "flyer_1",
+        "ground_0",
+        "ground_1",
+        "reach_0",
+        "reach_1"
+      ]
+    }
+  ]
+}

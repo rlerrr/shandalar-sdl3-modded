@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Leonin Skyhunter",
+  "csvid": 1236,
+  "recipes": [
+    {
+      "family": "evasion_and_damage",
+      "version": 2,
+      "params": {
+        "mana_cost": "{W}{W}",
+        "power": "2",
+        "toughness": "2",
+        "oracle_id": "517c7295-8ba2-47a6-a1c6-aee722f8ca88",
+        "keywords": [
+          "flying"
+        ]
+      },
+      "oracle_text": "Flying",
+      "variants": [
+        "open_0",
+        "open_1",
+        "flyer_0",
+        "flyer_1",
+        "ground_0",
+        "ground_1",
+        "reach_0",
+        "reach_1"
+      ]
+    }
+  ]
+}

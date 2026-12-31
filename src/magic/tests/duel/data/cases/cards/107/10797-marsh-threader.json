@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Marsh Threader",
+  "csvid": 10797,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{1}{W}",
+        "power": "2",
+        "toughness": "1",
+        "oracle_id": "7b2eb6f2-bd13-4eb6-b91a-c0fa8f3d96af",
+        "keyword": "Swampwalk"
+      },
+      "oracle_text": "Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)",
+      "variants": [
+        "matching_land_0",
+        "matching_land_1",
+        "different_land_0",
+        "different_land_1"
+      ]
+    }
+  ]
+}

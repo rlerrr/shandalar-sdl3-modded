@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Aven Skirmisher",
+  "csvid": 14518,
+  "recipes": [
+    {
+      "family": "evasion_and_damage",
+      "version": 2,
+      "params": {
+        "mana_cost": "{W}",
+        "power": "1",
+        "toughness": "1",
+        "oracle_id": "57d8d656-ccbd-4deb-abf1-a7fde4e7d691",
+        "keywords": [
+          "flying"
+        ]
+      },
+      "oracle_text": "Flying",
+      "variants": [
+        "open_0",
+        "open_1",
+        "flyer_0",
+        "flyer_1",
+        "ground_0",
+        "ground_1",
+        "reach_0",
+        "reach_1"
+      ]
+    }
+  ]
+}

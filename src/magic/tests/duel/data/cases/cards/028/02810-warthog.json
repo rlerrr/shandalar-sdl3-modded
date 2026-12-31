@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Warthog",
+  "csvid": 2810,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{1}{G}{G}",
+        "power": "3",
+        "toughness": "2",
+        "oracle_id": "ae1f22a5-89cf-440c-b90d-fed194b2dee5",
+        "keyword": "Swampwalk"
+      },
+      "oracle_text": "Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)",
+      "variants": [
+        "matching_land_0",
+        "matching_land_1",
+        "different_land_0",
+        "different_land_1"
+      ]
+    }
+  ]
+}

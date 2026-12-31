@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Pale Bears",
+  "csvid": 1664,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{2}{G}",
+        "power": "2",
+        "toughness": "2",
+        "oracle_id": "0acb070b-6e81-4e0e-925d-14da9b931355",
+        "keyword": "Islandwalk"
+      },
+      "oracle_text": "Islandwalk (This creature can't be blocked as long as defending player controls an Island.)",
+      "variants": [
+        "matching_land_0",
+        "matching_land_1",
+        "different_land_0",
+        "different_land_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Silverbeak Griffin",
+  "csvid": 19007,
+  "recipes": [
+    {
+      "family": "evasion_and_damage",
+      "version": 2,
+      "params": {
+        "mana_cost": "{W}{W}",
+        "power": "2",
+        "toughness": "2",
+        "oracle_id": "e9f410c1-d93d-4291-95fc-513832fb36e0",
+        "keywords": [
+          "flying"
+        ]
+      },
+      "oracle_text": "Flying (This creature can't be blocked except by creatures with flying or reach.)",
+      "variants": [
+        "open_0",
+        "open_1",
+        "flyer_0",
+        "flyer_1",
+        "ground_0",
+        "ground_1",
+        "reach_0",
+        "reach_1"
+      ]
+    }
+  ]
+}

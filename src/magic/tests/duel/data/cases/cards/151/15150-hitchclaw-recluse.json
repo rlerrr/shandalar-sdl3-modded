@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Hitchclaw Recluse",
+  "csvid": 15150,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{2}{G}",
+        "power": "1",
+        "toughness": "4",
+        "oracle_id": "241ec1fc-cc50-468e-8ee3-f95a82a3e07b",
+        "keyword": "Reach"
+      },
+      "oracle_text": "Reach",
+      "variants": [
+        "attack_0",
+        "attack_1",
+        "defend_0",
+        "defend_1"
+      ]
+    }
+  ]
+}

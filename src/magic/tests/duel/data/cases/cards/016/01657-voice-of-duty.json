@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "card": "Voice of Duty",
+  "csvid": 1657,
+  "recipes": [
+    {
+      "family": "evasion_and_damage",
+      "version": 2,
+      "params": {
+        "mana_cost": "{3}{W}",
+        "power": "2",
+        "toughness": "2",
+        "oracle_id": "b5d5b9c9-accc-4dbe-aaf4-c806f3e1c61c",
+        "keywords": [
+          "flying",
+          "protection from green"
+        ]
+      },
+      "oracle_text": "Flying, protection from green",
+      "variants": [
+        "open_0",
+        "open_1",
+        "flyer_0",
+        "flyer_1",
+        "ground_0",
+        "ground_1",
+        "reach_0",
+        "reach_1",
+        "protected_color_0",
+        "protected_color_1"
+      ]
+    }
+  ]
+}

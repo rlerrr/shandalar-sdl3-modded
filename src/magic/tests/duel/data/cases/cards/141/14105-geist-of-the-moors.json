@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Geist of the Moors",
+  "csvid": 14105,
+  "recipes": [
+    {
+      "family": "evasion_and_damage",
+      "version": 2,
+      "params": {
+        "mana_cost": "{1}{W}{W}",
+        "power": "3",
+        "toughness": "1",
+        "oracle_id": "5c9d814b-4257-47bc-a1df-c3480bc038ba",
+        "keywords": [
+          "flying"
+        ]
+      },
+      "oracle_text": "Flying",
+      "variants": [
+        "open_0",
+        "open_1",
+        "flyer_0",
+        "flyer_1",
+        "ground_0",
+        "ground_1",
+        "reach_0",
+        "reach_1"
+      ]
+    }
+  ]
+}

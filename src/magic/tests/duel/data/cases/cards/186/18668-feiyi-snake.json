@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Feiyi Snake",
+  "csvid": 18668,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{1}{G}",
+        "power": "2",
+        "toughness": "1",
+        "oracle_id": "77b69977-200e-44c2-bfde-228e6501b03a",
+        "keyword": "Reach"
+      },
+      "oracle_text": "Reach (This creature can block creatures with flying.)",
+      "variants": [
+        "attack_0",
+        "attack_1",
+        "defend_0",
+        "defend_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Colorful Feiyi Sparrow",
+  "csvid": 18662,
+  "recipes": [
+    {
+      "family": "evasion_and_damage",
+      "version": 2,
+      "params": {
+        "mana_cost": "{1}{W}",
+        "power": "1",
+        "toughness": "3",
+        "oracle_id": "82657b8b-de2d-46ab-ab56-e2790e326d95",
+        "keywords": [
+          "flying"
+        ]
+      },
+      "oracle_text": "Flying (This creature can't be blocked except by creatures with flying or reach.)",
+      "variants": [
+        "open_0",
+        "open_1",
+        "flyer_0",
+        "flyer_1",
+        "ground_0",
+        "ground_1",
+        "reach_0",
+        "reach_1"
+      ]
+    }
+  ]
+}

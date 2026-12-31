@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Sporecap Spider",
+  "csvid": 11052,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{2}{G}",
+        "power": "1",
+        "toughness": "5",
+        "oracle_id": "e9b5d4f3-b98a-463a-b628-289c2df81204",
+        "keyword": "Reach"
+      },
+      "oracle_text": "Reach",
+      "variants": [
+        "attack_0",
+        "attack_1",
+        "defend_0",
+        "defend_1"
+      ]
+    }
+  ]
+}

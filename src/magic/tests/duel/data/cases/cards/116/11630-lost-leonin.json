@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Lost Leonin",
+  "csvid": 11630,
+  "recipes": [
+    {
+      "family": "evasion_and_damage",
+      "version": 2,
+      "params": {
+        "mana_cost": "{1}{W}",
+        "power": "2",
+        "toughness": "1",
+        "oracle_id": "c21b5c5b-9191-4748-b111-a51631e0bc5a",
+        "keywords": [
+          "infect"
+        ]
+      },
+      "oracle_text": "Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)",
+      "variants": [
+        "open_0",
+        "open_1",
+        "flyer_0",
+        "flyer_1",
+        "reach_0",
+        "reach_1"
+      ]
+    }
+  ]
+}

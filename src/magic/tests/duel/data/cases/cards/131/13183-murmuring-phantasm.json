@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Murmuring Phantasm",
+  "csvid": 13183,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{1}{U}",
+        "power": "0",
+        "toughness": "5",
+        "oracle_id": "35e684fd-69e3-4137-bf15-94f705191f5e",
+        "keyword": "Defender"
+      },
+      "oracle_text": "Defender",
+      "variants": [
+        "attack_0",
+        "attack_1",
+        "defend_0",
+        "defend_1"
+      ]
+    }
+  ]
+}

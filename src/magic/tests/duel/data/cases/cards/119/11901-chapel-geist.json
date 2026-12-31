@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Chapel Geist",
+  "csvid": 11901,
+  "recipes": [
+    {
+      "family": "evasion_and_damage",
+      "version": 2,
+      "params": {
+        "mana_cost": "{1}{W}{W}",
+        "power": "2",
+        "toughness": "3",
+        "oracle_id": "f8219a99-1620-40aa-a257-fc3dfb239d51",
+        "keywords": [
+          "flying"
+        ]
+      },
+      "oracle_text": "Flying",
+      "variants": [
+        "open_0",
+        "open_1",
+        "flyer_0",
+        "flyer_1",
+        "ground_0",
+        "ground_1",
+        "reach_0",
+        "reach_1"
+      ]
+    }
+  ]
+}

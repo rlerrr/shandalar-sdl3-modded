@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Seacoast Drake",
+  "csvid": 13331,
+  "recipes": [
+    {
+      "family": "evasion_and_damage",
+      "version": 2,
+      "params": {
+        "mana_cost": "{1}{U}",
+        "power": "1",
+        "toughness": "3",
+        "oracle_id": "2f4b5831-57a2-4778-90c1-0b8ec49afd46",
+        "keywords": [
+          "flying"
+        ]
+      },
+      "oracle_text": "Flying",
+      "variants": [
+        "open_0",
+        "open_1",
+        "flyer_0",
+        "flyer_1",
+        "ground_0",
+        "ground_1",
+        "reach_0",
+        "reach_1"
+      ]
+    }
+  ]
+}

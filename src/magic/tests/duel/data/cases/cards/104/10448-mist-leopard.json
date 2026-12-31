@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Mist Leopard",
+  "csvid": 10448,
+  "recipes": [
+    {
+      "family": "evasion_and_damage",
+      "version": 2,
+      "params": {
+        "mana_cost": "{3}{G}",
+        "power": "3",
+        "toughness": "2",
+        "oracle_id": "49cade2f-92ab-48c8-aed3-d52ab3263506",
+        "keywords": [
+          "shroud"
+        ]
+      },
+      "oracle_text": "Shroud (This creature can't be the target of spells or abilities.)",
+      "variants": [
+        "open_0",
+        "open_1",
+        "flyer_0",
+        "flyer_1"
+      ]
+    }
+  ]
+}

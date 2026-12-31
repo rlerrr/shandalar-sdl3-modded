@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Lynx",
+  "csvid": 3636,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{1}{G}",
+        "power": "2",
+        "toughness": "1",
+        "oracle_id": "61652a2d-dfe6-4d4f-8fad-9de1960208cb",
+        "keyword": "Forestwalk"
+      },
+      "oracle_text": "Forestwalk (This creature can't be blocked as long as defending player controls a Forest.)",
+      "variants": [
+        "matching_land_0",
+        "matching_land_1",
+        "different_land_0",
+        "different_land_1"
+      ]
+    }
+  ]
+}

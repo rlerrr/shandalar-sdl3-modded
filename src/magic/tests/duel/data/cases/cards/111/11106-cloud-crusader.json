@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Cloud Crusader",
+  "csvid": 11106,
+  "recipes": [
+    {
+      "family": "evasion_and_damage",
+      "version": 2,
+      "params": {
+        "mana_cost": "{2}{W}{W}",
+        "power": "2",
+        "toughness": "3",
+        "oracle_id": "2ef481fa-ff20-426a-af16-fbf761ea5eaf",
+        "keywords": [
+          "flying",
+          "first strike"
+        ]
+      },
+      "oracle_text": "Flying\nFirst strike (This creature deals combat damage before creatures without first strike.)",
+      "variants": [
+        "open_0",
+        "open_1",
+        "flyer_0",
+        "flyer_1",
+        "ground_0",
+        "ground_1",
+        "reach_0",
+        "reach_1"
+      ]
+    }
+  ]
+}

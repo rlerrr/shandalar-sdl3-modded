@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Tangle Mantis",
+  "csvid": 11538,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{2}{G}{G}",
+        "power": "3",
+        "toughness": "4",
+        "oracle_id": "d52397bf-e3fb-4894-996d-7c1cc8d92603",
+        "keyword": "Trample"
+      },
+      "oracle_text": "Trample",
+      "variants": [
+        "blocked_0",
+        "blocked_1",
+        "unblocked_0",
+        "unblocked_1"
+      ]
+    }
+  ]
+}

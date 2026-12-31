@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Kelinore Bat",
+  "csvid": 10438,
+  "recipes": [
+    {
+      "family": "evasion_and_damage",
+      "version": 2,
+      "params": {
+        "mana_cost": "{2}{B}",
+        "power": "2",
+        "toughness": "1",
+        "oracle_id": "552dcf9f-ff4a-4057-a93e-62f5527050c9",
+        "keywords": [
+          "flying"
+        ]
+      },
+      "oracle_text": "Flying",
+      "variants": [
+        "open_0",
+        "open_1",
+        "flyer_0",
+        "flyer_1",
+        "ground_0",
+        "ground_1",
+        "reach_0",
+        "reach_1"
+      ]
+    }
+  ]
+}

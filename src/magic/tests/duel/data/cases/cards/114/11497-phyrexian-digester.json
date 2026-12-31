@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Phyrexian Digester",
+  "csvid": 11497,
+  "recipes": [
+    {
+      "family": "evasion_and_damage",
+      "version": 2,
+      "params": {
+        "mana_cost": "{3}",
+        "power": "2",
+        "toughness": "1",
+        "oracle_id": "9e7b03ae-dcf5-4892-9000-aee7e2cd2fed",
+        "keywords": [
+          "infect"
+        ]
+      },
+      "oracle_text": "Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)",
+      "variants": [
+        "open_0",
+        "open_1",
+        "flyer_0",
+        "flyer_1",
+        "reach_0",
+        "reach_1"
+      ]
+    }
+  ]
+}

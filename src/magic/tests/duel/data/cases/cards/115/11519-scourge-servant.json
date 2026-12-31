@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Scourge Servant",
+  "csvid": 11519,
+  "recipes": [
+    {
+      "family": "evasion_and_damage",
+      "version": 2,
+      "params": {
+        "mana_cost": "{4}{B}",
+        "power": "3",
+        "toughness": "3",
+        "oracle_id": "561d514d-060e-491f-a703-8a7f9da5204d",
+        "keywords": [
+          "infect"
+        ]
+      },
+      "oracle_text": "Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)",
+      "variants": [
+        "open_0",
+        "open_1",
+        "flyer_0",
+        "flyer_1",
+        "reach_0",
+        "reach_1"
+      ]
+    }
+  ]
+}

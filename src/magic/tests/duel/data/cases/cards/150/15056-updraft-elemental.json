@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Updraft Elemental",
+  "csvid": 15056,
+  "recipes": [
+    {
+      "family": "evasion_and_damage",
+      "version": 2,
+      "params": {
+        "mana_cost": "{2}{U}",
+        "power": "1",
+        "toughness": "4",
+        "oracle_id": "a33982e4-d7d2-4319-bf04-534b8f253dfb",
+        "keywords": [
+          "flying"
+        ]
+      },
+      "oracle_text": "Flying",
+      "variants": [
+        "open_0",
+        "open_1",
+        "flyer_0",
+        "flyer_1",
+        "ground_0",
+        "ground_1",
+        "reach_0",
+        "reach_1"
+      ]
+    }
+  ]
+}

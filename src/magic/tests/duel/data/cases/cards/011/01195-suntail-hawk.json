@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Suntail Hawk",
+  "csvid": 1195,
+  "recipes": [
+    {
+      "family": "evasion_and_damage",
+      "version": 2,
+      "params": {
+        "mana_cost": "{W}",
+        "power": "1",
+        "toughness": "1",
+        "oracle_id": "a8d31e2f-7b2e-4135-8074-9e6ef778bd80",
+        "keywords": [
+          "flying"
+        ]
+      },
+      "oracle_text": "Flying",
+      "variants": [
+        "open_0",
+        "open_1",
+        "flyer_0",
+        "flyer_1",
+        "ground_0",
+        "ground_1",
+        "reach_0",
+        "reach_1"
+      ]
+    }
+  ]
+}

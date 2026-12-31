@@ -1,4 +1,127 @@
 {
   "version": 1,
-  "failures": {}
+  "failures": {
+    "Behavior.GlassOfTheGuildpact_ModifierScopeAndRemoval_0": {
+      "kind": "assertion",
+      "assertion_count": 2,
+      "patterns": [
+        "step 13 assert_card own_match",
+        "step 14 assert_card own_match"
+      ],
+      "reason": "The controlled multicolored Watchwolf remains 3/3 instead of 4/4.",
+      "csvid": 19637,
+      "handler": "card_dummy",
+      "card": "Glass of the Guildpact",
+      "oracle_id": "a967921c-cfd4-422c-a08b-42cdd80f89c0"
+    },
+    "Behavior.GlassOfTheGuildpact_ModifierScopeAndRemoval_1": {
+      "kind": "assertion",
+      "assertion_count": 2,
+      "patterns": [
+        "step 13 assert_card own_match",
+        "step 14 assert_card own_match"
+      ],
+      "reason": "The controlled multicolored Watchwolf remains 3/3 instead of 4/4.",
+      "csvid": 19637,
+      "handler": "card_dummy",
+      "card": "Glass of the Guildpact",
+      "oracle_id": "a967921c-cfd4-422c-a08b-42cdd80f89c0"
+    },
+    "Behavior.MuragandaPetroglyphs_ModifierScopeAndRemoval_0": {
+      "kind": "assertion",
+      "assertion_count": 12,
+      "patterns": [
+        "step 7 cast source",
+        "step 8 assert_stack",
+        "step 9 assert_mana_total",
+        "step 12 assert_card source",
+        "step 13 assert_card own_match",
+        "step 14 assert_card own_match",
+        "step 17 assert_card opposing_match",
+        "step 18 assert_card opposing_match",
+        "step 28 cast removal",
+        "step 29 assert_stack",
+        "step 30 assert_mana_total",
+        "step 42 assert_choices_consumed"
+      ],
+      "reason": "The paid enchantment cast fails. Both vanilla Grizzly Bears should become 4/4 and return to 2/2 after Naturalize.",
+      "csvid": 8978,
+      "handler": "card_dummy",
+      "card": "Muraganda Petroglyphs",
+      "oracle_id": "e6eff050-f1f6-49ce-a92e-1d1e13e51084"
+    },
+    "Behavior.MuragandaPetroglyphs_ModifierScopeAndRemoval_1": {
+      "kind": "assertion",
+      "assertion_count": 12,
+      "patterns": [
+        "step 7 cast source",
+        "step 8 assert_stack",
+        "step 9 assert_mana_total",
+        "step 12 assert_card source",
+        "step 13 assert_card own_match",
+        "step 14 assert_card own_match",
+        "step 17 assert_card opposing_match",
+        "step 18 assert_card opposing_match",
+        "step 28 cast removal",
+        "step 29 assert_stack",
+        "step 30 assert_mana_total",
+        "step 42 assert_choices_consumed"
+      ],
+      "reason": "The paid enchantment cast fails. Both vanilla Grizzly Bears should become 4/4 and return to 2/2 after Naturalize.",
+      "csvid": 8978,
+      "handler": "card_dummy",
+      "card": "Muraganda Petroglyphs",
+      "oracle_id": "e6eff050-f1f6-49ce-a92e-1d1e13e51084"
+    },
+    "Behavior.SpiritOfTheSpires_ModifierScopeAndRemoval_0": {
+      "kind": "assertion",
+      "assertion_count": 1,
+      "patterns": [
+        "step 16 assert_card own_match"
+      ],
+      "reason": "The controlled Wind Drake remains 2/2 instead of 2/3.",
+      "csvid": 19757,
+      "handler": "card_dummy",
+      "card": "Spirit of the Spires",
+      "oracle_id": "bf10ce45-c6d6-461e-ab46-06b4205d31fb"
+    },
+    "Behavior.SpiritOfTheSpires_ModifierScopeAndRemoval_1": {
+      "kind": "assertion",
+      "assertion_count": 1,
+      "patterns": [
+        "step 16 assert_card own_match"
+      ],
+      "reason": "The controlled Wind Drake remains 2/2 instead of 2/3.",
+      "csvid": 19757,
+      "handler": "card_dummy",
+      "card": "Spirit of the Spires",
+      "oracle_id": "bf10ce45-c6d6-461e-ab46-06b4205d31fb"
+    },
+    "Behavior.SupremePhantom_ModifierScopeAndRemoval_0": {
+      "kind": "assertion",
+      "assertion_count": 2,
+      "patterns": [
+        "step 15 assert_card own_match",
+        "step 16 assert_card own_match"
+      ],
+      "reason": "The controlled Kami of Old Stone remains 1/7 instead of 2/8.",
+      "csvid": 19020,
+      "handler": "card_dummy",
+      "card": "Supreme Phantom",
+      "oracle_id": "9c5f4d02-eedb-4c6c-9f13-1b7a45382483"
+    },
+    "Behavior.SupremePhantom_ModifierScopeAndRemoval_1": {
+      "kind": "assertion",
+      "assertion_count": 2,
+      "patterns": [
+        "step 15 assert_card own_match",
+        "step 16 assert_card own_match"
+      ],
+      "reason": "The controlled Kami of Old Stone remains 1/7 instead of 2/8.",
+      "csvid": 19020,
+      "handler": "card_dummy",
+      "card": "Supreme Phantom",
+      "oracle_id": "9c5f4d02-eedb-4c6c-9f13-1b7a45382483"
+    }
+  }
 }

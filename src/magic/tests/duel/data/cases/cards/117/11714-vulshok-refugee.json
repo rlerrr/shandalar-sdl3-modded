@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Vulshok Refugee",
+  "csvid": 11714,
+  "recipes": [
+    {
+      "family": "evasion_and_damage",
+      "version": 2,
+      "params": {
+        "mana_cost": "{1}{R}{R}",
+        "power": "3",
+        "toughness": "2",
+        "oracle_id": "7220769a-9d63-4211-9365-9feaf4d9a518",
+        "keywords": [
+          "protection from red"
+        ]
+      },
+      "oracle_text": "Protection from red",
+      "variants": [
+        "open_0",
+        "open_1",
+        "flyer_0",
+        "flyer_1",
+        "protected_color_0",
+        "protected_color_1"
+      ]
+    }
+  ]
+}

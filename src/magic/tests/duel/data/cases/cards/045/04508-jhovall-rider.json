@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Jhovall Rider",
+  "csvid": 4508,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{4}{W}",
+        "power": "3",
+        "toughness": "3",
+        "oracle_id": "84750c9a-ddf7-4ee1-b93b-3dc9ab73e4d5",
+        "keyword": "Trample"
+      },
+      "oracle_text": "Trample",
+      "variants": [
+        "blocked_0",
+        "blocked_1",
+        "unblocked_0",
+        "unblocked_1"
+      ]
+    }
+  ]
+}

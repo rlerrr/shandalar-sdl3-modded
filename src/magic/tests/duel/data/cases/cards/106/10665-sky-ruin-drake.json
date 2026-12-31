@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Sky Ruin Drake",
+  "csvid": 10665,
+  "recipes": [
+    {
+      "family": "evasion_and_damage",
+      "version": 2,
+      "params": {
+        "mana_cost": "{4}{U}",
+        "power": "2",
+        "toughness": "5",
+        "oracle_id": "d9b7881b-915a-42f1-bd2f-0aaa900a8981",
+        "keywords": [
+          "flying"
+        ]
+      },
+      "oracle_text": "Flying",
+      "variants": [
+        "open_0",
+        "open_1",
+        "flyer_0",
+        "flyer_1",
+        "ground_0",
+        "ground_1",
+        "reach_0",
+        "reach_1"
+      ]
+    }
+  ]
+}

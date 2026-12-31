@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Stormcloud Spirit",
+  "csvid": 18685,
+  "recipes": [
+    {
+      "family": "evasion_and_damage",
+      "version": 2,
+      "params": {
+        "mana_cost": "{3}{U}{U}",
+        "power": "4",
+        "toughness": "4",
+        "oracle_id": "0dc8bdbb-996b-47d7-a5e5-7bdb6d9280fe",
+        "keywords": [
+          "flying"
+        ]
+      },
+      "oracle_text": "Flying (This creature can't be blocked except by creatures with flying or reach.)",
+      "variants": [
+        "open_0",
+        "open_1",
+        "flyer_0",
+        "flyer_1",
+        "ground_0",
+        "ground_1",
+        "reach_0",
+        "reach_1"
+      ]
+    }
+  ]
+}

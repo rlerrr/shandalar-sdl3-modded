@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Contagious Nim",
+  "csvid": 11227,
+  "recipes": [
+    {
+      "family": "evasion_and_damage",
+      "version": 2,
+      "params": {
+        "mana_cost": "{2}{B}",
+        "power": "2",
+        "toughness": "2",
+        "oracle_id": "02d4fe7d-ade4-40b1-b323-73a52c440525",
+        "keywords": [
+          "infect"
+        ]
+      },
+      "oracle_text": "Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)",
+      "variants": [
+        "open_0",
+        "open_1",
+        "flyer_0",
+        "flyer_1",
+        "reach_0",
+        "reach_1"
+      ]
+    }
+  ]
+}

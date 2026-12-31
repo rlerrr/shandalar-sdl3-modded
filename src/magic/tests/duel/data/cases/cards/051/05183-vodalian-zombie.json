@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Vodalian Zombie",
+  "csvid": 5183,
+  "recipes": [
+    {
+      "family": "evasion_and_damage",
+      "version": 2,
+      "params": {
+        "mana_cost": "{U}{B}",
+        "power": "2",
+        "toughness": "2",
+        "oracle_id": "58e4f299-bb32-4727-8498-a364166adc38",
+        "keywords": [
+          "protection from green"
+        ]
+      },
+      "oracle_text": "Protection from green",
+      "variants": [
+        "open_0",
+        "open_1",
+        "flyer_0",
+        "flyer_1",
+        "protected_color_0",
+        "protected_color_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Zodiac Rooster",
+  "csvid": 4357,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{1}{G}",
+        "power": "2",
+        "toughness": "1",
+        "oracle_id": "7280b7c5-e4d0-4a20-8634-5e240e6b3ca0",
+        "keyword": "Plainswalk"
+      },
+      "oracle_text": "Plainswalk (This creature can't be blocked as long as defending player controls a Plains.)",
+      "variants": [
+        "matching_land_0",
+        "matching_land_1",
+        "different_land_0",
+        "different_land_1"
+      ]
+    }
+  ]
+}

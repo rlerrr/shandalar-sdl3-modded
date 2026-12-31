@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Giant Mantis",
+  "csvid": 2488,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{3}{G}",
+        "power": "2",
+        "toughness": "4",
+        "oracle_id": "481ede6a-3ac3-45bc-85aa-311b3dbefc40",
+        "keyword": "Reach"
+      },
+      "oracle_text": "Reach (This creature can block creatures with flying.)",
+      "variants": [
+        "attack_0",
+        "attack_1",
+        "defend_0",
+        "defend_1"
+      ]
+    }
+  ]
+}

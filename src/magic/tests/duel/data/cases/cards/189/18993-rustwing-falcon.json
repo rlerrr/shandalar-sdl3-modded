@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Rustwing Falcon",
+  "csvid": 18993,
+  "recipes": [
+    {
+      "family": "evasion_and_damage",
+      "version": 2,
+      "params": {
+        "mana_cost": "{W}",
+        "power": "1",
+        "toughness": "2",
+        "oracle_id": "438ee544-78a2-4e32-9343-70838b60ac16",
+        "keywords": [
+          "flying"
+        ]
+      },
+      "oracle_text": "Flying",
+      "variants": [
+        "open_0",
+        "open_1",
+        "flyer_0",
+        "flyer_1",
+        "ground_0",
+        "ground_1",
+        "reach_0",
+        "reach_1"
+      ]
+    }
+  ]
+}

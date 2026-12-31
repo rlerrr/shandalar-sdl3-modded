@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Rootwater Commando",
+  "csvid": 4748,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{2}{U}",
+        "power": "2",
+        "toughness": "2",
+        "oracle_id": "d62e9510-dc41-493f-8289-6e11303884fc",
+        "keyword": "Islandwalk"
+      },
+      "oracle_text": "Islandwalk (This creature can't be blocked as long as defending player controls an Island.)",
+      "variants": [
+        "matching_land_0",
+        "matching_land_1",
+        "different_land_0",
+        "different_land_1"
+      ]
+    }
+  ]
+}

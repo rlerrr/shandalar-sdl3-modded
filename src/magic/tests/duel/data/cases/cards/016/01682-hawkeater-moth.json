@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Hawkeater Moth",
+  "csvid": 1682,
+  "recipes": [
+    {
+      "family": "evasion_and_damage",
+      "version": 2,
+      "params": {
+        "mana_cost": "{3}{G}",
+        "power": "1",
+        "toughness": "2",
+        "oracle_id": "e3f4bc4c-e747-4bc1-bfba-4ecfa0a5d17f",
+        "keywords": [
+          "flying",
+          "shroud"
+        ]
+      },
+      "oracle_text": "Flying\nShroud (This creature can't be the target of spells or abilities.)",
+      "variants": [
+        "open_0",
+        "open_1",
+        "flyer_0",
+        "flyer_1",
+        "ground_0",
+        "ground_1",
+        "reach_0",
+        "reach_1"
+      ]
+    }
+  ]
+}

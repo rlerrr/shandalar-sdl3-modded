@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Zodiac Rat",
+  "csvid": 4297,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{B}",
+        "power": "1",
+        "toughness": "1",
+        "oracle_id": "5ea4d1d7-219b-4842-99ea-291842baca0d",
+        "keyword": "Swampwalk"
+      },
+      "oracle_text": "Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)",
+      "variants": [
+        "matching_land_0",
+        "matching_land_1",
+        "different_land_0",
+        "different_land_1"
+      ]
+    }
+  ]
+}

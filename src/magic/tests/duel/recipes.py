@@ -13,6 +13,8 @@ WORDS = {"a": 1, "two": 2, "three": 3, "four": 4}
 # Independently authored extensions share one narrow dispatcher contract.
 # Imports stay lazy so an unrelated worker never loads unfinished modules.
 EXTENSION_MODULES = {
+    "evasion_and_damage": "evasion_and_damage_recipes",
+    "single_keyword_combat": "single_keyword_combat_recipes",
     'growth_counter_spell': 'growth_counter_spell_recipes',
     'counterspell_extension': 'counterspell_extension_recipes',
     'edict_spell': 'edict_recipes',

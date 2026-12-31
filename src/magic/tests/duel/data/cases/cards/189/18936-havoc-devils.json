@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Havoc Devils",
+  "csvid": 18936,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{2}{R}{R}",
+        "power": "4",
+        "toughness": "3",
+        "oracle_id": "be1c2607-091a-41e7-ae4c-73c7e5689739",
+        "keyword": "Trample"
+      },
+      "oracle_text": "Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)",
+      "variants": [
+        "blocked_0",
+        "blocked_1",
+        "unblocked_0",
+        "unblocked_1"
+      ]
+    }
+  ]
+}

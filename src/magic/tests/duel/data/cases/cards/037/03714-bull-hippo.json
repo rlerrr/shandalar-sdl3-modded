@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Bull Hippo",
+  "csvid": 3714,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{3}{G}",
+        "power": "3",
+        "toughness": "3",
+        "oracle_id": "4d62a448-b6a5-43b1-a281-9e9361a5524a",
+        "keyword": "Islandwalk"
+      },
+      "oracle_text": "Islandwalk (This creature can't be blocked as long as defending player controls an Island.)",
+      "variants": [
+        "matching_land_0",
+        "matching_land_1",
+        "different_land_0",
+        "different_land_1"
+      ]
+    }
+  ]
+}

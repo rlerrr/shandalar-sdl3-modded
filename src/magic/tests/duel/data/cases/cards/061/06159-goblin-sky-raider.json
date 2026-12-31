@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Goblin Sky Raider",
+  "csvid": 6159,
+  "recipes": [
+    {
+      "family": "evasion_and_damage",
+      "version": 2,
+      "params": {
+        "mana_cost": "{2}{R}",
+        "power": "1",
+        "toughness": "2",
+        "oracle_id": "9e0ebf3b-9295-43a9-9b5c-4ffac6a6b630",
+        "keywords": [
+          "flying"
+        ]
+      },
+      "oracle_text": "Flying (This creature can't be blocked except by creatures with flying or reach.)",
+      "variants": [
+        "open_0",
+        "open_1",
+        "flyer_0",
+        "flyer_1",
+        "ground_0",
+        "ground_1",
+        "reach_0",
+        "reach_1"
+      ]
+    }
+  ]
+}

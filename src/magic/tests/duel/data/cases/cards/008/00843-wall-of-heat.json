@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Wall of Heat",
+  "csvid": 843,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{2}{R}",
+        "power": "2",
+        "toughness": "6",
+        "oracle_id": "c7bbfd32-2a6f-44e9-b51e-9b272f48d458",
+        "keyword": "Defender"
+      },
+      "oracle_text": "Defender (This creature can't attack.)",
+      "variants": [
+        "attack_0",
+        "attack_1",
+        "defend_0",
+        "defend_1"
+      ]
+    }
+  ]
+}

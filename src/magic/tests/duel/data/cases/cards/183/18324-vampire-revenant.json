@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Vampire Revenant",
+  "csvid": 18324,
+  "recipes": [
+    {
+      "family": "evasion_and_damage",
+      "version": 2,
+      "params": {
+        "mana_cost": "{3}{B}",
+        "power": "3",
+        "toughness": "1",
+        "oracle_id": "2f7305c1-51d2-4698-89d5-c64a57ecff80",
+        "keywords": [
+          "flying"
+        ]
+      },
+      "oracle_text": "Flying",
+      "variants": [
+        "open_0",
+        "open_1",
+        "flyer_0",
+        "flyer_1",
+        "ground_0",
+        "ground_1",
+        "reach_0",
+        "reach_1"
+      ]
+    }
+  ]
+}

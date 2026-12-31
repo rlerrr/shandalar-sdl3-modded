@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Goblin Outlander",
+  "csvid": 10150,
+  "recipes": [
+    {
+      "family": "evasion_and_damage",
+      "version": 2,
+      "params": {
+        "mana_cost": "{B}{R}",
+        "power": "2",
+        "toughness": "2",
+        "oracle_id": "3cc99034-6eaf-4e45-9bff-57b74847343e",
+        "keywords": [
+          "protection from white"
+        ]
+      },
+      "oracle_text": "Protection from white",
+      "variants": [
+        "open_0",
+        "open_1",
+        "flyer_0",
+        "flyer_1",
+        "protected_color_0",
+        "protected_color_1"
+      ]
+    }
+  ]
+}

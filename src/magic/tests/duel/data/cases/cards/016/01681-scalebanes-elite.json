@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Scalebane's Elite",
+  "csvid": 1681,
+  "recipes": [
+    {
+      "family": "evasion_and_damage",
+      "version": 2,
+      "params": {
+        "mana_cost": "{3}{G}{W}",
+        "power": "4",
+        "toughness": "4",
+        "oracle_id": "c04dc6fe-06fc-4e5b-87da-6b8b262a214f",
+        "keywords": [
+          "protection from black"
+        ]
+      },
+      "oracle_text": "Protection from black",
+      "variants": [
+        "open_0",
+        "open_1",
+        "flyer_0",
+        "flyer_1",
+        "protected_color_0",
+        "protected_color_1"
+      ]
+    }
+  ]
+}

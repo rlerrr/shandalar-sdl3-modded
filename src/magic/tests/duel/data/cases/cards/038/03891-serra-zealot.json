@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Serra Zealot",
+  "csvid": 3891,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{W}",
+        "power": "1",
+        "toughness": "1",
+        "oracle_id": "989a7353-8d3d-4ea2-ab5e-8535d95dddae",
+        "keyword": "First strike"
+      },
+      "oracle_text": "First strike",
+      "variants": [
+        "blocked_0",
+        "blocked_1",
+        "unblocked_0",
+        "unblocked_1"
+      ]
+    }
+  ]
+}

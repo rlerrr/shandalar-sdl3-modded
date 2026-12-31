@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Skyspear Cavalry",
+  "csvid": 13978,
+  "recipes": [
+    {
+      "family": "evasion_and_damage",
+      "version": 2,
+      "params": {
+        "mana_cost": "{3}{W}{W}",
+        "power": "2",
+        "toughness": "2",
+        "oracle_id": "b5868383-a0fb-40fc-b718-f1b5441c5ce3",
+        "keywords": [
+          "flying",
+          "double strike"
+        ]
+      },
+      "oracle_text": "Flying\nDouble strike (This creature deals both first-strike and regular combat damage.)",
+      "variants": [
+        "open_0",
+        "open_1",
+        "flyer_0",
+        "flyer_1",
+        "ground_0",
+        "ground_1",
+        "reach_0",
+        "reach_1"
+      ]
+    }
+  ]
+}

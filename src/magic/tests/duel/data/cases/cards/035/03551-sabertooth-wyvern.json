@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Sabertooth Wyvern",
+  "csvid": 3551,
+  "recipes": [
+    {
+      "family": "evasion_and_damage",
+      "version": 2,
+      "params": {
+        "mana_cost": "{4}{R}",
+        "power": "3",
+        "toughness": "2",
+        "oracle_id": "acaae632-3203-4867-ad03-32619c3fcfe6",
+        "keywords": [
+          "flying",
+          "first strike"
+        ]
+      },
+      "oracle_text": "Flying, first strike",
+      "variants": [
+        "open_0",
+        "open_1",
+        "flyer_0",
+        "flyer_1",
+        "ground_0",
+        "ground_1",
+        "reach_0",
+        "reach_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Beast in Show",
+  "csvid": 17914,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{4}{G}{G}",
+        "power": "6",
+        "toughness": "4",
+        "oracle_id": "4c7f54be-70f6-4fc4-b1e0-e46766c37d01",
+        "keyword": "Trample"
+      },
+      "oracle_text": "Trample",
+      "variants": [
+        "blocked_0",
+        "blocked_1",
+        "unblocked_0",
+        "unblocked_1"
+      ]
+    }
+  ]
+}

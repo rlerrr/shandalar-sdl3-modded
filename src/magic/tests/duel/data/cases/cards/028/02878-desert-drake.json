@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Desert Drake",
+  "csvid": 2878,
+  "recipes": [
+    {
+      "family": "evasion_and_damage",
+      "version": 2,
+      "params": {
+        "mana_cost": "{3}{R}",
+        "power": "2",
+        "toughness": "2",
+        "oracle_id": "ce8f4eb4-08b8-404b-9147-1e28c1b14a65",
+        "keywords": [
+          "flying"
+        ]
+      },
+      "oracle_text": "Flying",
+      "variants": [
+        "open_0",
+        "open_1",
+        "flyer_0",
+        "flyer_1",
+        "ground_0",
+        "ground_1",
+        "reach_0",
+        "reach_1"
+      ]
+    }
+  ]
+}

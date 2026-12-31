@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Iron Tusk Elephant",
+  "csvid": 2512,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{4}{W}",
+        "power": "3",
+        "toughness": "3",
+        "oracle_id": "a299470a-72ea-4848-833b-dc894db7be15",
+        "keyword": "Trample"
+      },
+      "oracle_text": "Trample",
+      "variants": [
+        "blocked_0",
+        "blocked_1",
+        "unblocked_0",
+        "unblocked_1"
+      ]
+    }
+  ]
+}

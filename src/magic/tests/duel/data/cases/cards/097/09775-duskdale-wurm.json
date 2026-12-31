@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Duskdale Wurm",
+  "csvid": 9775,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{5}{G}{G}",
+        "power": "7",
+        "toughness": "7",
+        "oracle_id": "aba4e290-b597-4c93-b3dd-745ca45ad72d",
+        "keyword": "Trample"
+      },
+      "oracle_text": "Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)",
+      "variants": [
+        "blocked_0",
+        "blocked_1",
+        "unblocked_0",
+        "unblocked_1"
+      ]
+    }
+  ]
+}

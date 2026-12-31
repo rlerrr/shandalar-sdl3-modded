@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Dancing Scimitar",
+  "csvid": 931,
+  "recipes": [
+    {
+      "family": "evasion_and_damage",
+      "version": 2,
+      "params": {
+        "mana_cost": "{4}",
+        "power": "1",
+        "toughness": "5",
+        "oracle_id": "82b13601-d460-45c5-94a1-07e146d463a9",
+        "keywords": [
+          "flying"
+        ]
+      },
+      "oracle_text": "Flying (This creature can't be blocked except by creatures with flying or reach.)",
+      "variants": [
+        "open_0",
+        "open_1",
+        "flyer_0",
+        "flyer_1",
+        "ground_0",
+        "ground_1",
+        "reach_0",
+        "reach_1"
+      ]
+    }
+  ]
+}

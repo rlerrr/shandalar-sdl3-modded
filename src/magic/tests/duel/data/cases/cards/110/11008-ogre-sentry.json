@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Ogre Sentry",
+  "csvid": 11008,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{1}{R}",
+        "power": "3",
+        "toughness": "3",
+        "oracle_id": "263b3472-b437-4889-af5e-c7537abb6cb6",
+        "keyword": "Defender"
+      },
+      "oracle_text": "Defender",
+      "variants": [
+        "attack_0",
+        "attack_1",
+        "defend_0",
+        "defend_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Grayscaled Gharial",
+  "csvid": 7868,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{U}",
+        "power": "1",
+        "toughness": "1",
+        "oracle_id": "59483597-4d8c-4cdc-8bb5-226b1eef10f5",
+        "keyword": "Islandwalk"
+      },
+      "oracle_text": "Islandwalk (This creature can't be blocked as long as defending player controls an Island.)",
+      "variants": [
+        "matching_land_0",
+        "matching_land_1",
+        "different_land_0",
+        "different_land_1"
+      ]
+    }
+  ]
+}

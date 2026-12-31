@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Stampeding Rhino",
+  "csvid": 10474,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{4}{G}",
+        "power": "4",
+        "toughness": "4",
+        "oracle_id": "8e4dc1fc-e412-4aa3-8793-5c4abc598521",
+        "keyword": "Trample"
+      },
+      "oracle_text": "Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)",
+      "variants": [
+        "blocked_0",
+        "blocked_1",
+        "unblocked_0",
+        "unblocked_1"
+      ]
+    }
+  ]
+}

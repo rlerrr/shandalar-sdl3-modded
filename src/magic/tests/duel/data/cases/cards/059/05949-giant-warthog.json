@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Giant Warthog",
+  "csvid": 5949,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{5}{G}",
+        "power": "5",
+        "toughness": "5",
+        "oracle_id": "0eb41c36-5910-41fd-97fc-1cae2332e5c5",
+        "keyword": "Trample"
+      },
+      "oracle_text": "Trample",
+      "variants": [
+        "blocked_0",
+        "blocked_1",
+        "unblocked_0",
+        "unblocked_1"
+      ]
+    }
+  ]
+}

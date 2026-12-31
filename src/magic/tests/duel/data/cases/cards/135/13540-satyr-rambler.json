@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Satyr Rambler",
+  "csvid": 13540,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{1}{R}",
+        "power": "2",
+        "toughness": "1",
+        "oracle_id": "6ea0d274-564b-4785-801d-b3272a7b6bfa",
+        "keyword": "Trample"
+      },
+      "oracle_text": "Trample",
+      "variants": [
+        "blocked_0",
+        "blocked_1",
+        "unblocked_0",
+        "unblocked_1"
+      ]
+    }
+  ]
+}

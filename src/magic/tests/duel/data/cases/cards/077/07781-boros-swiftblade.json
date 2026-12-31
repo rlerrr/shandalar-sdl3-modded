@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Boros Swiftblade",
+  "csvid": 7781,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{R}{W}",
+        "power": "1",
+        "toughness": "2",
+        "oracle_id": "377e4dad-866b-4e02-8c10-072bf7f000be",
+        "keyword": "Double strike"
+      },
+      "oracle_text": "Double strike",
+      "variants": [
+        "blocked_0",
+        "blocked_1",
+        "unblocked_0",
+        "unblocked_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Rock Badger",
+  "csvid": 4580,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{4}{R}",
+        "power": "3",
+        "toughness": "3",
+        "oracle_id": "1f5ac983-a7a5-4b9d-a25c-727a7de6c465",
+        "keyword": "Mountainwalk"
+      },
+      "oracle_text": "Mountainwalk (This creature can't be blocked as long as defending player controls a Mountain.)",
+      "variants": [
+        "matching_land_0",
+        "matching_land_1",
+        "different_land_0",
+        "different_land_1"
+      ]
+    }
+  ]
+}

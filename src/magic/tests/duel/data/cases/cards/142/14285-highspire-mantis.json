@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Highspire Mantis",
+  "csvid": 14285,
+  "recipes": [
+    {
+      "family": "evasion_and_damage",
+      "version": 2,
+      "params": {
+        "mana_cost": "{2}{R}{W}",
+        "power": "3",
+        "toughness": "3",
+        "oracle_id": "6adff11d-5126-4a4b-b182-e2700d406995",
+        "keywords": [
+          "flying",
+          "trample"
+        ]
+      },
+      "oracle_text": "Flying, trample",
+      "variants": [
+        "open_0",
+        "open_1",
+        "flyer_0",
+        "flyer_1",
+        "ground_0",
+        "ground_1",
+        "reach_0",
+        "reach_1"
+      ]
+    }
+  ]
+}

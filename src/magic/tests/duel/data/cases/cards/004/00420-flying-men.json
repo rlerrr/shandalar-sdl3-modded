@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Flying Men",
+  "csvid": 420,
+  "recipes": [
+    {
+      "family": "evasion_and_damage",
+      "version": 2,
+      "params": {
+        "mana_cost": "{U}",
+        "power": "1",
+        "toughness": "1",
+        "oracle_id": "b5666c68-059d-4e32-9b04-548b3058430d",
+        "keywords": [
+          "flying"
+        ]
+      },
+      "oracle_text": "Flying",
+      "variants": [
+        "open_0",
+        "open_1",
+        "flyer_0",
+        "flyer_1",
+        "ground_0",
+        "ground_1",
+        "reach_0",
+        "reach_1"
+      ]
+    }
+  ]
+}

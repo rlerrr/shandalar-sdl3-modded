@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Vulpine Goliath",
+  "csvid": 13595,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{4}{G}{G}",
+        "power": "6",
+        "toughness": "5",
+        "oracle_id": "e4c96980-31ed-494e-89db-c0a0f1fd23fd",
+        "keyword": "Trample"
+      },
+      "oracle_text": "Trample",
+      "variants": [
+        "blocked_0",
+        "blocked_1",
+        "unblocked_0",
+        "unblocked_1"
+      ]
+    }
+  ]
+}

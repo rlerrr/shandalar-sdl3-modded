@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Moss Kami",
+  "csvid": 7307,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{5}{G}",
+        "power": "5",
+        "toughness": "5",
+        "oracle_id": "3ddd58a3-85f6-40ba-812f-057c0c4417a7",
+        "keyword": "Trample"
+      },
+      "oracle_text": "Trample",
+      "variants": [
+        "blocked_0",
+        "blocked_1",
+        "unblocked_0",
+        "unblocked_1"
+      ]
+    }
+  ]
+}

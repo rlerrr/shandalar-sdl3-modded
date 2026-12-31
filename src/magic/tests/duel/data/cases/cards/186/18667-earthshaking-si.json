@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Earthshaking Si",
+  "csvid": 18667,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{5}{G}",
+        "power": "5",
+        "toughness": "5",
+        "oracle_id": "62c4d349-a18e-40a2-8cc3-244c219dec7f",
+        "keyword": "Trample"
+      },
+      "oracle_text": "Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)",
+      "variants": [
+        "blocked_0",
+        "blocked_1",
+        "unblocked_0",
+        "unblocked_1"
+      ]
+    }
+  ]
+}

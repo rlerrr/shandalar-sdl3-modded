@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Wall of Mist",
+  "csvid": 19050,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{1}{U}",
+        "power": "0",
+        "toughness": "5",
+        "oracle_id": "b2ca8824-6bd8-4aa3-b156-618118eb98a4",
+        "keyword": "Defender"
+      },
+      "oracle_text": "Defender",
+      "variants": [
+        "attack_0",
+        "attack_1",
+        "defend_0",
+        "defend_1"
+      ]
+    }
+  ]
+}

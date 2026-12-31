@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Sokenzan Bruiser",
+  "csvid": 7382,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{4}{R}",
+        "power": "3",
+        "toughness": "3",
+        "oracle_id": "934d42b2-5dca-4a29-82d3-6778796178d9",
+        "keyword": "Mountainwalk"
+      },
+      "oracle_text": "Mountainwalk (This creature can't be blocked as long as defending player controls a Mountain.)",
+      "variants": [
+        "matching_land_0",
+        "matching_land_1",
+        "different_land_0",
+        "different_land_1"
+      ]
+    }
+  ]
+}

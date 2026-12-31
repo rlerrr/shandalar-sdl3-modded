@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Zodiac Dog",
+  "csvid": 4326,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{2}{R}",
+        "power": "2",
+        "toughness": "2",
+        "oracle_id": "4431ec11-9bd7-4750-8bc7-378beba06201",
+        "keyword": "Mountainwalk"
+      },
+      "oracle_text": "Mountainwalk (This creature can't be blocked as long as defending player controls a Mountain.)",
+      "variants": [
+        "matching_land_0",
+        "matching_land_1",
+        "different_land_0",
+        "different_land_1"
+      ]
+    }
+  ]
+}

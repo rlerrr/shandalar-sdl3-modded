@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Kitesail Scout",
+  "csvid": 15358,
+  "recipes": [
+    {
+      "family": "evasion_and_damage",
+      "version": 2,
+      "params": {
+        "mana_cost": "{W}",
+        "power": "1",
+        "toughness": "1",
+        "oracle_id": "b365a7dd-fed1-40f8-9544-2b5bc1af761c",
+        "keywords": [
+          "flying"
+        ]
+      },
+      "oracle_text": "Flying",
+      "variants": [
+        "open_0",
+        "open_1",
+        "flyer_0",
+        "flyer_1",
+        "ground_0",
+        "ground_1",
+        "reach_0",
+        "reach_1"
+      ]
+    }
+  ]
+}

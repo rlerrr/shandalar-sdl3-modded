@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Guardians of Meletis",
+  "csvid": 13452,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{3}",
+        "power": "0",
+        "toughness": "6",
+        "oracle_id": "7604aac7-82ae-4f5b-888d-a008754f716a",
+        "keyword": "Defender"
+      },
+      "oracle_text": "Defender (This creature can't attack.)",
+      "variants": [
+        "attack_0",
+        "attack_1",
+        "defend_0",
+        "defend_1"
+      ]
+    }
+  ]
+}

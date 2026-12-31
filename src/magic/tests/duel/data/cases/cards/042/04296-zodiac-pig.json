@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Zodiac Pig",
+  "csvid": 4296,
+  "recipes": [
+    {
+      "family": "single_keyword_combat",
+      "version": 2,
+      "params": {
+        "mana_cost": "{3}{B}",
+        "power": "3",
+        "toughness": "3",
+        "oracle_id": "eb0a0515-7fa4-4319-9fc3-7a31c608ce9b",
+        "keyword": "Swampwalk"
+      },
+      "oracle_text": "Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)",
+      "variants": [
+        "matching_land_0",
+        "matching_land_1",
+        "different_land_0",
+        "different_land_1"
+      ]
+    }
+  ]
+}
