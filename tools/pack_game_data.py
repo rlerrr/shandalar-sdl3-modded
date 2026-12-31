@@ -53,7 +53,7 @@ def game_files(root, extra):
             path = Path(folder) / name
             known = (path.suffix.lower() in EXTENSIONS if path.suffix else
                      (relative / name).as_posix().lower().startswith(NO_EXTENSION))
-            if relative.as_posix() == "mods" and path.suffix.lower() == ".zip":
+            if relative.as_posix() == "mods" and (path.suffix.lower() == ".zip" or name == "mods.json"):
                 known = True
             # The Scryfall index, without which no card art is downloaded.
             known = known or name.lower() == "printings.bin"

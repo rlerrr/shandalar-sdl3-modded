@@ -5,6 +5,7 @@
 #include "platform/legacy_io.h"
 #include "platform/mod_overlay.h"
 #include "card_pool.h"
+#include "campaign_catalog.h"
 #include <SDL3/SDL_filesystem.h>
 #include <stdio.h>
 #include <string.h>
@@ -474,27 +475,7 @@ int DrawOpeningMenuEntry(int entry_index, int visual_state)
 
 /* The ZIP stem is also the stable save namespace. Only offer local files
  * with simple names, never paths supplied by an overlay. */
-static char active_campaign[69];
-
-static int CompareCampaigns(const void *a, const void *b)
-{
-  return SDL_strcasecmp(*(char *const *)a, *(char *const *)b);
-}
-
-static void CampaignTitle(const char *name, char title[69])
-{
-  if (!*name) {
-    strcpy(title, "Original campaign");
-    return;
-  }
-  size_t i;
-  for (i = 0; name[i] != '.'; ++i) {
-    char ch = name[i];
-    if (ch == '-' || ch == '_') ch = ' ';
-    title[i] = i && title[i-1] != ' ' ? ch : SDL_toupper(ch);
-  }
-  title[i] = 0;
-}
+static char active_campaign[sizeof(((Campaign *)0)->file)];
 
 static int PrepareCampaign(void)
 {
@@ -530,37 +511,53 @@ static int SwitchCampaign(const char *folder, const char *name)
   return 1;
 }
 
-static void ChooseCampaign(const char *folder, char **files, int count)
+static void RememberCampaign(const char *file)
 {
-  const int page = 10;
-  int left = global_screen_width / 4, top = global_screen_height / 8;
-  int start = 0;
-  g_page0_window_bounds->font_slot = 6;
-  for (;;) {
-    char text[1024] = "Choose a campaign\n Original campaign\n";
-    int end = SDL_min(start + page, count);
-    for (int i = start; i < end; ++i) {
-      char title[69];
-      CampaignTitle(files[i], title);
-      SDL_strlcat(text, " ", sizeof(text));
-      SDL_strlcat(text, title, sizeof(text));
-      SDL_strlcat(text, "\n", sizeof(text));
-    }
-    if (count > page) SDL_strlcat(text, " More campaigns\n", sizeof(text));
-    int choice = RunTextMenuAtWithCancel(text, left, top);
-    if (choice < 0) break;
-    if (choice > end - start) {
-      start = end == count ? 0 : end;
-      continue;
-    }
-    if (!SwitchCampaign(folder, choice ? files[start + choice - 1] : ""))
-    {
-      char message[] = "Could not load campaign.\n OK\n";
-      RunTextMenuAt(message, left, top);
-    }
-    break;
+  HKEY key;
+  if (RegCreateKeyExA(HKEY_CURRENT_USER, WORLD_SETTINGS_REGISTRY_PATH, 0, NULL, 0,
+                      KEY_SET_VALUE, NULL, &key, NULL) != ERROR_SUCCESS)
+    return;
+  RegSetValueExA(key, "CampaignZip", 0, REG_SZ, (const BYTE *)file, (DWORD)strlen(file) + 1);
+  RegCloseKey(key);
+}
+
+static void RestoreCampaign(const char *folder, const Campaign *items, int count)
+{
+  HKEY key;
+  char file[sizeof(active_campaign)] = {0};
+  DWORD type, size = sizeof(file);
+  if (RegOpenKeyExA(HKEY_CURRENT_USER, WORLD_SETTINGS_REGISTRY_PATH, 0, KEY_QUERY_VALUE, &key) != ERROR_SUCCESS)
+    return;
+  LSTATUS status = RegQueryValueExA(key, "CampaignZip", NULL, &type, (BYTE *)file, &size);
+  RegCloseKey(key);
+  if (status != ERROR_SUCCESS || type != REG_SZ || !file[0]) return;
+
+  /* Only mount a discovered filename, never a path supplied by the registry. */
+  for (int i = 1; i < count; ++i) {
+    if (size == strlen(items[i].file) + 1 && !memcmp(file, items[i].file, size) &&
+        SwitchCampaign(folder, items[i].file))
+      return;
   }
+  RememberCampaign("");  /* Missing or unusable ZIP: stay on All Cards. */
+}
+
+static void DrawOpeningFooter(Campaign *current)
+{
+  const int margin = ScaleUiCoordinate(10);
+  const int y = global_screen_height - GetFontLineHeight(1) - ScaleUiCoordinate(5);
   g_page0_window_bounds->font_slot = 1;
+  int right = global_screen_width - margin - MeasureTextLineWidth(SHANDALAR_BUILD_VERSION);
+  DrawFormattedTextShadowed(g_page0_window_bounds, 0xff, right, y, "%s", SHANDALAR_BUILD_VERSION);
+  if (current) {
+    char label[sizeof(current->title)];
+    SDL_strlcpy(label, current->title, sizeof(label));
+    size_t n = strlen(label);
+    while (n > 3 && MeasureTextLineWidth(label) > right - margin * 2) {
+      --n;
+      strcpy(label + n - 3, "...");
+    }
+    DrawFormattedTextShadowed(g_page0_window_bounds, 0xff, margin, y, "%s", label);
+  }
 }
 
 // FUNCTION: SHANDALAR 0x004a0834
@@ -579,16 +576,16 @@ int RunOpeningMenu(void)
   char absolute[1536];
   folder = shandalar_sdl_path(folder, absolute, sizeof(absolute));
 #endif
-  int count = 0, found = 0;
-  char **files = SDL_GlobDirectory(folder, "*.zip", SDL_GLOB_CASEINSENSITIVE, &found);
-  for (int i = 0; files && i < found; ++i) {
-    size_t len = strlen(files[i]);
-    if (len > 4 && len <= 68 &&
-        strspn(files[i], "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_") == len - 4)
-      files[count++] = files[i];
+  int count, current = 0;
+  Campaign *campaigns = LoadCampaignCatalog(folder, &count);
+  static int restored;
+  if (campaigns && !restored) {
+    RestoreCampaign(folder, campaigns, count);
+    restored = 1;
   }
-  if (count > 1) qsort(files, count, sizeof(*files), CompareCampaigns);
-  int controls = count || active_campaign[0] ? 5 : 4;
+  for (int i = 1; i < count; ++i)
+    if (!strcmp(active_campaign, campaigns[i].file)) current = i;
+  int controls = count > 1 || (count && active_campaign[0]) ? 5 : 4;
 
   if (g_opening_menu_strings_loaded == 0)
   {
@@ -616,21 +613,7 @@ loop:
                           global_screen_height);
 
   FadeInPaletteFromGray(0, g_default_palette_fade_steps);
-  g_page0_window_bounds->font_slot = 5;
-  g_page0_window_bounds->font_slot = 1;
-  DrawFormattedTextNoShadowCentered(
-      g_page0_window_bounds, 0xff, global_screen_width / 2,
-      global_screen_height - GetFontLineHeight(g_page0_window_bounds->font_slot),
-      "%s", SHANDALAR_BUILD_VERSION);
-
-  if (controls == 5) {
-    char title[69];
-    CampaignTitle(active_campaign, title);
-    g_page0_window_bounds->font_slot = 5;
-    DrawFormattedTextShadowedCentered(g_page0_window_bounds, 0xff, global_screen_width / 2,
-                                     ScaleUiCoordinate(216), "%s", title);
-    g_page0_window_bounds->font_slot = 1;
-  }
+  DrawOpeningFooter(campaigns ? &campaigns[current] : NULL);
 
   g_opening_menu_entry_enabled[2] = AdventureSaveExists(save_name);
   for (loop_index = 4; loop_index < 0xe; loop_index = loop_index + 1)
@@ -737,7 +720,16 @@ loop:
 
   if (g_menu_selection_value == 6)
   {
-    ChooseCampaign(folder, files, count);
+    int choice = PickCampaign(campaigns, count, current);
+    if (choice >= 0) {
+      if (SwitchCampaign(folder, campaigns[choice].file)) {
+        current = choice;
+        RememberCampaign(active_campaign);
+      } else {
+        char message[] = "Could not load campaign.\n OK\n";
+        RunTextMenuAt(message, global_screen_width / 3, global_screen_height / 3);
+      }
+    }
     goto loop;
   }
   if (g_menu_selection_value == 4)
@@ -749,7 +741,7 @@ loop:
   }
   else
   {
-    SDL_free(files);
+    SDL_free(campaigns);
     return g_menu_selection_value - 1;
   }
 }

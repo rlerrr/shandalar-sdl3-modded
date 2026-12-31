@@ -13,6 +13,9 @@
 #include "drawcardlib/src/pic.h"
 #include "deckdll/src/magsnd.h"
 
+#define WORLD_SETTINGS_REGISTRY_PATH \
+  "Software\\MicroProse\\Magic: The Gathering\\WorldSettings"
+
 typedef struct
 {
   int first;

@@ -43,6 +43,18 @@ add_library(adventure_protobuf STATIC
 target_compile_definitions(adventure_protobuf PUBLIC PB_FIELD_32BIT)
 target_include_directories(adventure_protobuf PUBLIC save/nanopb PRIVATE "${SHANDALAR_SRC_ROOT}")
 
+# Only build the JSON reader, without cJSON's tools, tests or install rules.
+FetchContent_Declare(cjson
+  URL https://codeload.github.com/DaveGamble/cJSON/tar.gz/refs/tags/v1.7.19
+  URL_HASH SHA256=7fa616e3046edfa7a28a32d5f9eacfd23f92900fe1f8ccd988c1662f30454562
+  SOURCE_SUBDIR unused
+)
+FetchContent_MakeAvailable(cjson)
+add_library(campaign_catalog STATIC src/campaign_catalog.c "${cjson_SOURCE_DIR}/cJSON.c")
+target_include_directories(campaign_catalog PRIVATE "${cjson_SOURCE_DIR}")
+target_compile_definitions(campaign_catalog PRIVATE CJSON_HIDE_SYMBOLS CJSON_NESTING_LIMIT=32)
+target_link_libraries(campaign_catalog PUBLIC SDL3::SDL3)
+
 add_library(shandalar_duel_engine STATIC
   src/shandalar.c
   src/adventure_input.c
@@ -60,6 +72,7 @@ add_library(shandalar_duel_engine STATIC
   src/opt57_shandalar_only.c
   src/opt57_shandalar_ui_fx.c
   src/openingMenu.c
+  src/campaign_menu.c
   src/adventureWorldUi.c
   src/world_lair_monster_slots.c
   src/world_lair_monster_encounter.c
@@ -167,6 +180,7 @@ target_include_directories(shandalar_duel_engine BEFORE PUBLIC
 )
 target_link_libraries(shandalar_duel_engine PUBLIC
   adventure_protobuf
+  campaign_catalog
   manalinkeh_static
   deckdll_modded
   cardart_modded
@@ -289,6 +303,9 @@ if(EMSCRIPTEN)
     # filesystem before the first opening menu, ahead of the async art bundle.
     file(GLOB campaign_zips CONFIGURE_DEPENDS LIST_DIRECTORIES false
       RELATIVE "${SHANDALAR_MODDED_ASSET_DIR}" "${SHANDALAR_MODDED_ASSET_DIR}/mods/*.zip")
+    if(EXISTS "${SHANDALAR_MODDED_ASSET_DIR}/mods/mods.json")
+      list(APPEND shandalar_opening_preload_assets mods/mods.json)
+    endif()
     list(APPEND shandalar_opening_preload_assets ${campaign_zips})
     set(shandalar_preload_response "")
     foreach(shandalar_preload_entry IN LISTS shandalar_opening_preload_assets)
@@ -516,6 +533,14 @@ target_compile_definitions(card_image_cache_test PRIVATE SHANDALAR_SDL_WIN32_COM
 target_link_libraries(card_image_cache_test PRIVATE shandalar_duel_engine)
 if(SHANDALAR_BUILD_TESTS AND NOT EMSCRIPTEN AND SHANDALAR_MODDED_ASSET_DIR)
   add_test(NAME card_image_cache_test COMMAND card_image_cache_test "${SHANDALAR_MODDED_ASSET_DIR}")
+endif()
+
+add_executable(campaign_catalog_test EXCLUDE_FROM_ALL tests/campaign_catalog_test.c)
+target_include_directories(campaign_catalog_test PRIVATE src)
+target_link_libraries(campaign_catalog_test PRIVATE campaign_catalog)
+if(SHANDALAR_BUILD_TESTS AND NOT EMSCRIPTEN)
+  set_property(TARGET campaign_catalog_test PROPERTY EXCLUDE_FROM_ALL FALSE)
+  add_test(NAME campaign_catalog_test COMMAND campaign_catalog_test)
 endif()
 
 add_executable(adventure_deck_test EXCLUDE_FROM_ALL tests/adventure_deck_test.c)

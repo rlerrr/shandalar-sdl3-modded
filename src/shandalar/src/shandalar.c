@@ -37,8 +37,6 @@
 #endif
 
 #define OVERWORLD_LOGIC_INTERVAL_NS (60ULL * 1000000ULL)
-#define WORLD_SETTINGS_REGISTRY_PATH \
-  "Software\\MicroProse\\Magic: The Gathering\\WorldSettings"
 
 // This may seem low but it's higher than original (16.67), and much higher when movement speed drops
 #define DEFAULT_OVERWORLD_TARGET_FPS 20.0
