@@ -244,7 +244,6 @@ extern int g_shandalar_initialized;
 extern DIBSurface *g_graphics_pages[10];
 extern char g_ui_message_buffer[0x1000];
 extern int g_adventure_world_exit_requested;
-void PromptAdventureExit(void);
 extern unsigned int g_load_menu_valid_slot_mask;
 extern char g_save_file_path[13];
 extern int g_selected_save_slot_index;

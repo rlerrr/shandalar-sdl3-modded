@@ -603,6 +603,10 @@ loop:
   g_menu_selection_value = -1;
 
   AnimatePaletteToColor(0, g_default_palette_fade_steps);
+  /* Campaign backgrounds without a palette expect the adventure colors
+   * installed at session startup, before the original title replaced them. */
+  if (shandalar_mod_contains("menubak.pic"))
+    ShandalarLoadPcxIntoPageNoPalette("advfac64.pic");
   LoadPcxResource(1, 0, 0, "menubak.pic",
                   (g_graphics_bpp == 8) ? &g_palette_data_words : (RpBitsPalettePacket *)1);
 
