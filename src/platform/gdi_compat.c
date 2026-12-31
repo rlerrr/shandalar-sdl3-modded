@@ -973,49 +973,77 @@ static BOOL stretch_blt_bgr24_to_indexed(HDC dst, int dx, int dy,
   return TRUE;
 }
 
-/* BitBlt between bitmaps of which one or both are finer than the game's
- * pixels; all coordinates are real pixels. */
+/* Intersect once per blit. Keep the original origin for nearest-neighbor sampling. */
+static RECT visible_blit_rect(HDC dc, int x, int y, int width, int height)
+{
+  RECT r = {max(0, x), max(0, y), min(dc->bitmap->width, x + width),
+            min(dc->bitmap->height, y + height)};
+  if (dc->has_clip) {
+    r.left = max(r.left, dc->clip.left);
+    r.top = max(r.top, dc->clip.top);
+    r.right = min(r.right, dc->clip.right);
+    r.bottom = min(r.bottom, dc->clip.bottom);
+  }
+  return r;
+}
+
+static int can_copy_true_color(HDC dst, HDC src, DWORD rop)
+{
+  return rop == SRCCOPY && !dst->has_excluded_clip &&
+         is_true_color_bitmap(dst->bitmap) && is_true_color_bitmap(src->bitmap);
+}
+
+/* All coordinates are real pixels. */
 static BOOL scaled_blt(HDC dst, int dx, int dy, int dw, int dh,
                        HDC src, int sx, int sy, int sw, int sh, DWORD rop)
 {
   int x, y;
   if (dw <= 0 || dh <= 0 || sw <= 0 || sh <= 0)
     return TRUE;
-  if (dw == sw && dh == sh && rop == SRCCOPY && !dst->has_excluded_clip &&
-      is_true_color_bitmap(dst->bitmap) && is_true_color_bitmap(src->bitmap)) {
-    /* The common case, the duel's back buffer to a window: whole rows. */
-    int left = dx, top = dy, right = dx + dw, bottom = dy + dh;
-    if (dst->has_clip) {
-      left = max(left, dst->clip.left);
-      top = max(top, dst->clip.top);
-      right = min(right, dst->clip.right);
-      bottom = min(bottom, dst->clip.bottom);
-    }
-    left = max(left, max(0, dx - sx));
-    top = max(top, max(0, dy - sy));
-    right = min(right, min(dst->bitmap->width, dx - sx + src->bitmap->width));
-    bottom = min(bottom, min(dst->bitmap->height, dy - sy + src->bitmap->height));
-    {
-      const int target_bytes = dst->bitmap->bits_per_pixel / 8;
-      const int source_bytes = src->bitmap->bits_per_pixel / 8;
+  if (can_copy_true_color(dst, src, rop) &&
+      (dst->bitmap != src->bitmap || (dw == sw && dh == sh))) {
+    RECT r = visible_blit_rect(dst, dx, dy, dw, dh);
+    int left = r.left, top = r.top, right = r.right, bottom = r.bottom;
+    const int target_bytes = dst->bitmap->bits_per_pixel / 8;
+    const int source_bytes = src->bitmap->bits_per_pixel / 8;
+    if (left >= right || top >= bottom)
+      return TRUE;
+    if (dw != sw || dh != sh) {
       for (y = top; y < bottom; ++y) {
+        const int source_y = sy + (y - dy) * sh / dh;
+        const unsigned char *row = pixel_at(src->bitmap, 0, source_y);
         unsigned char *target = pixel_at(dst->bitmap, left, y);
-        const unsigned char *source = pixel_at(src->bitmap, sx + left - dx, sy + y - dy);
-        if (!target || !source || right <= left)
-          continue;
-        if (target_bytes == source_bytes) {
-          memmove(target, source, (size_t)(right - left) * (size_t)target_bytes);
+        if (!row) continue;
+        for (x = left; x < right; ++x, target += target_bytes) {
+          const int source_x = sx + (x - dx) * sw / dw;
+          if (source_x < 0 || source_x >= src->bitmap->width) continue;
+          memcpy(target, row + source_x * source_bytes, 3);
+          if (target_bytes == 4) target[3] = 0xff;
+        }
+      }
+      return TRUE;
+    }
+    /* The common case, the duel's back buffer to a window: whole rows. */
+    left = max(left, dx - sx);
+    top = max(top, dy - sy);
+    right = min(right, dx - sx + src->bitmap->width);
+    bottom = min(bottom, dy - sy + src->bitmap->height);
+    if (left >= right) return TRUE;
+    for (y = top; y < bottom; ++y) {
+      unsigned char *target = pixel_at(dst->bitmap, left, y);
+      const unsigned char *source = pixel_at(src->bitmap, sx + left - dx, sy + y - dy);
+      if (target_bytes == source_bytes) {
+        memmove(target, source, (size_t)(right - left) * (size_t)target_bytes);
+        if (target_bytes == 4)
+          for (x = left; x < right; ++x)
+            target[(x - left) * 4 + 3] = 0xff;
+      } else {
+        for (x = left; x < right; ++x, target += target_bytes, source += source_bytes) {
+          target[0] = source[0];
+          target[1] = source[1];
+          target[2] = source[2];
           if (target_bytes == 4)
-            for (x = left; x < right; ++x)
-              target[(x - left) * 4 + 3] = 0xff;
-        } else {
-          for (x = left; x < right; ++x, target += target_bytes, source += source_bytes) {
-            target[0] = source[0];
-            target[1] = source[1];
-            target[2] = source[2];
-            if (target_bytes == 4)
-              target[3] = 0xff;
-          }
+            target[3] = 0xff;
         }
       }
     }
@@ -1045,7 +1073,8 @@ BOOL BitBlt(HDC dst, int dx, int dy, int width, int height, HDC src, int sx, int
   COLORREF *temp;
   if (!dst || !src || !dst->bitmap || !src->bitmap || width <= 0 || height <= 0)
     return FALSE;
-  if (dc_scale(dst) != 1 || dc_scale(src) != 1) {
+  if (dc_scale(dst) != 1 || dc_scale(src) != 1 ||
+      (dst->bitmap != src->bitmap && can_copy_true_color(dst, src, rop))) {
     const int ds = dc_scale(dst), ss = dc_scale(src);
     return scaled_blt(dst, dx * ds, dy * ds, width * ds, height * ds,
                       src, sx * ss, sy * ss, width * ss, height * ss, rop);
@@ -1124,6 +1153,8 @@ BOOL StretchBlt(HDC dst, int dx, int dy, int dw, int dh, HDC src, int sx, int sy
   sy *= dc_scale(src);
   sw *= dc_scale(src);
   sh *= dc_scale(src);
+  if (!flip_x && !flip_y && dst->bitmap != src->bitmap && can_copy_true_color(dst, src, rop))
+    return scaled_blt(dst, dx, dy, dw, dh, src, sx, sy, sw, sh, rop);
   if (rop == SRCCOPY && dst->bitmap->bits_per_pixel == 8 &&
       src->bitmap->bits_per_pixel == 24)
     return stretch_blt_bgr24_to_indexed(dst, dx, dy, dw, dh, src,
@@ -2910,6 +2941,33 @@ BOOL shandalar_dc_blit_bgra32(HDC dc, int dst_x, int dst_y,
   dst_height = logical_bottom - dst_y;
   if (dst_width <= 0 || dst_height <= 0)
     return FALSE;
+  if (alpha == 255 && !dc->has_excluded_clip && is_true_color_bitmap(dc->bitmap)) {
+    const int bytes = dc->bitmap->bits_per_pixel / 8;
+    RECT r = visible_blit_rect(dc, dst_x, dst_y, dst_width, dst_height);
+    if (r.left >= r.right) return TRUE;
+    for (y = r.top; y < r.bottom; ++y) {
+      int source_y = src_y + (y - dst_y) * src_height / dst_height;
+      unsigned char *target = pixel_at(dc->bitmap, r.left, y);
+      const unsigned char *row;
+      if (source_y < 0 || source_y >= image_height) continue;
+      row = (const unsigned char *)pixels + source_y * pitch_bytes;
+      for (x = r.left; x < r.right; ++x, target += bytes) {
+        int source_x = src_x + (x - dst_x) * src_width / dst_width;
+        const unsigned char *source;
+        if (source_x < 0 || source_x >= image_width) continue;
+        source = row + source_x * 4;
+        if (!source[3]) continue;
+        if (source[3] == 255) {
+          memcpy(target, source, 3);
+        } else {
+          for (int c = 0; c < 3; ++c)
+            target[c] = (source[c] * source[3] + target[c] * (255 - source[3]) + 127) / 255;
+        }
+        if (bytes == 4) target[3] = 255;
+      }
+    }
+    return TRUE;
+  }
   for (y = 0; y < dst_height; ++y) {
     int source_y = src_y + y * src_height / dst_height;
     if (source_y < 0 || source_y >= image_height)

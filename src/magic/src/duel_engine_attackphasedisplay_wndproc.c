@@ -11,6 +11,9 @@
 #include "magic/src/global_state.h"
 #include "magic/src/global_strings.h"
 #include "magic/src/shared_startup.h"
+#include "magic/src/phase_background.h"
+
+static PhaseBackground backgrounds[4];
 
 #define ATTACK_PHASE_DISPLAY_COMMAND_HELP 0x64
 #define ATTACK_PHASE_DISPLAY_COMMAND_STOP_BASE 0x96
@@ -701,6 +704,8 @@ int register_MAGICGAME_AttackPhaseDisplayClass(LPCSTR class_name)
 // FUNCTION: SHANDALAR 0x0055a13b
 void destroy_MAGICGAME_AttackPhaseDisplayClass(LPCSTR class_name)
 {
+  for (int i = 0; i < 4; ++i)
+    release_phase_background(&backgrounds[i]);
   (void)class_name;
   if (ATTACK_PHASE_DISPLAY_PIC != (HBITMAP)0)
     delete_and_close_object(ATTACK_PHASE_DISPLAY_PIC);
@@ -712,8 +717,7 @@ void destroy_MAGICGAME_AttackPhaseDisplayClass(LPCSTR class_name)
 // FUNCTION: SHANDALAR 0x0055bf91
 LRESULT CALLBACK wndproc_MAGICGAME_AttackPhaseDisplayClass(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam)
 {
-  int paint_selected_phase_index;
-  int phase_index;
+  int strip;
   int menu_count;
   int selected_phase;
   int phase_flags[38];
@@ -730,7 +734,7 @@ LRESULT CALLBACK wndproc_MAGICGAME_AttackPhaseDisplayClass(HWND hwnd, UINT msg, 
   HRGN paint_clip_region;
   HDC paint_dc;
   int paint_selected_phase;
-  msvc_bitmap_t paint_bitmap;
+  BITMAP paint_bitmap;
   PAINTSTRUCT paint;
   int paint_saved_dc;
   RECT paint_phase_rect;
@@ -956,14 +960,10 @@ LRESULT CALLBACK wndproc_MAGICGAME_AttackPhaseDisplayClass(HWND hwnd, UINT msg, 
     if (ATTACK_PHASE_DISPLAY_PIC != (HBITMAP)0)
     {
       GetObjectA(ATTACK_PHASE_DISPLAY_PIC, sizeof(paint_bitmap), &paint_bitmap);
-      if (paint_player == 1)
-        phase_index = 0;
-      else
-        phase_index = paint_bitmap.bmWidth / 2;
-      DrawBitmapSubrectToRect(paint_dc, &paint_client_rect, ATTACK_PHASE_DISPLAY_PIC,
-                              phase_index, 0,
-                              paint_bitmap.bmWidth / 4,
-                              paint_bitmap.bmHeight);
+      strip = paint_player == 1 ? 0 : 2;
+      draw_phase_background(&backgrounds[strip], paint_dc, &paint_client_rect,
+                            ATTACK_PHASE_DISPLAY_PIC, &paint_bitmap,
+                            strip * paint_bitmap.bmWidth / 4, paint_bitmap.bmWidth / 4);
     }
     else
     {
@@ -978,15 +978,9 @@ LRESULT CALLBACK wndproc_MAGICGAME_AttackPhaseDisplayClass(HWND hwnd, UINT msg, 
       SelectClipRgn(paint_dc, paint_clip_region);
       if (ATTACK_PHASE_DISPLAY_PIC != (HBITMAP)0)
       {
-        GetObjectA(ATTACK_PHASE_DISPLAY_PIC, sizeof(paint_bitmap), &paint_bitmap);
-        if (paint_player == 1)
-          paint_selected_phase_index = paint_bitmap.bmWidth / 4;
-        else
-          paint_selected_phase_index = (paint_bitmap.bmWidth * 3) / 4;
-        DrawBitmapSubrectToRect(paint_dc, &paint_client_rect, ATTACK_PHASE_DISPLAY_PIC,
-                                paint_selected_phase_index, 0,
-                                paint_bitmap.bmWidth / 4,
-                                paint_bitmap.bmHeight);
+        draw_phase_background(&backgrounds[strip + 1], paint_dc, &paint_client_rect,
+                              ATTACK_PHASE_DISPLAY_PIC, &paint_bitmap,
+                              (strip + 1) * paint_bitmap.bmWidth / 4, paint_bitmap.bmWidth / 4);
       }
       else
       {

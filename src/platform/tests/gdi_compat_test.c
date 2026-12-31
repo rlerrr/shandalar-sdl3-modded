@@ -8,6 +8,63 @@
   return __LINE__; \
 } } while (0)
 
+/* An exclusion outside the bitmap forces the pixel-by-pixel reference paths
+ * without changing the visible region. Compare padding and alpha as well. */
+static int check_true_color_blits(int src_depth, int dst_depth, int scale)
+{
+  BITMAPINFO info = {0};
+  HDC src = CreateCompatibleDC(NULL);
+  HDC dst[2] = {CreateCompatibleDC(NULL), CreateCompatibleDC(NULL)};
+  HBITMAP source, target[2];
+  void *bits[2], *source_bits;
+  unsigned char bgra[5 * 3 * 4];
+  int pitch = (7 * scale * (dst_depth / 8) + 3) & ~3;
+  int size = pitch * 5 * scale;
+  HRGN clip = CreateRectRgn(1, 1, 6, 5);
+  CHECK(src && dst[0] && dst[1] && clip);
+  info.bmiHeader.biWidth = 5;
+  info.bmiHeader.biHeight = -3;
+  info.bmiHeader.biBitCount = src_depth;
+  source = CreateDIBSection(NULL, &info, DIB_RGB_COLORS, &source_bits, NULL, 0);
+  CHECK(source);
+  SelectObject(src, source);
+  for (int i = 0; i < 15; ++i) {
+    SetPixel(src, i % 5, i / 5, RGB(i * 13, i * 7, 255 - i));
+    bgra[i * 4] = i * 9;
+    bgra[i * 4 + 1] = 210 - i;
+    bgra[i * 4 + 2] = 127;
+    bgra[i * 4 + 3] = i % 3 == 0 ? 0 : i % 3 == 1 ? 128 : 255;
+  }
+  info.bmiHeader.biWidth = 7;
+  info.bmiHeader.biHeight = 5;
+  info.bmiHeader.biBitCount = dst_depth;
+  for (int i = 0; i < 2; ++i) {
+    target[i] = shandalar_create_scaled_dib_section(&info, &bits[i], scale);
+    CHECK(target[i]);
+    SelectObject(dst[i], target[i]);
+    CHECK(SelectClipRgn(dst[i], clip));
+    if (i) CHECK(ExcludeClipRect(dst[i], 10, 10, 11, 11));
+    memset(bits[i], 0x31, size);
+    CHECK(StretchBlt(dst[i], -1, 0, 9, 5, src, -1, 0, 7, 3, SRCCOPY));
+  }
+  CHECK(memcmp(bits[0], bits[1], size) == 0);
+  for (int i = 0; i < 2; ++i)
+    CHECK(BitBlt(dst[i], 0, 2, 7, 4, src, -1, 0, SRCCOPY));
+  CHECK(memcmp(bits[0], bits[1], size) == 0);
+  for (int i = 0; i < 2; ++i)
+    CHECK(shandalar_dc_blit_bgra32(dst[i], -1, 0, 8, 6, bgra, 20,
+                                   5, 3, 0, 0, 5, 3, 255));
+  CHECK(memcmp(bits[0], bits[1], size) == 0);
+  for (int i = 0; i < 2; ++i) {
+    DeleteDC(dst[i]);
+    DeleteObject(target[i]);
+  }
+  DeleteDC(src);
+  DeleteObject(source);
+  DeleteObject(clip);
+  return 0;
+}
+
 int main(void)
 {
   struct {
@@ -32,6 +89,10 @@ int main(void)
   uint32_t rgba[16];
   POINT mapped[2];
 
+  for (int scale = 1; scale <= 2; ++scale)
+    for (int src = 24; src <= 32; src += 8)
+      for (int dst = 24; dst <= 32; dst += 8)
+        CHECK(check_true_color_blits(src, dst, scale) == 0);
   memset(&palette_data, 0, sizeof(palette_data));
   palette_data.version = 0x300;
   palette_data.count = 256;

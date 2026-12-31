@@ -10,6 +10,9 @@
 #include "magic/src/global_state.h"
 #include "magic/src/global_strings.h"
 #include "magic/src/shared_startup.h"
+#include "magic/src/phase_background.h"
+
+static PhaseBackground backgrounds[2];
 
 #define PHASE_DISPLAY_SELECTED_CARD_OFFSET 0
 #define PHASE_DISPLAY_SELECTED_PLAYER_OFFSET 4
@@ -414,6 +417,8 @@ int register_MAGICGAME_PhaseDisplayClass(LPCSTR class_name)
 // FUNCTION: SHANDALAR 0x00559ff4
 void destroy_MAGICGAME_PhaseDisplayClass(LPCSTR class_name)
 {
+  for (int i = 0; i < 2; ++i)
+    release_phase_background(&backgrounds[i]);
   if (g_phase_display_menu != (HMENU)0)
   {
     DestroyMenu(g_phase_display_menu);
@@ -455,6 +460,7 @@ LRESULT CALLBACK wndproc_MAGICGAME_PhaseDisplayClass(HWND hwnd, UINT msg, WPARAM
   HDC paint_dc;
   int paint_hit_phase;
   BITMAP paint_bitmap;
+  int strip_width;
   PAINTSTRUCT paint;
   int paint_saved_dc;
   RECT paint_phase_rect;
@@ -760,9 +766,10 @@ LRESULT CALLBACK wndproc_MAGICGAME_PhaseDisplayClass(HWND hwnd, UINT msg, WPARAM
     if (g_magicgame_phase_display_pic != (HANDLE)0)
     {
       GetObjectA(g_magicgame_phase_display_pic, sizeof(BITMAP), &paint_bitmap);
-      DrawBitmapSubrectToRect(paint_dc, &paint_client_rect, g_magicgame_phase_display_pic, 0, 0,
-                              paint_bitmap.bmWidth / g_phase_display_bitmap_divisor,
-                              paint_bitmap.bmHeight);
+      strip_width = paint_bitmap.bmWidth / g_phase_display_bitmap_divisor;
+      draw_phase_background(&backgrounds[0], paint_dc, &paint_client_rect,
+                            g_magicgame_phase_display_pic, &paint_bitmap,
+                            0, strip_width);
     }
     else
     {
@@ -777,12 +784,9 @@ LRESULT CALLBACK wndproc_MAGICGAME_PhaseDisplayClass(HWND hwnd, UINT msg, WPARAM
       SelectClipRgn(paint_dc, paint_clip_region);
       if (g_magicgame_phase_display_pic != (HANDLE)0)
       {
-        GetObjectA(g_magicgame_phase_display_pic, sizeof(BITMAP), &paint_bitmap);
-        DrawBitmapSubrectToRect(paint_dc, &paint_client_rect, g_magicgame_phase_display_pic,
-                                paint_bitmap.bmWidth -
-                                    (paint_bitmap.bmWidth / g_phase_display_bitmap_divisor),
-                                0, paint_bitmap.bmWidth / g_phase_display_bitmap_divisor,
-                                paint_bitmap.bmHeight);
+        draw_phase_background(&backgrounds[1], paint_dc, &paint_client_rect,
+                              g_magicgame_phase_display_pic, &paint_bitmap,
+                              paint_bitmap.bmWidth - strip_width, strip_width);
       }
       else
       {
