@@ -31,6 +31,7 @@ usage() {
   echo "  SHANDALAR_ANDROID_KEYSTORE, SHANDALAR_ANDROID_KEYSTORE_PASS,"
   echo "  SHANDALAR_ANDROID_KEY_ALIAS signing key (default: Android's debug key)"
   echo "  ANDROID_HOME                Android SDK, with an NDK, platform and build tools"
+  echo "  SHANDALAR_ANDROID_API       numeric platform API (default: newest stable installed)"
   echo "  ANDROID_SERIAL              which device, if there are several"
 }
 for arg in "$@"; do
@@ -63,10 +64,18 @@ toolchain="$ndk/build/cmake/android.toolchain.cmake"
 build_tools_version=$(latest "$sdk/build-tools")
 [[ -n $build_tools_version ]] || fail "Android build tools not found in $sdk/build-tools."
 tools="$sdk/build-tools/$build_tools_version"
-platform=$(ls -1d "$sdk"/platforms/android-[0-9]* 2>/dev/null | sort -V | tail -1)
-[[ -f $platform/android.jar ]] || fail "No Android platform in $sdk/platforms."
-target_sdk=${platform##*-}
-target_sdk=${target_sdk%%.*}
+# A preview directory such as android-37-beta3 must never become a target codename.
+target_sdk=${SHANDALAR_ANDROID_API:-}
+if [[ -z $target_sdk ]]; then
+  for candidate in "$sdk"/platforms/android-*; do
+    [[ -f "$candidate/android.jar" && ${candidate##*/} =~ ^android-([1-9][0-9]*)$ ]] || continue
+    api=${BASH_REMATCH[1]}
+    if (( api > ${target_sdk:-0} )); then target_sdk=$api; fi
+  done
+fi
+[[ $target_sdk =~ ^[1-9][0-9]*$ ]] || fail "Set SHANDALAR_ANDROID_API to an installed numeric Android API level."
+platform="$sdk/platforms/android-$target_sdk"
+[[ -f "$platform/android.jar" ]] || fail "Missing Android platform: $platform/android.jar"
 for command in cmake ninja java javac keytool zip git python3; do
   command -v "$command" >/dev/null 2>&1 || fail "Missing required command: $command"
 done

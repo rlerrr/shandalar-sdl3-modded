@@ -267,19 +267,21 @@ jobs:
     name: Build Android (arm64)
     needs: [verify-tag, game-data]
     runs-on: ubuntu-24.04
+    env:
+      SHANDALAR_ANDROID_API: '35'
     steps:
       - uses: actions/checkout@v7
         with:
           ref: ${{ needs.verify-tag.outputs.sha }}
           fetch-depth: 0
           persist-credentials: false
-      - name: Set up Android NDK
+      - name: Set up Android platform and NDK
         env:
           NDK_VERSION: 28.2.13676358
         run: |
           export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/$NDK_VERSION"
-          if [[ ! -d "$ANDROID_NDK_HOME" ]]; then
-            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;$NDK_VERSION"
+          if [[ ! -d "$ANDROID_NDK_HOME" || ! -f "$ANDROID_HOME/platforms/android-$SHANDALAR_ANDROID_API/android.jar" ]]; then
+            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;$NDK_VERSION" "platforms;android-$SHANDALAR_ANDROID_API"
           fi
           echo "ANDROID_NDK_HOME=$ANDROID_NDK_HOME" >> "$GITHUB_ENV"
       - uses: actions/download-artifact@v8
@@ -307,6 +309,8 @@ jobs:
           signer=$(ls -1 "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
           for apk in shandalar-android*.apk; do
             "$signer" verify "$apk"
+            "${signer%/*}/aapt" dump badging "$apk" > "$RUNNER_TEMP/badging.txt"
+            grep -Fx "targetSdkVersion:'$SHANDALAR_ANDROID_API'" "$RUNNER_TEMP/badging.txt"
             unzip -tq "$apk" lib/arm64-v8a/lib{magic-duel,shandalar}.so
           done
           unzip -p shandalar-android-full.apk assets/gamedata.zip > "$RUNNER_TEMP/data.zip"
