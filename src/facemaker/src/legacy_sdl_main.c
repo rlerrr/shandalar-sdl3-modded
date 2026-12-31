@@ -122,10 +122,6 @@ int main(int argc, char **argv)
 #ifdef __EMSCRIPTEN__
   asset_root = "/assets";
 #endif
-  if (!shandalar_mod_init_from_args(&argc, argv)) {
-    SDL_Log("facemaker: mod setup failed: %s", SDL_GetError());
-    return 1;
-  }
   for (i = 1; i < argc; ++i) {
     if (SDL_strcmp(argv[i], "--smoke") == 0)
       g_smoke_frames_remaining = 30;

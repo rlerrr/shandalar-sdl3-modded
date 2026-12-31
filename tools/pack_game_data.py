@@ -26,7 +26,7 @@ EXTENSIONS = {
 # The portrait maker's parts (FaceArt/fb1 ...) and the draft's card lists.
 NO_EXTENSION = ("faceart/fb", "draftsets")
 # Already compressed; deflating them again only takes time.
-STORED = {".avi", ".jpeg", ".jpg", ".png", ".webp"}
+STORED = {".avi", ".jpeg", ".jpg", ".png", ".webp", ".zip"}
 PICTURES = {".bmp", ".jpeg", ".jpg", ".pic", ".png", ".webp"}
 PERSONAL_FOLDERS = {"savegame", "screennames"}
 PERSONAL_FILES = {
@@ -53,6 +53,8 @@ def game_files(root, extra):
             path = Path(folder) / name
             known = (path.suffix.lower() in EXTENSIONS if path.suffix else
                      (relative / name).as_posix().lower().startswith(NO_EXTENSION))
+            if relative.as_posix() == "mods" and path.suffix.lower() == ".zip":
+                known = True
             # The Scryfall index, without which no card art is downloaded.
             known = known or name.lower() == "printings.bin"
             if (name.startswith(".") or not known

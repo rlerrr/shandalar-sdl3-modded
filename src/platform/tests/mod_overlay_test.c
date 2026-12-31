@@ -78,16 +78,13 @@ static int reads_as(const char *path, const char *expected)
   return size == strlen(expected) && strcmp(buffer, expected) == 0;
 }
 
-static void set_mod_env(const char *path)
+static int reject_base(void)
 {
-#ifdef _WIN32
-  _putenv_s("SHANDALAR_MOD_ZIP", path);
-#else
-  setenv("SHANDALAR_MOD_ZIP", path, 1);
-#endif
+  CHECK(!shandalar_mod_active());
+  return 0;
 }
 
-int main(int argc, char **argv)
+int main(void)
 {
   const char *names[] = {"overlay-test-base.bin", "Sound/Test.wav", "empty.bin", "directory/"};
   const char *contents[] = {"mod bytes", "compressed sound compressed sound compressed sound", "", ""};
@@ -97,16 +94,6 @@ int main(int argc, char **argv)
   char absolute[1024];
   int found;
 
-  if (argc > 1) {
-    /* Used by the host integration check with Module.modZip or ENV. */
-    CHECK(shandalar_mod_init_from_args(&argc, argv));
-    CHECK(reads_as("overlay-test-base.bin", "mod bytes"));
-    shandalar_mod_unload();
-    puts("WebAssembly host mod ZIP startup passed.");
-    return 0;
-  }
-
-  set_mod_env("");
   shandalar_assets_set_root(".");
   CHECK(SDL_SaveFile("overlay-test-base.bin", "base bytes", 10));
   CHECK(SDL_SaveFile("overlay-test-fallback.bin", "fallback", 8));
@@ -182,48 +169,19 @@ int main(int argc, char **argv)
     CHECK(!shandalar_mod_load("mod-overlay-test.zip"));
   }
 
-  /* CLI wins over environment, preserves other flags, and rejects repeats. */
   CHECK(make_zip(names, contents, 4, MZ_BEST_COMPRESSION, 0));
-  set_mod_env("missing.zip");
-  {
-    char *args[] = {"test", "assets", "--mod=mod-overlay-test.zip", "--smoke", NULL};
-    int argc = 4;
-    CHECK(shandalar_mod_init_from_args(&argc, args));
-    CHECK(argc == 3 && strcmp(args[1], "assets") == 0 && strcmp(args[2], "--smoke") == 0 && !args[3]);
-    CHECK(reads_as(names[0], "mod bytes"));
-    shandalar_mod_unload();
-  }
-  {
-    char *args[] = {"test", "--mod", "mod-overlay-test.zip", "assets", NULL};
-    int argc = 4;
-    CHECK(shandalar_mod_init_from_args(&argc, args));
-    CHECK(argc == 2 && strcmp(args[1], "assets") == 0 && !args[2]);
-    shandalar_mod_unload();
-  }
-  {
-    char *args[] = {"test", "--mod=a.zip", "--mod=b.zip", NULL};
-    int argc = 3;
-    CHECK(!shandalar_mod_init_from_args(&argc, args) && argc == 3);
-  }
-  {
-    char *args[] = {"test", "--mod", NULL};
-    int argc = 2;
-    CHECK(!shandalar_mod_init_from_args(&argc, args));
-    args[1] = "--mod=";
-    CHECK(!shandalar_mod_init_from_args(&argc, args));
-  }
-  set_mod_env("mod-overlay-test.zip");
-  {
-    char *args[] = {"test", NULL};
-    int argc = 1;
-    CHECK(shandalar_mod_init_from_args(&argc, args));
-    CHECK(reads_as(names[0], "mod bytes"));
-    shandalar_mod_unload();
-  }
-  set_mod_env("");
+  CHECK(shandalar_mod_switch("mod-overlay-test.zip", NULL));
+  CHECK(shandalar_mod_active());
+  CHECK(!shandalar_mod_switch("missing.zip", NULL));
+  CHECK(reads_as(names[0], "mod bytes"));
+  CHECK(!shandalar_mod_switch(NULL, reject_base));
+  CHECK(reads_as(names[0], "mod bytes"));
+  CHECK(shandalar_mod_switch("mod-overlay-test.zip", NULL));
+  CHECK(shandalar_mod_switch(NULL, NULL));
+  CHECK(reads_as(names[0], "New base"));
   remove("mod-overlay-test.zip");
   remove("overlay-test-base.bin");
   remove("overlay-test-fallback.bin");
-  puts("ZIP overlay, fallback, stream lifetime, and startup options passed.");
+  puts("ZIP overlay, fallback, stream lifetime, and campaign switching passed.");
   return 0;
 }

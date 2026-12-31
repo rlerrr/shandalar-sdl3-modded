@@ -35,6 +35,7 @@ int shandalar_card_pool_printing(int csvid, int printing);
 
 /* Adventure integration. Queries return -1 before initialization so extracted
  * engine tests and the standalone duel retain their original behavior. */
+void shandalar_card_pool_reset(void);
 void shandalar_card_pool_initialize(const char *directory);
 void shandalar_card_pool_on_database_loaded(const char *directory);
 int shandalar_card_pool_sale(int iid);

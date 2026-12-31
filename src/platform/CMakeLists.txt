@@ -41,13 +41,6 @@ if(SHANDALAR_BUILD_SHANDALAR)
   target_link_libraries(shandalar_platform PUBLIC SDL3_image::SDL3_image)
 endif()
 
-if(EMSCRIPTEN)
-  target_link_options(shandalar_platform INTERFACE
-    "--pre-js=${CMAKE_CURRENT_SOURCE_DIR}/mod_overlay.js")
-  set_property(TARGET shandalar_platform APPEND PROPERTY INTERFACE_LINK_DEPENDS
-    "${CMAKE_CURRENT_SOURCE_DIR}/mod_overlay.js")
-endif()
-
 if(SHANDALAR_BUILD_DECK OR SHANDALAR_BUILD_SHANDALAR)
   add_library(legacy_imgui STATIC
     "${imgui_SOURCE_DIR}/imgui.cpp"
@@ -114,13 +107,6 @@ if(SHANDALAR_BUILD_TESTS)
   if(EMSCRIPTEN)
     target_link_options(mod_overlay_test PRIVATE "-sASYNCIFY=1" "-sFORCE_FILESYSTEM=1" "-sFETCH=1" "-lidbfs.js")
     add_test(NAME mod_overlay_test COMMAND node "$<TARGET_FILE:mod_overlay_test>")
-    foreach(mod_host_mode bytes blob url env)
-      add_test(NAME mod_overlay_host_${mod_host_mode}
-        COMMAND node "${CMAKE_CURRENT_SOURCE_DIR}/tests/mod_overlay_host_test.cjs"
-                     "$<TARGET_FILE:mod_overlay_test>" "${mod_host_mode}")
-      set_tests_properties(mod_overlay_host_${mod_host_mode} PROPERTIES
-        PASS_REGULAR_EXPRESSION "WebAssembly host mod ZIP startup passed")
-    endforeach()
   else()
     add_test(NAME mod_overlay_test COMMAND mod_overlay_test)
   endif()

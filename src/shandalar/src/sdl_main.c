@@ -1050,10 +1050,6 @@ int main(int argc, char **argv)
 #ifdef SHANDALAR_MOBILE
   shandalar_report_install();
 #endif
-  if (!shandalar_mod_init_from_args(&argc, argv)) {
-    SDL_Log("shandalar: mod setup failed: %s", SDL_GetError());
-    return 1;
-  }
   asset_root = argc > 1 ? argv[1] : SHANDALAR_NATIVE_ASSET_ROOT;
 #ifdef __EMSCRIPTEN__
   asset_root = argc > 1 ? argv[1] : "/assets";

@@ -257,6 +257,7 @@ int g_mouse_x_snapshot;
 int g_mouse_y_snapshot;
 // GLOBAL: SHANDALAR 0x007898f0
 int g_mouse_button_mask_snapshot;
+static int return_to_title;
 // GLOBAL: SHANDALAR 0x007490f0
 DialogBoxSpriteBank g_dialog_box_sprite_bank;
 // GLOBAL: SHANDALAR 0x0058e050
@@ -778,6 +779,26 @@ opening_menu:
   ShutdownSharedStartup();
 }
 
+void PromptAdventureExit(void)
+{
+  g_page0_window_bounds->font_slot = 4;
+  LoadTextSectionLines("ADVstrings.txt", "SHUTDOWN");
+  size_t length = strlen(g_text_lines[0]);
+  snprintf(g_ui_message_buffer, sizeof(g_ui_message_buffer), "%s%s Main menu\n", g_text_lines[0],
+           length && g_text_lines[0][length - 1] == '\n' ? "" : "\n");
+  int choice = RunTextMenuAtScaled(g_ui_message_buffer, 100, 0x50);
+  SaveGameToSlot(3);
+  if (choice == 2 && g_save_errno) {
+    char message[] = "Could not save your campaign.\n OK\n";
+    RunTextMenuAtScaled(message, 100, 0x50);
+  } else if (choice == 1 || choice == 2) {
+    return_to_title = choice == 2;
+    g_adventure_world_exit_requested = 1;
+    return;
+  }
+  RefreshAdventureInterfaceLayout();
+}
+
 int RunTextMenuAtWithCancel(char *menu_text, int left_x, int top_y)
 {
   char menu_with_cancel[sizeof(g_ui_message_buffer)];
@@ -1075,6 +1096,12 @@ DWORD WINAPI AdventureWorkerThread(LPVOID unused)
   do
   {
     RunAdventureSession();
+    /* Overworld quit returns normally. Location menus longjmp back into
+     * RunAdventureSession. Both must finish shared shutdown before reentry. */
+    if (return_to_title) {
+      return_to_title = 0;
+      g_adventure_world_exit_requested = 0;
+    }
   } while (g_adventure_world_exit_requested == 0);
 
   UnloadFontSlot(5);

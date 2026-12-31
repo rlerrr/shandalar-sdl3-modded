@@ -175,11 +175,6 @@ int ReadIniSectionEntry(SDL_IOStream *file, char *line_out)
       return 1;
     }
   }
-  else
-  {
-    return 1;
-  }
-
   return 0;
 }
 
@@ -228,7 +223,7 @@ char *FindIniHeaderEntry(SDL_IOStream *file, char *headers_section_name, char *e
 }
 
 // FUNCTION: SHANDALAR 0x004c80d8
-char **LoadIniEscapedStringTable(SDL_IOStream *ini_file, char *section_name, char *scratch)
+static char **ReadButtonTable(SDL_IOStream *ini_file, char *section_name, int expected)
 {
   int entry_count_remaining;
   int entry_count;
@@ -245,19 +240,16 @@ char **LoadIniEscapedStringTable(SDL_IOStream *ini_file, char *section_name, cha
   }
 
   entry_line = strchr(entry_line, ':');
-  entry_count = atoi(entry_line + 1);
-  if (SeekIniLine(ini_file, BuildIniSectionHeader(section_name, scratch)) == 0)
+  if (!entry_line || atoi(entry_line + 1) != expected) return NULL;
+  entry_count = expected;
+  if (SeekIniLine(ini_file, BuildIniSectionHeader(section_name, NULL)) == 0)
   {
     return NULL;
   }
 
-  entry_table = malloc((size_t)entry_count * sizeof(*entry_table));
+  entry_table = calloc(entry_count, sizeof(*entry_table));
+  if (!entry_table) return NULL;
   table_entry_ptr = entry_table;
-  memset(entry_table, 0, (size_t)entry_count * sizeof(*entry_table));
-  strcpy(decoded_line, BuildIniSectionHeader(section_name, scratch));
-
-  assert(SeekIniLine(ini_file, decoded_line), "D:\\Newmagic\\multiplayer\\sid\\iniFile.c", 0x7b,
-         "Could not locate section header %s\n", decoded_line);
 
   while ((entry_count_remaining = entry_count--) != 0 && ReadIniSectionEntry(ini_file, decoded_line) != 0)
   {
@@ -281,6 +273,7 @@ char **LoadIniEscapedStringTable(SDL_IOStream *ini_file, char *section_name, cha
           entry_line = entry_line + 1;
           break;
         case 'x':
+          if (!entry_line[1] || !entry_line[2]) goto fail;
           *decoded_write_ptr = (char)((IniHexDigitToInt((int)entry_line[1]) << 4) +
                                       IniHexDigitToInt((int)entry_line[2]));
           decoded_write_ptr = decoded_write_ptr + 1;
@@ -298,9 +291,80 @@ char **LoadIniEscapedStringTable(SDL_IOStream *ini_file, char *section_name, cha
 
     *decoded_write_ptr = '\0';
     *table_entry_ptr = malloc(strlen(decoded_line) + 2);
+    if (!*table_entry_ptr) goto fail;
     strcpy(*table_entry_ptr, decoded_line);
     table_entry_ptr = table_entry_ptr + 1;
   }
 
-  return entry_table;
+  if (entry_count_remaining == 0) return entry_table;
+fail:
+  while (table_entry_ptr != entry_table) free(*--table_entry_ptr);
+  free(entry_table);
+  return NULL;
+}
+
+/* Screens keep their char ** for the process lifetime. Replace the strings
+ * in place so even screens initialized before a switch see the new labels. */
+static struct {
+  char *section;
+  int count;
+  char **rows;
+} buttons[] = {
+  {"done", 1}, {"openingMenu", 5}, {"diffCaption", 1}, {"diffs", 4},
+  {"colorCaption", 1}, {"colorMenuColors", 5}, {"colorMenuFlavor", 5},
+  {"cityInfo", 6}, {"mapButtons", 5}, {"dunClues", 2}, {"statText", 3}
+};
+#define BUTTON_TABLES (sizeof(buttons) / sizeof(buttons[0]))
+
+char **LoadIniEscapedStringTable(SDL_IOStream *file, char *section, char *scratch)
+{
+  (void)scratch;
+  for (size_t i = 0; i < BUTTON_TABLES; ++i) {
+    if (_stricmp(section, buttons[i].section)) continue;
+    if (!buttons[i].rows)
+      buttons[i].rows = ReadButtonTable(file, section, buttons[i].count);
+    return buttons[i].rows;
+  }
+  return NULL;
+}
+
+int ReloadCampaignText(void)
+{
+  extern SDL_IOStream *g_advbuttons_ini_file;
+  extern char *g_done_text_table_entry;
+  extern int LoadAdvStringsFile(const char *);
+  extern int LoadAdvBlocksFile(const char *);
+  char **pending[BUTTON_TABLES] = {0};
+  SDL_IOStream *file = shandalar_open_file_io("advButtons.txt", "rt");
+  if (!file) return 0;
+  for (size_t i = 0; i < BUTTON_TABLES; ++i) {
+    pending[i] = ReadButtonTable(file, buttons[i].section, buttons[i].count);
+    if (!pending[i]) goto fail;
+  }
+
+  if (!LoadAdvStringsFile("AdvStrings.txt") || !LoadAdvBlocksFile("AdvBlocks.txt"))
+    goto fail;
+  for (size_t i = 0; i < BUTTON_TABLES; ++i) {
+    if (!buttons[i].rows) {
+      buttons[i].rows = pending[i];
+      continue;
+    }
+    for (int j = 0; j < buttons[i].count; ++j) {
+      free(buttons[i].rows[j]);
+      buttons[i].rows[j] = pending[i][j];
+    }
+    free(pending[i]);
+  }
+  g_done_text_table_entry = buttons[0].rows[0];
+  shandalar_io_close(g_advbuttons_ini_file);
+  g_advbuttons_ini_file = file;
+
+  return 1;
+fail:
+  for (size_t i = 0; i < BUTTON_TABLES && pending[i]; ++i) {
+    for (int j = 0; j < buttons[i].count; ++j) free(pending[i][j]);
+    free(pending[i]);
+  }
+  shandalar_io_close(file);
+  return 0;
 }

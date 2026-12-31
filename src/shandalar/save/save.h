@@ -4,6 +4,7 @@
 #include "adventure.pb.h"
 
 int AdventureSaveExists(const char *path);
+void SetAdventureSaveDirectory(const char *directory);
 int WriteAdventureSave(const char *path, const sve_Adventure *save);
 int ReadAdventureSave(const char *path, sve_Adventure *save);
 

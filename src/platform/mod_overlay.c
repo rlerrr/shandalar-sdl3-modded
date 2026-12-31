@@ -160,40 +160,33 @@ void shandalar_mod_unload(void)
   g_entry_count = 0;
 }
 
-int shandalar_mod_init_from_args(int *argc, char **argv)
+int shandalar_mod_active(void) { return g_zip_bytes != NULL; }
+
+int shandalar_mod_switch(const char *path, int (*prepare)(void))
 {
-  const char *path = NULL;
-  int i, out = 1;
-  /* Validate first, so invalid options do not partially rewrite argv. */
-  for (i = 1; i < *argc; ++i) {
-    const char *candidate;
-    if (strcmp(argv[i], "--mod") == 0) {
-      if (++i >= *argc || !argv[i][0] || strncmp(argv[i], "--", 2) == 0)
-        return SDL_SetError("--mod requires a ZIP path");
-      candidate = argv[i];
-    } else if (strncmp(argv[i], "--mod=", 6) == 0) {
-      candidate = argv[i] + 6;
-      if (!candidate[0])
-        return SDL_SetError("--mod requires a ZIP path");
-    } else {
-      continue;
-    }
-    if (path)
-      return SDL_SetError("Specify --mod only once");
-    path = candidate;
-  }
-  if (!path)
-    path = getenv("SHANDALAR_MOD_ZIP");
-  if (path && path[0] && !shandalar_mod_load(path))
+  mz_zip_archive previous = g_zip;
+  void *bytes = g_zip_bytes;
+  ModEntry *entries = g_entries;
+  size_t count = g_entry_count;
+  memset(&g_zip, 0, sizeof(g_zip));
+  g_zip_bytes = NULL;
+  g_entries = NULL;
+  g_entry_count = 0;
+  shandalar_profile_cache_clear();
+  if ((path && !shandalar_mod_load(path)) || (prepare && !prepare())) {
+    shandalar_mod_unload();
+    g_zip = previous;
+    g_zip_bytes = bytes;
+    g_entries = entries;
+    g_entry_count = count;
     return 0;
-  for (i = 1; i < *argc; ++i) {
-    if (strcmp(argv[i], "--mod") == 0)
-      ++i;
-    else if (strncmp(argv[i], "--mod=", 6) != 0)
-      argv[out++] = argv[i];
   }
-  argv[out] = NULL;
-  *argc = out;
+  if (bytes) {
+    previous.m_pIO_opaque = &previous;
+    mz_zip_reader_end(&previous);
+    SDL_free(bytes);
+    free_entries(entries, count);
+  }
   return 1;
 }
 

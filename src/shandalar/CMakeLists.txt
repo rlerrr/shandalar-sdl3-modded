@@ -285,6 +285,11 @@ if(EMSCRIPTEN)
     endforeach()
     set(shandalar_opening_preload_assets ${shandalar_unique_preload_assets})
     download_assets(assets "${SHANDALAR_MODDED_ASSET_DIR}" ${shandalar_opening_preload_assets})
+    # Discover only locally staged campaigns. They must exist in the browser
+    # filesystem before the first opening menu, ahead of the async art bundle.
+    file(GLOB campaign_zips CONFIGURE_DEPENDS LIST_DIRECTORIES false
+      RELATIVE "${SHANDALAR_MODDED_ASSET_DIR}" "${SHANDALAR_MODDED_ASSET_DIR}/mods/*.zip")
+    list(APPEND shandalar_opening_preload_assets ${campaign_zips})
     set(shandalar_preload_response "")
     foreach(shandalar_preload_entry IN LISTS shandalar_opening_preload_assets)
       set_property(TARGET shandalar APPEND PROPERTY LINK_DEPENDS

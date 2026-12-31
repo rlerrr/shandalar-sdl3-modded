@@ -3,6 +3,7 @@
 #include "shandalar/save/save.h"
 #include <stdio.h>
 #include <io.h>
+#include <direct.h>
 #include <sys/stat.h>
 #include <string.h>
 
@@ -50,6 +51,15 @@ int main(int argc, char **argv)
   strcpy(saved.description, "Test slot");
   CHECK(WriteAdventureSave(path, &saved));
   CHECK(AdventureSaveExists(path));
+  CHECK(_mkdir("campaign-test") == 0);
+  SetAdventureSaveDirectory("campaign-test");
+  CHECK(WriteAdventureSave("D:MAGIC3.SVE", &saved));
+  CHECK(AdventureSaveExists("MAGIC3.SVE"));
+  CHECK(ReadAdventureSave("MAGIC3.SVE", &loaded));
+  SetAdventureSaveDirectory("");
+  CHECK(!AdventureSaveExists("MAGIC3.SVE"));
+  CHECK(remove("campaign-test/MAGIC3.SVE") == 0);
+  CHECK(_rmdir("campaign-test") == 0);
   if (argc == 2) CHECK(WriteAdventureSave(argv[1], &saved));
 
   /* A non-writable temporary path must not destroy the prior checkpoint. */

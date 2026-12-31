@@ -13,8 +13,29 @@
 /* Explicit little-endian version. No native struct layout, checksum or length. */
 static const unsigned char header[] = {'S','H','A','N','D','S','V','E', 1,0,0,0};
 
+/* All slot operations, including previews and the autosave, go through here.
+ * The engine builds drive-relative names like D:MAGIC3.SVE even on Windows. */
+static char campaign_directory[1024];
+
+void SetAdventureSaveDirectory(const char *directory)
+{
+  snprintf(campaign_directory, sizeof(campaign_directory), "%s", directory);
+}
+
+static const char *slot_path(const char *path, char *buffer)
+{
+  if (!campaign_directory[0]) return path;
+  if (path[0] && path[1] == ':') path += 2;
+  if (strlen(path) != 10 || strpbrk(path, "/\\:")) return NULL;
+  if (snprintf(buffer, 1024, "%s/%s", campaign_directory, path) >= 1024) return NULL;
+  return buffer;
+}
+
 static FILE *open_save(const char *path)
 {
+  char buffer[1024];
+  path = slot_path(path, buffer);
+  if (!path) return NULL;
   unsigned char bytes[sizeof(header)];
 #ifndef _WIN32
   if (path[0] && path[1] == ':') path += 2;
@@ -69,6 +90,9 @@ static int write_bytes(const char *path, const unsigned char *bytes, size_t size
 
 static int commit_save(const char *path, const unsigned char *bytes, size_t size)
 {
+  char buffer[1024];
+  path = slot_path(path, buffer);
+  if (!path) return 0;
 #ifndef _WIN32
   if (path[0] && path[1] == ':') path += 2;
 #endif

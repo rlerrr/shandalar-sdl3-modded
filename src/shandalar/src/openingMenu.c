@@ -2,6 +2,10 @@
 #include "mobile_host.h"
 #endif
 #include "platform/gdi_compat.h"
+#include "platform/legacy_io.h"
+#include "platform/mod_overlay.h"
+#include "card_pool.h"
+#include <SDL3/SDL_filesystem.h>
 #include <stdio.h>
 #include <string.h>
 
@@ -229,7 +233,7 @@ char **g_opening_menu_text_table;
 // GLOBAL: SHANDALAR 0x005a9d90
 EncodedImage *g_opening_menu_unused_sprite_group_e[2];
 // GLOBAL: SHANDALAR 0x00587378
-AdvMenuRect g_opening_menu_entry_rects[4] = {{0xb8, 0x121, 0x109, 0x29}, {0xb8, 0x14a, 0x109, 0x29}, {0xb8, 0x173, 0x109, 0x29}, {0xb8, 0x19c, 0x109, 0x29}};
+AdvMenuRect g_opening_menu_entry_rects[5] = {{0xb8, 0x121, 0x109, 0x29}, {0xb8, 0x14a, 0x109, 0x29}, {0xb8, 0x173, 0x109, 0x29}, {0xb8, 0x19c, 0x109, 0x29}, {0xb8, 0xf8, 0x109, 0x29}};
 // GLOBAL: SHANDALAR 0x005873c8
 int g_opening_menu_icon_size = 0x18;
 // GLOBAL: SHANDALAR 0x005873cc
@@ -237,7 +241,7 @@ int g_opening_menu_entry_height = 0x29;
 // GLOBAL: SHANDALAR 0x005873d0
 int g_opening_menu_icon_label_spacing = 0x8c;
 // GLOBAL: SHANDALAR 0x005873d8
-int g_opening_menu_entry_enabled[4] = {1, 1, 1, 1};
+int g_opening_menu_entry_enabled[5] = {1, 1, 1, 1, 1};
 // GLOBAL: SHANDALAR 0x00587d30
 char g_opening_menu_esc_hotkeys[] = "Ee\x1b";
 // GLOBAL: SHANDALAR 0x00587d34
@@ -279,11 +283,12 @@ unsigned char g_portrait_palette_remap_table[0x100];
 // GLOBAL: SHANDALAR 0x00604320
 unsigned char g_portrait_tint_remap_table[0x100];
 // GLOBAL: SHANDALAR 0x00587220
-AdvMenuControl g_opening_menu_controls[4] = {
+AdvMenuControl g_opening_menu_controls[5] = {
     {0xb8, 0x121, 0x115, 0x28, 0xb8, 0x121, 0x115, 0x28, 1, HandleOpeningMenuControlEvent, HandleOpeningMenuControlActivate, 1, 0, "Ss", (char *)0, 0, 0, {0, 0, 0, 0}},
     {0xb8, 0x14a, 0x115, 0x28, 0xb8, 0x14a, 0x115, 0x28, 1, HandleOpeningMenuControlEvent, HandleOpeningMenuControlActivate, 2, 0, "Ll", (char *)0, 0, 0, {0, 0, 0, 0}},
     {0xb8, 0x173, 0x115, 0x28, 0xb8, 0x173, 0x115, 0x28, 1, HandleOpeningMenuControlEvent, HandleOpeningMenuControlActivate, 3, 0, "rR", (char *)0, 0, 0, {0, 0, 0, 0}},
-    {0xb8, 0x19c, 0x115, 0x28, 0xb8, 0x19c, 0x115, 0x28, 1, HandleOpeningMenuControlEvent, HandleOpeningMenuControlActivate, 5, 1, g_opening_menu_esc_hotkeys, g_opening_menu_esc_activate_hotkeys, 0, 0, {0, 0, 0, 0}}};
+    {0xb8, 0x19c, 0x115, 0x28, 0xb8, 0x19c, 0x115, 0x28, 1, HandleOpeningMenuControlEvent, HandleOpeningMenuControlActivate, 5, 1, g_opening_menu_esc_hotkeys, g_opening_menu_esc_activate_hotkeys, 0, 0, {0, 0, 0, 0}},
+    {0xb8, 0xf8, 0x115, 0x28, 0xb8, 0xf8, 0x115, 0x28, 1, HandleOpeningMenuControlEvent, HandleOpeningMenuControlActivate, 6, 0, "Cc", (char *)0, 0, 0, {0, 0, 0, 0}}};
 
 // GLOBAL: SHANDALAR 0x005873f0
 AdvMenuControl g_difficulty_menu_controls[5] = {
@@ -402,42 +407,16 @@ int DrawOpeningMenuEntry(int entry_index, int visual_state)
 {
   int pressed_offset_y;
   int pressed_offset_x;
-  int unused_label_offset_index;
   int icon_sprite_index;
   int icon_y;
   int icon_x;
-  int label_x_0;
-  int label_x_1;
-  int label_x_2;
-  int label_x_3;
-  EncodedImage **unused_button_sprite_group;
+  static const int colors[] = {0x9c, 0xbb, 0xbb, 0x40};
   int text_table_index;
-
-  label_x_0 = 0x9c;
-  label_x_1 = 0xbb;
-  label_x_2 = 0xbb;
-  label_x_3 = 0x40;
 
   g_page0_window_bounds->page_number = 1;
   BlitGraphicsRect(g_page2_window_bounds, g_opening_menu_entry_rects[entry_index].x, g_opening_menu_entry_rects[entry_index].y,
                    global_screen_width - g_opening_menu_entry_rects[entry_index].x, ScaleUiCoordinate(0x2d), g_page1_window_bounds,
                    g_opening_menu_entry_rects[entry_index].x, g_opening_menu_entry_rects[entry_index].y);
-
-  switch (entry_index)
-  {
-  case 0:
-    unused_button_sprite_group = g_opening_menu_sprite_blob_handle;
-    break;
-  case 1:
-    unused_button_sprite_group = g_opening_menu_unused_sprite_group_a;
-    break;
-  case 2:
-    unused_button_sprite_group = g_opening_menu_unused_sprite_group_c;
-    break;
-  case 3:
-    unused_button_sprite_group = g_opening_menu_unused_sprite_group_d;
-    break;
-  }
 
   if (3 <= entry_index)
   {
@@ -451,19 +430,15 @@ int DrawOpeningMenuEntry(int entry_index, int visual_state)
   switch (visual_state)
   {
   case 0:
-    unused_label_offset_index = 0;
     icon_sprite_index = 0;
     break;
   case 1:
-    unused_label_offset_index = 1;
     icon_sprite_index = 1;
     break;
   case 2:
-    unused_label_offset_index = 1;
     icon_sprite_index = 2;
     break;
   case 3:
-    unused_label_offset_index = 2;
     icon_sprite_index = 3;
     break;
   }
@@ -485,17 +460,107 @@ int DrawOpeningMenuEntry(int entry_index, int visual_state)
   }
 
   g_page0_window_bounds->font_slot = 6;
-  DrawFormattedTextShadowed(g_page0_window_bounds, (&label_x_0)[icon_sprite_index], icon_x + ScaleUiCoordinate(0x24),
+  DrawFormattedTextShadowed(g_page0_window_bounds, colors[icon_sprite_index], icon_x + ScaleUiCoordinate(0x24),
                             (icon_y + g_opening_menu_icon_size / 2) - (GetFontStyleSize(6) / 2),
                             "%s",
-                            g_opening_menu_text_table[text_table_index]);
+                            entry_index == 4 ? "Campaigns" : g_opening_menu_text_table[text_table_index]);
 
   g_page0_window_bounds->page_number = 0;
   BlitGraphicsRect(g_page1_window_bounds, g_opening_menu_entry_rects[entry_index].x, g_opening_menu_entry_rects[entry_index].y,
                    global_screen_width - g_opening_menu_entry_rects[entry_index].x, ScaleUiCoordinate(0x2d), g_page0_window_bounds,
                    g_opening_menu_entry_rects[entry_index].x, g_opening_menu_entry_rects[entry_index].y);
-  (void)unused_button_sprite_group;
   return 0;
+}
+
+/* The ZIP stem is also the stable save namespace. Only offer local files
+ * with simple names, never paths supplied by an overlay. */
+static char active_campaign[69];
+
+static int CompareCampaigns(const void *a, const void *b)
+{
+  return SDL_strcasecmp(*(char *const *)a, *(char *const *)b);
+}
+
+static void CampaignTitle(const char *name, char title[69])
+{
+  if (!*name) {
+    strcpy(title, "Original campaign");
+    return;
+  }
+  size_t i;
+  for (i = 0; name[i] != '.'; ++i) {
+    char ch = name[i];
+    if (ch == '-' || ch == '_') ch = ' ';
+    title[i] = i && title[i-1] != ' ' ? ch : SDL_toupper(ch);
+  }
+  title[i] = 0;
+}
+
+static int PrepareCampaign(void)
+{
+  if (shandalar_mod_active() && !shandalar_mod_contains("Shandalar.ini"))
+    return SDL_SetError("Campaign is missing Shandalar.ini");
+  if (!ReloadCampaignText())
+    return SDL_SetError("Could not read campaign text");
+  return 1;
+}
+
+static int SwitchCampaign(const char *folder, const char *name)
+{
+  char path[2048], saves[1024] = "";
+  if (!strcmp(active_campaign, name)) return 1;
+  if (*name) {
+    int length = (int)strlen(name) - 4;
+    if (SDL_snprintf(path, sizeof(path), "%s/%s", folder, name) >= (int)sizeof(path) ||
+        SDL_snprintf(saves, sizeof(saves), "%s/mods/%.*s", shandalar_user_data_root(),
+                     length, name) >= (int)sizeof(saves) - 12 || !SDL_CreateDirectory(saves))
+      return 0;
+  }
+  if (!shandalar_mod_switch(*name ? path : NULL, PrepareCampaign)) {
+    SDL_Log("Campaign %s failed: %s", name, SDL_GetError());
+    /* AdvStrings writes directly into legacy global buffers. */
+    LoadAdvStringsFile("AdvStrings.txt");
+    return 0;
+  }
+  shandalar_card_pool_reset();
+  g_portrait_palette_map_cached_palette_path = "";
+  g_portrait_palette_map_cached_portrait_path = "";
+  SetAdventureSaveDirectory(saves);
+  strcpy(active_campaign, name);
+  return 1;
+}
+
+static void ChooseCampaign(const char *folder, char **files, int count)
+{
+  const int page = 10;
+  int left = global_screen_width / 4, top = global_screen_height / 8;
+  int start = 0;
+  g_page0_window_bounds->font_slot = 6;
+  for (;;) {
+    char text[1024] = "Choose a campaign\n Original campaign\n";
+    int end = SDL_min(start + page, count);
+    for (int i = start; i < end; ++i) {
+      char title[69];
+      CampaignTitle(files[i], title);
+      SDL_strlcat(text, " ", sizeof(text));
+      SDL_strlcat(text, title, sizeof(text));
+      SDL_strlcat(text, "\n", sizeof(text));
+    }
+    if (count > page) SDL_strlcat(text, " More campaigns\n", sizeof(text));
+    int choice = RunTextMenuAtWithCancel(text, left, top);
+    if (choice < 0) break;
+    if (choice > end - start) {
+      start = end == count ? 0 : end;
+      continue;
+    }
+    if (!SwitchCampaign(folder, choice ? files[start + choice - 1] : ""))
+    {
+      char message[] = "Could not load campaign.\n OK\n";
+      RunTextMenuAt(message, left, top);
+    }
+    break;
+  }
+  g_page0_window_bounds->font_slot = 1;
 }
 
 // FUNCTION: SHANDALAR 0x004a0834
@@ -508,6 +573,22 @@ int RunOpeningMenu(void)
   int menu_context;
   char save_name[] = "MAGIC3.SVE";
   int loop_index;
+
+  const char *folder = "mods";
+#ifndef _WIN32
+  char absolute[1536];
+  folder = shandalar_sdl_path(folder, absolute, sizeof(absolute));
+#endif
+  int count = 0, found = 0;
+  char **files = SDL_GlobDirectory(folder, "*.zip", SDL_GLOB_CASEINSENSITIVE, &found);
+  for (int i = 0; files && i < found; ++i) {
+    size_t len = strlen(files[i]);
+    if (len > 4 && len <= 68 &&
+        strspn(files[i], "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_") == len - 4)
+      files[count++] = files[i];
+  }
+  if (count > 1) qsort(files, count, sizeof(*files), CompareCampaigns);
+  int controls = count || active_campaign[0] ? 5 : 4;
 
   if (g_opening_menu_strings_loaded == 0)
   {
@@ -538,18 +619,19 @@ loop:
       global_screen_height - GetFontLineHeight(g_page0_window_bounds->font_slot),
       "%s", SHANDALAR_BUILD_VERSION);
 
+  if (controls == 5) {
+    char title[69];
+    CampaignTitle(active_campaign, title);
+    g_page0_window_bounds->font_slot = 5;
+    DrawFormattedTextShadowedCentered(g_page0_window_bounds, 0xff, global_screen_width / 2,
+                                     ScaleUiCoordinate(216), "%s", title);
+    g_page0_window_bounds->font_slot = 1;
+  }
+
   g_opening_menu_entry_enabled[2] = AdventureSaveExists(save_name);
   for (loop_index = 4; loop_index < 0xe; loop_index = loop_index + 1)
   {
-    if (loop_index >= 10)
-    {
-      save_name[5] = (char)(loop_index + 'W');
-    }
-    else
-    {
-      save_name[5] = (char)(loop_index + '0');
-    }
-
+    save_name[5] = (char)int_to_hex_digit(loop_index);
     if (AdventureSaveExists(save_name) != 0)
     {
       break;
@@ -607,7 +689,7 @@ loop:
 
   if (g_opening_menu_controls[0].x == g_opening_menu_controls[0].base_x)
   {
-    for (loop_index = 0; loop_index < 4; loop_index = loop_index + 1)
+    for (loop_index = 0; loop_index < 5; loop_index = loop_index + 1)
     {
       g_opening_menu_entry_rects[loop_index].x = ScaleUiCoordinate(g_opening_menu_entry_rects[loop_index].x);
       g_opening_menu_entry_rects[loop_index].y = ScaleUiCoordinate(g_opening_menu_entry_rects[loop_index].y);
@@ -626,10 +708,11 @@ loop:
 
   menu_context = BeginMenuContext();
   ResetMenuContext(menu_context);
-  AddMenuControlsToContext(g_opening_menu_controls, 4, menu_context);
+  AddMenuControlsToContext(g_opening_menu_controls, controls, menu_context);
 
-  for (loop_index = 0; loop_index < 4; loop_index = loop_index + 1)
+  for (loop_index = 0; loop_index < controls; loop_index = loop_index + 1)
   {
+    g_opening_menu_controls[loop_index].state = 1;
     DrawOpeningMenuEntry(loop_index, ((g_opening_menu_entry_enabled[loop_index] == 0) ? 3 : 0));
     if (g_opening_menu_entry_enabled[loop_index] == 0)
     {
@@ -648,6 +731,11 @@ loop:
   FreeSpriteBlob((void *)g_opening_menu_sprite_blob_handle[0]);
   g_page0_window_bounds->font_slot = 1;
 
+  if (g_menu_selection_value == 6)
+  {
+    ChooseCampaign(folder, files, count);
+    goto loop;
+  }
   if (g_menu_selection_value == 4)
   {
     ShowHallBackgroundScreen();
@@ -657,6 +745,7 @@ loop:
   }
   else
   {
+    SDL_free(files);
     return g_menu_selection_value - 1;
   }
 }

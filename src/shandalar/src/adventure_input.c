@@ -427,18 +427,7 @@ void UpdateAdventureWorldInputAndLogic(void)
     case 0x1b:
     case 0x51:
     case 0x71:
-      g_page0_window_bounds->font_slot = 4;
-      LoadTextSectionLines("ADVstrings.txt", "SHUTDOWN");
-      strcpy(g_ui_message_buffer, g_text_lines[0]);
-      if (RunTextMenuAtScaled(g_ui_message_buffer, 100, 0x50) == 1)
-      {
-        g_adventure_world_exit_requested = 1;
-      }
-      else
-      {
-        RefreshAdventureInterfaceLayout();
-      }
-      SaveGameToSlot(3);
+      PromptAdventureExit();
       break;
 
     case 0x4800:

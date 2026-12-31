@@ -13,6 +13,12 @@ extern int global_available_slots;
 static CardPool campaign_pool;
 static int initialized;
 
+void shandalar_card_pool_reset(void)
+{
+  card_pool_free(&campaign_pool);
+  initialized = 0;
+}
+
 void shandalar_card_pool_on_database_loaded(const char *directory)
 {
   extern void LoadCardRaritiesAndCsvOffsets(void);

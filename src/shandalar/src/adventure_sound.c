@@ -452,9 +452,11 @@ int FindNextTextBlock(char *scan_start, char *scan_end, char **out_block_start, 
     ++scan_start;
   }
 
-  if (strncmp(scan_start, "STARTBLOCK", 10) == 0)
+  if (scan_end - scan_start >= 12 && strncmp(scan_start, "STARTBLOCK", 10) == 0)
   {
-    scan_start += 0xc;
+    scan_start += 10;
+    if (*scan_start == '\r') ++scan_start;
+    if (*scan_start == '\n') ++scan_start;
     if (out_block_start != NULL)
     {
       *out_block_start = scan_start;
@@ -488,76 +490,35 @@ int FindNextTextBlock(char *scan_start, char *scan_end, char **out_block_start, 
 // FUNCTION: SHANDALAR 0x00565dbc
 int LoadAdvBlocksFile(const char *filename)
 {
-  HANDLE file_handle;
-  int ok;
-  DWORD bytes_read;
-  DWORD file_size;
-  char *block_text_start;
-  int i;
-  char *buffer_end;
-  char *carriage_return;
+  size_t file_size;
+  char *blocks[16];
   char *cursor;
-  char *next_block_scan;
-
-  ok = 1;
-  file_handle = CreateFileA(filename, 0x80000000, 1, (LPSECURITY_ATTRIBUTES)0, 3, 0x8000080, (HANDLE)0);
-  if (file_handle != (HANDLE)-1)
+  int i;
+  SDL_IOStream *stream = shandalar_open_file_io(filename, "rb");
+  if (!stream) return 0;
+  char *buffer = SDL_LoadFile_IO(stream, &file_size, true);
+  if (!buffer) return 0;
+  cursor = buffer;
+  for (i = 0; i < 16; ++i)
   {
-    file_size = GetFileSize(file_handle, (LPDWORD)0);
-    g_advblocks_file_buffer = (char *)malloc(file_size + 1);
-    if (g_advblocks_file_buffer != (char *)0)
+    char *in, *out;
+    if (!FindNextTextBlock(cursor, buffer + file_size, &blocks[i], &cursor) || !cursor)
     {
-      ReadFile(file_handle, (void *)g_advblocks_file_buffer, file_size, &bytes_read, (LPOVERLAPPED)0);
-      cursor = g_advblocks_file_buffer;
-      buffer_end = cursor + bytes_read;
-
-      for (i = 0; i < 4; ++i)
-      {
-        if (FindNextTextBlock(cursor, buffer_end, &block_text_start, &next_block_scan) != 0)
-        {
-          gs_advblock_city_0074c930[i] = block_text_start;
-          cursor = next_block_scan;
-          while (carriage_return = strchr(gs_advblock_city_0074c930[i], 0xd))
-          {
-            strcpy(carriage_return, carriage_return + 1);
-          }
-        }
-        else
-        {
-          ok = 0;
-        }
-      }
-
-      for (i = 0; i < 0xc; ++i)
-      {
-        if (FindNextTextBlock(cursor, buffer_end, &block_text_start, &next_block_scan) != 0)
-        {
-          gs_advblock_general_0077c9e0[i] = block_text_start;
-          cursor = next_block_scan;
-          while (carriage_return = strchr(gs_advblock_general_0077c9e0[i], 0xd))
-          {
-            strcpy(carriage_return, carriage_return + 1);
-          }
-        }
-        else
-        {
-          ok = 0;
-        }
-      }
+      SDL_free(buffer);
+      return 0;
     }
-    else
-    {
-      ok = 0;
-    }
-
-    CloseHandle(file_handle);
-  }
-  else
-  {
-    ok = 0;
+    out = blocks[i];
+    for (in = out; *in; ++in)
+      if (*in != '\r') *out++ = *in;
+    *out = 0;
   }
 
-  return ok;
+  /* All pointers alias the buffer. Publish them only after parsing every block. */
+  FreeAdvblocksFileBuffer();
+  g_advblocks_file_buffer = buffer;
+  memcpy(gs_advblock_city_0074c930, blocks, 4 * sizeof(char *));
+  memcpy(gs_advblock_general_0077c9e0, blocks + 4, 12 * sizeof(char *));
+  return 1;
 }
 
 // FUNCTION: SHANDALAR 0x00562d03
@@ -585,7 +546,7 @@ void FreeAdvblocksFileBuffer(void)
 {
   if (g_advblocks_file_buffer != 0)
   {
-    free(g_advblocks_file_buffer);
+    SDL_free(g_advblocks_file_buffer);
     g_advblocks_file_buffer = 0;
   }
 }

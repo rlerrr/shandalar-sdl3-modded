@@ -12,10 +12,10 @@ extern "C" {
  * Failures report SDL_GetError(). Call on the same thread as asset loading. */
 int shandalar_mod_load(const char *zip_path);
 void shandalar_mod_unload(void);
-
-/* Removes --mod=PATH / --mod PATH from argv, or uses SHANDALAR_MOD_ZIP when
- * there is no command-line selection. Load before any chdir or asset reads. */
-int shandalar_mod_init_from_args(int *argc, char **argv);
+int shandalar_mod_active(void);
+/* Temporarily mount a replacement (NULL for base data). A failed prepare
+ * restores the previous archive without having to reopen it. */
+int shandalar_mod_switch(const char *path, int (*prepare)(void));
 
 /* Internal stream-layer hook: NULL with *found == 0 means normal filesystem
  * fallback; NULL with *found == 1 means an overlay entry failed to decode.
