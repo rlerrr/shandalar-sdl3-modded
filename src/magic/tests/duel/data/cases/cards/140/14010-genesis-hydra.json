@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "card": "Genesis Hydra",
+  "csvid": 14010,
+  "recipes": [
+    {
+      "family": "variable_creature_entry",
+      "version": 2,
+      "params": {
+        "oracle_id": "4345c359-b9d6-43c8-997f-e00746e6e318",
+        "mana_cost": "{X}{G}{G}",
+        "model": "pairs",
+        "manual_payment": false,
+        "power": 0,
+        "toughness": 0
+      },
+      "oracle_text": "When you cast this spell, reveal the top X cards of your library. You may put a nonland permanent card with mana value X or less from among them onto the battlefield. Then shuffle the rest into your library.\nThis creature enters with X +1/+1 counters on it.",
+      "variants": [
+        "x0_0",
+        "x0_1",
+        "x1_0",
+        "x1_1",
+        "x3_0",
+        "x3_1",
+        "x4_0",
+        "x4_1"
+      ]
+    }
+  ]
+}

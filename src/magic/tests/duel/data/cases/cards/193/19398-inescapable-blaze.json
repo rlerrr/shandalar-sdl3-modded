@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "card": "Inescapable Blaze",
+  "csvid": 19398,
+  "recipes": [
+    {
+      "family": "uncounterable_spells",
+      "version": 2,
+      "params": {
+        "oracle_id": "5fcc057e-e6c2-4e37-a786-9a5ef94926e1",
+        "mana_cost": "{4}{R}{R}",
+        "global_effect": false,
+        "burn": true,
+        "power": null,
+        "toughness": null
+      },
+      "oracle_text": "This spell can't be countered.\nInescapable Blaze deals 6 damage to any target.",
+      "variants": [
+        "plain_0",
+        "plain_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

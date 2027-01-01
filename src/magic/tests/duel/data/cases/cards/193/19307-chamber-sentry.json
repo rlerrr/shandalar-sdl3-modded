@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "card": "Chamber Sentry",
+  "csvid": 19307,
+  "recipes": [
+    {
+      "family": "variable_creature_entry",
+      "version": 2,
+      "params": {
+        "oracle_id": "65f8e726-be50-49ee-96fc-d3a2080d7b8c",
+        "mana_cost": "{X}",
+        "model": "colors",
+        "manual_payment": false,
+        "power": 0,
+        "toughness": 0
+      },
+      "oracle_text": "This creature enters with a +1/+1 counter on it for each color of mana spent to cast it.\n{X}, {T}, Remove X +1/+1 counters from this creature: It deals X damage to any target.\n{W}{U}{B}{R}{G}: Return this card from your graveyard to your hand.",
+      "variants": [
+        "x0_0",
+        "x0_1",
+        "x1_0",
+        "x1_1",
+        "x3_0",
+        "x3_1",
+        "x4_0",
+        "x4_1"
+      ]
+    }
+  ]
+}

@@ -20274,6 +20274,870 @@
       "handler": "manalinkeh_card_vances_blasting_cannons",
       "card": "Vance's Blasting Cannons",
       "oracle_id": "5e7eca9c-a7b8-4b7b-a0a0-e8937530145a"
+    },
+    "Behavior.UncounterableSpells_1043_dissipate_0": {
+      "kind": "assertion",
+      "assertion_count": 4,
+      "patterns": [
+        "step 27 assert_card spell",
+        "step 28 assert_card spell",
+        "step 29 assert_card spell",
+        "step 31 assert_zone"
+      ],
+      "reason": "Dissipate cannot counter this creature spell. The creature should resolve and enter the battlefield, but it is exiled instead.",
+      "csvid": 1043,
+      "handler": "manalinkeh_card_gaeas_herald",
+      "card": "Gaea's Herald",
+      "oracle_id": "f21c3d22-6149-475f-ae6e-37a25ef020e5"
+    },
+    "Behavior.UncounterableSpells_1043_dissipate_1": {
+      "kind": "assertion",
+      "assertion_count": 4,
+      "patterns": [
+        "step 27 assert_card spell",
+        "step 28 assert_card spell",
+        "step 29 assert_card spell",
+        "step 31 assert_zone"
+      ],
+      "reason": "Dissipate cannot counter this creature spell. The creature should resolve and enter the battlefield, but it is exiled instead.",
+      "csvid": 1043,
+      "handler": "manalinkeh_card_gaeas_herald",
+      "card": "Gaea's Herald",
+      "oracle_id": "f21c3d22-6149-475f-ae6e-37a25ef020e5"
+    },
+    "Behavior.UncounterableSpells_1043_remand_0": {
+      "kind": "assertion",
+      "assertion_count": 4,
+      "patterns": [
+        "step 27 assert_card spell",
+        "step 28 assert_card spell",
+        "step 29 assert_card spell",
+        "step 31 assert_zone"
+      ],
+      "reason": "Remand cannot counter this creature spell. The creature should resolve and enter the battlefield, but it is exiled instead.",
+      "csvid": 1043,
+      "handler": "manalinkeh_card_gaeas_herald",
+      "card": "Gaea's Herald",
+      "oracle_id": "f21c3d22-6149-475f-ae6e-37a25ef020e5"
+    },
+    "Behavior.UncounterableSpells_1043_remand_1": {
+      "kind": "assertion",
+      "assertion_count": 4,
+      "patterns": [
+        "step 27 assert_card spell",
+        "step 28 assert_card spell",
+        "step 29 assert_card spell",
+        "step 31 assert_zone"
+      ],
+      "reason": "Remand cannot counter this creature spell. The creature should resolve and enter the battlefield, but it is exiled instead.",
+      "csvid": 1043,
+      "handler": "manalinkeh_card_gaeas_herald",
+      "card": "Gaea's Herald",
+      "oracle_id": "f21c3d22-6149-475f-ae6e-37a25ef020e5"
+    },
+    "Behavior.UncounterableSpells_10920_dissipate_0": {
+      "kind": "assertion",
+      "assertion_count": 4,
+      "patterns": [
+        "step 27 assert_card spell",
+        "step 28 assert_card spell",
+        "step 29 assert_card spell",
+        "step 31 assert_zone"
+      ],
+      "reason": "Dissipate cannot counter this creature spell. The creature should resolve and enter the battlefield, but it is exiled instead.",
+      "csvid": 10920,
+      "handler": "manalinkeh_card_emrakul_the_aeons_torn",
+      "card": "Emrakul, the Aeons Torn",
+      "oracle_id": "900ca697-ad38-4b2b-bc74-2ff7eb6ea951"
+    },
+    "Behavior.UncounterableSpells_10920_dissipate_1": {
+      "kind": "assertion",
+      "assertion_count": 4,
+      "patterns": [
+        "step 27 assert_card spell",
+        "step 28 assert_card spell",
+        "step 29 assert_card spell",
+        "step 31 assert_zone"
+      ],
+      "reason": "Dissipate cannot counter this creature spell. The creature should resolve and enter the battlefield, but it is exiled instead.",
+      "csvid": 10920,
+      "handler": "manalinkeh_card_emrakul_the_aeons_torn",
+      "card": "Emrakul, the Aeons Torn",
+      "oracle_id": "900ca697-ad38-4b2b-bc74-2ff7eb6ea951"
+    },
+    "Behavior.UncounterableSpells_10920_remand_0": {
+      "kind": "assertion",
+      "assertion_count": 4,
+      "patterns": [
+        "step 27 assert_card spell",
+        "step 28 assert_card spell",
+        "step 29 assert_card spell",
+        "step 31 assert_zone"
+      ],
+      "reason": "Remand cannot counter this creature spell. The creature should resolve and enter the battlefield, but it is exiled instead.",
+      "csvid": 10920,
+      "handler": "manalinkeh_card_emrakul_the_aeons_torn",
+      "card": "Emrakul, the Aeons Torn",
+      "oracle_id": "900ca697-ad38-4b2b-bc74-2ff7eb6ea951"
+    },
+    "Behavior.UncounterableSpells_10920_remand_1": {
+      "kind": "assertion",
+      "assertion_count": 4,
+      "patterns": [
+        "step 27 assert_card spell",
+        "step 28 assert_card spell",
+        "step 29 assert_card spell",
+        "step 31 assert_zone"
+      ],
+      "reason": "Remand cannot counter this creature spell. The creature should resolve and enter the battlefield, but it is exiled instead.",
+      "csvid": 10920,
+      "handler": "manalinkeh_card_emrakul_the_aeons_torn",
+      "card": "Emrakul, the Aeons Torn",
+      "oracle_id": "900ca697-ad38-4b2b-bc74-2ff7eb6ea951"
+    },
+    "Behavior.UncounterableSpells_11123_dissipate_0": {
+      "kind": "assertion",
+      "assertion_count": 4,
+      "patterns": [
+        "step 27 assert_card spell",
+        "step 28 assert_card spell",
+        "step 29 assert_card spell",
+        "step 31 assert_zone"
+      ],
+      "reason": "Dissipate cannot counter this creature spell. The creature should resolve and enter the battlefield, but it is exiled instead.",
+      "csvid": 11123,
+      "handler": "manalinkeh_card_gaeas_revenge",
+      "card": "Gaea's Revenge",
+      "oracle_id": "26f6cc1e-d85e-45a3-a1ed-7f09d7cfc7df"
+    },
+    "Behavior.UncounterableSpells_11123_dissipate_1": {
+      "kind": "assertion",
+      "assertion_count": 4,
+      "patterns": [
+        "step 27 assert_card spell",
+        "step 28 assert_card spell",
+        "step 29 assert_card spell",
+        "step 31 assert_zone"
+      ],
+      "reason": "Dissipate cannot counter this creature spell. The creature should resolve and enter the battlefield, but it is exiled instead.",
+      "csvid": 11123,
+      "handler": "manalinkeh_card_gaeas_revenge",
+      "card": "Gaea's Revenge",
+      "oracle_id": "26f6cc1e-d85e-45a3-a1ed-7f09d7cfc7df"
+    },
+    "Behavior.UncounterableSpells_11123_remand_0": {
+      "kind": "assertion",
+      "assertion_count": 4,
+      "patterns": [
+        "step 27 assert_card spell",
+        "step 28 assert_card spell",
+        "step 29 assert_card spell",
+        "step 31 assert_zone"
+      ],
+      "reason": "Remand cannot counter this creature spell. The creature should resolve and enter the battlefield, but it is exiled instead.",
+      "csvid": 11123,
+      "handler": "manalinkeh_card_gaeas_revenge",
+      "card": "Gaea's Revenge",
+      "oracle_id": "26f6cc1e-d85e-45a3-a1ed-7f09d7cfc7df"
+    },
+    "Behavior.UncounterableSpells_11123_remand_1": {
+      "kind": "assertion",
+      "assertion_count": 4,
+      "patterns": [
+        "step 27 assert_card spell",
+        "step 28 assert_card spell",
+        "step 29 assert_card spell",
+        "step 31 assert_zone"
+      ],
+      "reason": "Remand cannot counter this creature spell. The creature should resolve and enter the battlefield, but it is exiled instead.",
+      "csvid": 11123,
+      "handler": "manalinkeh_card_gaeas_revenge",
+      "card": "Gaea's Revenge",
+      "oracle_id": "26f6cc1e-d85e-45a3-a1ed-7f09d7cfc7df"
+    },
+    "Behavior.UncounterableSpells_12768_dissipate_0": {
+      "kind": "assertion",
+      "assertion_count": 4,
+      "patterns": [
+        "step 27 assert_card spell",
+        "step 28 assert_card spell",
+        "step 29 assert_card spell",
+        "step 31 assert_zone"
+      ],
+      "reason": "Dissipate cannot counter this creature spell. The creature should resolve and enter the battlefield, but it is exiled instead.",
+      "csvid": 12768,
+      "handler": "manalinkeh_card_loxodon_smither",
+      "card": "Loxodon Smiter",
+      "oracle_id": "18ac2282-83af-4acc-b20b-6a95771da688"
+    },
+    "Behavior.UncounterableSpells_12768_dissipate_1": {
+      "kind": "assertion",
+      "assertion_count": 4,
+      "patterns": [
+        "step 27 assert_card spell",
+        "step 28 assert_card spell",
+        "step 29 assert_card spell",
+        "step 31 assert_zone"
+      ],
+      "reason": "Dissipate cannot counter this creature spell. The creature should resolve and enter the battlefield, but it is exiled instead.",
+      "csvid": 12768,
+      "handler": "manalinkeh_card_loxodon_smither",
+      "card": "Loxodon Smiter",
+      "oracle_id": "18ac2282-83af-4acc-b20b-6a95771da688"
+    },
+    "Behavior.UncounterableSpells_12768_remand_0": {
+      "kind": "assertion",
+      "assertion_count": 4,
+      "patterns": [
+        "step 27 assert_card spell",
+        "step 28 assert_card spell",
+        "step 29 assert_card spell",
+        "step 31 assert_zone"
+      ],
+      "reason": "Remand cannot counter this creature spell. The creature should resolve and enter the battlefield, but it is exiled instead.",
+      "csvid": 12768,
+      "handler": "manalinkeh_card_loxodon_smither",
+      "card": "Loxodon Smiter",
+      "oracle_id": "18ac2282-83af-4acc-b20b-6a95771da688"
+    },
+    "Behavior.UncounterableSpells_12768_remand_1": {
+      "kind": "assertion",
+      "assertion_count": 4,
+      "patterns": [
+        "step 27 assert_card spell",
+        "step 28 assert_card spell",
+        "step 29 assert_card spell",
+        "step 31 assert_zone"
+      ],
+      "reason": "Remand cannot counter this creature spell. The creature should resolve and enter the battlefield, but it is exiled instead.",
+      "csvid": 12768,
+      "handler": "manalinkeh_card_loxodon_smither",
+      "card": "Loxodon Smiter",
+      "oracle_id": "18ac2282-83af-4acc-b20b-6a95771da688"
+    },
+    "Behavior.UncounterableSpells_18251_dissipate_0": {
+      "kind": "assertion",
+      "assertion_count": 4,
+      "patterns": [
+        "step 27 assert_card spell",
+        "step 28 assert_card spell",
+        "step 29 assert_card spell",
+        "step 31 assert_zone"
+      ],
+      "reason": "Dissipate cannot counter this creature spell. The creature should resolve and enter the battlefield, but it is exiled instead.",
+      "csvid": 18251,
+      "handler": "manalinkeh_card_nezahal_primal_tide",
+      "card": "Nezahal, Primal Tide",
+      "oracle_id": "c45e96cb-2539-4e00-9fff-782a182c2f4b"
+    },
+    "Behavior.UncounterableSpells_18251_dissipate_1": {
+      "kind": "assertion",
+      "assertion_count": 4,
+      "patterns": [
+        "step 27 assert_card spell",
+        "step 28 assert_card spell",
+        "step 29 assert_card spell",
+        "step 31 assert_zone"
+      ],
+      "reason": "Dissipate cannot counter this creature spell. The creature should resolve and enter the battlefield, but it is exiled instead.",
+      "csvid": 18251,
+      "handler": "manalinkeh_card_nezahal_primal_tide",
+      "card": "Nezahal, Primal Tide",
+      "oracle_id": "c45e96cb-2539-4e00-9fff-782a182c2f4b"
+    },
+    "Behavior.UncounterableSpells_18251_remand_0": {
+      "kind": "assertion",
+      "assertion_count": 4,
+      "patterns": [
+        "step 27 assert_card spell",
+        "step 28 assert_card spell",
+        "step 29 assert_card spell",
+        "step 31 assert_zone"
+      ],
+      "reason": "Remand cannot counter this creature spell. The creature should resolve and enter the battlefield, but it is exiled instead.",
+      "csvid": 18251,
+      "handler": "manalinkeh_card_nezahal_primal_tide",
+      "card": "Nezahal, Primal Tide",
+      "oracle_id": "c45e96cb-2539-4e00-9fff-782a182c2f4b"
+    },
+    "Behavior.UncounterableSpells_18251_remand_1": {
+      "kind": "assertion",
+      "assertion_count": 4,
+      "patterns": [
+        "step 27 assert_card spell",
+        "step 28 assert_card spell",
+        "step 29 assert_card spell",
+        "step 31 assert_zone"
+      ],
+      "reason": "Remand cannot counter this creature spell. The creature should resolve and enter the battlefield, but it is exiled instead.",
+      "csvid": 18251,
+      "handler": "manalinkeh_card_nezahal_primal_tide",
+      "card": "Nezahal, Primal Tide",
+      "oracle_id": "c45e96cb-2539-4e00-9fff-782a182c2f4b"
+    },
+    "Behavior.UncounterableSpells_19398_dissipate_0": {
+      "kind": "assertion",
+      "assertion_count": 1,
+      "patterns": [
+        "step 7 require_can_cast spell"
+      ],
+      "reason": "Inescapable Blaze has {4}{R}{R} available and a legal opposing player target, but the main-phase cast check fails.",
+      "csvid": 19398,
+      "handler": "card_dummy",
+      "card": "Inescapable Blaze",
+      "oracle_id": "5fcc057e-e6c2-4e37-a786-9a5ef94926e1"
+    },
+    "Behavior.UncounterableSpells_19398_dissipate_1": {
+      "kind": "assertion",
+      "assertion_count": 1,
+      "patterns": [
+        "step 7 require_can_cast spell"
+      ],
+      "reason": "Inescapable Blaze has {4}{R}{R} available and a legal opposing player target, but the main-phase cast check fails.",
+      "csvid": 19398,
+      "handler": "card_dummy",
+      "card": "Inescapable Blaze",
+      "oracle_id": "5fcc057e-e6c2-4e37-a786-9a5ef94926e1"
+    },
+    "Behavior.UncounterableSpells_19398_lapse_0": {
+      "kind": "assertion",
+      "assertion_count": 1,
+      "patterns": [
+        "step 7 require_can_cast spell"
+      ],
+      "reason": "Inescapable Blaze has {4}{R}{R} available and a legal opposing player target, but the main-phase cast check fails.",
+      "csvid": 19398,
+      "handler": "card_dummy",
+      "card": "Inescapable Blaze",
+      "oracle_id": "5fcc057e-e6c2-4e37-a786-9a5ef94926e1"
+    },
+    "Behavior.UncounterableSpells_19398_lapse_1": {
+      "kind": "assertion",
+      "assertion_count": 1,
+      "patterns": [
+        "step 7 require_can_cast spell"
+      ],
+      "reason": "Inescapable Blaze has {4}{R}{R} available and a legal opposing player target, but the main-phase cast check fails.",
+      "csvid": 19398,
+      "handler": "card_dummy",
+      "card": "Inescapable Blaze",
+      "oracle_id": "5fcc057e-e6c2-4e37-a786-9a5ef94926e1"
+    },
+    "Behavior.UncounterableSpells_19398_plain_0": {
+      "kind": "assertion",
+      "assertion_count": 1,
+      "patterns": [
+        "step 7 require_can_cast spell"
+      ],
+      "reason": "Inescapable Blaze has {4}{R}{R} available and a legal opposing player target, but the main-phase cast check fails.",
+      "csvid": 19398,
+      "handler": "card_dummy",
+      "card": "Inescapable Blaze",
+      "oracle_id": "5fcc057e-e6c2-4e37-a786-9a5ef94926e1"
+    },
+    "Behavior.UncounterableSpells_19398_plain_1": {
+      "kind": "assertion",
+      "assertion_count": 1,
+      "patterns": [
+        "step 7 require_can_cast spell"
+      ],
+      "reason": "Inescapable Blaze has {4}{R}{R} available and a legal opposing player target, but the main-phase cast check fails.",
+      "csvid": 19398,
+      "handler": "card_dummy",
+      "card": "Inescapable Blaze",
+      "oracle_id": "5fcc057e-e6c2-4e37-a786-9a5ef94926e1"
+    },
+    "Behavior.UncounterableSpells_19398_remand_0": {
+      "kind": "assertion",
+      "assertion_count": 1,
+      "patterns": [
+        "step 7 require_can_cast spell"
+      ],
+      "reason": "Inescapable Blaze has {4}{R}{R} available and a legal opposing player target, but the main-phase cast check fails.",
+      "csvid": 19398,
+      "handler": "card_dummy",
+      "card": "Inescapable Blaze",
+      "oracle_id": "5fcc057e-e6c2-4e37-a786-9a5ef94926e1"
+    },
+    "Behavior.UncounterableSpells_19398_remand_1": {
+      "kind": "assertion",
+      "assertion_count": 1,
+      "patterns": [
+        "step 7 require_can_cast spell"
+      ],
+      "reason": "Inescapable Blaze has {4}{R}{R} available and a legal opposing player target, but the main-phase cast check fails.",
+      "csvid": 19398,
+      "handler": "card_dummy",
+      "card": "Inescapable Blaze",
+      "oracle_id": "5fcc057e-e6c2-4e37-a786-9a5ef94926e1"
+    },
+    "Behavior.UncounterableSpells_19444_dissipate_0": {
+      "kind": "assertion",
+      "assertion_count": 4,
+      "patterns": [
+        "step 27 assert_card spell",
+        "step 28 assert_card spell",
+        "step 29 assert_card spell",
+        "step 31 assert_zone"
+      ],
+      "reason": "Dissipate cannot counter this creature spell. The creature should resolve and enter the battlefield, but it is exiled instead.",
+      "csvid": 19444,
+      "handler": "manalinkeh_card_niv_mizzet_parun",
+      "card": "Niv-Mizzet, Parun",
+      "oracle_id": "33666a98-812f-4892-9f8d-33e0cbecc340"
+    },
+    "Behavior.UncounterableSpells_19444_dissipate_1": {
+      "kind": "assertion",
+      "assertion_count": 4,
+      "patterns": [
+        "step 27 assert_card spell",
+        "step 28 assert_card spell",
+        "step 29 assert_card spell",
+        "step 31 assert_zone"
+      ],
+      "reason": "Dissipate cannot counter this creature spell. The creature should resolve and enter the battlefield, but it is exiled instead.",
+      "csvid": 19444,
+      "handler": "manalinkeh_card_niv_mizzet_parun",
+      "card": "Niv-Mizzet, Parun",
+      "oracle_id": "33666a98-812f-4892-9f8d-33e0cbecc340"
+    },
+    "Behavior.UncounterableSpells_19444_remand_0": {
+      "kind": "assertion",
+      "assertion_count": 4,
+      "patterns": [
+        "step 27 assert_card spell",
+        "step 28 assert_card spell",
+        "step 29 assert_card spell",
+        "step 31 assert_zone"
+      ],
+      "reason": "Remand cannot counter this creature spell. The creature should resolve and enter the battlefield, but it is exiled instead.",
+      "csvid": 19444,
+      "handler": "manalinkeh_card_niv_mizzet_parun",
+      "card": "Niv-Mizzet, Parun",
+      "oracle_id": "33666a98-812f-4892-9f8d-33e0cbecc340"
+    },
+    "Behavior.UncounterableSpells_19444_remand_1": {
+      "kind": "assertion",
+      "assertion_count": 4,
+      "patterns": [
+        "step 27 assert_card spell",
+        "step 28 assert_card spell",
+        "step 29 assert_card spell",
+        "step 31 assert_zone"
+      ],
+      "reason": "Remand cannot counter this creature spell. The creature should resolve and enter the battlefield, but it is exiled instead.",
+      "csvid": 19444,
+      "handler": "manalinkeh_card_niv_mizzet_parun",
+      "card": "Niv-Mizzet, Parun",
+      "oracle_id": "33666a98-812f-4892-9f8d-33e0cbecc340"
+    },
+    "Behavior.UncounterableSpells_5022_dissipate_0": {
+      "kind": "assertion",
+      "assertion_count": 4,
+      "patterns": [
+        "step 27 assert_card spell",
+        "step 28 assert_card spell",
+        "step 29 assert_card spell",
+        "step 31 assert_zone"
+      ],
+      "reason": "Dissipate cannot counter this creature spell. The creature should resolve and enter the battlefield, but it is exiled instead.",
+      "csvid": 5022,
+      "handler": "manalinkeh_card_kavu_chameleon",
+      "card": "Kavu Chameleon",
+      "oracle_id": "82c583ab-8158-4074-a3ff-b7a05ecc8ab1"
+    },
+    "Behavior.UncounterableSpells_5022_dissipate_1": {
+      "kind": "assertion",
+      "assertion_count": 4,
+      "patterns": [
+        "step 27 assert_card spell",
+        "step 28 assert_card spell",
+        "step 29 assert_card spell",
+        "step 31 assert_zone"
+      ],
+      "reason": "Dissipate cannot counter this creature spell. The creature should resolve and enter the battlefield, but it is exiled instead.",
+      "csvid": 5022,
+      "handler": "manalinkeh_card_kavu_chameleon",
+      "card": "Kavu Chameleon",
+      "oracle_id": "82c583ab-8158-4074-a3ff-b7a05ecc8ab1"
+    },
+    "Behavior.UncounterableSpells_5022_remand_0": {
+      "kind": "assertion",
+      "assertion_count": 4,
+      "patterns": [
+        "step 27 assert_card spell",
+        "step 28 assert_card spell",
+        "step 29 assert_card spell",
+        "step 31 assert_zone"
+      ],
+      "reason": "Remand cannot counter this creature spell. The creature should resolve and enter the battlefield, but it is exiled instead.",
+      "csvid": 5022,
+      "handler": "manalinkeh_card_kavu_chameleon",
+      "card": "Kavu Chameleon",
+      "oracle_id": "82c583ab-8158-4074-a3ff-b7a05ecc8ab1"
+    },
+    "Behavior.UncounterableSpells_5022_remand_1": {
+      "kind": "assertion",
+      "assertion_count": 4,
+      "patterns": [
+        "step 27 assert_card spell",
+        "step 28 assert_card spell",
+        "step 29 assert_card spell",
+        "step 31 assert_zone"
+      ],
+      "reason": "Remand cannot counter this creature spell. The creature should resolve and enter the battlefield, but it is exiled instead.",
+      "csvid": 5022,
+      "handler": "manalinkeh_card_kavu_chameleon",
+      "card": "Kavu Chameleon",
+      "oracle_id": "82c583ab-8158-4074-a3ff-b7a05ecc8ab1"
+    },
+    "Behavior.UncounterableSpells_8081_dissipate_0": {
+      "kind": "assertion",
+      "assertion_count": 4,
+      "patterns": [
+        "step 27 assert_card spell",
+        "step 28 assert_card spell",
+        "step 29 assert_card spell",
+        "step 31 assert_zone"
+      ],
+      "reason": "Dissipate cannot counter this creature spell. The creature should resolve and enter the battlefield, but it is exiled instead.",
+      "csvid": 8081,
+      "handler": "manalinkeh_card_leyline_of_lifeforce",
+      "card": "Leyline of Lifeforce",
+      "oracle_id": "997478aa-b790-4269-a626-abf0cb30fea0"
+    },
+    "Behavior.UncounterableSpells_8081_dissipate_1": {
+      "kind": "assertion",
+      "assertion_count": 4,
+      "patterns": [
+        "step 27 assert_card spell",
+        "step 28 assert_card spell",
+        "step 29 assert_card spell",
+        "step 31 assert_zone"
+      ],
+      "reason": "Dissipate cannot counter this creature spell. The creature should resolve and enter the battlefield, but it is exiled instead.",
+      "csvid": 8081,
+      "handler": "manalinkeh_card_leyline_of_lifeforce",
+      "card": "Leyline of Lifeforce",
+      "oracle_id": "997478aa-b790-4269-a626-abf0cb30fea0"
+    },
+    "Behavior.UncounterableSpells_8081_remand_0": {
+      "kind": "assertion",
+      "assertion_count": 4,
+      "patterns": [
+        "step 27 assert_card spell",
+        "step 28 assert_card spell",
+        "step 29 assert_card spell",
+        "step 31 assert_zone"
+      ],
+      "reason": "Remand cannot counter this creature spell. The creature should resolve and enter the battlefield, but it is exiled instead.",
+      "csvid": 8081,
+      "handler": "manalinkeh_card_leyline_of_lifeforce",
+      "card": "Leyline of Lifeforce",
+      "oracle_id": "997478aa-b790-4269-a626-abf0cb30fea0"
+    },
+    "Behavior.UncounterableSpells_8081_remand_1": {
+      "kind": "assertion",
+      "assertion_count": 4,
+      "patterns": [
+        "step 27 assert_card spell",
+        "step 28 assert_card spell",
+        "step 29 assert_card spell",
+        "step 31 assert_zone"
+      ],
+      "reason": "Remand cannot counter this creature spell. The creature should resolve and enter the battlefield, but it is exiled instead.",
+      "csvid": 8081,
+      "handler": "manalinkeh_card_leyline_of_lifeforce",
+      "card": "Leyline of Lifeforce",
+      "oracle_id": "997478aa-b790-4269-a626-abf0cb30fea0"
+    },
+    "Behavior.UncounterableSpells_9711_dissipate_0": {
+      "kind": "assertion",
+      "assertion_count": 4,
+      "patterns": [
+        "step 27 assert_card spell",
+        "step 28 assert_card spell",
+        "step 29 assert_card spell",
+        "step 31 assert_zone"
+      ],
+      "reason": "Dissipate cannot counter this creature spell. The creature should resolve and enter the battlefield, but it is exiled instead.",
+      "csvid": 9711,
+      "handler": "manalinkeh_card_vexing_shusher",
+      "card": "Vexing Shusher",
+      "oracle_id": "a20a7cf8-2075-47ad-9229-36264b112e61"
+    },
+    "Behavior.UncounterableSpells_9711_dissipate_1": {
+      "kind": "assertion",
+      "assertion_count": 4,
+      "patterns": [
+        "step 27 assert_card spell",
+        "step 28 assert_card spell",
+        "step 29 assert_card spell",
+        "step 31 assert_zone"
+      ],
+      "reason": "Dissipate cannot counter this creature spell. The creature should resolve and enter the battlefield, but it is exiled instead.",
+      "csvid": 9711,
+      "handler": "manalinkeh_card_vexing_shusher",
+      "card": "Vexing Shusher",
+      "oracle_id": "a20a7cf8-2075-47ad-9229-36264b112e61"
+    },
+    "Behavior.UncounterableSpells_9711_remand_0": {
+      "kind": "assertion",
+      "assertion_count": 4,
+      "patterns": [
+        "step 27 assert_card spell",
+        "step 28 assert_card spell",
+        "step 29 assert_card spell",
+        "step 31 assert_zone"
+      ],
+      "reason": "Remand cannot counter this creature spell. The creature should resolve and enter the battlefield, but it is exiled instead.",
+      "csvid": 9711,
+      "handler": "manalinkeh_card_vexing_shusher",
+      "card": "Vexing Shusher",
+      "oracle_id": "a20a7cf8-2075-47ad-9229-36264b112e61"
+    },
+    "Behavior.UncounterableSpells_9711_remand_1": {
+      "kind": "assertion",
+      "assertion_count": 4,
+      "patterns": [
+        "step 27 assert_card spell",
+        "step 28 assert_card spell",
+        "step 29 assert_card spell",
+        "step 31 assert_zone"
+      ],
+      "reason": "Remand cannot counter this creature spell. The creature should resolve and enter the battlefield, but it is exiled instead.",
+      "csvid": 9711,
+      "handler": "manalinkeh_card_vexing_shusher",
+      "card": "Vexing Shusher",
+      "oracle_id": "a20a7cf8-2075-47ad-9229-36264b112e61"
+    },
+    "Behavior.VariableCreatureEntry_15320_x1_1": {
+      "kind": "assertion",
+      "assertion_count": 4,
+      "patterns": [
+        "step 15 assert_card source",
+        "step 16 assert_card source",
+        "step 17 assert_card source",
+        "step 18 assert_counter source"
+      ],
+      "reason": "Endless One should enter with 1 +1/+1 counter(s) at X=1 under this payment, but does not survive resolution.",
+      "csvid": 15320,
+      "handler": "manalinkeh_card_endless_one",
+      "card": "Endless One",
+      "oracle_id": "7a51780a-fa28-4ee0-94c7-4330800ca9cb"
+    },
+    "Behavior.VariableCreatureEntry_15320_x3_1": {
+      "kind": "assertion",
+      "assertion_count": 4,
+      "patterns": [
+        "step 15 assert_card source",
+        "step 16 assert_card source",
+        "step 17 assert_card source",
+        "step 18 assert_counter source"
+      ],
+      "reason": "Endless One should enter with 3 +1/+1 counter(s) at X=3 under this payment, but does not survive resolution.",
+      "csvid": 15320,
+      "handler": "manalinkeh_card_endless_one",
+      "card": "Endless One",
+      "oracle_id": "7a51780a-fa28-4ee0-94c7-4330800ca9cb"
+    },
+    "Behavior.VariableCreatureEntry_15320_x4_1": {
+      "kind": "assertion",
+      "assertion_count": 4,
+      "patterns": [
+        "step 15 assert_card source",
+        "step 16 assert_card source",
+        "step 17 assert_card source",
+        "step 18 assert_counter source"
+      ],
+      "reason": "Endless One should enter with 4 +1/+1 counter(s) at X=4 under this payment, but does not survive resolution.",
+      "csvid": 15320,
+      "handler": "manalinkeh_card_endless_one",
+      "card": "Endless One",
+      "oracle_id": "7a51780a-fa28-4ee0-94c7-4330800ca9cb"
+    },
+    "Behavior.VariableCreatureEntry_19307_x1_0": {
+      "kind": "assertion",
+      "assertion_count": 4,
+      "patterns": [
+        "step 15 assert_card source",
+        "step 16 assert_card source",
+        "step 17 assert_card source",
+        "step 18 assert_counter source"
+      ],
+      "reason": "Chamber Sentry should enter with 1 +1/+1 counter(s) at X=1 under this payment, but does not survive resolution.",
+      "csvid": 19307,
+      "handler": "card_dummy",
+      "card": "Chamber Sentry",
+      "oracle_id": "65f8e726-be50-49ee-96fc-d3a2080d7b8c"
+    },
+    "Behavior.VariableCreatureEntry_19307_x1_1": {
+      "kind": "assertion",
+      "assertion_count": 5,
+      "patterns": [
+        "step 9 assert_mana_total",
+        "step 14 assert_card source",
+        "step 15 assert_card source",
+        "step 16 assert_card source",
+        "step 17 assert_counter source"
+      ],
+      "reason": "Chamber Sentry should enter with 1 +1/+1 counter(s) at X=1 under this payment, but does not survive resolution. The funded mana also remains unspent.",
+      "csvid": 19307,
+      "handler": "card_dummy",
+      "card": "Chamber Sentry",
+      "oracle_id": "65f8e726-be50-49ee-96fc-d3a2080d7b8c"
+    },
+    "Behavior.VariableCreatureEntry_19307_x3_0": {
+      "kind": "assertion",
+      "assertion_count": 4,
+      "patterns": [
+        "step 15 assert_card source",
+        "step 16 assert_card source",
+        "step 17 assert_card source",
+        "step 18 assert_counter source"
+      ],
+      "reason": "Chamber Sentry should enter with 2 +1/+1 counter(s) at X=3 under this payment, but does not survive resolution.",
+      "csvid": 19307,
+      "handler": "card_dummy",
+      "card": "Chamber Sentry",
+      "oracle_id": "65f8e726-be50-49ee-96fc-d3a2080d7b8c"
+    },
+    "Behavior.VariableCreatureEntry_19307_x3_1": {
+      "kind": "assertion",
+      "assertion_count": 5,
+      "patterns": [
+        "step 9 assert_mana_total",
+        "step 14 assert_card source",
+        "step 15 assert_card source",
+        "step 16 assert_card source",
+        "step 17 assert_counter source"
+      ],
+      "reason": "Chamber Sentry should enter with 2 +1/+1 counter(s) at X=3 under this payment, but does not survive resolution. The funded mana also remains unspent.",
+      "csvid": 19307,
+      "handler": "card_dummy",
+      "card": "Chamber Sentry",
+      "oracle_id": "65f8e726-be50-49ee-96fc-d3a2080d7b8c"
+    },
+    "Behavior.VariableCreatureEntry_19307_x4_0": {
+      "kind": "assertion",
+      "assertion_count": 4,
+      "patterns": [
+        "step 15 assert_card source",
+        "step 16 assert_card source",
+        "step 17 assert_card source",
+        "step 18 assert_counter source"
+      ],
+      "reason": "Chamber Sentry should enter with 2 +1/+1 counter(s) at X=4 under this payment, but does not survive resolution.",
+      "csvid": 19307,
+      "handler": "card_dummy",
+      "card": "Chamber Sentry",
+      "oracle_id": "65f8e726-be50-49ee-96fc-d3a2080d7b8c"
+    },
+    "Behavior.VariableCreatureEntry_19307_x4_1": {
+      "kind": "assertion",
+      "assertion_count": 5,
+      "patterns": [
+        "step 9 assert_mana_total",
+        "step 14 assert_card source",
+        "step 15 assert_card source",
+        "step 16 assert_card source",
+        "step 17 assert_counter source"
+      ],
+      "reason": "Chamber Sentry should enter with 2 +1/+1 counter(s) at X=4 under this payment, but does not survive resolution. The funded mana also remains unspent.",
+      "csvid": 19307,
+      "handler": "card_dummy",
+      "card": "Chamber Sentry",
+      "oracle_id": "65f8e726-be50-49ee-96fc-d3a2080d7b8c"
+    },
+    "Behavior.VariableCreatureEntry_19535_x1_0": {
+      "kind": "assertion",
+      "assertion_count": 4,
+      "patterns": [
+        "step 15 assert_card source",
+        "step 16 assert_card source",
+        "step 17 assert_card source",
+        "step 18 assert_counter source"
+      ],
+      "reason": "Worldsoul Colossus should enter with 1 +1/+1 counter(s) at X=1 under this payment, but does not survive resolution.",
+      "csvid": 19535,
+      "handler": "card_dummy",
+      "card": "Worldsoul Colossus",
+      "oracle_id": "6970f285-dc2b-437b-b099-ca1d3ef106ab"
+    },
+    "Behavior.VariableCreatureEntry_19535_x1_1": {
+      "kind": "assertion",
+      "assertion_count": 4,
+      "patterns": [
+        "step 15 assert_card source",
+        "step 16 assert_card source",
+        "step 17 assert_card source",
+        "step 18 assert_counter source"
+      ],
+      "reason": "Worldsoul Colossus should enter with 1 +1/+1 counter(s) at X=1 under this payment, but does not survive resolution.",
+      "csvid": 19535,
+      "handler": "card_dummy",
+      "card": "Worldsoul Colossus",
+      "oracle_id": "6970f285-dc2b-437b-b099-ca1d3ef106ab"
+    },
+    "Behavior.VariableCreatureEntry_19535_x3_0": {
+      "kind": "assertion",
+      "assertion_count": 4,
+      "patterns": [
+        "step 15 assert_card source",
+        "step 16 assert_card source",
+        "step 17 assert_card source",
+        "step 18 assert_counter source"
+      ],
+      "reason": "Worldsoul Colossus should enter with 3 +1/+1 counter(s) at X=3 under this payment, but does not survive resolution.",
+      "csvid": 19535,
+      "handler": "card_dummy",
+      "card": "Worldsoul Colossus",
+      "oracle_id": "6970f285-dc2b-437b-b099-ca1d3ef106ab"
+    },
+    "Behavior.VariableCreatureEntry_19535_x3_1": {
+      "kind": "assertion",
+      "assertion_count": 4,
+      "patterns": [
+        "step 15 assert_card source",
+        "step 16 assert_card source",
+        "step 17 assert_card source",
+        "step 18 assert_counter source"
+      ],
+      "reason": "Worldsoul Colossus should enter with 3 +1/+1 counter(s) at X=3 under this payment, but does not survive resolution.",
+      "csvid": 19535,
+      "handler": "card_dummy",
+      "card": "Worldsoul Colossus",
+      "oracle_id": "6970f285-dc2b-437b-b099-ca1d3ef106ab"
+    },
+    "Behavior.VariableCreatureEntry_19535_x4_0": {
+      "kind": "assertion",
+      "assertion_count": 4,
+      "patterns": [
+        "step 15 assert_card source",
+        "step 16 assert_card source",
+        "step 17 assert_card source",
+        "step 18 assert_counter source"
+      ],
+      "reason": "Worldsoul Colossus should enter with 4 +1/+1 counter(s) at X=4 under this payment, but does not survive resolution.",
+      "csvid": 19535,
+      "handler": "card_dummy",
+      "card": "Worldsoul Colossus",
+      "oracle_id": "6970f285-dc2b-437b-b099-ca1d3ef106ab"
+    },
+    "Behavior.VariableCreatureEntry_19535_x4_1": {
+      "kind": "assertion",
+      "assertion_count": 4,
+      "patterns": [
+        "step 15 assert_card source",
+        "step 16 assert_card source",
+        "step 17 assert_card source",
+        "step 18 assert_counter source"
+      ],
+      "reason": "Worldsoul Colossus should enter with 4 +1/+1 counter(s) at X=4 under this payment, but does not survive resolution.",
+      "csvid": 19535,
+      "handler": "card_dummy",
+      "card": "Worldsoul Colossus",
+      "oracle_id": "6970f285-dc2b-437b-b099-ca1d3ef106ab"
     }
   }
 }

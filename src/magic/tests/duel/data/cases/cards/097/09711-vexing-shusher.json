@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Vexing Shusher",
+  "csvid": 9711,
+  "recipes": [
+    {
+      "family": "uncounterable_spells",
+      "version": 2,
+      "params": {
+        "oracle_id": "a20a7cf8-2075-47ad-9229-36264b112e61",
+        "mana_cost": "{R/G}{R/G}",
+        "global_effect": false,
+        "burn": false,
+        "power": "2",
+        "toughness": "2"
+      },
+      "oracle_text": "This spell can't be countered.\n{R/G}: Target spell can't be countered.",
+      "variants": [
+        "plain_0",
+        "plain_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1",
+        "exclude_0",
+        "exclude_1"
+      ]
+    }
+  ]
+}

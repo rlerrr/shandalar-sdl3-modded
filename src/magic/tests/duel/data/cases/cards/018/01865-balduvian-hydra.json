@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "card": "Balduvian Hydra",
+  "csvid": 1865,
+  "recipes": [
+    {
+      "family": "variable_creature_entry",
+      "version": 2,
+      "params": {
+        "oracle_id": "29a12f75-d66d-457f-85c4-6b9450adc0d8",
+        "mana_cost": "{X}{R}{R}",
+        "model": "power",
+        "manual_payment": false,
+        "power": 0,
+        "toughness": 1
+      },
+      "oracle_text": "This creature enters with X +1/+0 counters on it.\nRemove a +1/+0 counter from this creature: Prevent the next 1 damage that would be dealt to it this turn.\n{R}{R}{R}: Put a +1/+0 counter on this creature. Activate only during your upkeep.",
+      "variants": [
+        "x0_0",
+        "x0_1",
+        "x1_0",
+        "x1_1",
+        "x3_0",
+        "x3_1",
+        "x4_0",
+        "x4_1"
+      ]
+    }
+  ]
+}

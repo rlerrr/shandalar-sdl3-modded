@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "card": "Leyline of Lifeforce",
+  "csvid": 8081,
+  "recipes": [
+    {
+      "family": "uncounterable_spells",
+      "version": 2,
+      "params": {
+        "oracle_id": "997478aa-b790-4269-a626-abf0cb30fea0",
+        "mana_cost": "{2}{G}{G}",
+        "global_effect": true,
+        "burn": false,
+        "power": null,
+        "toughness": null
+      },
+      "oracle_text": "If this card is in your opening hand, you may begin the game with it on the battlefield.\nCreature spells can't be countered.",
+      "variants": [
+        "plain_0",
+        "plain_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1",
+        "exclude_0",
+        "exclude_1",
+        "opposing_0",
+        "opposing_1",
+        "removed_0",
+        "removed_1"
+      ]
+    }
+  ]
+}

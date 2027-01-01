@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "card": "Mistcutter Hydra",
+  "csvid": 13486,
+  "recipes": [
+    {
+      "family": "variable_creature_entry",
+      "version": 2,
+      "params": {
+        "oracle_id": "30b5b764-478a-46fa-8f95-a1f515925a2d",
+        "mana_cost": "{X}{G}",
+        "model": "pairs",
+        "manual_payment": false,
+        "power": 0,
+        "toughness": 0
+      },
+      "oracle_text": "This spell can't be countered.\nHaste, protection from blue\nThis creature enters with X +1/+1 counters on it.",
+      "variants": [
+        "x0_0",
+        "x0_1",
+        "x1_0",
+        "x1_1",
+        "x3_0",
+        "x3_1",
+        "x4_0",
+        "x4_1"
+      ]
+    }
+  ]
+}

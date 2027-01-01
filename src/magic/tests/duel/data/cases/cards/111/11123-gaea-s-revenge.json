@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Gaea's Revenge",
+  "csvid": 11123,
+  "recipes": [
+    {
+      "family": "uncounterable_spells",
+      "version": 2,
+      "params": {
+        "oracle_id": "26f6cc1e-d85e-45a3-a1ed-7f09d7cfc7df",
+        "mana_cost": "{5}{G}{G}",
+        "global_effect": false,
+        "burn": false,
+        "power": "8",
+        "toughness": "5"
+      },
+      "oracle_text": "This spell can't be countered.\nHaste\nThis creature can't be the target of nongreen spells or abilities from nongreen sources.",
+      "variants": [
+        "plain_0",
+        "plain_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1",
+        "exclude_0",
+        "exclude_1"
+      ]
+    }
+  ]
+}

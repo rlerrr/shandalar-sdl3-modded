@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "card": "Protean Hydra",
+  "csvid": 10456,
+  "recipes": [
+    {
+      "family": "variable_creature_entry",
+      "version": 2,
+      "params": {
+        "oracle_id": "6e32b958-70d3-4f3d-b10e-d6c8cb27dd93",
+        "mana_cost": "{X}{G}",
+        "model": "pairs",
+        "manual_payment": false,
+        "power": 0,
+        "toughness": 0
+      },
+      "oracle_text": "This creature enters with X +1/+1 counters on it.\nIf damage would be dealt to this creature, prevent that damage and remove that many +1/+1 counters from it.\nWhenever a +1/+1 counter is removed from this creature, put two +1/+1 counters on it at the beginning of the next end step.",
+      "variants": [
+        "x0_0",
+        "x0_1",
+        "x1_0",
+        "x1_1",
+        "x3_0",
+        "x3_1",
+        "x4_0",
+        "x4_1"
+      ]
+    }
+  ]
+}

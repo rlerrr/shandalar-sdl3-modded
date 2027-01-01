@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "card": "Savageborn Hydra",
+  "csvid": 13215,
+  "recipes": [
+    {
+      "family": "variable_creature_entry",
+      "version": 2,
+      "params": {
+        "oracle_id": "fa8e5291-1a50-4c05-820c-8ae756364d33",
+        "mana_cost": "{X}{R}{G}",
+        "model": "pairs",
+        "manual_payment": false,
+        "power": 0,
+        "toughness": 0
+      },
+      "oracle_text": "Double strike\nThis creature enters with X +1/+1 counters on it.\n{1}{R/G}: Put a +1/+1 counter on this creature. Activate only as a sorcery.",
+      "variants": [
+        "x0_0",
+        "x0_1",
+        "x1_0",
+        "x1_1",
+        "x3_0",
+        "x3_1",
+        "x4_0",
+        "x4_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "card": "Ivy Elemental",
+  "csvid": 5585,
+  "recipes": [
+    {
+      "family": "variable_creature_entry",
+      "version": 2,
+      "params": {
+        "oracle_id": "38517711-e570-4337-b269-addcf8bfdd74",
+        "mana_cost": "{X}{G}",
+        "model": "pairs",
+        "manual_payment": false,
+        "power": 0,
+        "toughness": 0
+      },
+      "oracle_text": "This creature enters with X +1/+1 counters on it.",
+      "variants": [
+        "x0_0",
+        "x0_1",
+        "x1_0",
+        "x1_1",
+        "x3_0",
+        "x3_1",
+        "x4_0",
+        "x4_1"
+      ]
+    }
+  ]
+}

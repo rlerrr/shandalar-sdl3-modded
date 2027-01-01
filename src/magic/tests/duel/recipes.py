@@ -21,6 +21,8 @@ EXTENSION_MODULES = {
     "hybrid_counter_payment": "hybrid_counter_payment_recipes",
     "front_face_zones": "front_face_zones_recipes",
     "saga_first_chapter": "saga_first_chapter_recipes",
+    "uncounterable_spells": "uncounterable_spells_recipes",
+    "variable_creature_entry": "variable_creature_entry_recipes",
     "creature_counter_destinations": "creature_counter_destinations_recipes",
     "creature_toughness_thresholds": "creature_toughness_thresholds_recipes",
     "permanent_removal_timing": "permanent_removal_timing_recipes",

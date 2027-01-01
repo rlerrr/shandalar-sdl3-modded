@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "card": "Gaea's Herald",
+  "csvid": 1043,
+  "recipes": [
+    {
+      "family": "uncounterable_spells",
+      "version": 2,
+      "params": {
+        "oracle_id": "f21c3d22-6149-475f-ae6e-37a25ef020e5",
+        "mana_cost": "{1}{G}",
+        "global_effect": true,
+        "burn": false,
+        "power": "1",
+        "toughness": "1"
+      },
+      "oracle_text": "Creature spells can't be countered.",
+      "variants": [
+        "plain_0",
+        "plain_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1",
+        "exclude_0",
+        "exclude_1",
+        "opposing_0",
+        "opposing_1",
+        "removed_0",
+        "removed_1"
+      ]
+    }
+  ]
+}
