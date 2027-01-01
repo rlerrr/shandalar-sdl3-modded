@@ -103,10 +103,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - toolchain: clang
+          - toolchain: win
             arch: x86
             target: i686-pc-windows-msvc
-          - toolchain: clang64
+          - toolchain: win64
             arch: x64
             target: x86_64-pc-windows-msvc
     steps:
@@ -174,7 +174,7 @@ jobs:
           cmake --build "out/build/${{ matrix.toolchain }}" --parallel --target shandalar magic-duel
           exit /b %errorlevel%
 
-      - name: Package Shandalar and Magic Duel without game assets
+      - name: Stage Windows executables for packaging
         shell: pwsh
         env:
           TOOLCHAIN: ${{ matrix.toolchain }}
@@ -195,11 +195,7 @@ jobs:
             architecture = $env:ARCH
           } | ConvertTo-Json | Set-Content -LiteralPath "$stage/build-info.json" -Encoding utf8
           @'
-          For the full ZIP, extract everything together and launch either executable.
-          For the lightweight ZIP, supply your own game data directory:
-
-            shandalar.exe C:/path/to/assets_modded
-            magic.exe C:/path/to/assets_modded
+          Extract everything together and launch shandalar.exe or magic.exe.
 
           See README.md for asset requirements and mod ZIP support.
           '@ | Set-Content -LiteralPath "$stage/README-windows.txt" -Encoding utf8
@@ -257,8 +253,8 @@ jobs:
         if: ${{ !cancelled() && steps.checkout.outcome == 'success' }}
         run: |
           ./build-ios.sh --ipa
-          unzip -tq build-ios/MagicDuel.ipa Payload/MagicDuel.app/MagicDuel
-          mv build-ios/MagicDuel.ipa shandalar-ios-unsigned.ipa
+          unzip -tq build-ios/Shandalar.ipa Payload/Shandalar.app/Shandalar
+          mv build-ios/Shandalar.ipa shandalar-ios-unsigned.ipa
       - uses: actions/upload-artifact@v7
         id: ios
         if: ${{ !cancelled() && steps.build-ios.outcome == 'success' }}
@@ -293,7 +289,7 @@ jobs:
         with:
           name: game-data
           path: game-data
-      - name: Build and sign lightweight and full APKs
+      - name: Build and sign Shandalar with game data
         env:
           KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           SHANDALAR_ANDROID_KEYSTORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASS }}
@@ -307,29 +303,20 @@ jobs:
           printf %s "$KEYSTORE_BASE64" | base64 --decode > "$key"
           unset KEYSTORE_BASE64
           SHANDALAR_ASSET_DIR="$PWD/game-data" SHANDALAR_ANDROID_KEYSTORE="$key" ./build-android.sh --bundle-assets
-          mv build-android/shandalar-full.apk shandalar-android-full.apk
           mv build-android/shandalar.apk shandalar-android.apk
       - name: Verify signed APK
         run: |
           signer=$(ls -1 "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
-          for apk in shandalar-android*.apk; do
-            "$signer" verify "$apk"
-            "${signer%/*}/aapt" dump badging "$apk" > "$RUNNER_TEMP/badging.txt"
-            grep -Fx "targetSdkVersion:'$SHANDALAR_ANDROID_API'" "$RUNNER_TEMP/badging.txt"
-            unzip -tq "$apk" lib/arm64-v8a/lib{magic-duel,shandalar}.so
-          done
-          unzip -p shandalar-android-full.apk assets/gamedata.zip > "$RUNNER_TEMP/data.zip"
+          apk=shandalar-android.apk
+          "$signer" verify "$apk"
+          "${signer%/*}/aapt" dump badging "$apk" > "$RUNNER_TEMP/badging.txt"
+          grep -Fx "targetSdkVersion:'$SHANDALAR_ANDROID_API'" "$RUNNER_TEMP/badging.txt"
+          unzip -tq "$apk" lib/arm64-v8a/libshandalar.so
+          unzip -p "$apk" assets/gamedata.zip > "$RUNNER_TEMP/data.zip"
           unzip -tq "$RUNNER_TEMP/data.zip" printings.bin cards.dat
       - uses: actions/upload-artifact@v7
         with:
           path: shandalar-android.apk
-          archive: false
-          if-no-files-found: error
-          overwrite: true
-
-      - uses: actions/upload-artifact@v7
-        with:
-          path: shandalar-android-full.apk
           archive: false
           if-no-files-found: error
           overwrite: true
@@ -347,18 +334,17 @@ jobs:
           path: game-data
       - uses: actions/download-artifact@v8
         with:
-          pattern: 'shandalar-{clang*,android*}'
+          pattern: 'shandalar-{win*,android*}'
           path: release
           merge-multiple: true
           skip-decompress: true
 
       - name: Add game files beside the Windows executables
         run: |
-          for arch in clang clang64; do
-            full="$PWD/release/shandalar-$arch-full.zip"
-            cp "release/shandalar-$arch.zip" "$full"
-            (cd game-data && zip -q -1 -r "$full" .)
-            unzip -tq "$full" printings.bin cards.dat magic.exe shandalar.exe
+          for arch in win win64; do
+            archive="$PWD/release/shandalar-$arch.zip"
+            (cd game-data && zip -q -1 -r "$archive" .)
+            unzip -tq "$archive" printings.bin cards.dat magic.exe shandalar.exe
           done
 
       - name: Create release or update its assets
@@ -368,7 +354,7 @@ jobs:
           GH_REPO: ${{ github.repository }}
           RELEASE_TAG: ${{ needs.verify-tag.outputs.tag }}
         run: |
-          assets=(release/shandalar-{clang,clang64}{,-full}.zip release/shandalar-android{,-full}.apk)
+          assets=(release/shandalar-{win,win64}.zip release/shandalar-android.apk)
           for asset in "${assets[@]}"; do
             test -f "$asset" && test -s "$asset" || { echo "::error::Missing or empty $asset"; exit 1; }
           done
@@ -411,19 +397,17 @@ jobs:
           if [[ "$MACOS" == success ]]; then
             mkdir -p mac/Shandalar
             mv game-data mac/Shandalar/Manalink
-            full="$PWD/release/shandalar-macos-full.zip"
-            cp release/shandalar-macos.zip "$full"
-            (cd mac && zip -q -1 -r "$full" Shandalar/Manalink)
-            unzip -tq "$full" Shandalar/Manalink/{printings.bin,cards.dat}
-            gh release upload "$RELEASE_TAG" release/shandalar-macos.zip "$full" --clobber
+            archive="$PWD/release/shandalar-macos.zip"
+            (cd mac && zip -q -1 -r "$archive" Shandalar/Manalink)
+            unzip -tq "$archive" Shandalar/Manalink/{printings.bin,cards.dat}
+            gh release upload "$RELEASE_TAG" "$archive" --clobber
             mv mac/Shandalar/Manalink game-data
           fi
           if [[ "$IOS" == success ]]; then
-            mkdir -p Payload/MagicDuel.app
-            mv game-data Payload/MagicDuel.app/assets
-            full=release/shandalar-ios-unsigned-full.ipa
-            cp release/shandalar-ios-unsigned.ipa "$full"
-            zip -q -1 -r "$full" Payload/MagicDuel.app/assets
-            unzip -tq "$full" Payload/MagicDuel.app/assets/{printings.bin,cards.dat}
-            gh release upload "$RELEASE_TAG" release/shandalar-ios-unsigned.ipa "$full" --clobber
+            mkdir -p Payload/Shandalar.app
+            mv game-data Payload/Shandalar.app/assets
+            archive=release/shandalar-ios-unsigned.ipa
+            zip -q -1 -r "$archive" Payload/Shandalar.app/assets
+            unzip -tq "$archive" Payload/Shandalar.app/assets/{printings.bin,cards.dat}
+            gh release upload "$RELEASE_TAG" "$archive" --clobber
           fi

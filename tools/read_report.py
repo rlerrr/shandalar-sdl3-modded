@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Name the code in a problem report: turns "libmagic-duel.so+0x2f129c" (Android)
-and "MagicDuel+0x2f129c" (iOS) lines into functions and source lines.
+"""Name the code in a problem report: turns "libshandalar.so+0x2f129c" (Android)
+and "Shandalar+0x2f129c" (iOS) lines into functions and source lines.
 
     tools/read_report.py report.txt        (or paste the report into its input)
 
@@ -37,7 +37,8 @@ def main():
         sys.exit("This has no version and device in it.")
     if ios:
         symbols = REPO / "build-ios" / "symbols" / version[1]
-        dwarf = symbols / "MagicDuel.app.dSYM" / "Contents" / "Resources" / "DWARF" / "MagicDuel"
+        name = "Shandalar" if (symbols / "Shandalar.app.dSYM").exists() else "MagicDuel"
+        dwarf = symbols / f"{name}.app.dSYM" / "Contents" / "Resources" / "DWARF" / name
         if not dwarf.is_file():
             sys.exit(f"The symbols of {version[1]} are gone; they were in {symbols}.")
     else:
@@ -47,7 +48,7 @@ def main():
         tool = find_tool()
     first = True
     for line in text.splitlines():
-        frame = re.fullmatch(r"\s*(libmagic-duel\.so|libshandalar\.so|MagicDuel)\+0x([0-9a-f]+)(?: \S+)?\s*", line)
+        frame = re.fullmatch(r"\s*(libmagic-duel\.so|libshandalar\.so|Shandalar|MagicDuel)\+0x([0-9a-f]+)(?: \S+)?\s*", line)
         if not frame:
             first = first or line.strip() == "stack:"
             print(line)

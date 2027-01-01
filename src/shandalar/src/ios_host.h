@@ -9,12 +9,6 @@ extern "C" {
  * the data's folder as argv[1], on a stack large enough for it. */
 int shandalar_ios_main(int argc, char **argv, int (*game)(int, char **));
 
-/* Magic Duel's World page was chosen: run the adventure after the shell. */
-int shandalar_ios_adventure_wanted(void);
-
-/* From magic_shell_host.c: why the adventure cannot start, or NULL. */
-const char *shandalar_host_adventure_problem(void);
-
 #ifdef __cplusplus
 }
 #endif

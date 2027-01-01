@@ -29,7 +29,7 @@ letterboxing; it does not change the Facemaker surface.
 ## Build outputs
 
 - `clang.bat`: clang-cl, Windows x86, `MinSizeRel`
-- `msvc.bat`: modern MSVC, Windows x86, `MinSizeRel`
+- `clang64.bat`: clang-cl, Windows x64, `MinSizeRel`
 - `emscripten.bat`: Emscripten HTML/WASM, `MinSizeRel`, preloads `FaceArt`
 
 The legacy editor workflow is active: it loads the original `fb*` sprite sets,

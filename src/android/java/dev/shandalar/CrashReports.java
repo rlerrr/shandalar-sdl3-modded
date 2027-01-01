@@ -53,7 +53,7 @@ final class CrashReports {
     static final String ID = "Problem ID: ";
     private static final String ALWAYS = "always";
     private static final String CHECKED = "checked";
-    private static final String[] LIBRARIES = {"libmagic-duel.so", "libshandalar.so"};
+    private static final String[] LIBRARIES = {"libshandalar.so"};
     /** Enough for any report; the player's comment comes on top. */
     private static final int MAX_BYTES = 64 * 1024;
     /** GitHub refuses longer addresses. */

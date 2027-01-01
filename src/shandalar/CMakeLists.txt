@@ -324,64 +324,57 @@ endif()
 
 if(NOT ANDROID AND NOT IOS)
   install(TARGETS shandalar RUNTIME DESTINATION .)
-endif()
 
-# Magic Duel: Magic.exe's original shell (start screen, Solo Duel, Gauntlet,
-# Sealed Deck, screen names) on the same duel engine, without the adventure.
-include("${SHANDALAR_SRC_ROOT}/magic/shell_sources.cmake")
-if(ANDROID)
-  add_library(magic-duel SHARED)
-else()
+  # Magic Duel: Magic.exe's original shell (start screen, Solo Duel, Gauntlet,
+  # Sealed Deck, screen names) on the same duel engine, without the adventure.
+  include("${SHANDALAR_SRC_ROOT}/magic/shell_sources.cmake")
   add_executable(magic-duel)
-endif()
-target_sources(magic-duel PRIVATE
-  ${shandalar_host_sources}
-  src/magic_shell_host.c
-  ../deckdll/src/checks.c
-  ${SHANDALAR_MAGIC_SHELL_SOURCES}
-  ../magic/src/magic_shell_port.c
-  ../magic/src/magic_shell_resources.c
-)
-target_compile_definitions(magic-duel PRIVATE SHANDALAR_STANDALONE_DUEL MAGIC_SHELL_PORT)
-target_link_libraries(magic-duel PRIVATE shandalar_duel_engine)
-target_include_directories(magic-duel PRIVATE "${SHANDALAR_SRC_ROOT}/magic/src")
-set(magic_shell_port_sources
-  ${SHANDALAR_MAGIC_SHELL_SOURCES}
-  ../magic/src/magic_shell_port.c
-  ../magic/src/magic_shell_resources.c
-)
-# Only the shell sources may see these: on Windows they hide the C runtime's
-# <process.h> and <mmsystem.h>.
-set(magic_shell_compat_dirs "${SHANDALAR_SRC_ROOT}/magic/shell_compat")
-if(NOT WIN32)
-  list(APPEND magic_shell_compat_dirs "${SHANDALAR_SRC_ROOT}/magic/shell_compat/posix")
-endif()
-set_source_files_properties(${magic_shell_port_sources} PROPERTIES
-  INCLUDE_DIRECTORIES "${magic_shell_compat_dirs}")
-if(MSVC)
-  set_source_files_properties(${magic_shell_port_sources} PROPERTIES COMPILE_OPTIONS
-    "/FI${SHANDALAR_SRC_ROOT}/manalinkeh/mok_manalink_redirects.h;/FI${SHANDALAR_SRC_ROOT}/magic/src/magic_shell_port.h")
-else()
-  set_source_files_properties(${magic_shell_port_sources} PROPERTIES COMPILE_OPTIONS
-    "-include;${SHANDALAR_SRC_ROOT}/manalinkeh/mok_manalink_redirects.h;-include;${SHANDALAR_SRC_ROOT}/magic/src/magic_shell_port.h")
-  target_compile_options(magic-duel PRIVATE "$<$<COMPILE_LANGUAGE:C>:SHELL:-include platform/legacy_io.h>")
-endif()
-if(WIN32 AND NOT EMSCRIPTEN)
-  set_target_properties(magic-duel PROPERTIES OUTPUT_NAME magic WIN32_EXECUTABLE "$<NOT:$<CONFIG:Debug>>")
-  if(MSVC)
-    target_link_options(magic-duel PRIVATE /ENTRY:mainCRTStartup /OPT:REF)
-  else()
-    target_link_options(magic-duel PRIVATE "-Wl,--entry,mainCRTStartup")
+  target_sources(magic-duel PRIVATE
+    ${shandalar_host_sources}
+    src/magic_shell_host.c
+    ../deckdll/src/checks.c
+    ${SHANDALAR_MAGIC_SHELL_SOURCES}
+    ../magic/src/magic_shell_port.c
+    ../magic/src/magic_shell_resources.c
+  )
+  target_compile_definitions(magic-duel PRIVATE SHANDALAR_STANDALONE_DUEL MAGIC_SHELL_PORT)
+  target_link_libraries(magic-duel PRIVATE shandalar_duel_engine)
+  target_include_directories(magic-duel PRIVATE "${SHANDALAR_SRC_ROOT}/magic/src")
+  set(magic_shell_port_sources
+    ${SHANDALAR_MAGIC_SHELL_SOURCES}
+    ../magic/src/magic_shell_port.c
+    ../magic/src/magic_shell_resources.c
+  )
+  # Only the shell sources may see these: on Windows they hide the C runtime's
+  # <process.h> and <mmsystem.h>.
+  set(magic_shell_compat_dirs "${SHANDALAR_SRC_ROOT}/magic/shell_compat")
+  if(NOT WIN32)
+    list(APPEND magic_shell_compat_dirs "${SHANDALAR_SRC_ROOT}/magic/shell_compat/posix")
   endif()
-endif()
-if(EMSCRIPTEN)
-  set_target_properties(magic-duel PROPERTIES EXCLUDE_FROM_ALL TRUE)
-endif()
-if(NOT ANDROID AND NOT IOS)
+  set_source_files_properties(${magic_shell_port_sources} PROPERTIES
+    INCLUDE_DIRECTORIES "${magic_shell_compat_dirs}")
+  if(MSVC)
+    set_source_files_properties(${magic_shell_port_sources} PROPERTIES COMPILE_OPTIONS
+      "/FI${SHANDALAR_SRC_ROOT}/manalinkeh/mok_manalink_redirects.h;/FI${SHANDALAR_SRC_ROOT}/magic/src/magic_shell_port.h")
+  else()
+    set_source_files_properties(${magic_shell_port_sources} PROPERTIES COMPILE_OPTIONS
+      "-include;${SHANDALAR_SRC_ROOT}/manalinkeh/mok_manalink_redirects.h;-include;${SHANDALAR_SRC_ROOT}/magic/src/magic_shell_port.h")
+    target_compile_options(magic-duel PRIVATE "$<$<COMPILE_LANGUAGE:C>:SHELL:-include platform/legacy_io.h>")
+  endif()
+  if(WIN32 AND NOT EMSCRIPTEN)
+    set_target_properties(magic-duel PROPERTIES OUTPUT_NAME magic WIN32_EXECUTABLE "$<NOT:$<CONFIG:Debug>>")
+    if(MSVC)
+      target_link_options(magic-duel PRIVATE /ENTRY:mainCRTStartup /OPT:REF)
+    else()
+      target_link_options(magic-duel PRIVATE "-Wl,--entry,mainCRTStartup")
+    endif()
+  endif()
+  if(EMSCRIPTEN)
+    set_target_properties(magic-duel PROPERTIES EXCLUDE_FROM_ALL TRUE)
+  endif()
   install(TARGETS magic-duel RUNTIME DESTINATION .)
 endif()
 
-# iOS: Magic Duel alone, for now. build-ios.sh signs it.
 if(IOS)
   set(SHANDALAR_IOS_BUNDLE_ID "dev.shandalar.magic-duel" CACHE STRING "The iOS app's bundle identifier")
   set(SHANDALAR_IOS_TEAM "" CACHE STRING "Apple developer team that signs the iOS app")
@@ -397,18 +390,17 @@ if(IOS)
     set(SHANDALAR_IOS_LOCAL_NETWORK
       "    <key>NSAppTransportSecurity</key>\n    <dict>\n        <key>NSAllowsLocalNetworking</key>\n        <true/>\n    </dict>")
   endif()
-  set_target_properties(shandalar PROPERTIES EXCLUDE_FROM_ALL TRUE)
   set(ios_dir "${CMAKE_CURRENT_BINARY_DIR}/ios")
   configure_file(ios/Info.plist.in "${ios_dir}/Info.plist" @ONLY)
-  # The icon, from Magic.exe's.
-  set(ios_icons "${ios_dir}/Assets.xcassets")
+  # Use the adventure icon.
+  set(ios_icons "${ios_dir}/Shandalar.xcassets")
   file(MAKE_DIRECTORY "${ios_icons}/AppIcon.appiconset")
   file(WRITE "${ios_icons}/Contents.json" "{\"info\":{\"version\":1,\"author\":\"xcode\"}}\n")
   file(WRITE "${ios_icons}/AppIcon.appiconset/Contents.json"
     "{\"images\":[{\"filename\":\"icon.png\",\"idiom\":\"universal\",\"platform\":\"ios\",\"size\":\"1024x1024\"}],\"info\":{\"version\":1,\"author\":\"xcode\"}}\n")
   if(NOT EXISTS "${ios_icons}/AppIcon.appiconset/icon.png")
     execute_process(
-      COMMAND sips -s format png "${SHANDALAR_SRC_ROOT}/magic/magic.ico" --out "${ios_dir}/icon-small.png"
+      COMMAND sips -s format png "${CMAKE_CURRENT_SOURCE_DIR}/shandalar.ico" --out "${ios_dir}/icon-small.png"
       COMMAND_ERROR_IS_FATAL ANY OUTPUT_QUIET)
     # No transparency: iOS fills it black.
     execute_process(
@@ -418,7 +410,7 @@ if(IOS)
       COMMAND sips -s format png "${ios_dir}/icon.jpg" --out "${ios_icons}/AppIcon.appiconset/icon.png"
       COMMAND_ERROR_IS_FATAL ANY OUTPUT_QUIET)
   endif()
-  target_sources(magic-duel PRIVATE
+  target_sources(shandalar PRIVATE
     src/ios_host.m
     src/ios_report.m
     "${ios_icons}"
@@ -426,10 +418,10 @@ if(IOS)
   set_source_files_properties("${ios_icons}" PROPERTIES MACOSX_PACKAGE_LOCATION Resources)
   set_source_files_properties(src/ios_host.m src/ios_report.m PROPERTIES
     COMPILE_OPTIONS "-fobjc-arc;-fmodules")
-  target_link_libraries(magic-duel PRIVATE shandalar_miniz
+  target_link_libraries(shandalar PRIVATE shandalar_miniz
     "-framework UIKit" "-framework UniformTypeIdentifiers" "-framework AuthenticationServices")
-  set_target_properties(magic-duel PROPERTIES
-    OUTPUT_NAME MagicDuel
+  set_target_properties(shandalar PROPERTIES
+    OUTPUT_NAME Shandalar
     MACOSX_BUNDLE TRUE
     MACOSX_BUNDLE_INFO_PLIST "${ios_dir}/Info.plist"
     XCODE_ATTRIBUTE_PRODUCT_BUNDLE_IDENTIFIER "${SHANDALAR_IOS_BUNDLE_ID}"
@@ -447,8 +439,8 @@ if(IOS)
   )
   if(SHANDALAR_IOS_ASSETS)
     # Copied in before Xcode signs the app.
-    add_custom_command(TARGET magic-duel POST_BUILD
-      COMMAND rsync -a --delete "${SHANDALAR_IOS_ASSETS}/" "$<TARGET_BUNDLE_DIR:magic-duel>/assets/"
+    add_custom_command(TARGET shandalar POST_BUILD
+      COMMAND rsync -a --delete "${SHANDALAR_IOS_ASSETS}/" "$<TARGET_BUNDLE_DIR:shandalar>/assets/"
       VERBATIM)
   endif()
 endif()

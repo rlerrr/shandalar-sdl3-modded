@@ -1026,7 +1026,6 @@ SDL_Renderer *shandalar_host_sdl_renderer(void)
 
 #ifdef SHANDALAR_STANDALONE_DUEL
 int magic_shell_port_main(HINSTANCE instance, int show, int argc, char **argv);
-void magic_shell_port_leave(void);
 #endif
 
 #ifdef SDL_PLATFORM_IOS
@@ -1102,23 +1101,6 @@ int main(int argc, char **argv)
 #ifdef SHANDALAR_STANDALONE_DUEL
   (void)cmd_line;
   result = magic_shell_port_main((HINSTANCE)1, SW_SHOW, argc, argv);
-#ifdef SDL_PLATFORM_IOS
-  /* World: there is no other program to start here, so the adventure follows
-   * the shell in this one, on the screen it would have opened itself. */
-  if (shandalar_ios_adventure_wanted()) {
-    magic_shell_port_leave();
-    global_screen_width = 0x400;
-    global_screen_height = 0x300;
-    SDL_SetRenderLogicalPresentation(g_renderer, global_screen_width, global_screen_height,
-                                     SDL_LOGICAL_PRESENTATION_LETTERBOX);
-    if (!ensure_framebuffer(global_screen_width, global_screen_height))
-      return 1;
-    SDL_SetWindowTitle(g_window, "Magic: Shandalar");
-    shandalar_win32_set_pump_proc(pump_shandalar_win32_ui);
-    shandalar_adventure_display_start();
-    result = WinMain((HINSTANCE)1, (HINSTANCE)0, cmd_line, SW_SHOW);
-  }
-#endif
 #else
   if (!FileExists("decks\\0179.dck"))
     SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_WARNING, "Shandalar", SHANDALAR_DECKS_MISSING, g_window);

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Build Magic Duel for iPhone and iPad (iOS 15 and newer) into
-# build-ios/MagicDuel.app, signed with your Apple ID's team; with --install
+# Build Shandalar for iPhone and iPad (iOS 15 and newer) into
+# build-ios/Shandalar.app, signed with your Apple ID's team; with --install
 # also put it on the connected iPhone or iPad. Runs on macOS with Xcode.
 set -euo pipefail
 
@@ -16,14 +16,14 @@ ipa=0
 
 usage() {
   echo "Usage: $0 [--team ID] [--bundle-assets] [--install] [--simulator | --ipa]"
-  echo "Builds build-ios/MagicDuel.app, without the game data: the app asks for the"
+  echo "Builds build-ios/Shandalar.app, without the game data: the app asks for the"
   echo "Manalink folder when it first starts, or finds it where Files or Finder put it."
   echo "  --team ID        Apple developer team that signs the app (default: the only one"
   echo "                   signed in to Xcode, under Settings > Accounts; a free Apple ID works)"
   echo "  --bundle-assets  bring the game data along in the app (about 1 GB more)"
   echo "  --install        install the app on the connected iPhone or iPad"
   echo "  --simulator      build for the iOS Simulator instead, unsigned"
-  echo "  --ipa            build build-ios/MagicDuel.ipa, unsigned, for an app that signs"
+  echo "  --ipa            build build-ios/Shandalar.ipa, unsigned, for an app that signs"
   echo "                   or runs it itself (LiveContainer, SideStore, AltStore); no team"
   echo "  SHANDALAR_ASSET_DIR      game data folder (default: ../Manalink)"
   echo "  SHANDALAR_EXTRA_ASSET_DIR  with --bundle-assets, a Shandalar installation to take"
@@ -132,53 +132,53 @@ cmake -S "$repo_dir" -B "$build_dir" -G Xcode \
 
 project=$(ls -d "$build_dir"/*.xcodeproj | head -1)
 if (( simulator )); then
-  xcodebuild -project "$project" -target magic-duel -configuration Release \
+  xcodebuild -project "$project" -target shandalar -configuration Release \
     -sdk iphonesimulator -arch arm64 CODE_SIGNING_ALLOWED=NO -quiet
-  app="$build_dir/src/shandalar/Release-iphonesimulator/MagicDuel.app"
+  app="$build_dir/src/shandalar/Release-iphonesimulator/Shandalar.app"
   echo "Built $app"
   echo "To run it: xcrun simctl install booted \"$app\" && xcrun simctl launch booted $bundle_id"
   exit 0
 fi
 
 if (( ipa )); then
-  xcodebuild -project "$project" -target magic-duel -configuration Release \
+  xcodebuild -project "$project" -target shandalar -configuration Release \
     -sdk iphoneos CODE_SIGNING_ALLOWED=NO -quiet
-  app="$build_dir/src/shandalar/Release-iphoneos/MagicDuel.app"
-  rm -rf "$build_dir/ipa" "$build_dir/MagicDuel.ipa"
+  app="$build_dir/src/shandalar/Release-iphoneos/Shandalar.app"
+  rm -rf "$build_dir/ipa" "$build_dir/Shandalar.ipa"
   mkdir -p "$build_dir/ipa/Payload"
-  cp -cR "$app" "$build_dir/ipa/Payload/" 2>/dev/null || ditto "$app" "$build_dir/ipa/Payload/MagicDuel.app" # clones on APFS
+  cp -cR "$app" "$build_dir/ipa/Payload/" 2>/dev/null || ditto "$app" "$build_dir/ipa/Payload/Shandalar.app" # clones on APFS
   if (( bundle_assets )); then
-    rm -rf "$build_dir/ipa/Payload/MagicDuel.app/assets"
-    cp -cR "$assets" "$build_dir/ipa/Payload/MagicDuel.app/assets" 2>/dev/null \
-      || ditto "$assets" "$build_dir/ipa/Payload/MagicDuel.app/assets"
+    rm -rf "$build_dir/ipa/Payload/Shandalar.app/assets"
+    cp -cR "$assets" "$build_dir/ipa/Payload/Shandalar.app/assets" 2>/dev/null \
+      || ditto "$assets" "$build_dir/ipa/Payload/Shandalar.app/assets"
   fi
   # Stored, not compressed, when the game data is inside: it is mostly
   # compressed already, and LiveContainer unpacks it faster.
-  (cd "$build_dir/ipa" && zip -qry $( (( bundle_assets )) && echo -0) "$build_dir/MagicDuel.ipa" Payload)
+  (cd "$build_dir/ipa" && zip -qry $( (( bundle_assets )) && echo -0) "$build_dir/Shandalar.ipa" Payload)
   rm -rf "$build_dir/ipa"
   symbols="$build_dir/symbols/$version"
   mkdir -p "$symbols"
-  cp "$app/MagicDuel" "$symbols/"
-  dsym="$build_dir/src/shandalar/Release-iphoneos/MagicDuel.app.dSYM"
-  [[ -d $dsym ]] && rsync -a --delete "$dsym/" "$symbols/MagicDuel.app.dSYM/"
-  echo "Built $build_dir/MagicDuel.ipa ($(du -h "$build_dir/MagicDuel.ipa" | cut -f1)), version $version"
+  cp "$app/Shandalar" "$symbols/"
+  dsym="$build_dir/src/shandalar/Release-iphoneos/Shandalar.app.dSYM"
+  [[ -d $dsym ]] && rsync -a --delete "$dsym/" "$symbols/Shandalar.app.dSYM/"
+  echo "Built $build_dir/Shandalar.ipa ($(du -h "$build_dir/Shandalar.ipa" | cut -f1)), version $version"
   exit 0
 fi
 
 # Xcode makes the signing certificate and the profile itself; a free team's
 # profile names the devices it may run on, so register the connected one.
-xcodebuild -project "$project" -target magic-duel -configuration Release \
+xcodebuild -project "$project" -target shandalar -configuration Release \
   -sdk iphoneos -allowProvisioningUpdates -allowProvisioningDeviceRegistration -quiet
-app="$build_dir/src/shandalar/Release-iphoneos/MagicDuel.app"
-rm -rf "$build_dir/MagicDuel.app"
-ditto "$app" "$build_dir/MagicDuel.app"
-echo "Built $build_dir/MagicDuel.app ($(du -sh "$app" | cut -f1)), version $version"
+app="$build_dir/src/shandalar/Release-iphoneos/Shandalar.app"
+rm -rf "$build_dir/Shandalar.app"
+ditto "$app" "$build_dir/Shandalar.app"
+echo "Built $build_dir/Shandalar.app ($(du -sh "$app" | cut -f1)), version $version"
 # Function names for problem reports, as build-android.sh keeps them.
 symbols="$build_dir/symbols/$version"
 mkdir -p "$symbols"
-cp "$app/MagicDuel" "$symbols/"
-dsym="$build_dir/src/shandalar/Release-iphoneos/MagicDuel.app.dSYM"
-[[ -d $dsym ]] && rsync -a --delete "$dsym/" "$symbols/MagicDuel.app.dSYM/"
+cp "$app/Shandalar" "$symbols/"
+dsym="$build_dir/src/shandalar/Release-iphoneos/Shandalar.app.dSYM"
+[[ -d $dsym ]] && rsync -a --delete "$dsym/" "$symbols/Shandalar.app.dSYM/"
 ls -1t "$build_dir/symbols" | tail -n +5 | while read -r old; do rm -rf "$build_dir/symbols/$old"; done
 
 if (( install )); then

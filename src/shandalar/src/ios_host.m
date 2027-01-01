@@ -294,42 +294,6 @@ bool shandalar_mobile_file_dialog(bool save, const char *folder, const char *ext
   return SDL_strlcpy(path, result.fileSystemRepresentation, path_size) < path_size;
 }
 
-/* ---- Messages -------------------------------------------------------------- */
-
-static void tell(NSString *title, NSString *message)
-{
-  __block BOOL done = NO;
-  UIAlertController *alert = [UIAlertController alertControllerWithTitle:title
-                                                                 message:message
-                                                          preferredStyle:UIAlertControllerStyleAlert];
-  [alert addAction:[UIAlertAction actionWithTitle:@"OK"
-                                            style:UIAlertActionStyleDefault
-                                          handler:^(UIAlertAction *action) {
-                                            (void)action;
-                                            done = YES;
-                                          }]];
-  [top_controller() presentViewController:alert animated:YES completion:nil];
-  wait_until(^{ return done; });
-}
-
-static BOOL g_adventure_wanted;
-
-bool shandalar_mobile_start_adventure(void)
-{
-  const char *problem = shandalar_host_adventure_problem();
-  if (problem) {
-    tell(@"Shandalar", @(problem));
-    return false;
-  }
-  g_adventure_wanted = YES;
-  return true;
-}
-
-int shandalar_ios_adventure_wanted(void)
-{
-  return g_adventure_wanted;
-}
-
 /* ---- Landscape ------------------------------------------------------------- */
 
 /* Some hosts ignore a request to turn the screen (LiveContainer shows the
@@ -757,7 +721,7 @@ static void keep_player_files(NSString *old, NSString *game)
       ++kept;
   }
   if (kept)
-    NSLog(@"Magic Duel: kept %lu of the player's files from the old game data",
+    NSLog(@"Shandalar: kept %lu of the player's files from the old game data",
           (unsigned long)kept);
 }
 
@@ -924,14 +888,14 @@ static NSString *folder_summary(NSString *folder)
   [super viewDidLoad];
   self.view.backgroundColor = UIColor.systemBackgroundColor;
   UILabel *title = [UILabel new];
-  title.text = @"Magic Duel needs the game data";
+  title.text = @"Shandalar needs the game data";
   title.font = [UIFont preferredFontForTextStyle:UIFontTextStyleTitle2];
   self.message = [UILabel new];
   self.message.numberOfLines = 0;
   self.message.text =
       @"Copy your Manalink folder, the one with Cards.dat in it, into this app's folder: in the Files "
-      @"app under On My iPhone > Magic Duel, or from a Mac with Finder (your device > Files > Magic "
-      @"Duel). Or choose the folder, or a zip of it, here; that copy needs about 1 GB.";
+      @"app under On My iPhone > Shandalar, or from a Mac with Finder (your device > Files > "
+      @"Shandalar). Or choose the folder, or a zip of it, here; that copy needs about 1 GB.";
   UIButton *(^button)(NSString *, SEL) = ^(NSString *text, SEL action) {
     UIButton *made = [UIButton buttonWithType:UIButtonTypeSystem];
     [made setTitle:text forState:UIControlStateNormal];

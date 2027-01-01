@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="duel_name">Magic Duel</string>
     <string name="adventure_name">Shandalar</string>
     <string name="need_data">The game data is not on this device yet.\n\nMake a zip of your Manalink game folder (the one with Cards.dat in it), copy it to this device, and choose it here. It needs about 2.5 GB of free space while copying.</string>
     <string name="choose_zip">Choose zip file</string>

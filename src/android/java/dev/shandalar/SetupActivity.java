@@ -16,10 +16,8 @@ import android.widget.TextView;
 import java.io.IOException;
 import java.io.InputStream;
 
-/** The launcher icons' target: starts the game, after unpacking or asking for its data. */
+/** The launcher entry point: starts the game, after unpacking or asking for its data. */
 public final class SetupActivity extends Activity {
-    /** Start Shandalar rather than Magic Duel, when not started by an icon. */
-    static final String ADVENTURE = "dev.shandalar.ADVENTURE";
     private static final String REPORT = "dev.shandalar.REPORT";
     private static final int PICK_ZIP = 1;
     private static final Object INSTALLING = new Object();
@@ -87,10 +85,7 @@ public final class SetupActivity extends Activity {
     }
 
     private void startGame() {
-        boolean adventure = getIntent().getBooleanExtra(ADVENTURE, false)
-            || getIntent().getComponent() != null
-            && getIntent().getComponent().getClassName().endsWith("ShandalarLauncher");
-        startActivity(new Intent(this, adventure ? ShandalarActivity.class : DuelActivity.class));
+        startActivity(new Intent(this, ShandalarActivity.class));
         finish();
     }
 

@@ -136,7 +136,6 @@ public abstract class GameActivity extends SDLActivity {
                 .setPositiveButton(R.string.frozen_close, (dialog, which) -> {
                     // The report is offered when the game starts again, which it does now.
                     startActivity(new Intent(this, SetupActivity.class)
-                        .putExtra(SetupActivity.ADVENTURE, this instanceof ShandalarActivity)
                         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK));
                     finishAndRemoveTask();
                     watcher.postDelayed(() -> android.os.Process.killProcess(android.os.Process.myPid()), 500);

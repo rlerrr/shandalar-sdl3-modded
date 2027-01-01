@@ -8,6 +8,6 @@
         <intent
             android:action="dev.shandalar.REPORT"
             android:targetPackage="dev.shandalar"
-            android:targetClass="dev.shandalar.DuelLauncher" />
+            android:targetClass="dev.shandalar.ShandalarLauncher" />
     </shortcut>
 </shortcuts>

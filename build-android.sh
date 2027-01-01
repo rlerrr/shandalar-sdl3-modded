@@ -1,7 +1,5 @@
 #!/usr/bin/env bash
-# Build the current checkout into build-android/shandalar.apk: Magic Duel and
-# Shandalar for Android 7 and newer; with --bundle-assets also into
-# shandalar-full.apk, which has the game data inside. Runs on macOS and Linux.
+# Build Shandalar for Android 7 and newer on macOS or Linux.
 set -euo pipefail
 
 repo_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
@@ -15,14 +13,10 @@ bundle_assets=0
 
 usage() {
   echo "Usage: $0 [--bundle-assets] [--install] [--push-data]"
-  echo "Builds build-android/shandalar.apk, without the game data: the app asks for a"
-  echo "zip of the Manalink folder when it first starts."
-  echo "  --bundle-assets  also build build-android/shandalar-full.apk, which brings the"
-  echo "                   game data and unpacks it at the first start"
-  echo "  --install        install the APK (the full one if it was built) on the connected"
-  echo "                   device or running emulator"
-  echo "  --push-data      also copy the game data to it; quicker than the full APK to"
-  echo "                   update the program, but slower to copy"
+  echo "Builds build-android/shandalar.apk. Without data the app asks for a game ZIP."
+  echo "  --bundle-assets  include game data in the APK"
+  echo "  --install        install the APK on a connected device or emulator"
+  echo "  --push-data      copy the game data separately with adb"
   echo "  SHANDALAR_ASSET_DIR         game data folder (default: ../Manalink)"
   echo "  SHANDALAR_EXTRA_ASSET_DIR   a Shandalar installation to take what is missing there"
   echo "                              from; Manalink's data is not enough for the adventure"
@@ -110,16 +104,16 @@ for abi in $abis; do
     -DSHANDALAR_BUILD_FACEMAKER=OFF \
     -DSHANDALAR_BUILD_SHANDALAR=ON \
     -DSHANDALAR_BUILD_TESTS=OFF
-  cmake --build "$native" --parallel --target shandalar magic-duel
+  cmake --build "$native" --parallel --target shandalar
   mkdir -p "$apk_dir/lib/$abi"
   symbols="$build_dir/symbols/$version/$abi"
   mkdir -p "$symbols"
-  cp "$native/src/shandalar/libshandalar.so" "$native/src/shandalar/libmagic-duel.so" "$symbols/"
-  cp "$native/src/shandalar/libshandalar.so" "$native/src/shandalar/libmagic-duel.so" \
+  cp "$native/src/shandalar/libshandalar.so" "$symbols/"
+  cp "$native/src/shandalar/libshandalar.so" \
     "$native/_deps/sdl3-build/libSDL3.so" "$apk_dir/lib/$abi/"
   strip=("$ndk"/toolchains/llvm/prebuilt/*/bin/llvm-strip)
   # The games keep their functions' names, for problem reports.
-  "${strip[0]}" --strip-debug "$apk_dir/lib/$abi"/libshandalar.so "$apk_dir/lib/$abi"/libmagic-duel.so
+  "${strip[0]}" --strip-debug "$apk_dir/lib/$abi"/libshandalar.so
   "${strip[0]}" --strip-unneeded "$apk_dir/lib/$abi"/libSDL3.so
   sdl_source=$(sed -n 's/^FETCHCONTENT_SOURCE_DIR_SDL3:PATH=//p' "$native/CMakeCache.txt")
   sdl_source=${sdl_source:-$native/_deps/sdl3-src}
@@ -187,9 +181,6 @@ printf '%s=%s\n' version "$version" repository "${SHANDALAR_REPORT_REPO:-}" \
   client "${SHANDALAR_REPORT_CLIENT_ID:-}" server "${SHANDALAR_REPORT_TEST_SERVER:-}" \
   > "$work/report/assets/report.properties"
 (cd "$work/report" && zip -q "$work/unsigned.apk" assets/report.properties)
-sign "$work/unsigned.apk" "$build_dir/shandalar.apk"
-install_apk="$build_dir/shandalar.apk"
-
 if (( bundle_assets )); then
   bundle="$build_dir/bundle"
   mkdir -p "$bundle/assets"
@@ -197,14 +188,13 @@ if (( bundle_assets )); then
     --info "$bundle/assets/gamedata.properties" "${asset_dirs[@]}"
   # Stored: the zip is compressed already.
   (cd "$bundle" && zip -q0 "$work/unsigned.apk" assets/gamedata.zip assets/gamedata.properties)
-  sign "$work/unsigned.apk" "$build_dir/shandalar-full.apk"
-  install_apk="$build_dir/shandalar-full.apk"
 fi
+sign "$work/unsigned.apk" "$build_dir/shandalar.apk"
 rm -f "$work/unsigned.apk"
 
 if (( install )); then
   adb="$sdk/platform-tools/adb"
-  "$adb" install -r "$install_apk"
+  "$adb" install -r "$build_dir/shandalar.apk"
 fi
 if (( push_data )); then
   data="/sdcard/Android/data/$package/files"
