@@ -35,6 +35,7 @@
 #define EndPaint ShandalarEndPaint
 #define EnterCriticalSection ShandalarEnterCriticalSection
 #define FillRect ShandalarFillRect
+#define FormatMessageA ShandalarFormatMessageA
 #define GetClientRect ShandalarGetClientRect
 #define GetCurrentProcess ShandalarGetCurrentProcess
 #define GetCurrentThread ShandalarGetCurrentThread
@@ -47,6 +48,7 @@
 #define GetKeyState ShandalarGetKeyState
 #define GetMessageA ShandalarGetMessageA
 #define GetMessageTime ShandalarGetMessageTime
+#define GetModuleFileNameA ShandalarGetModuleFileNameA
 #define GetProcAddress ShandalarGetProcAddress
 #define GetSystemMetrics ShandalarGetSystemMetrics
 #define GetTextExtentPoint32A ShandalarGetTextExtentPoint32A
@@ -59,10 +61,12 @@
 #define GlobalFree ShandalarGlobalFree
 #define GlobalLock ShandalarGlobalLock
 #define GlobalUnlock ShandalarGlobalUnlock
+#define InitializeCriticalSection ShandalarInitializeCriticalSection
 #define IsIconic ShandalarIsIconic
 #define KillTimer ShandalarKillTimer
 #define LeaveCriticalSection ShandalarLeaveCriticalSection
 #define MessageBoxA ShandalarMessageBoxA
+#define OutputDebugStringA ShandalarOutputDebugStringA
 #define PtInRect ShandalarPtInRect
 #define ReadFile ShandalarReadFile
 #define RegCloseKey ShandalarRegCloseKey
