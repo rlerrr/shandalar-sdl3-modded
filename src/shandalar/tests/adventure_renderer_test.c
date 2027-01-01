@@ -2,10 +2,46 @@
 #include "adventure_layers.h"
 #include "cardartlib-modded/picture.h"
 #include "drawcardlib/src/pic.h"
+#include "platform/file_io.h"
+#include "platform/mod_overlay.h"
+#include <miniz.h>
 #include <stddef.h>
 #include <stdio.h>
 
 #define CHECK(expr) do { if (!(expr)) { fprintf(stderr, "%d: %s (%s)\n", __LINE__, #expr, SDL_GetError()); return 1; } } while (0)
+
+static int test_original_palette(void)
+{
+  const char *path = "renderer-palette-test.pic";
+  const char *archive = "renderer-palette-test.zip";
+  const Uint8 jpeg[] = {0xff, 0xd8, 0xff, 0xe0};
+  Uint8 pic[774] = {'M', '1', 2, 3, 0, 255};
+  pic[6] = 12;
+  pic[773] = 87;
+  CHECK(SDL_SaveFile(path, pic, sizeof(pic)));
+  mz_zip_archive zip = {0};
+  void *bytes = NULL;
+  size_t size = 0;
+  CHECK(mz_zip_writer_init_heap(&zip, 0, 0));
+  CHECK(mz_zip_writer_add_mem(&zip, path, jpeg, sizeof(jpeg), 0));
+  CHECK(mz_zip_writer_finalize_heap_archive(&zip, &bytes, &size) && mz_zip_writer_end(&zip));
+  CHECK(SDL_SaveFile(archive, bytes, size));
+  mz_free(bytes);
+  CHECK(shandalar_mod_load(archive));
+  RpBitsPalettePacket palette = {0};
+  CHECK(adventure_original_palette(path, &palette));
+  CHECK(palette.signature == 0x314d && palette.entry_data[0] == 12 && palette.entry_data[767] == 87);
+  SDL_IOStream *io = shandalar_open_file_io(path, "rb");
+  CHECK(io && picture_has_image_header(io) && SDL_CloseIO(io));
+  CHECK(SDL_SaveFile(path, pic, sizeof(pic) - 1));
+  CHECK(!adventure_original_palette(path, &palette));
+  pic[0] = 'X';
+  CHECK(SDL_SaveFile(path, pic, sizeof(pic)));
+  CHECK(!adventure_original_palette(path, &palette) && palette.entry_data[767] == 87);
+  shandalar_mod_unload();
+  CHECK(SDL_RemovePath(archive) && SDL_RemovePath(path));
+  return 0;
+}
 
 static int test_replacement_art(void)
 {
@@ -239,6 +275,7 @@ static int test_full_palette_sprite(void)
 
 int main(int argc, char **argv)
 {
+  CHECK(!test_original_palette());
   CHECK(!test_replacement_art());
   CHECK(!test_full_palette_sprite());
   SDL_Surface *surface = SDL_CreateSurface(10, 10, SDL_PIXELFORMAT_ARGB8888);

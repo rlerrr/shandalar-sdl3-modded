@@ -203,12 +203,12 @@ static int validate_asset_file(const char *path, const char *relative_path)
   return valid;
 }
 
-static int asset_file_exists(const char *relative_path)
+static int asset_file_exists(const char *relative_path, int allow_mod)
 {
   char path[1024];
   if (!shandalar_assets_join_path(path, sizeof(path), relative_path))
     return 0;
-  if (shandalar_mod_contains(path))
+  if (allow_mod && shandalar_mod_contains(path))
     return 1;
   if (validate_asset_file(path, relative_path))
     return 1;
@@ -304,7 +304,7 @@ static void fetch_succeeded(emscripten_fetch_t *fetch)
         request->state = SHANDALAR_ASSET_ERROR;
         snprintf(g_last_error, sizeof(g_last_error), "failed to write %s: errno %d", path, errno);
       }
-      else if (!asset_file_exists(request->relative_path))
+      else if (!asset_file_exists(request->relative_path, 0))
       {
         request->state = SHANDALAR_ASSET_ERROR;
         snprintf(g_last_error, sizeof(g_last_error), "failed to validate %s: errno %d", path, errno);
@@ -330,7 +330,7 @@ static void fetch_failed(emscripten_fetch_t *fetch)
 }
 #endif
 
-ShandalarAssetState shandalar_assets_prefetch(const char *relative_path)
+static ShandalarAssetState prefetch_asset(const char *relative_path, int allow_mod)
 {
   AssetRequest *request;
   if (!relative_path || !relative_path[0])
@@ -338,7 +338,7 @@ ShandalarAssetState shandalar_assets_prefetch(const char *relative_path)
   request = find_request(relative_path);
   if (request && request->state == SHANDALAR_ASSET_PENDING)
     return request->state;
-  if (asset_file_exists(relative_path))
+  if (asset_file_exists(relative_path, allow_mod))
   {
     if (request)
       memset(request, 0, sizeof(*request));
@@ -377,9 +377,14 @@ ShandalarAssetState shandalar_assets_prefetch(const char *relative_path)
 #endif
 }
 
-ShandalarAssetState shandalar_assets_fetch_blocking(const char *relative_path)
+ShandalarAssetState shandalar_assets_prefetch(const char *relative_path)
 {
-  ShandalarAssetState state = shandalar_assets_prefetch(relative_path);
+  return prefetch_asset(relative_path, 1);
+}
+
+static ShandalarAssetState fetch_blocking(const char *relative_path, int allow_mod)
+{
+  ShandalarAssetState state = prefetch_asset(relative_path, allow_mod);
 #ifdef __EMSCRIPTEN__
   {
     int status_shown = 0;
@@ -405,6 +410,16 @@ ShandalarAssetState shandalar_assets_fetch_blocking(const char *relative_path)
   return state;
 }
 
+ShandalarAssetState shandalar_assets_fetch_blocking(const char *relative_path)
+{
+  return fetch_blocking(relative_path, 1);
+}
+
+ShandalarAssetState shandalar_assets_fetch_base_blocking(const char *relative_path)
+{
+  return fetch_blocking(relative_path, 0);
+}
+
 ShandalarAssetState shandalar_assets_state(const char *relative_path)
 {
   AssetRequest *request = find_request(relative_path);
@@ -415,7 +430,7 @@ ShandalarAssetState shandalar_assets_state(const char *relative_path)
       memset(request, 0, sizeof(*request));
     return state;
   }
-  return asset_file_exists(relative_path) ? SHANDALAR_ASSET_READY : SHANDALAR_ASSET_NOT_REQUESTED;
+  return asset_file_exists(relative_path, 1) ? SHANDALAR_ASSET_READY : SHANDALAR_ASSET_NOT_REQUESTED;
 }
 
 int shandalar_assets_is_ready(const char *relative_path)

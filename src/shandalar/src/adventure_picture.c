@@ -27,10 +27,21 @@ void LoadAdventurePicture(int number, int x, int y, char *path, void *palette)
     return;
   }
 
-  // RGB pictures have no game palette. Keep the active palette for legacy
-  // text and sprites, including callers requesting a palette packet only.
-  if (palette && palette != (void *)1 && palette != &g_palette_data_words)
-    SDL_memcpy(palette, &g_palette_data_words, sizeof(g_palette_data_words));
+  // Match RpBits_ReadTables: NULL ignores the palette, 1 installs it,
+  // and a packet pointer requests a copy without changing the display.
+  if (palette)
+  {
+    RpBitsPalettePacket original;
+    if (adventure_original_palette(path, &original))
+    {
+      if (palette == (void *)1)
+        RpBits_ApplyPalette(&original);
+      else
+        SDL_memcpy(palette, &original, sizeof(original));
+    }
+    else if (palette != (void *)1 && palette != &g_palette_data_words)
+      SDL_memcpy(palette, &g_palette_data_words, sizeof(g_palette_data_words));
+  }
   if (!page)
   {
     SDL_CloseIO(io);

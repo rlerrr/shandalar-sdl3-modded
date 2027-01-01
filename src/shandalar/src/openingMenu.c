@@ -387,6 +387,7 @@ int DrawOpeningMenuEntry(int entry_index, int visual_state)
 /* The ZIP stem is also the stable save namespace. Only offer local files
  * with simple names, never paths supplied by an overlay. */
 static char active_campaign[sizeof(((Campaign *)0)->file)];
+static const char *portrait_palette_source, *portrait_palette_target;
 
 static int PrepareCampaign(void)
 {
@@ -415,6 +416,7 @@ static int SwitchCampaign(const char *folder, const char *name)
     return 0;
   }
   shandalar_card_pool_reset();
+  portrait_palette_source = portrait_palette_target = NULL;
   SetAdventureSaveDirectory(saves);
   strcpy(active_campaign, name);
   return 1;
@@ -1192,9 +1194,9 @@ void BuildFacemakerPortraitSprites(FacemakerWindowBounds *page)
 int ApplyPortraitPaletteMap(FacemakerWindowBounds *page, int x, int y, unsigned int width, int height,
                             char *source_path, char *target_path)
 {
-  static const char *last_source, *last_target;
   static uint8_t remap[256];
-  if (!last_source || strcmp(last_source, source_path) || strcmp(last_target, target_path))
+  if (!portrait_palette_source || strcmp(portrait_palette_source, source_path) ||
+      strcmp(portrait_palette_target, target_path))
   {
     RpBitsPalettePacket source, target;
     LoadAdventurePicture(-1, 0, 0, source_path, &source);
@@ -1204,8 +1206,8 @@ int ApplyPortraitPaletteMap(FacemakerWindowBounds *page, int x, int y, unsigned 
       const uint8_t *rgb = source.entry_data + 3 * i;
       remap[i] = (uint8_t)Palette_FindNearestEntryIndex(rgb[0], rgb[1], rgb[2], target.entry_data);
     }
-    last_source = source_path;
-    last_target = target_path;
+    portrait_palette_source = source_path;
+    portrait_palette_target = target_path;
   }
   adventure_page_remap(g_graphics_pages[page->page_number], (SDL_Rect){x, y, (int)width, height}, remap);
   return 0;

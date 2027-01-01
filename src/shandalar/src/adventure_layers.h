@@ -4,6 +4,7 @@
 #include "drawcardlib/src/pic.h"
 
 void adventure_layers_reset(void);
+bool adventure_original_palette(const char *path, RpBitsPalettePacket *palette);
 void adventure_layer_forget(const DIBSurface *page);
 SDL_Surface *adventure_text_layer(const void *bits, uint8_t *marker);
 SDL_Surface *adventure_layer(const DIBSurface *page);

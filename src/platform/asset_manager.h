@@ -18,6 +18,8 @@ const char *shandalar_assets_root(void);
 int shandalar_assets_join_path(char *out, unsigned int out_size, const char *relative_path);
 ShandalarAssetState shandalar_assets_prefetch(const char *relative_path);
 ShandalarAssetState shandalar_assets_fetch_blocking(const char *relative_path);
+/* Require the original file even if a mounted campaign provides the same path. */
+ShandalarAssetState shandalar_assets_fetch_base_blocking(const char *relative_path);
 ShandalarAssetState shandalar_assets_state(const char *relative_path);
 int shandalar_assets_is_ready(const char *relative_path);
 void shandalar_assets_update(void);

@@ -102,6 +102,11 @@ int main(void)
   CHECK(!shandalar_mod_load("mod-overlay-test.zip"));
   CHECK(reads_as(".\\OVERLAY-TEST-BASE.BIN", "mod bytes"));
   CHECK(reads_as("Sound//./TEST.wav", contents[1]));
+  shandalar_assets_set_fetch_enabled(0);
+  CHECK(shandalar_assets_fetch_base_blocking(names[0]) == SHANDALAR_ASSET_READY);
+  CHECK(shandalar_assets_fetch_base_blocking("empty.bin") == SHANDALAR_ASSET_ERROR);
+  shandalar_assets_set_fetch_enabled(1);
+  CHECK(reads_as("empty.bin", ""));
   CHECK(reads_as("overlay-test-fallback.bin", "fallback"));
   empty = shandalar_open_file_io("empty.bin", "rb");
   CHECK(empty && SDL_GetIOSize(empty) == 0);
