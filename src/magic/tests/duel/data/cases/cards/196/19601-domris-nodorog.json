@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Domri's Nodorog",
+  "csvid": 19601,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "3992209a-0a28-449d-8ba5-f75e861a79b4",
+        "type_line": "Creature \u2014 Beast",
+        "power": "5",
+        "toughness": "2",
+        "keyword": "trample"
+      },
+      "oracle_text": "Trample\nWhen this creature enters, you may search your library and/or graveyard for a card named Domri, City Smasher, reveal it, and put it into your hand. If you search your library this way, shuffle.",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

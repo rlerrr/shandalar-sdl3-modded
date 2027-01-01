@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Noble Banneret",
+  "csvid": 16464,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "96d88811-d0d8-4c64-b7f2-8304d81c8cfa",
+        "type_line": "Creature — Human Knight",
+        "mana_cost": "{2}{W}{W}"
+      },
+      "oracle_text": "Draft this card face up.\nAs you draft a creature card, you may reveal it, note its name, then turn this card face down.\nAs long as you control one or more creatures with a name you noted for cards named Noble Banneret, this creature and those creatures get +1/+1 and have lifelink.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

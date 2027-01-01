@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Sanctum Seeker",
+  "csvid": 17513,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "afb71560-0fc9-4ea5-9d52-d93c17d72519",
+        "mana_cost": "{2}{B}{B}",
+        "type_line": "Creature — Vampire Knight",
+        "power": "3",
+        "toughness": "4"
+      },
+      "oracle_text": "Whenever a Vampire you control attacks, each opponent loses 1 life and you gain 1 life.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

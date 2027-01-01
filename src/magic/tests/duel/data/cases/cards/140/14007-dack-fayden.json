@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "card": "Dack Fayden",
+  "csvid": 14007,
+  "recipes": [
+    {
+      "family": "planeswalker_entry_damage",
+      "version": 2,
+      "params": {
+        "oracle_id": "9d4b1e44-3c66-4b1b-8a1d-308aa4f841f8",
+        "type_line": "Legendary Planeswalker — Dack",
+        "mana_cost": "{1}{U}{R}",
+        "loyalty": "3"
+      },
+      "oracle_text": "+1: Target player draws two cards, then discards two cards.\n−2: Gain control of target artifact.\n−6: You get an emblem with \"Whenever you cast a spell that targets one or more permanents, gain control of those permanents.\"",
+      "variants": [
+        "shock_0",
+        "shock_1",
+        "bolt_0",
+        "bolt_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

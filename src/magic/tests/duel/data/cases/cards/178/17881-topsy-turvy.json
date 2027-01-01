@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Topsy Turvy",
+  "csvid": 17881,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "4516f30c-fb21-4371-818f-7dd211612a72",
+        "type_line": "Enchantment",
+        "mana_cost": "{2}{U}"
+      },
+      "oracle_text": "The phases of each player's turn are reversed. (The phases are, in reverse order, ending, second main, combat, first main, and beginning.)\nAs long as there are more than two players in the game, the turn order is reversed.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Spin into Myth",
+  "csvid": 9027,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "4a4cf6e2-8673-45b8-bc21-cd030f312cd1",
+        "mana_cost": "{4}{U}",
+        "target": "Grizzly Bears",
+        "own": false
+      },
+      "oracle_text": "Put target creature on top of its owner's library, then fateseal 2. (To fateseal 2, look at the top two cards of an opponent's library, then put any number of them on the bottom of that player's library and the rest on top in any order.)",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

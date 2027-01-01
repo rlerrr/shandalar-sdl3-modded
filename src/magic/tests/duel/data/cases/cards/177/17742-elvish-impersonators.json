@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Elvish Impersonators",
+  "csvid": 17742,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "ed416b99-681a-4c83-8c4c-335766766d16",
+        "type_line": "Creature — Elves",
+        "mana_cost": "{3}{G}"
+      },
+      "oracle_text": "As this creature enters, roll a six-sided die twice. Its base power becomes the first result and its base toughness becomes the second result.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

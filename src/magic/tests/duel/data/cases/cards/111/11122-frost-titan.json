@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Frost Titan",
+  "csvid": 11122,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "4c5a2443-a038-44d3-83a4-5e9a6db7b1a7",
+        "type_line": "Creature — Giant",
+        "mana_cost": "{4}{U}{U}"
+      },
+      "oracle_text": "Whenever this creature becomes the target of a spell or ability an opponent controls, counter that spell or ability unless its controller pays {2}.\nWhenever this creature enters or attacks, tap target permanent. It doesn't untap during its controller's next untap step.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

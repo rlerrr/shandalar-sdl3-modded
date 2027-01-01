@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Myr Propagator",
+  "csvid": 11314,
+  "recipes": [
+    {
+      "family": "tap_ability_access",
+      "version": 2,
+      "params": {
+        "oracle_id": "d071e2fc-3be8-4168-afa9-ba34edad18b9",
+        "type_line": "Artifact Creature \u2014 Myr",
+        "ability": "{3}, {T}: Create a token that's a copy of this creature."
+      },
+      "oracle_text": "{3}, {T}: Create a token that's a copy of this creature.",
+      "variants": [
+        "matrix_0",
+        "matrix_1",
+        "tapped_0",
+        "tapped_1",
+        "fresh_0",
+        "fresh_1",
+        "short_0",
+        "short_1"
+      ]
+    }
+  ]
+}

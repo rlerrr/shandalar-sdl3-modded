@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Warrior en-Kor",
+  "csvid": 3458,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "1245b165-e26f-4839-8468-2e95148fc6f6",
+        "type_line": "Creature — Kor Warrior Knight",
+        "mana_cost": "{W}{W}"
+      },
+      "oracle_text": "{0}: The next 1 damage that would be dealt to this creature this turn is dealt to target creature you control instead.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

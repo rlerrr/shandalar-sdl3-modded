@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Spy Eye",
+  "csvid": 18098,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "0b4b9a83-e1bc-446b-9293-0618bb2696cf",
+        "type_line": "Creature — Eye Spy",
+        "mana_cost": "{2}{U}{U}"
+      },
+      "oracle_text": "Flying\nWhenever this creature deals combat damage to a player, you may draw a card from that player's library.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

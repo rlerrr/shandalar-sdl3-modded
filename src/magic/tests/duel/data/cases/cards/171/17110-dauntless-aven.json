@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Dauntless Aven",
+  "csvid": 17110,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "7104e471-06aa-426d-af1e-d5f0b1fb18c3",
+        "mana_cost": "{2}{W}",
+        "type_line": "Creature — Bird Warrior",
+        "power": "2",
+        "toughness": "1"
+      },
+      "oracle_text": "Flying\nWhenever this creature attacks, untap target creature you control.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

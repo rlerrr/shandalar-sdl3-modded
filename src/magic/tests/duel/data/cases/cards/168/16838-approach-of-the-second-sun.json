@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Approach of the Second Sun",
+  "csvid": 16838,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "e4125377-34c0-4b54-bdf8-4e88f5d24565",
+        "type_line": "Sorcery",
+        "mana_cost": "{6}{W}"
+      },
+      "oracle_text": "If this spell was cast from your hand and you've cast another spell named Approach of the Second Sun this game, you win the game. Otherwise, put Approach of the Second Sun into its owner's library seventh from the top and you gain 7 life.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

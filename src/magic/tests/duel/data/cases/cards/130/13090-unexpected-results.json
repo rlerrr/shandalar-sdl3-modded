@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Unexpected Results",
+  "csvid": 13090,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "048bdc4a-4d26-420c-88ed-23a073c30fff",
+        "type_line": "Sorcery",
+        "mana_cost": "{2}{G}{U}"
+      },
+      "oracle_text": "Shuffle your library, then reveal the top card. If it's a nonland card, you may cast it without paying its mana cost. If it's a land card, you may put it onto the battlefield and return Unexpected Results to its owner's hand.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

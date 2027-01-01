@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Burst of Speed",
+  "csvid": 10393,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "91e33674-b13a-41de-8998-4b57016ae42f",
+        "type_line": "Sorcery",
+        "mana_cost": "{R}"
+      },
+      "oracle_text": "Creatures you control gain haste until end of turn. (They can attack and {T} even if they just came under your control.)",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

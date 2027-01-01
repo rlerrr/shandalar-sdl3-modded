@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Chalice of Life",
+  "csvid": 12147,
+  "recipes": [
+    {
+      "family": "front_face_zones",
+      "version": 2,
+      "params": {
+        "oracle_id": "28df85d6-e13a-4178-a361-7015afd316ca",
+        "front": "Chalice of Life",
+        "type_line": "Artifact",
+        "mana_cost": "{3}",
+        "power": null,
+        "toughness": null,
+        "counter": "annul",
+        "removal": false
+      },
+      "oracle_text": "{T}: You gain 1 life. Then if you have at least 10 life more than your starting life total, transform this artifact.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

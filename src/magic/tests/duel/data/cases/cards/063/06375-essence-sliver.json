@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Essence Sliver",
+  "csvid": 6375,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "1f35f5e3-ddd1-4293-96f8-1181bbda77eb",
+        "mana_cost": "{3}{W}",
+        "type_line": "Creature — Sliver",
+        "power": "3",
+        "toughness": "3"
+      },
+      "oracle_text": "Whenever a Sliver deals damage, its controller gains that much life.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

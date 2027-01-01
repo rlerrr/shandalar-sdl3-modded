@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Vedalken Orrery",
+  "csvid": 7147,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "60d640a4-032b-4279-ac75-8f200ca776fb",
+        "type_line": "Artifact",
+        "mana_cost": "{4}"
+      },
+      "oracle_text": "You may cast spells as though they had flash.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

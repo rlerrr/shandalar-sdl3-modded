@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Citywide Bust",
+  "csvid": 19313,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "3ac01298-e45b-4ea0-8379-2074279716a4",
+        "type_line": "Sorcery",
+        "mana_cost": "{1}{W}{W}"
+      },
+      "oracle_text": "Destroy all creatures with toughness 4 or greater.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

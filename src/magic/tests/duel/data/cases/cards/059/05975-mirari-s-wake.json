@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Mirari's Wake",
+  "csvid": 5975,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "852657c0-18a4-4b28-b9ae-7728acdb5044",
+        "mana_cost": "{3}{G}{W}",
+        "type_line": "Enchantment",
+        "survives_destroy": false
+      },
+      "oracle_text": "Creatures you control get +1/+1.\nWhenever you tap a land for mana, add one mana of any type that land produced.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

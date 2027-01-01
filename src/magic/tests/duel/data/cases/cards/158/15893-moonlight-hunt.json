@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Moonlight Hunt",
+  "csvid": 15893,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "f38a6cb4-79dd-4c12-9896-8c6655e275f8",
+        "mana_cost": "{1}{G}",
+        "target": "Grizzly Bears",
+        "own": false
+      },
+      "oracle_text": "Choose target creature you don't control. Each creature you control that's a Wolf or a Werewolf deals damage equal to its power to that creature.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

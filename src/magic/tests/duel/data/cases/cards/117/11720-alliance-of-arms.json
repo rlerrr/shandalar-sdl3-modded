@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Alliance of Arms",
+  "csvid": 11720,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "be2a4595-4378-4af8-8368-e3b2bb3cb5bb",
+        "type_line": "Sorcery",
+        "mana_cost": "{W}"
+      },
+      "oracle_text": "Join forces — Starting with you, each player may pay any amount of mana. Each player creates X 1/1 white Soldier creature tokens, where X is the total amount of mana paid this way.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

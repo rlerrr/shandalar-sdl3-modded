@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Hardy Veteran",
+  "csvid": 18221,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "fc112282-bc40-4b91-ac5f-ae49db1dabb8",
+        "type_line": "Creature — Human Warrior",
+        "mana_cost": "{1}{G}"
+      },
+      "oracle_text": "During your turn, this creature gets +0/+2.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

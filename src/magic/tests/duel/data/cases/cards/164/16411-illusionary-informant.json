@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Illusionary Informant",
+  "csvid": 16411,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "5e8c6894-c9ad-4a50-af13-c2d95395c71e",
+        "mana_cost": "{1}{U}",
+        "type_line": "Creature — Bird Illusion",
+        "power": "1",
+        "toughness": "3"
+      },
+      "oracle_text": "Draft this card face up.\nDuring the draft, you may turn this card face down. If you do, look at the next card drafted by a player of your choice.\nFlying",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

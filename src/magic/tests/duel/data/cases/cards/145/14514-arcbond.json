@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Arcbond",
+  "csvid": 14514,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "01790829-cc03-430f-a899-2f274b7dbf62",
+        "mana_cost": "{2}{R}",
+        "target": "Grizzly Bears",
+        "own": false
+      },
+      "oracle_text": "Choose target creature. Whenever that creature is dealt damage this turn, it deals that much damage to each other creature and each player.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

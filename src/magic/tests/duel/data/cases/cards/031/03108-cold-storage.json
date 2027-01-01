@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Cold Storage",
+  "csvid": 3108,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "e23bf6bd-bc97-425d-902a-c6b606e82b65",
+        "type_line": "Artifact",
+        "mana_cost": "{4}"
+      },
+      "oracle_text": "{3}: Exile target creature you control.\nSacrifice this artifact: Return each creature card exiled with this artifact to the battlefield under your control.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

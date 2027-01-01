@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Deploy the Gatewatch",
+  "csvid": 16073,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "e17ea7eb-362e-4c61-97cd-537f3921bced",
+        "type_line": "Sorcery",
+        "mana_cost": "{4}{W}{W}"
+      },
+      "oracle_text": "Look at the top seven cards of your library. Put up to two planeswalker cards from among them onto the battlefield. Put the rest on the bottom of your library in a random order.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

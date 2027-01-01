@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Stone Giant",
+  "csvid": 235,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "0b8e3f9b-a4da-49a3-8545-ce7a265e5856",
+        "mana_cost": "{2}{R}{R}",
+        "type_line": "Creature — Giant",
+        "power": "3",
+        "toughness": "4"
+      },
+      "oracle_text": "{T}: Target creature you control with toughness less than this creature's power gains flying until end of turn. Destroy that creature at the beginning of the next end step.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Duplicant",
+  "csvid": 6655,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "ea86abfa-6cab-4ef0-8463-34136fc25b59",
+        "type_line": "Artifact Creature — Shapeshifter",
+        "mana_cost": "{6}"
+      },
+      "oracle_text": "Imprint — When this creature enters, you may exile target nontoken creature.\nAs long as a card exiled with this creature is a creature card, this creature has the power, toughness, and creature types of the last creature card exiled with it. It's still a Shapeshifter.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

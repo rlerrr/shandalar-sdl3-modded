@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Drift of the Dead",
+  "csvid": 1904,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "bcea5e7e-655d-48ea-871e-28ca49e5c574",
+        "type_line": "Creature — Wall",
+        "mana_cost": "{3}{B}"
+      },
+      "oracle_text": "Defender (This creature can't attack.)\nDrift of the Dead's power and toughness are each equal to the number of snow lands you control.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

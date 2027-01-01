@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Necrotic Wound",
+  "csvid": 19440,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "a30159ae-f6a6-4e29-bca2-769d3657d310",
+        "mana_cost": "{B}",
+        "target": "Grizzly Bears",
+        "own": false
+      },
+      "oracle_text": "Undergrowth \u2014 Target creature gets -X/-X until end of turn, where X is the number of creature cards in your graveyard. If that creature would die this turn, exile it instead.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

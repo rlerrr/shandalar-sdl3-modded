@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Nira, Hellkite Duelist",
+  "csvid": 19065,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "4fc8d905-8aeb-4a62-a99f-5d888da30f2f",
+        "type_line": "Legendary Creature — Dragon",
+        "mana_cost": "{W}{U}{B}{R}{G}"
+      },
+      "oracle_text": "Flash\nFlying, trample, haste\nWhen Nira, Hellkite Duelist enters, the next time you would lose the game this turn, instead draw three cards and your life total becomes 5.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

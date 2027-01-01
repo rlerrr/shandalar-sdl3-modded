@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Disposal Mummy",
+  "csvid": 17119,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "002a9cea-8cf7-48ba-83eb-e1c87a7024e5",
+        "type_line": "Creature — Zombie Jackal",
+        "mana_cost": "{2}{W}"
+      },
+      "oracle_text": "When this creature enters, exile target card from an opponent's graveyard.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

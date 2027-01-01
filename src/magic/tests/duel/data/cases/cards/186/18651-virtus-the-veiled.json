@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Virtus the Veiled",
+  "csvid": 18651,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "6da4f16c-f187-479e-b19b-78a137b1abe5",
+        "type_line": "Legendary Creature \u2014 Azra Assassin",
+        "power": "1",
+        "toughness": "1",
+        "keyword": "deathtouch"
+      },
+      "oracle_text": "Partner with Gorm the Great (When this creature enters, target player may put Gorm into their hand from their library, then shuffle.)\nDeathtouch\nWhenever Virtus deals combat damage to a player, that player loses half their life, rounded up.",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

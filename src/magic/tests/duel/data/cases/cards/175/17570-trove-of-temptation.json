@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Trove of Temptation",
+  "csvid": 17570,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "f624c0f1-1c09-4b7a-b140-11329f27e3c7",
+        "mana_cost": "{3}{R}",
+        "type_line": "Enchantment",
+        "survives_destroy": false
+      },
+      "oracle_text": "Each opponent must attack you or a planeswalker you control with at least one creature each combat if able.\nAt the beginning of your end step, create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

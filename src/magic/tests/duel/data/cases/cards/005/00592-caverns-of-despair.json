@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Caverns of Despair",
+  "csvid": 592,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "a1034a02-36cf-4586-a001-9dc3fb76e904",
+        "type_line": "World Enchantment",
+        "mana_cost": "{2}{R}{R}"
+      },
+      "oracle_text": "No more than two creatures can attack each combat.\nNo more than two creatures can block each combat.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

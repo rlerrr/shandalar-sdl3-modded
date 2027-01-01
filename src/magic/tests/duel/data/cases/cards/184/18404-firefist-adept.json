@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Firefist Adept",
+  "csvid": 18404,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "0f513242-b175-4b4d-a05f-78b1b457a020",
+        "type_line": "Creature — Human Wizard",
+        "mana_cost": "{4}{R}"
+      },
+      "oracle_text": "When this creature enters, it deals X damage to target creature an opponent controls, where X is the number of Wizards you control.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

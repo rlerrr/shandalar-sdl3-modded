@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Minds Aglow",
+  "csvid": 11728,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "b259f4e4-04a9-40e0-85e9-34b4b74ee388",
+        "type_line": "Sorcery",
+        "mana_cost": "{U}"
+      },
+      "oracle_text": "Join forces — Starting with you, each player may pay any amount of mana. Each player draws X cards, where X is the total amount of mana paid this way.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

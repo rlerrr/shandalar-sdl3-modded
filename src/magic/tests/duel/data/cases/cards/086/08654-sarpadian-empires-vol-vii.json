@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Sarpadian Empires, Vol. VII",
+  "csvid": 8654,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "f71d55f5-f220-4cb0-9468-b8d339ab8535",
+        "type_line": "Artifact — Book",
+        "mana_cost": "{3}"
+      },
+      "oracle_text": "As this artifact enters, choose white Citizen, blue Camarid, black Thrull, red Goblin, or green Saproling.\n{3}, {T}: Create a 1/1 creature token of the chosen color and type.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "The Cheese Stands Alone",
+  "csvid": 17875,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "f38b9fbc-1cb9-450a-93e8-a6b8139956ae",
+        "type_line": "Enchantment",
+        "mana_cost": "{4}{W}{W}"
+      },
+      "oracle_text": "When you control no permanents other than The Cheese Stands Alone and have no cards in hand, you win the game.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

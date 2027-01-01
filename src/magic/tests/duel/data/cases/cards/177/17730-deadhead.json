@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Deadhead",
+  "csvid": 17730,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "d824ed83-af76-4e67-8e9d-0969e5534072",
+        "type_line": "Creature — Zombie",
+        "mana_cost": "{3}{B}"
+      },
+      "oracle_text": "{0}: Return this card from your graveyard to the battlefield. Activate only if an opponent isn't touching their hand (of cards).",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

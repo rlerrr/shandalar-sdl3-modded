@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Mistform Ultimus",
+  "csvid": 6416,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "7bf0e628-06b5-4e12-a526-a2bce08844f2",
+        "mana_cost": "{3}{U}",
+        "type_line": "Legendary Creature — Illusion",
+        "power": "3",
+        "toughness": "3"
+      },
+      "oracle_text": "Mistform Ultimus is every creature type (even if this card isn't on the battlefield).",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

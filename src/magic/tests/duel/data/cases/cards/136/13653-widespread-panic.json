@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Widespread Panic",
+  "csvid": 13653,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "853a3c2b-3d37-453a-8a77-4d90bd3a1cb7",
+        "type_line": "Enchantment",
+        "mana_cost": "{2}{R}"
+      },
+      "oracle_text": "Whenever a spell or ability causes its controller to shuffle their library, that player puts a card from their hand on top of their library.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

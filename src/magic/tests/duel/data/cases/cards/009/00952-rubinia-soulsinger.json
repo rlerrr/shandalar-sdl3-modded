@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Rubinia Soulsinger",
+  "csvid": 952,
+  "recipes": [
+    {
+      "family": "tap_ability_access",
+      "version": 2,
+      "params": {
+        "oracle_id": "bd3eeaba-964b-49ea-bb11-5875a78b8a4c",
+        "type_line": "Legendary Creature \u2014 Faerie",
+        "ability": "{T}: Gain control of target creature for as long as you control Rubinia Soulsinger and Rubinia Soulsinger remains tapped."
+      },
+      "oracle_text": "You may choose not to untap Rubinia Soulsinger during your untap step.\n{T}: Gain control of target creature for as long as you control Rubinia Soulsinger and Rubinia Soulsinger remains tapped.",
+      "variants": [
+        "matrix_0",
+        "matrix_1",
+        "tapped_0",
+        "tapped_1",
+        "fresh_0",
+        "fresh_1"
+      ]
+    }
+  ]
+}

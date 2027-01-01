@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "History of Benalia",
+  "csvid": 18426,
+  "recipes": [
+    {
+      "family": "saga_first_chapter",
+      "version": 2,
+      "params": {
+        "oracle_id": "c15bb7eb-aaaa-4468-9641-8f706d6137e8",
+        "mana_cost": "{1}{W}{W}",
+        "type_line": "Enchantment — Saga"
+      },
+      "oracle_text": "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI, II — Create a 2/2 white Knight creature token with vigilance.\nIII — Knights you control get +2/+1 until end of turn.",
+      "variants": [
+        "entry_0",
+        "entry_1",
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1"
+      ]
+    }
+  ]
+}

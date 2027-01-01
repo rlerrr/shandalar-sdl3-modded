@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Dramatic Entrance",
+  "csvid": 9517,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "dda8bf18-9396-45e6-829c-8691f49f7290",
+        "type_line": "Instant",
+        "mana_cost": "{3}{G}{G}"
+      },
+      "oracle_text": "You may put a green creature card from your hand onto the battlefield.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

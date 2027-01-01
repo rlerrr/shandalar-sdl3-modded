@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Fall of the Thran",
+  "csvid": 18398,
+  "recipes": [
+    {
+      "family": "saga_first_chapter",
+      "version": 2,
+      "params": {
+        "oracle_id": "341803d9-fd29-4721-81bf-ae9b7f1c01d2",
+        "mana_cost": "{5}{W}",
+        "type_line": "Enchantment — Saga"
+      },
+      "oracle_text": "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI — Destroy all lands.\nII, III — Each player returns two land cards from their graveyard to the battlefield.",
+      "variants": [
+        "entry_0",
+        "entry_1",
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1"
+      ]
+    }
+  ]
+}

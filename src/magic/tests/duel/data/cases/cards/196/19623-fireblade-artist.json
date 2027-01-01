@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Fireblade Artist",
+  "csvid": 19623,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "52630eaf-995e-4d08-be99-888a38b598b2",
+        "type_line": "Creature \u2014 Human Shaman",
+        "power": "2",
+        "toughness": "2",
+        "keyword": "haste"
+      },
+      "oracle_text": "Haste\nAt the beginning of your upkeep, you may sacrifice a creature. When you do, this creature deals 2 damage to target opponent or planeswalker.",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

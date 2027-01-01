@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Martyrs of Korlis",
+  "csvid": 505,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "7ca54a23-f8eb-4982-b4ee-7392e2f2a1b3",
+        "type_line": "Creature — Human",
+        "mana_cost": "{3}{W}{W}"
+      },
+      "oracle_text": "As long as this creature is untapped, all damage that would be dealt to you by artifacts is dealt to this creature instead.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Root Maze",
+  "csvid": 3249,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "2f4abc5e-5aad-455e-b1ec-137d7ac4a10c",
+        "type_line": "Enchantment",
+        "mana_cost": "{G}"
+      },
+      "oracle_text": "Artifacts and lands enter tapped.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Book Devourer",
+  "csvid": 19297,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "fb6d24cb-4e79-4d0c-b32f-47d5f709de1b",
+        "mana_cost": "{5}{R}",
+        "type_line": "Creature — Beast",
+        "power": "4",
+        "toughness": "5"
+      },
+      "oracle_text": "Trample\nWhenever this creature deals combat damage to a player, you may discard all the cards in your hand. If you do, draw that many cards.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Brainwash",
+  "csvid": 303,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "5a81755f-bc44-47ac-8039-8847a5e37922",
+        "mana_cost": "{W}",
+        "target": "Grizzly Bears",
+        "own": false
+      },
+      "oracle_text": "Enchant creature\nEnchanted creature can't attack unless its controller pays {3}.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

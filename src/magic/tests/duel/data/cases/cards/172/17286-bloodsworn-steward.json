@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Bloodsworn Steward",
+  "csvid": 17286,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "a5ec7ccd-d1fe-4ca6-b019-d4616c233771",
+        "type_line": "Creature \u2014 Vampire Knight",
+        "power": "4",
+        "toughness": "4"
+      },
+      "oracle_text": "Flying\nCommander creatures you control get +2/+2 and have haste.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

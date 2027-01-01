@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Tezzeret's Simulacrum",
+  "csvid": 16811,
+  "recipes": [
+    {
+      "family": "tap_ability_access",
+      "version": 2,
+      "params": {
+        "oracle_id": "dd886509-7455-4c8f-976f-0f5fafcb97be",
+        "type_line": "Artifact Creature \u2014 Golem",
+        "ability": "{T}: Target opponent loses 1 life. If you control a Tezzeret planeswalker, that player loses 3 life instead."
+      },
+      "oracle_text": "{T}: Target opponent loses 1 life. If you control a Tezzeret planeswalker, that player loses 3 life instead.",
+      "variants": [
+        "matrix_0",
+        "matrix_1",
+        "tapped_0",
+        "tapped_1",
+        "fresh_0",
+        "fresh_1"
+      ]
+    }
+  ]
+}

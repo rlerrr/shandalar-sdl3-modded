@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Qarsi High Priest",
+  "csvid": 14604,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "3bcb5ad4-818e-4f10-aaff-188d713b160b",
+        "mana_cost": "{B}",
+        "type_line": "Creature — Human Cleric",
+        "power": "0",
+        "toughness": "2"
+      },
+      "oracle_text": "{1}{B}, {T}, Sacrifice another creature: Manifest the top card of your library. (Put that card onto the battlefield face down as a 2/2 creature. Turn it face up any time for its mana cost if it's a creature card.)",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

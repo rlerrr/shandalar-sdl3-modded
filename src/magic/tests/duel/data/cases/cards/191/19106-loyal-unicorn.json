@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Loyal Unicorn",
+  "csvid": 19106,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "6cf8191c-acca-4145-86c2-53a138b3fe4a",
+        "type_line": "Creature \u2014 Unicorn",
+        "power": "3",
+        "toughness": "4",
+        "keyword": "vigilance"
+      },
+      "oracle_text": "Vigilance\nLieutenant \u2014 At the beginning of combat on your turn, if you control your commander, prevent all combat damage that would be dealt to creatures you control this turn. Other creatures you control gain vigilance until end of turn.",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Desert Nomads",
+  "csvid": 408,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "3247fca3-7458-47ee-875b-c55f2a3e2962",
+        "mana_cost": "{2}{R}",
+        "type_line": "Creature — Human Nomad",
+        "power": "2",
+        "toughness": "2"
+      },
+      "oracle_text": "Desertwalk\nPrevent all damage that would be dealt to this creature by Deserts.",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

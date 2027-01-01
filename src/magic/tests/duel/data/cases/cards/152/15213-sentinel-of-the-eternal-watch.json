@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Sentinel of the Eternal Watch",
+  "csvid": 15213,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "572b1aeb-d2a0-433d-b167-86e683c2127d",
+        "mana_cost": "{5}{W}",
+        "type_line": "Creature — Giant Soldier",
+        "power": "4",
+        "toughness": "6"
+      },
+      "oracle_text": "Vigilance (Attacking doesn't cause this creature to tap.)\nAt the beginning of combat on each opponent's turn, tap target creature that player controls.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

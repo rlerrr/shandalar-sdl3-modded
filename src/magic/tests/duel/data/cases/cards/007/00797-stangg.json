@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Stangg",
+  "csvid": 797,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "739eac91-3029-4ce7-9885-0af3ddea472e",
+        "type_line": "Legendary Creature — Human Warrior",
+        "mana_cost": "{4}{R}{G}"
+      },
+      "oracle_text": "When Stangg enters, create Stangg Twin, a legendary 3/4 red and green Human Warrior creature token. Exile that token when Stangg leaves the battlefield. Sacrifice Stangg when that token leaves the battlefield.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

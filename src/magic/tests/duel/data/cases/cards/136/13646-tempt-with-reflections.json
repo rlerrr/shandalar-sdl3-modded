@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Tempt with Reflections",
+  "csvid": 13646,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "76c142ef-0f07-4215-8d11-d25f7114c70d",
+        "mana_cost": "{3}{U}",
+        "target": "Grizzly Bears",
+        "own": true
+      },
+      "oracle_text": "Tempting offer \u2014 Choose target creature you control. Create a token that's a copy of that creature. Each opponent may create a token that's a copy of that creature. For each opponent who does, create a token that's a copy of that creature.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

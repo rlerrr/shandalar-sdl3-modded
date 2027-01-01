@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Dark Supplicant",
+  "csvid": 6358,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "dc7929cb-50a9-4662-a106-c415fc03a1a9",
+        "mana_cost": "{B}",
+        "type_line": "Creature — Human Cleric",
+        "power": "1",
+        "toughness": "1"
+      },
+      "oracle_text": "{T}, Sacrifice three Clerics: Search your graveyard, hand, and/or library for a card named Scion of Darkness and put it onto the battlefield. If you search your library this way, shuffle.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

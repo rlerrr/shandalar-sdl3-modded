@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Do-It-Yourself Seraph",
+  "csvid": 17947,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "d69a899e-a77b-40eb-a9e0-2d9c5056122d",
+        "type_line": "Artifact Creature \u2014 Cyborg Angel",
+        "power": "4",
+        "toughness": "4"
+      },
+      "oracle_text": "Flying\nWhenever this creature attacks, you may search your library for an artifact card, exile it, then shuffle.\nThis creature has the text box of each card exiled with this creature in addition to its own.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

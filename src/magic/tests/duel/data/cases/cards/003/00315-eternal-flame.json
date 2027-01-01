@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Eternal Flame",
+  "csvid": 315,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "b3119f27-45fd-4411-8a09-5f8d3cd8d927",
+        "mana_cost": "{2}{R}{R}",
+        "target": "player",
+        "own": false
+      },
+      "oracle_text": "Eternal Flame deals X damage to target opponent or planeswalker and half X damage, rounded up, to you, where X is the number of Mountains you control.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Flamewake Phoenix",
+  "csvid": 14551,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "9e43805d-3576-47d4-9331-524869ab99d0",
+        "type_line": "Creature \u2014 Phoenix",
+        "power": "2",
+        "toughness": "2"
+      },
+      "oracle_text": "Flying, haste\nThis creature attacks each combat if able.\nFerocious \u2014 At the beginning of combat on your turn, if you control a creature with power 4 or greater, you may pay {R}. If you do, return this card from your graveyard to the battlefield.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

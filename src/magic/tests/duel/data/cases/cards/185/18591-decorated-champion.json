@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Decorated Champion",
+  "csvid": 18591,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "e7c0052e-6dda-4fcf-9368-7749aa9b9c5c",
+        "type_line": "Creature — Elf Warrior",
+        "mana_cost": "{1}{G}"
+      },
+      "oracle_text": "Whenever another Warrior your team controls enters, put a +1/+1 counter on this creature.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

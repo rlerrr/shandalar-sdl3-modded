@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Vizier of the Anointed",
+  "csvid": 17252,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "cb5aa38e-6a76-4c0c-be14-3c546acd353d",
+        "type_line": "Creature — Human Cleric",
+        "mana_cost": "{3}{U}"
+      },
+      "oracle_text": "When this creature enters, you may search your library for a creature card with eternalize or embalm, put that card into your graveyard, then shuffle.\nWhenever you activate an eternalize or embalm ability, draw a card.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

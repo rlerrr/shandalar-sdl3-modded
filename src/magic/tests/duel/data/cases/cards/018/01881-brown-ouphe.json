@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Brown Ouphe",
+  "csvid": 1881,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "5b42e91a-e3bd-4f69-9abf-ed6273715fff",
+        "mana_cost": "{G}",
+        "type_line": "Creature — Ouphe",
+        "power": "1",
+        "toughness": "1"
+      },
+      "oracle_text": "{1}{G}, {T}: Counter target activated ability from an artifact source. (Mana abilities can't be targeted.)",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

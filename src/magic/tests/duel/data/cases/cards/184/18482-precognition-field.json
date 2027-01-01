@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Precognition Field",
+  "csvid": 18482,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "9c3e4bd4-2e1e-4103-adc3-f9ccc259dcdf",
+        "type_line": "Enchantment",
+        "mana_cost": "{3}{U}"
+      },
+      "oracle_text": "You may look at the top card of your library any time.\nYou may cast instant and sorcery spells from the top of your library.\n{3}: Exile the top card of your library.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

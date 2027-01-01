@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Erdwal Illuminator",
+  "csvid": 15806,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "5ff4ef34-acb9-46c3-8530-f4b093807066",
+        "type_line": "Creature \u2014 Spirit",
+        "power": "1",
+        "toughness": "3"
+      },
+      "oracle_text": "Flying\nWhenever you investigate for the first time each turn, investigate an additional time.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

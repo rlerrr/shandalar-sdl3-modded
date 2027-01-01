@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Dire Fleet Ravager",
+  "csvid": 17395,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "b83080af-9616-4dc3-bc47-6ef84b9ccc1b",
+        "type_line": "Creature — Orc Pirate Wizard",
+        "mana_cost": "{3}{B}{B}"
+      },
+      "oracle_text": "Menace, deathtouch\nWhen this creature enters, each player loses a third of their life, rounded up.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

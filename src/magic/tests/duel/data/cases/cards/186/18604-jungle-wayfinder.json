@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Jungle Wayfinder",
+  "csvid": 18604,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "794ad296-4718-45b7-ab85-6ae45903ada7",
+        "type_line": "Creature — Elf Warrior",
+        "mana_cost": "{2}{G}"
+      },
+      "oracle_text": "When this creature enters, each player may search their library for a basic land card, reveal it, put it into their hand, then shuffle.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

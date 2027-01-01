@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Plague Wight",
+  "csvid": 19688,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "b7639d86-4c7c-423f-8b13-fde3086d3cbb",
+        "mana_cost": "{1}{B}",
+        "type_line": "Creature — Zombie",
+        "power": "2",
+        "toughness": "1"
+      },
+      "oracle_text": "Whenever this creature becomes blocked, each creature blocking it gets -1/-1 until end of turn.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

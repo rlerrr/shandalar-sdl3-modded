@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Rimewind Taskmage",
+  "csvid": 8433,
+  "recipes": [
+    {
+      "family": "tap_ability_access",
+      "version": 2,
+      "params": {
+        "oracle_id": "f5d9248e-9cff-4f80-b6ed-7d368099e97b",
+        "type_line": "Creature \u2014 Human Wizard",
+        "ability": "{1}, {T}: You may tap or untap target permanent. Activate only if you control four or more snow permanents."
+      },
+      "oracle_text": "{1}, {T}: You may tap or untap target permanent. Activate only if you control four or more snow permanents.",
+      "variants": [
+        "matrix_0",
+        "matrix_1",
+        "tapped_0",
+        "tapped_1",
+        "fresh_0",
+        "fresh_1",
+        "short_0",
+        "short_1"
+      ]
+    }
+  ]
+}

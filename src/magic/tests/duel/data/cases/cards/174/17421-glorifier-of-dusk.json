@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Glorifier of Dusk",
+  "csvid": 17421,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "6205c485-f46b-40af-8b73-03c668f9ea42",
+        "mana_cost": "{3}{W}{W}",
+        "type_line": "Creature — Vampire Soldier",
+        "power": "4",
+        "toughness": "4"
+      },
+      "oracle_text": "Pay 2 life: This creature gains flying until end of turn.\nPay 2 life: This creature gains vigilance until end of turn.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

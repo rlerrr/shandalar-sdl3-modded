@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Cunning Bandit",
+  "csvid": 7455,
+  "recipes": [
+    {
+      "family": "front_face_zones",
+      "version": 2,
+      "params": {
+        "oracle_id": "3d416f83-32b8-4dad-8e4d-3acd182bbe44",
+        "front": "Cunning Bandit",
+        "type_line": "Creature — Human Warrior",
+        "mana_cost": "{1}{R}{R}",
+        "power": "2",
+        "toughness": "2",
+        "counter": "exclude",
+        "removal": true
+      },
+      "oracle_text": "Whenever you cast a Spirit or Arcane spell, you may put a ki counter on this creature.\nAt the beginning of the end step, if there are two or more ki counters on this creature, you may flip it.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1",
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

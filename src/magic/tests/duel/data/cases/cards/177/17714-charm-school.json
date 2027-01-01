@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Charm School",
+  "csvid": 17714,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "8d2f2b5b-2e71-425e-a049-34a81d416c66",
+        "type_line": "Enchantment",
+        "mana_cost": "{2}{W}"
+      },
+      "oracle_text": "As this enchantment enters, choose a color and balance this enchantment on your head.\nPrevent all damage that would be dealt to you by sources of the chosen color.\nWhen this enchantment falls off your head, sacrifice this enchantment.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

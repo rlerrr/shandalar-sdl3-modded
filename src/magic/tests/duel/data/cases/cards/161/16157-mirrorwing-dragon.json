@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Mirrorwing Dragon",
+  "csvid": 16157,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "9ea14a03-c6a2-49ec-953d-4249a2c27e1d",
+        "type_line": "Creature \u2014 Dragon",
+        "power": "4",
+        "toughness": "5"
+      },
+      "oracle_text": "Flying\nWhenever a player casts an instant or sorcery spell that targets only this creature, that player copies that spell for each other creature they control that the spell could target. Each copy targets a different one of those creatures.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Tempest Caller",
+  "csvid": 17557,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "b6ec5a5c-144d-4ac3-bd05-2dc360c670fd",
+        "type_line": "Creature — Merfolk Wizard",
+        "mana_cost": "{2}{U}{U}"
+      },
+      "oracle_text": "When this creature enters, tap all creatures target opponent controls.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

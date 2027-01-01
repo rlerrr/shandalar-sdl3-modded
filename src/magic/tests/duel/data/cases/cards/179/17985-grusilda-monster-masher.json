@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Grusilda, Monster Masher",
+  "csvid": 17985,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "33b61f1f-190f-4d34-acfb-6301f8baf636",
+        "type_line": "Legendary Creature — Zombie Villain",
+        "mana_cost": "{3}{B}{R}"
+      },
+      "oracle_text": "Combined, enchanted, and equipped creatures you control have menace.\n{3}{B}{R}, {T}: Put two target creature cards from graveyards onto the battlefield combined into one creature under your control. (Its power is equal to their total power, its toughness is equal to their total toughness, and it has their names, mana costs, types, text boxes, etc.)",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Nimbus Champion",
+  "csvid": 18617,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "3a536065-d62a-44c9-886b-84209b6bce57",
+        "type_line": "Creature \u2014 Avatar Warrior",
+        "power": "4",
+        "toughness": "4"
+      },
+      "oracle_text": "Flying\nWhenever this creature attacks, you may return target creature to its owner's hand if that creature's power is less than or equal to the number of Warriors your team controls.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

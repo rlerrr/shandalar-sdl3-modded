@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Graven Abomination",
+  "csvid": 17144,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "2590801e-0de0-4933-be2d-96a1d3cb4585",
+        "mana_cost": "{3}",
+        "type_line": "Artifact Creature — Horror",
+        "power": "3",
+        "toughness": "1"
+      },
+      "oracle_text": "Whenever this creature attacks, exile target card from defending player's graveyard.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

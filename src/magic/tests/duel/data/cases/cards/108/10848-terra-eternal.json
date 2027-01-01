@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Terra Eternal",
+  "csvid": 10848,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "a5ce8125-da02-48b0-83cd-871c934352b0",
+        "mana_cost": "{2}{W}",
+        "type_line": "Enchantment",
+        "survives_destroy": false
+      },
+      "oracle_text": "All lands have indestructible.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

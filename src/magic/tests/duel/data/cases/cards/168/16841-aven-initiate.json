@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Aven Initiate",
+  "csvid": 16841,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "c872012d-b598-4076-8385-2e3771c0306f",
+        "type_line": "Creature \u2014 Bird Warrior",
+        "power": "3",
+        "toughness": "2"
+      },
+      "oracle_text": "Flying\nEmbalm {6}{U} ({6}{U}, Exile this card from your graveyard: Create a token that's a copy of it, except it's a white Zombie Bird Warrior with no mana cost. Embalm only as a sorcery.)",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

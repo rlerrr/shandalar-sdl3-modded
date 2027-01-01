@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Gateway Sneak",
+  "csvid": 19634,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "66c227f2-0e74-43e2-ab24-3866d15c5eef",
+        "type_line": "Creature — Vedalken Rogue",
+        "mana_cost": "{2}{U}"
+      },
+      "oracle_text": "Whenever a Gate you control enters, this creature can't be blocked this turn.\nWhenever this creature deals combat damage to a player, draw a card.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Keeper of the Sacred Word",
+  "csvid": 17790,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "3745baec-71e7-4ddd-8e35-a1006719f930",
+        "type_line": "Creature — Human Druid",
+        "mana_cost": "{2}{G}"
+      },
+      "oracle_text": "As this creature enters, choose a word.\nWhenever an opponent says the chosen word, this creature gets +3/+3 until end of turn.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

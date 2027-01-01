@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Heckling Fiends",
+  "csvid": 12204,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "4b8fb8dc-f1c5-4994-8a58-4849e7e85539",
+        "mana_cost": "{2}{R}",
+        "type_line": "Creature — Devil",
+        "power": "2",
+        "toughness": "2"
+      },
+      "oracle_text": "{2}{R}: Target creature attacks this turn if able.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

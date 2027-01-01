@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Awe for the Guilds",
+  "csvid": 13116,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "cb50ec2e-cb27-4ee5-a7de-64ab93619cea",
+        "type_line": "Sorcery",
+        "mana_cost": "{2}{R}"
+      },
+      "oracle_text": "Monocolored creatures can't block this turn.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Amaranthine Wall",
+  "csvid": 18342,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "3c9fcda6-3ebc-4f9d-9f73-2bb4252d9420",
+        "type_line": "Artifact Creature \u2014 Wall",
+        "power": "0",
+        "toughness": "6",
+        "keyword": "defender"
+      },
+      "oracle_text": "Defender\n{2}: This creature gains indestructible until end of turn. (Damage and effects that say \"destroy\" don't destroy it.)",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

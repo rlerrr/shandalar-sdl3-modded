@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Rot Hulk",
+  "csvid": 19143,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "36117e99-a2bc-46f9-8e17-bd2e2a9c31f4",
+        "type_line": "Creature — Zombie",
+        "mana_cost": "{5}{B}{B}"
+      },
+      "oracle_text": "Menace\nWhen this creature enters, return up to X target Zombie cards from your graveyard to the battlefield, where X is the number of opponents you have.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

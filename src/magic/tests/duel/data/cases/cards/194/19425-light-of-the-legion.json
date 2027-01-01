@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Light of the Legion",
+  "csvid": 19425,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "79fc0d30-9b9b-400c-a614-c3a1f90a5380",
+        "type_line": "Creature \u2014 Angel",
+        "power": "5",
+        "toughness": "5"
+      },
+      "oracle_text": "Flying\nMentor (Whenever this creature attacks, put a +1/+1 counter on target attacking creature with lesser power.)\nWhen this creature dies, put a +1/+1 counter on each white creature you control.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

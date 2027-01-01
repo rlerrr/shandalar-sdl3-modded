@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Breaking Point",
+  "csvid": 5916,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "a648b9ed-810a-41db-af40-3b5b4658db90",
+        "type_line": "Sorcery",
+        "mana_cost": "{1}{R}{R}"
+      },
+      "oracle_text": "Any player may have Breaking Point deal 6 damage to them. If no one does, destroy all creatures. Creatures destroyed this way can't be regenerated.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

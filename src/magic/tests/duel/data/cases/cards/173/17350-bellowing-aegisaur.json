@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Bellowing Aegisaur",
+  "csvid": 17350,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "7063abe1-87dd-4526-9867-f7ce255b2cf0",
+        "mana_cost": "{5}{W}",
+        "type_line": "Creature — Dinosaur",
+        "power": "3",
+        "toughness": "5"
+      },
+      "oracle_text": "Enrage — Whenever this creature is dealt damage, put a +1/+1 counter on each other creature you control.",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

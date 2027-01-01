@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Power Struggle",
+  "csvid": 867,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "159789a3-cef3-4260-9ea4-65856df5c523",
+        "mana_cost": "{2}{U}{U}{U}",
+        "type_line": "Enchantment",
+        "survives_destroy": false
+      },
+      "oracle_text": "During each player's upkeep, that player exchanges control of random target artifact, creature or land he or she controls, for control of random target permanent of the same type that a random opponent controls.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

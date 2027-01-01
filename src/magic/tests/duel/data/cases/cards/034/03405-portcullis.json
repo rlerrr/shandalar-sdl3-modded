@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Portcullis",
+  "csvid": 3405,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "6230c179-0263-4fa4-b0ff-f2cb621de147",
+        "type_line": "Artifact",
+        "mana_cost": "{4}"
+      },
+      "oracle_text": "Whenever a creature enters, if there are two or more other creatures on the battlefield, exile that creature. Return that card to the battlefield under its owner's control when this artifact leaves the battlefield.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

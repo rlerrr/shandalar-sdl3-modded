@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Desert's Hold",
+  "csvid": 17117,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "a3639381-e401-409e-8f07-0a3bc736c50d",
+        "mana_cost": "{2}{W}",
+        "target": "Grizzly Bears",
+        "own": false
+      },
+      "oracle_text": "Enchant creature\nWhen this Aura enters, if you control a Desert or there is a Desert card in your graveyard, you gain 3 life.\nEnchanted creature can't attack or block, and its activated abilities can't be activated.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

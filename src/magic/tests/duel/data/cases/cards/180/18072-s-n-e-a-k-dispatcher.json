@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "S.N.E.A.K. Dispatcher",
+  "csvid": 18072,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "4f2155dd-f694-45a0-9a68-6c5998a556d8",
+        "type_line": "Creature — Human Spy",
+        "mana_cost": "{1}{U}"
+      },
+      "oracle_text": "{2}{U}, {T}: Look at the top card of target player's library. If it has an Agents of S.N.E.A.K. watermark, you may reveal it and put it into your hand. Otherwise, put it on your choice of the top or bottom of its owner's library.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

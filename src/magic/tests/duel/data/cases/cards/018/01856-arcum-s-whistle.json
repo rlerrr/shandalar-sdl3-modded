@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Arcum's Whistle",
+  "csvid": 1856,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "de691eed-d90b-48f9-bae4-f982767f2bfd",
+        "mana_cost": "{3}",
+        "type_line": "Artifact",
+        "survives_destroy": false
+      },
+      "oracle_text": "{3}, {T}: Choose target non-Wall creature the active player has controlled continuously since the beginning of the turn. That player may pay {X}, where X is that creature's mana value. If they don't pay, the creature attacks this turn if able, and at the beginning of the next end step, destroy it if it didn't attack this turn. Activate only before attackers are declared.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Benalish Honor Guard",
+  "csvid": 18353,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "0595b074-8f25-469d-9e82-ed60c4a7a2cd",
+        "type_line": "Creature — Human Knight",
+        "mana_cost": "{1}{W}"
+      },
+      "oracle_text": "This creature gets +1/+0 for each legendary creature you control.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

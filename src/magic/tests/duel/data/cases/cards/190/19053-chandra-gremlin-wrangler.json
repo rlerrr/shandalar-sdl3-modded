@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "card": "Chandra, Gremlin Wrangler",
+  "csvid": 19053,
+  "recipes": [
+    {
+      "family": "planeswalker_entry_damage",
+      "version": 2,
+      "params": {
+        "oracle_id": "486757df-23c0-4b53-97c3-c38c4eb32a56",
+        "type_line": "Legendary Planeswalker — Chandra",
+        "mana_cost": "{2}{R}{R}",
+        "loyalty": "3"
+      },
+      "oracle_text": "+1: Create a 2/2 red Gremlin creature token.\n−2: Chandra, Gremlin Wrangler deals X damage to target creature or player, where X is the number of Gremlins you control.",
+      "variants": [
+        "shock_0",
+        "shock_1",
+        "bolt_0",
+        "bolt_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

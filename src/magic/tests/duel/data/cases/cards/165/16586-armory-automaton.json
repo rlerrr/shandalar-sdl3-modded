@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Armory Automaton",
+  "csvid": 16586,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "fa3335be-80b1-49d7-9809-5bef13be79f4",
+        "type_line": "Artifact Creature — Construct",
+        "mana_cost": "{3}"
+      },
+      "oracle_text": "Whenever this creature enters or attacks, you may attach any number of target Equipment to it. (Control of the Equipment doesn't change.)",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

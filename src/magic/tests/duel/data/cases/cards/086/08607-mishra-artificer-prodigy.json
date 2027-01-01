@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Mishra, Artificer Prodigy",
+  "csvid": 8607,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "b38adaac-3714-4348-9fec-cb2e2ad518b1",
+        "type_line": "Legendary Creature — Human Artificer",
+        "mana_cost": "{1}{U}{B}{R}"
+      },
+      "oracle_text": "Whenever you cast an artifact spell, you may search your graveyard, hand, and/or library for a card with the same name as that spell and put it onto the battlefield. If you search your library this way, shuffle.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Bramblewood Paragon",
+  "csvid": 9329,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "be455184-c57d-4504-8c34-3be42bc3f04b",
+        "type_line": "Creature — Elf Warrior",
+        "mana_cost": "{1}{G}"
+      },
+      "oracle_text": "Each other Warrior creature you control enters with an additional +1/+1 counter on it.\nEach creature you control with a +1/+1 counter on it has trample.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

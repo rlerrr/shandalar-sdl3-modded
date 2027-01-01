@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Tormented Soul",
+  "csvid": 11860,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "ee334bd7-d344-4684-85c8-d0464bbaf2b4",
+        "mana_cost": "{B}",
+        "type_line": "Creature — Spirit",
+        "power": "1",
+        "toughness": "1"
+      },
+      "oracle_text": "This creature can't block and can't be blocked.",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Paradox Haze",
+  "csvid": 8625,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "daff0e7b-08f2-435f-97b9-9b000e94ffa8",
+        "mana_cost": "{2}{U}",
+        "target": "player",
+        "own": false
+      },
+      "oracle_text": "Enchant player\nAt the beginning of enchanted player's first upkeep each turn, that player gets an additional upkeep step after this step.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Soulhunter Rakshasa",
+  "csvid": 19070,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "0f26be86-eab1-45fd-8b69-5ecff2565c60",
+        "type_line": "Creature — Demon",
+        "mana_cost": "{3}{B}{B}"
+      },
+      "oracle_text": "This creature can't block.\nWhen this creature enters, if you cast it from your hand, it deals 1 damage to target opponent for each Swamp you control.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

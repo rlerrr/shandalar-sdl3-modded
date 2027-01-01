@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Fathom Fleet Cutthroat",
+  "csvid": 17410,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "e90e3f58-1197-41c1-81c5-008e946eb539",
+        "type_line": "Creature — Human Pirate",
+        "mana_cost": "{3}{B}"
+      },
+      "oracle_text": "When this creature enters, destroy target creature an opponent controls that was dealt damage this turn.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Hazezon Tamar",
+  "csvid": 666,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "d298df4e-7b60-4495-9773-cc81954b7dd9",
+        "type_line": "Legendary Creature — Human Warrior",
+        "mana_cost": "{4}{R}{G}{W}"
+      },
+      "oracle_text": "When Hazezon enters, create X 1/1 Sand Warrior creature tokens that are red, green, and white at the beginning of your next upkeep, where X is the number of lands you control at that time.\nWhen Hazezon leaves the battlefield, exile all Sand Warriors.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

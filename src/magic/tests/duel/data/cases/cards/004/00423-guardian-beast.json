@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Guardian Beast",
+  "csvid": 423,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "34c3aebe-a224-426a-ae06-f3145193313e",
+        "type_line": "Creature — Beast",
+        "mana_cost": "{3}{B}"
+      },
+      "oracle_text": "As long as this creature is untapped, noncreature artifacts you control can't be enchanted, they have indestructible, and other players can't gain control of them. This effect doesn't remove Auras already attached to those artifacts.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

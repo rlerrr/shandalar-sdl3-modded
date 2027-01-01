@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "See Red",
+  "csvid": 18284,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "dd33af3e-ab8c-486c-baae-a37cc857f180",
+        "mana_cost": "{1}{R}",
+        "target": "Grizzly Bears",
+        "own": false
+      },
+      "oracle_text": "Enchant creature\nEnchanted creature gets +2/+1 and has first strike.\nAt the beginning of your end step, if you didn't attack with a creature this turn, sacrifice this Aura.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

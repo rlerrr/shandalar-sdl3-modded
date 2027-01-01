@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "card": "Giantbaiting",
+  "csvid": 9543,
+  "recipes": [
+    {
+      "family": "hybrid_counter_payment",
+      "version": 2,
+      "params": {
+        "oracle_id": "894a220b-1372-4a76-b38f-bf0d7001af41",
+        "type_line": "Sorcery",
+        "mana_cost": "{2}{R/G}",
+        "creature": false,
+        "payments": [
+          "{2}{G}",
+          "{2}{R}"
+        ]
+      },
+      "oracle_text": "Create a 4/4 red and green Giant Warrior creature token with haste. Exile it at the beginning of the next end step.\nConspire (As you cast this spell, you may tap two untapped creatures you control that share a color with it. When you do, copy it.)",
+      "variants": [
+        "split0_0",
+        "split0_1",
+        "split1_0",
+        "split1_1"
+      ]
+    }
+  ]
+}

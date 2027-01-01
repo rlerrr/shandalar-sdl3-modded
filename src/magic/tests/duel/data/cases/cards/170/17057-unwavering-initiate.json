@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Unwavering Initiate",
+  "csvid": 17057,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "e6088c23-a660-4d2c-b633-1c6cb1a59ebe",
+        "type_line": "Creature \u2014 Human Warrior",
+        "power": "3",
+        "toughness": "2",
+        "keyword": "vigilance"
+      },
+      "oracle_text": "Vigilance\nEmbalm {4}{W} ({4}{W}, Exile this card from your graveyard: Create a token that's a copy of it, except it's a white Zombie Human Warrior with no mana cost. Embalm only as a sorcery.)",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

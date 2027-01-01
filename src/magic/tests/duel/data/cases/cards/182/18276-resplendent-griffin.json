@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Resplendent Griffin",
+  "csvid": 18276,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "f8bf5df2-b783-4796-b2c6-eb4dd4167d62",
+        "type_line": "Creature \u2014 Griffin",
+        "power": "2",
+        "toughness": "2"
+      },
+      "oracle_text": "Flying\nAscend (If you control ten or more permanents, you get the city's blessing for the rest of the game.)\nWhenever this creature attacks, if you have the city's blessing, put a +1/+1 counter on it.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

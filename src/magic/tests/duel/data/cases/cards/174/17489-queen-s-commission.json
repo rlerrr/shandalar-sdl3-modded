@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Queen's Commission",
+  "csvid": 17489,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "5e4c02c2-2e54-4e8d-8d94-6b2454027e7e",
+        "type_line": "Sorcery",
+        "mana_cost": "{2}{W}"
+      },
+      "oracle_text": "Create two 1/1 white Vampire creature tokens with lifelink.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

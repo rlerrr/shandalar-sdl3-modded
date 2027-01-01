@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Necrotic Ooze",
+  "csvid": 11320,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "2fdeb920-2e48-4308-9517-743eec219c04",
+        "type_line": "Creature — Ooze",
+        "mana_cost": "{2}{B}{B}"
+      },
+      "oracle_text": "As long as this creature is on the battlefield, it has all activated abilities of all creature cards in all graveyards.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

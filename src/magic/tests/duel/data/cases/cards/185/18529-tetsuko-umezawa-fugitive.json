@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Tetsuko Umezawa, Fugitive",
+  "csvid": 18529,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "ceeeacbc-01b0-4421-aaca-2ce6cdbe45d7",
+        "mana_cost": "{1}{U}",
+        "type_line": "Legendary Creature — Human Rogue",
+        "power": "1",
+        "toughness": "3"
+      },
+      "oracle_text": "Creatures you control with power or toughness 1 or less can't be blocked.",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

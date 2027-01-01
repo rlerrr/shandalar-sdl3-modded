@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Gather Specimens",
+  "csvid": 9973,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "e3b8d70b-17aa-4a31-a4f9-319907d088c2",
+        "type_line": "Instant",
+        "mana_cost": "{3}{U}{U}{U}"
+      },
+      "oracle_text": "If a creature would enter the battlefield under an opponent's control this turn, it enters under your control instead.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

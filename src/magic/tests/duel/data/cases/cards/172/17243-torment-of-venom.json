@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Torment of Venom",
+  "csvid": 17243,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "9e9a7f0b-ffba-43d6-892a-95fd0b8b39f8",
+        "mana_cost": "{2}{B}{B}",
+        "target": "Grizzly Bears",
+        "own": false
+      },
+      "oracle_text": "Put three -1/-1 counters on target creature. Its controller loses 3 life unless they sacrifice another nonland permanent of their choice or discard a card.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

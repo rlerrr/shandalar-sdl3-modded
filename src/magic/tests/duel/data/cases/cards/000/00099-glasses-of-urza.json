@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "card": "Glasses of Urza",
+  "csvid": 99,
+  "recipes": [
+    {
+      "family": "tap_ability_access",
+      "version": 2,
+      "params": {
+        "oracle_id": "af7fabf4-8d55-4b06-9c21-472f4a5775b4",
+        "type_line": "Artifact",
+        "ability": "{T}: Look at target player's hand."
+      },
+      "oracle_text": "{T}: Look at target player's hand.",
+      "variants": [
+        "matrix_0",
+        "matrix_1",
+        "tapped_0",
+        "tapped_1"
+      ]
+    }
+  ]
+}

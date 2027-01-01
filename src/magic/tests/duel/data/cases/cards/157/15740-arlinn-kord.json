@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Arlinn Kord",
+  "csvid": 15740,
+  "recipes": [
+    {
+      "family": "front_face_zones",
+      "version": 2,
+      "params": {
+        "oracle_id": "6bb7d0df-7a9f-4e17-8c31-7628c4b12356",
+        "front": "Arlinn Kord",
+        "type_line": "Legendary Planeswalker — Arlinn",
+        "mana_cost": "{2}{R}{G}",
+        "power": null,
+        "toughness": null,
+        "counter": "negate",
+        "removal": false
+      },
+      "oracle_text": "+1: Until end of turn, up to one target creature gets +2/+2 and gains vigilance and haste.\n0: Create a 2/2 green Wolf creature token. Transform Arlinn Kord.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

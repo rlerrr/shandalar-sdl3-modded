@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Rubblehulk",
+  "csvid": 13040,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "063960e0-3f9c-4697-ba5e-81c56ac1b5d2",
+        "type_line": "Creature — Elemental",
+        "mana_cost": "{4}{R}{G}"
+      },
+      "oracle_text": "Rubblehulk's power and toughness are each equal to the number of lands you control.\nBloodrush — {1}{R}{G}, Discard this card: Target attacking creature gets +X/+X until end of turn, where X is the number of lands you control.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

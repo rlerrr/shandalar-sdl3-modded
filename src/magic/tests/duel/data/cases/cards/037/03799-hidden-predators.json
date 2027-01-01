@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Hidden Predators",
+  "csvid": 3799,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "3b143227-f373-4403-b246-ee1c9a0dc85a",
+        "mana_cost": "{G}",
+        "type_line": "Enchantment",
+        "survives_destroy": false
+      },
+      "oracle_text": "When an opponent controls a creature with power 4 or greater, if this permanent is an enchantment, it becomes a 4/4 Beast creature.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

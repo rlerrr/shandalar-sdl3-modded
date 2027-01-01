@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Unlikely Alliance",
+  "csvid": 2373,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "f7ac18bc-ea63-4808-b709-92c1e69cf541",
+        "mana_cost": "{1}{W}",
+        "type_line": "Enchantment",
+        "survives_destroy": false
+      },
+      "oracle_text": "{1}{W}: Target nonattacking, nonblocking creature gets +0/+2 until end of turn.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

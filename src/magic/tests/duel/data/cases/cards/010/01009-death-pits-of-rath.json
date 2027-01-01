@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Death Pits of Rath",
+  "csvid": 1009,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "aead53ef-ffcf-4ae2-ab81-40aa9627adc9",
+        "mana_cost": "{3}{B}{B}",
+        "type_line": "Enchantment",
+        "survives_destroy": false
+      },
+      "oracle_text": "Whenever a creature is dealt damage, destroy it. It can't be regenerated.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

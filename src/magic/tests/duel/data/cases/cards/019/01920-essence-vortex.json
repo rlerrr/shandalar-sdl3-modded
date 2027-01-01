@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Essence Vortex",
+  "csvid": 1920,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "ea38a211-a7b0-49fe-b5dc-7eca7610cccb",
+        "mana_cost": "{1}{U}{B}",
+        "target": "Grizzly Bears",
+        "own": false
+      },
+      "oracle_text": "Destroy target creature unless its controller pays life equal to its toughness. A creature destroyed this way can't be regenerated.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

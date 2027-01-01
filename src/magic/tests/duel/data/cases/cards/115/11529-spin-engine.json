@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Spin Engine",
+  "csvid": 11529,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "88e98269-fe0e-42f8-830d-776aa06a58dc",
+        "mana_cost": "{3}",
+        "type_line": "Artifact Creature — Construct",
+        "power": "3",
+        "toughness": "1"
+      },
+      "oracle_text": "{R}: Target creature can't block this creature this turn.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Teferi's Protection",
+  "csvid": 17331,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "0d4ecdb1-ec90-497f-a7a4-1c68092b8757",
+        "type_line": "Instant",
+        "mana_cost": "{2}{W}"
+      },
+      "oracle_text": "Until your next turn, your life total can't change and you gain protection from everything. All permanents you control phase out. (While they're phased out, they're treated as though they don't exist. They phase in before you untap during your untap step.)\nExile Teferi's Protection.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

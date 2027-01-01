@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Reverse Polarity",
+  "csvid": 522,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "c7076e2c-81f1-44ad-a4dd-45a01802d364",
+        "type_line": "Instant",
+        "mana_cost": "{W}{W}"
+      },
+      "oracle_text": "You gain X life, where X is twice the damage dealt to you so far this turn by artifacts.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

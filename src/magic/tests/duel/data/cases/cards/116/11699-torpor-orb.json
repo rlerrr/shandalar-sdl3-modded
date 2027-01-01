@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Torpor Orb",
+  "csvid": 11699,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "97326cad-b13c-4e52-82ce-850a39e5ff08",
+        "type_line": "Artifact",
+        "mana_cost": "{2}"
+      },
+      "oracle_text": "Creatures entering don't cause abilities to trigger.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

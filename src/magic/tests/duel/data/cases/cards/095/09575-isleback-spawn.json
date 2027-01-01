@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Isleback Spawn",
+  "csvid": 9575,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "05ad7ec4-f48d-4cbe-be58-f871dc19702b",
+        "type_line": "Creature \u2014 Kraken",
+        "power": "4",
+        "toughness": "8",
+        "keyword": "shroud"
+      },
+      "oracle_text": "Shroud (This creature can't be the target of spells or abilities.)\nThis creature gets +4/+8 as long as a library has twenty or fewer cards in it.",
+      "variants": [
+        "friendly_0",
+        "friendly_1",
+        "opposing_0",
+        "opposing_1"
+      ]
+    }
+  ]
+}

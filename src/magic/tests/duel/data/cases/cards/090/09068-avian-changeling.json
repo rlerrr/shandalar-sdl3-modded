@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Avian Changeling",
+  "csvid": 9068,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "767c1f97-03de-474d-9112-e7521ba3b3f3",
+        "mana_cost": "{2}{W}",
+        "type_line": "Creature — Shapeshifter",
+        "power": "2",
+        "toughness": "2"
+      },
+      "oracle_text": "Changeling (This card is every creature type.)\nFlying",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

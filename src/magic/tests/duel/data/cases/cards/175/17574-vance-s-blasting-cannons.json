@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Vance's Blasting Cannons",
+  "csvid": 17574,
+  "recipes": [
+    {
+      "family": "front_face_zones",
+      "version": 2,
+      "params": {
+        "oracle_id": "5e7eca9c-a7b8-4b7b-a0a0-e8937530145a",
+        "front": "Vance's Blasting Cannons",
+        "type_line": "Legendary Enchantment",
+        "mana_cost": "{3}{R}",
+        "power": null,
+        "toughness": null,
+        "counter": "annul",
+        "removal": false
+      },
+      "oracle_text": "At the beginning of your upkeep, exile the top card of your library. If it's a nonland card, you may cast that card this turn.\nWhenever you cast your third spell in a turn, you may transform Vance's Blasting Cannons.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

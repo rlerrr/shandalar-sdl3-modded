@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Sculpting Steel",
+  "csvid": 1306,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "6c85271c-c711-49b0-a72e-9e576c33714d",
+        "type_line": "Artifact",
+        "mana_cost": "{3}"
+      },
+      "oracle_text": "You may have this artifact enter as a copy of any artifact on the battlefield.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

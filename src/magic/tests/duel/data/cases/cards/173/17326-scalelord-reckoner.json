@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Scalelord Reckoner",
+  "csvid": 17326,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "9da65d66-71f0-4e17-a1f9-6da6cd1cfa8a",
+        "type_line": "Creature \u2014 Dragon",
+        "power": "4",
+        "toughness": "4"
+      },
+      "oracle_text": "Flying\nWhenever a Dragon you control becomes the target of a spell or ability an opponent controls, destroy target nonland permanent that player controls.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

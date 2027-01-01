@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Arenson's Aura",
+  "csvid": 1857,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "465843dc-57d0-46fd-ac47-238723034563",
+        "mana_cost": "{2}{W}",
+        "type_line": "Enchantment",
+        "survives_destroy": false
+      },
+      "oracle_text": "{W}, Sacrifice an enchantment: Destroy target enchantment.\n{3}{U}{U}: Counter target enchantment spell.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Odric, Master Tactician",
+  "csvid": 12597,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "ade898df-14a5-460b-94f6-1f3f74d3ff95",
+        "type_line": "Legendary Creature \u2014 Human Soldier",
+        "power": "3",
+        "toughness": "4",
+        "keyword": "first strike"
+      },
+      "oracle_text": "First strike (This creature deals combat damage before creatures without first strike.)\nWhenever Odric and at least three other creatures attack, you choose which creatures block this combat and how those creatures block.",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

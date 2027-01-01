@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Raiding Party",
+  "csvid": 1814,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "1d9b8859-14e3-4bbe-ad92-916b25a37b31",
+        "mana_cost": "{2}{R}",
+        "type_line": "Enchantment",
+        "survives_destroy": false
+      },
+      "oracle_text": "This enchantment can't be the target of white spells or abilities from white sources.\nSacrifice an Orc: Each player may tap any number of untapped white creatures they control. For each creature tapped this way, that player chooses up to two Plains. Then destroy all Plains that weren't chosen this way by any player.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

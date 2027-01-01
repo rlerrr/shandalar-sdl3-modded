@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Chandra's Spitfire",
+  "csvid": 11105,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "5a0eb270-b142-45da-87a2-2f1c4e25db17",
+        "type_line": "Creature \u2014 Elemental",
+        "power": "1",
+        "toughness": "3"
+      },
+      "oracle_text": "Flying\nWhenever an opponent is dealt noncombat damage, this creature gets +3/+0 until end of turn.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

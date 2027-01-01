@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Paladin of Atonement",
+  "csvid": 18257,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "f44dc71d-d08a-45ed-ac7c-f6d1ef811d96",
+        "type_line": "Creature — Vampire Knight",
+        "mana_cost": "{1}{W}"
+      },
+      "oracle_text": "At the beginning of each upkeep, if you lost life last turn, put a +1/+1 counter on this creature.\nWhen this creature dies, you gain life equal to its toughness.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

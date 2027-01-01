@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Oppressive Rays",
+  "csvid": 13942,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "4a17fb46-70db-4c9a-ac0e-dfc774345673",
+        "mana_cost": "{W}",
+        "target": "Grizzly Bears",
+        "own": false
+      },
+      "oracle_text": "Enchant creature\nEnchanted creature can't attack or block unless its controller pays {3}.\nActivated abilities of enchanted creature cost {3} more to activate.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Champion of the Flame",
+  "csvid": 18370,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "d9dbe40f-38e9-460a-b84f-4aa22650017e",
+        "mana_cost": "{1}{R}",
+        "type_line": "Creature — Human Warrior",
+        "power": "1",
+        "toughness": "1"
+      },
+      "oracle_text": "Trample\nThis creature gets +2/+2 for each Aura and Equipment attached to it.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

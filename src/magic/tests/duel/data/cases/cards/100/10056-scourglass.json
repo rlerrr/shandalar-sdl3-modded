@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Scourglass",
+  "csvid": 10056,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "78541a40-c27a-49c0-aa3e-5a48b97065f0",
+        "type_line": "Artifact",
+        "mana_cost": "{3}{W}{W}"
+      },
+      "oracle_text": "{T}, Sacrifice this artifact: Destroy all permanents except for artifacts and lands. Activate only during your upkeep.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

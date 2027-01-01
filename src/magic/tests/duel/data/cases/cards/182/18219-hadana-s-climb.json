@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Hadana's Climb",
+  "csvid": 18219,
+  "recipes": [
+    {
+      "family": "front_face_zones",
+      "version": 2,
+      "params": {
+        "oracle_id": "93b91d18-6acf-42e5-9a31-bc6e01f90c1f",
+        "front": "Hadana's Climb",
+        "type_line": "Legendary Enchantment",
+        "mana_cost": "{1}{G}{U}",
+        "power": null,
+        "toughness": null,
+        "counter": "annul",
+        "removal": false
+      },
+      "oracle_text": "At the beginning of combat on your turn, put a +1/+1 counter on target creature you control. Then if that creature has three or more +1/+1 counters on it, transform Hadana's Climb.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

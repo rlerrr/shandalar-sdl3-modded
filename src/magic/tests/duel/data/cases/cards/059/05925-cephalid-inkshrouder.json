@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Cephalid Inkshrouder",
+  "csvid": 5925,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "a3add0d7-2610-4b4e-9d43-3f04a5cd8259",
+        "type_line": "Creature — Octopus",
+        "mana_cost": "{2}{U}"
+      },
+      "oracle_text": "Discard a card: This creature gains shroud until end of turn and can't be blocked this turn. (A creature with shroud can't be the target of spells or abilities.)",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

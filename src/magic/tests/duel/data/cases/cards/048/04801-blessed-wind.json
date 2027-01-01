@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Blessed Wind",
+  "csvid": 4801,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "93da4a35-d2d8-476c-ad03-318101c0118b",
+        "mana_cost": "{7}{W}{W}",
+        "target": "player",
+        "own": false
+      },
+      "oracle_text": "Target player's life total becomes 20.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

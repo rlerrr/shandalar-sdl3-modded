@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Dazzling Lights",
+  "csvid": 19328,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "394709f0-2d29-4a2d-be05-7b22fec57763",
+        "mana_cost": "{U}",
+        "target": "Grizzly Bears",
+        "own": false
+      },
+      "oracle_text": "Target creature gets -3/-0 until end of turn.\nSurveil 2. (Look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

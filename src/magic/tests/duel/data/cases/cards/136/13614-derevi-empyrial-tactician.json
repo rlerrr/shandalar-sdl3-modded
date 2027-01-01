@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Derevi, Empyrial Tactician",
+  "csvid": 13614,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "afa49a09-146f-4439-850e-dd1938c93cef",
+        "type_line": "Legendary Creature \u2014 Bird Wizard",
+        "power": "2",
+        "toughness": "3"
+      },
+      "oracle_text": "Flying\nWhen Derevi enters and whenever a creature you control deals combat damage to a player, you may tap or untap target permanent.\n{1}{G}{W}{U}: Put Derevi onto the battlefield from the command zone.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

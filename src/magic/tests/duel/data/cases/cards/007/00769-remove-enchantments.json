@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Remove Enchantments",
+  "csvid": 769,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "fa879d99-3d2b-4a9a-a17f-d5ac109f8f44",
+        "type_line": "Instant",
+        "mana_cost": "{W}"
+      },
+      "oracle_text": "Return to your hand all enchantments you both own and control, all Auras you own attached to permanents you control, and all Auras you own attached to attacking creatures your opponents control. Then destroy all other enchantments you control, all other Auras attached to permanents you control, and all other Auras attached to attacking creatures your opponents control.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

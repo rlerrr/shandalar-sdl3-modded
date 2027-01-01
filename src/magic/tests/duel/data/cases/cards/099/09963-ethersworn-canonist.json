@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Ethersworn Canonist",
+  "csvid": 9963,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "ec3471ad-b65c-4e35-a7d1-68da9555a9ec",
+        "type_line": "Artifact Creature — Human Cleric",
+        "mana_cost": "{1}{W}"
+      },
+      "oracle_text": "Each player who has cast a nonartifact spell this turn can't cast additional nonartifact spells.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

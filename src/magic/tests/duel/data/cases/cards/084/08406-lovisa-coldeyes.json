@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Lovisa Coldeyes",
+  "csvid": 8406,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "720879dc-7593-41c0-ab3d-936069f26930",
+        "mana_cost": "{3}{R}{R}",
+        "type_line": "Legendary Creature — Human",
+        "power": "3",
+        "toughness": "3"
+      },
+      "oracle_text": "Each creature that's a Barbarian, a Warrior, or a Berserker gets +2/+2 and has haste.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

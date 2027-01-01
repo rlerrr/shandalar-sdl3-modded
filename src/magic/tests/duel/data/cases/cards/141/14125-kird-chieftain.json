@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Kird Chieftain",
+  "csvid": 14125,
+  "recipes": [
+    {
+      "family": "conditional_stats_control",
+      "version": 2,
+      "params": {
+        "oracle_id": "3a7cca31-ccca-459b-9ac6-c8f384136ba5",
+        "mana_cost": "{3}{R}",
+        "power": 3,
+        "toughness": 3,
+        "witnesses": [
+          [
+            "Forest",
+            1,
+            1
+          ]
+        ]
+      },
+      "oracle_text": "This creature gets +1/+1 as long as you control a Forest.\n{4}{G}: Target creature gets +2/+2 and gains trample until end of turn. (It can deal excess combat damage to the player or planeswalker it's attacking.)",
+      "variants": [
+        "0_own_0",
+        "0_own_1",
+        "0_opposing_0",
+        "0_opposing_1"
+      ]
+    }
+  ]
+}

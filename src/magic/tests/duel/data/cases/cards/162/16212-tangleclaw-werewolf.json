@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Tangleclaw Werewolf",
+  "csvid": 16212,
+  "recipes": [
+    {
+      "family": "front_face_zones",
+      "version": 2,
+      "params": {
+        "oracle_id": "280d5601-802c-4607-9655-75cc83248210",
+        "front": "Tangleclaw Werewolf",
+        "type_line": "Creature — Werewolf Horror",
+        "mana_cost": "{2}{G}{G}",
+        "power": "2",
+        "toughness": "4",
+        "counter": "exclude",
+        "removal": true
+      },
+      "oracle_text": "This creature can block an additional creature each combat.\n{6}{G}: Transform this creature.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1",
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Copy Enchantment",
+  "csvid": 7807,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "87bc0b1f-49ef-4c06-9049-2c148b467882",
+        "type_line": "Enchantment",
+        "mana_cost": "{2}{U}"
+      },
+      "oracle_text": "You may have this enchantment enter as a copy of any enchantment on the battlefield.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

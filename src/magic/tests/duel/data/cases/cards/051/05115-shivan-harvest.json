@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Shivan Harvest",
+  "csvid": 5115,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "27c3d7cd-f92e-4203-9fb5-f6b4776f6ffd",
+        "mana_cost": "{1}{R}",
+        "type_line": "Enchantment",
+        "survives_destroy": false
+      },
+      "oracle_text": "{1}{R}, Sacrifice a creature: Destroy target nonbasic land.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

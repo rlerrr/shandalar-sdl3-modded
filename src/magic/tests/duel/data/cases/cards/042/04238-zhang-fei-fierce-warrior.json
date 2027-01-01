@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Zhang Fei, Fierce Warrior",
+  "csvid": 4238,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "f3f815b8-75c6-40e0-9716-872f0f5c9d46",
+        "mana_cost": "{4}{W}{W}",
+        "type_line": "Legendary Creature — Human Soldier Warrior",
+        "power": "4",
+        "toughness": "4"
+      },
+      "oracle_text": "Vigilance; horsemanship (This creature can't be blocked except by creatures with horsemanship.)",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

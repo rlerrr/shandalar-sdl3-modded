@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Shu General",
+  "csvid": 4234,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "0fef6729-b044-4daf-834a-ac8c9711ad8a",
+        "mana_cost": "{3}{W}",
+        "type_line": "Creature — Human Soldier",
+        "power": "2",
+        "toughness": "2"
+      },
+      "oracle_text": "Vigilance; horsemanship (This creature can't be blocked except by creatures with horsemanship.)",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Soulbound Guardians",
+  "csvid": 11044,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "11f7f6e4-2c39-4478-8c10-4473dbf921a2",
+        "type_line": "Creature \u2014 Kor Spirit",
+        "power": "4",
+        "toughness": "5"
+      },
+      "oracle_text": "Defender, flying",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

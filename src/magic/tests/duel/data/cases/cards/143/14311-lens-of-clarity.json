@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Lens of Clarity",
+  "csvid": 14311,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "7df50107-25d8-47dc-9a13-27b257cfbf6f",
+        "mana_cost": "{1}",
+        "type_line": "Artifact",
+        "survives_destroy": false
+      },
+      "oracle_text": "You may look at the top card of your library and at face-down creatures you don't control any time.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

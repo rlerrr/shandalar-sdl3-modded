@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "card": "Nicol Bolas, the Deceiver",
+  "csvid": 17182,
+  "recipes": [
+    {
+      "family": "planeswalker_entry_damage",
+      "version": 2,
+      "params": {
+        "oracle_id": "524b00ea-0372-40f9-a6a1-76a8497a1ea6",
+        "type_line": "Legendary Planeswalker — Bolas",
+        "mana_cost": "{5}{U}{B}{R}",
+        "loyalty": "5"
+      },
+      "oracle_text": "+3: Each opponent loses 3 life unless that player sacrifices a nonland permanent of their choice or discards a card.\n−3: Destroy target creature. Draw a card.\n−11: Nicol Bolas deals 7 damage to each opponent. You draw seven cards.",
+      "variants": [
+        "shock_0",
+        "shock_1",
+        "bolt_0",
+        "bolt_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

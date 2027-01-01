@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Sigiled Sword of Valeron",
+  "csvid": 19006,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "f1c4269a-1d99-4f3b-8107-a005df3468d5",
+        "mana_cost": "{3}",
+        "type_line": "Artifact — Equipment",
+        "survives_destroy": false
+      },
+      "oracle_text": "Equipped creature gets +2/+0, has vigilance, and is a Knight in addition to its other types.\nWhenever equipped creature attacks, create a 2/2 white Knight creature token with vigilance that's attacking.\nEquip {3}",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

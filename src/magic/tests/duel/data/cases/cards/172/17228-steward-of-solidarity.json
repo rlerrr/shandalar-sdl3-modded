@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Steward of Solidarity",
+  "csvid": 17228,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "dcaf3c6f-06e2-4762-82aa-625113e375a1",
+        "mana_cost": "{1}{W}",
+        "type_line": "Creature — Human Warrior",
+        "power": "2",
+        "toughness": "2"
+      },
+      "oracle_text": "{T}, Exert this creature: Create a 1/1 white Warrior creature token with vigilance. (An exerted creature won't untap during your next untap step.)",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

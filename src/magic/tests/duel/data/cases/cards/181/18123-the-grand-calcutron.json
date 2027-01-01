@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "The Grand Calcutron",
+  "csvid": 18123,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "7ff359ec-8386-4e06-93b5-7f8eead486b3",
+        "type_line": "Legendary Artifact",
+        "mana_cost": "{W}{U}"
+      },
+      "oracle_text": "When The Grand Calcutron enters, each player's hand becomes a program (an ordered row of revealed cards).\nPlayers can play only the first card of their program.\nIf a card would be put into a player's hand from anywhere, that player reveals it and places it anywhere within their program instead.\nAt the beginning of each player's end step, if that player's program has fewer than five cards, they draw cards equal to the difference.\nThe Grand Calcutron can be your commander.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

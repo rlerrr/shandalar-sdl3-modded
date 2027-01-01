@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Bloodbond March",
+  "csvid": 7775,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "fc17d8dd-887f-405e-a195-777aa3da36f5",
+        "type_line": "Enchantment",
+        "mana_cost": "{2}{B}{G}"
+      },
+      "oracle_text": "Whenever a player casts a creature spell, each player returns all cards with the same name as that spell from their graveyard to the battlefield.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "S.N.O.T.",
+  "csvid": 17850,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "6857ef2e-1a25-4cec-b1c8-1dd18ad8396f",
+        "type_line": "Creature — Ooze",
+        "mana_cost": "{G}"
+      },
+      "oracle_text": "You may have S.N.O.T. enter stuck to another creature named S.N.O.T. If you do, all those creatures form a single creature.\nS.N.O.T.'s power and toughness are each equal to the square of the number of cards named S.N.O.T. stuck together to form it. (One is a 1/1, two are a 4/4, three are a 9/9, and four are a 16/16. If you manage to get -1 S.N.O.T.s stuck together, it's a 1/1.)",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Depths of Desire",
+  "csvid": 17389,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "caa0c20c-594b-4ffd-87de-60bf15d8c3be",
+        "mana_cost": "{2}{U}",
+        "target": "Grizzly Bears",
+        "own": false
+      },
+      "oracle_text": "Return target creature to its owner's hand. Create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

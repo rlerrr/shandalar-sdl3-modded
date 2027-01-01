@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Bosom Buddy",
+  "csvid": 17703,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "128c40ea-1786-4b28-b1f7-f0c9b4c72267",
+        "type_line": "Creature — Elephant Townsfolk",
+        "mana_cost": "{3}{W}"
+      },
+      "oracle_text": "Whenever you cast a spell, you may gain ½ life for each word in that spell's name.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

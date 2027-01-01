@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Noosegraf Mob",
+  "csvid": 16165,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "f27fb53f-a983-410a-821b-e48cd8c01f2e",
+        "type_line": "Creature — Zombie",
+        "mana_cost": "{4}{B}{B}"
+      },
+      "oracle_text": "This creature enters with five +1/+1 counters on it.\nWhenever a player casts a spell, remove a +1/+1 counter from this creature. If you do, create a 2/2 black Zombie creature token.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Red-Hot Hottie",
+  "csvid": 17843,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "c6a47548-c1e5-4223-aafe-2d578305314d",
+        "type_line": "Creature — Elemental",
+        "mana_cost": "{2}{R}{R}"
+      },
+      "oracle_text": "Whenever this creature deals damage to a creature, put a third-degree-burn counter on that creature. It gains \"At the beginning of each end step, sacrifice this creature unless you scream 'Aaah!' at the top of your lungs.\"",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

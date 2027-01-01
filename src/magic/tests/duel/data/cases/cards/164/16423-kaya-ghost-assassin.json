@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "card": "Kaya, Ghost Assassin",
+  "csvid": 16423,
+  "recipes": [
+    {
+      "family": "planeswalker_entry_damage",
+      "version": 2,
+      "params": {
+        "oracle_id": "5e4c81b9-a31e-45e6-983f-30f11b8a05c0",
+        "type_line": "Legendary Planeswalker — Kaya",
+        "mana_cost": "{2}{W}{B}",
+        "loyalty": "5"
+      },
+      "oracle_text": "0: Exile Kaya or up to one target creature. Return that card to the battlefield under its owner's control at the beginning of your next upkeep. You lose 2 life.\n−1: Each opponent loses 2 life and you gain 2 life.\n−2: Each opponent discards a card and you draw a card.",
+      "variants": [
+        "shock_0",
+        "shock_1",
+        "bolt_0",
+        "bolt_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

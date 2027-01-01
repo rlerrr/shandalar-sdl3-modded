@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Exclusion Ritual",
+  "csvid": 11598,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "5e3fd5da-6724-4134-ab15-4616cb659f88",
+        "type_line": "Enchantment",
+        "mana_cost": "{4}{W}{W}"
+      },
+      "oracle_text": "Imprint — When this enchantment enters, exile target nonland permanent.\nPlayers can't cast spells with the same name as the exiled card.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

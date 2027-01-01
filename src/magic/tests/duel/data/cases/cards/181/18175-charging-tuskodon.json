@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Charging Tuskodon",
+  "csvid": 18175,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "1198d47a-4235-4678-bd2e-20f2a97b5924",
+        "type_line": "Creature — Dinosaur",
+        "mana_cost": "{3}{R}{R}"
+      },
+      "oracle_text": "Trample\nIf this creature would deal combat damage to a player, it deals double that damage to that player instead.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

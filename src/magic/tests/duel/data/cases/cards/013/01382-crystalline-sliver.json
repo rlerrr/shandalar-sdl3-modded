@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Crystalline Sliver",
+  "csvid": 1382,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "ba3aa1eb-722a-47d3-83be-96daddb50265",
+        "type_line": "Creature — Sliver",
+        "mana_cost": "{W}{U}"
+      },
+      "oracle_text": "All Slivers have shroud. (They can't be the targets of spells or abilities.)",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

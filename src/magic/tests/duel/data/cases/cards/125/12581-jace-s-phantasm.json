@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Jace's Phantasm",
+  "csvid": 12581,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "ab56df8f-0ba3-4d66-bde2-4c9b4acf07e5",
+        "type_line": "Creature — Illusion",
+        "mana_cost": "{U}"
+      },
+      "oracle_text": "Flying\nThis creature gets +4/+4 as long as an opponent has ten or more cards in their graveyard.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

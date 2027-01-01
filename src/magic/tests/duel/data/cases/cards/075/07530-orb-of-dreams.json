@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Orb of Dreams",
+  "csvid": 7530,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "2c24b7c3-7c90-4109-a4aa-d9cae6febf34",
+        "type_line": "Artifact",
+        "mana_cost": "{3}"
+      },
+      "oracle_text": "Permanents enter tapped.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

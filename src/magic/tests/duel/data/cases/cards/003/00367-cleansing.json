@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Cleansing",
+  "csvid": 367,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "46b83657-1699-4162-a4bb-b792da396fe6",
+        "type_line": "Sorcery",
+        "mana_cost": "{W}{W}{W}"
+      },
+      "oracle_text": "For each land, destroy that land unless any player pays 1 life.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Court Cleric",
+  "csvid": 18897,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "dec9edbb-677b-4773-8bc4-b388d7592276",
+        "type_line": "Creature \u2014 Human Cleric",
+        "power": "1",
+        "toughness": "1",
+        "keyword": "lifelink"
+      },
+      "oracle_text": "Lifelink (Damage dealt by this creature also causes you to gain that much life.)\nThis creature gets +1/+1 as long as you control an Ajani planeswalker.",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

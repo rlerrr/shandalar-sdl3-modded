@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "As Luck Would Have It",
+  "csvid": 17911,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "9ccdb6ca-4d7d-4312-9e4d-5e8644884cbe",
+        "type_line": "Enchantment",
+        "mana_cost": "{G}"
+      },
+      "oracle_text": "Hexproof\nWhenever you roll a die, put a number of luck counters on this enchantment equal to the result. Then if there are 100 or more luck counters on this enchantment, you win the game. (Count both rolls if you reroll a die.)",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

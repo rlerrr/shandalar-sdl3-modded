@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Detection Tower",
+  "csvid": 18905,
+  "recipes": [
+    {
+      "family": "land_play_limits",
+      "version": 2,
+      "params": {
+        "oracle_id": "93695c16-c441-492d-af12-b57df9739846",
+        "type_line": "Land",
+        "tapped": false,
+        "sacrifice": false,
+        "gain": 0
+      },
+      "oracle_text": "{T}: Add {C}.\n{1}, {T}: Until end of turn, your opponents and creatures your opponents control with hexproof can be the targets of spells and abilities you control as though they didn't have hexproof.",
+      "variants": [
+        "spent_0",
+        "spent_1",
+        "offturn_0",
+        "offturn_1",
+        "play_0",
+        "play_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Skyshroud War Beast",
+  "csvid": 3560,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "c6ad434b-6e34-439b-8046-f0047c06e371",
+        "type_line": "Creature — Beast",
+        "mana_cost": "{1}{G}"
+      },
+      "oracle_text": "Trample\nAs this creature enters, choose an opponent.\nSkyshroud War Beast's power and toughness are each equal to the number of nonbasic lands the chosen player controls.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

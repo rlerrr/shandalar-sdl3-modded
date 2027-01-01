@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Tel-Jilad Outrider",
+  "csvid": 6978,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "d83d784e-e95b-48a1-9b4a-362f4fccc529",
+        "type_line": "Creature — Elf Warrior",
+        "mana_cost": "{3}{G}"
+      },
+      "oracle_text": "Protection from artifacts",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

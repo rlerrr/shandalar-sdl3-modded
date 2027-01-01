@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Sludge Strider",
+  "csvid": 10208,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "fe0d73b6-39eb-49cc-932b-f443d7638176",
+        "type_line": "Artifact Creature — Insect",
+        "mana_cost": "{1}{W}{U}{B}"
+      },
+      "oracle_text": "Whenever another artifact you control enters or leaves the battlefield, you may pay {1}. If you do, target player loses 1 life and you gain 1 life.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

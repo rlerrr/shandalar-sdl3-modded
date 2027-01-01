@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Imperial Edict",
+  "csvid": 4277,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "ac2b3adb-45bb-4f56-9d52-e08771164b35",
+        "mana_cost": "{1}{B}",
+        "target": "player",
+        "own": false
+      },
+      "oracle_text": "Target opponent chooses a creature they control. Destroy that creature.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

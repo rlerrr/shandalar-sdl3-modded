@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Chancellor of the Annex",
+  "csvid": 11577,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "85c0a376-da6f-4f69-853c-a093708d0952",
+        "type_line": "Creature — Phyrexian Angel",
+        "mana_cost": "{4}{W}{W}{W}"
+      },
+      "oracle_text": "You may reveal this card from your opening hand. If you do, when each opponent casts their first spell of the game, counter that spell unless that player pays {1}.\nFlying\nWhenever an opponent casts a spell, counter it unless that player pays {1}.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "River Darter",
+  "csvid": 18277,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "939a6815-bed1-43b0-bf4d-f0581ba0fed5",
+        "type_line": "Creature — Merfolk Warrior",
+        "mana_cost": "{2}{U}"
+      },
+      "oracle_text": "This creature can't be blocked by Dinosaurs.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

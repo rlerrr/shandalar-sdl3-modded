@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Reality Scramble",
+  "csvid": 19116,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "afad2e76-4b53-4884-8f96-ba68b0808990",
+        "mana_cost": "{2}{R}{R}",
+        "target": "Grizzly Bears",
+        "own": true
+      },
+      "oracle_text": "Put target permanent you own on the bottom of your library. Reveal cards from the top of your library until you reveal a card that shares a card type with that permanent. Put that card onto the battlefield and the rest on the bottom of your library in a random order.\nRetrace (You may cast this card from your graveyard by discarding a land card in addition to paying its other costs.)",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

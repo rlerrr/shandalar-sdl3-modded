@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "River's Favor",
+  "csvid": 19067,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "0a576352-ed10-4a54-b886-d664432277c2",
+        "mana_cost": "{U}",
+        "target": "Grizzly Bears",
+        "own": false
+      },
+      "oracle_text": "Enchant creature\nEnchanted creature gets +1/+1.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

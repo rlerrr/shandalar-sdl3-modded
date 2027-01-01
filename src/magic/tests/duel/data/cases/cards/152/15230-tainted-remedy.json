@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Tainted Remedy",
+  "csvid": 15230,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "51b114cd-c174-4d74-a854-07c68b41fc9d",
+        "type_line": "Enchantment",
+        "mana_cost": "{2}{B}"
+      },
+      "oracle_text": "If an opponent would gain life, that player loses that much life instead.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

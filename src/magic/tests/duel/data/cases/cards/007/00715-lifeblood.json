@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Lifeblood",
+  "csvid": 715,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "a205cbbf-b16f-44c0-9299-175c36cd86db",
+        "type_line": "Enchantment",
+        "mana_cost": "{2}{W}{W}"
+      },
+      "oracle_text": "Whenever a Mountain an opponent controls becomes tapped, you gain 1 life.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

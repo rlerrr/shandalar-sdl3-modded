@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Helm of Kaldra",
+  "csvid": 7069,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "38a3c87f-006e-4fc2-8c67-77b5bbb0471f",
+        "type_line": "Legendary Artifact — Equipment",
+        "mana_cost": "{3}"
+      },
+      "oracle_text": "Equipped creature has first strike, trample, and haste.\n{1}: If you control Equipment named Helm of Kaldra, Sword of Kaldra, and Shield of Kaldra, create Kaldra, a legendary 4/4 colorless Avatar creature token. Attach those Equipment to it.\nEquip {2}",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "True-Name Nemesis",
+  "csvid": 13651,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "112322ad-8f66-4cd4-98a1-f425d61a69ce",
+        "type_line": "Creature — Merfolk Rogue",
+        "mana_cost": "{1}{U}{U}"
+      },
+      "oracle_text": "As this creature enters, choose a player.\nThis creature has protection from the chosen player.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

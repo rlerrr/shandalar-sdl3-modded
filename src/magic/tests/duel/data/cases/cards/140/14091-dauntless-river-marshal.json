@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Dauntless River Marshal",
+  "csvid": 14091,
+  "recipes": [
+    {
+      "family": "conditional_stats_control",
+      "version": 2,
+      "params": {
+        "oracle_id": "544c4cb3-cd43-4670-9883-e9545dad9cd6",
+        "mana_cost": "{1}{W}",
+        "power": 2,
+        "toughness": 1,
+        "witnesses": [
+          [
+            "Island",
+            1,
+            1
+          ]
+        ]
+      },
+      "oracle_text": "This creature gets +1/+1 as long as you control an Island.\n{3}{U}: Tap target creature.",
+      "variants": [
+        "0_own_0",
+        "0_own_1",
+        "0_opposing_0",
+        "0_opposing_1"
+      ]
+    }
+  ]
+}

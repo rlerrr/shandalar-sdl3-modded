@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Mausoleum Wanderer",
+  "csvid": 16153,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "1803850e-9499-4bf7-a4d9-6bf655cbe87d",
+        "type_line": "Creature — Spirit",
+        "mana_cost": "{U}"
+      },
+      "oracle_text": "Flying\nWhenever another Spirit you control enters, this creature gets +1/+1 until end of turn.\nSacrifice this creature: Counter target instant or sorcery spell unless its controller pays {X}, where X is this creature's power.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

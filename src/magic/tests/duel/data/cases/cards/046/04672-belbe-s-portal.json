@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Belbe's Portal",
+  "csvid": 4672,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "46e50ee9-91f8-416e-82fa-f1a76e61fb73",
+        "type_line": "Artifact",
+        "mana_cost": "{5}"
+      },
+      "oracle_text": "As this artifact enters, choose a creature type.\n{3}, {T}: You may put a creature card of the chosen type from your hand onto the battlefield.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

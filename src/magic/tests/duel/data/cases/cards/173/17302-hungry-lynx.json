@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Hungry Lynx",
+  "csvid": 17302,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "a5fdc358-25de-4a5b-b965-53a01df6019c",
+        "type_line": "Creature — Cat",
+        "mana_cost": "{1}{G}"
+      },
+      "oracle_text": "Cats you control have protection from Rats. (They can't be blocked, targeted, or dealt damage by Rats.)\nAt the beginning of your end step, target opponent creates a 1/1 black Rat creature token with deathtouch.\nWhenever a Rat dies, put a +1/+1 counter on each Cat you control.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

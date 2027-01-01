@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Ludevic's Test Subject",
+  "csvid": 12006,
+  "recipes": [
+    {
+      "family": "front_face_zones",
+      "version": 2,
+      "params": {
+        "oracle_id": "53175678-1f5c-4889-9086-66381b3ddc3a",
+        "front": "Ludevic's Test Subject",
+        "type_line": "Creature — Lizard Egg",
+        "mana_cost": "{1}{U}",
+        "power": "0",
+        "toughness": "3",
+        "counter": "exclude",
+        "removal": true
+      },
+      "oracle_text": "Defender\n{1}{U}: Put a hatchling counter on this creature. Then if there are five or more hatchling counters on it, remove all of them and transform it.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1",
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

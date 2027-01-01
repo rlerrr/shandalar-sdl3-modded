@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Common Courtesy",
+  "csvid": 17727,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "a8f0974a-8706-476f-82ee-72485b6b558e",
+        "type_line": "Enchantment",
+        "mana_cost": "{2}{U}{U}"
+      },
+      "oracle_text": "Whenever a player casts a spell without asking your permission while casting it, counter that spell.\nWhen a player asks you permission to cast a spell and you refuse, counter that spell and sacrifice this enchantment.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Karrthus, Tyrant of Jund",
+  "csvid": 10296,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "242dfae4-504c-45d4-9a49-f7ab515fd23a",
+        "type_line": "Legendary Creature \u2014 Dragon",
+        "power": "7",
+        "toughness": "7"
+      },
+      "oracle_text": "Flying, haste\nWhen Karrthus enters, gain control of all Dragons, then untap all Dragons.\nOther Dragon creatures you control have haste.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

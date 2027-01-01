@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Ruinous Minotaur",
+  "csvid": 10650,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "ece9d3e5-79e5-4c56-9e8d-8abcd819c041",
+        "mana_cost": "{1}{R}{R}",
+        "type_line": "Creature — Minotaur Warrior",
+        "power": "5",
+        "toughness": "2"
+      },
+      "oracle_text": "Whenever this creature deals damage to an opponent, sacrifice a land.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

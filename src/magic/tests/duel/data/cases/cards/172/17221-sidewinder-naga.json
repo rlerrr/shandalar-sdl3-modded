@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Sidewinder Naga",
+  "csvid": 17221,
+  "recipes": [
+    {
+      "family": "conditional_stats_control",
+      "version": 2,
+      "params": {
+        "oracle_id": "92247856-35a4-4c1d-90bc-fa0d28524ecd",
+        "mana_cost": "{2}{G}",
+        "power": 3,
+        "toughness": 2,
+        "witnesses": [
+          [
+            "Desert",
+            1,
+            0
+          ]
+        ]
+      },
+      "oracle_text": "As long as you control a Desert or there is a Desert card in your graveyard, this creature gets +1/+0 and has trample.",
+      "variants": [
+        "0_own_0",
+        "0_own_1",
+        "0_opposing_0",
+        "0_opposing_1"
+      ]
+    }
+  ]
+}

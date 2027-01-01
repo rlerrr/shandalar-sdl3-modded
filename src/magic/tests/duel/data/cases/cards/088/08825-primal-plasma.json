@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Primal Plasma",
+  "csvid": 8825,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "540c5225-845e-4498-baae-0fbb836c1f38",
+        "type_line": "Creature — Elemental Shapeshifter",
+        "mana_cost": "{3}{U}"
+      },
+      "oracle_text": "As this creature enters, it becomes your choice of a 3/3 creature, a 2/2 creature with flying, or a 1/6 creature with defender.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

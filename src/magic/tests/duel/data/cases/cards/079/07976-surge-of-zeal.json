@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Surge of Zeal",
+  "csvid": 7976,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "24dca209-9781-4bde-ad61-18c20e8ccbd8",
+        "mana_cost": "{R}",
+        "target": "Grizzly Bears",
+        "own": false
+      },
+      "oracle_text": "Radiance \u2014 Target creature and each other creature that shares a color with it gain haste until end of turn.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

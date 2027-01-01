@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Nylea's Colossus",
+  "csvid": 19112,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "3d73dfd6-fd74-453f-b323-6505825caf4c",
+        "type_line": "Enchantment Creature — Giant",
+        "mana_cost": "{6}{G}"
+      },
+      "oracle_text": "Constellation — Whenever this creature or another enchantment you control enters, double target creature's power and toughness until end of turn.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

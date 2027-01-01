@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Furnace Celebration",
+  "csvid": 11258,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "af6d6844-c612-4731-86da-59a8fa02956b",
+        "mana_cost": "{1}{R}{R}",
+        "type_line": "Enchantment",
+        "survives_destroy": false
+      },
+      "oracle_text": "Whenever you sacrifice another permanent, you may pay {2}. If you do, this enchantment deals 2 damage to any target.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

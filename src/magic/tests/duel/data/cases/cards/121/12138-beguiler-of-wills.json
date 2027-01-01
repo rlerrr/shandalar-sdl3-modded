@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Beguiler of Wills",
+  "csvid": 12138,
+  "recipes": [
+    {
+      "family": "tap_ability_access",
+      "version": 2,
+      "params": {
+        "oracle_id": "20c20c86-4435-49e0-bbf3-b51c49c2eadd",
+        "type_line": "Creature \u2014 Human Wizard",
+        "ability": "{T}: Gain control of target creature with power less than or equal to the number of creatures you control."
+      },
+      "oracle_text": "{T}: Gain control of target creature with power less than or equal to the number of creatures you control.",
+      "variants": [
+        "matrix_0",
+        "matrix_1",
+        "tapped_0",
+        "tapped_1",
+        "fresh_0",
+        "fresh_1"
+      ]
+    }
+  ]
+}

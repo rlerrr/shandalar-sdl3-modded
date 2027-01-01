@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "It That Gets Left Hanging",
+  "csvid": 18015,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "c4c853de-bf18-458a-af32-936b865a2a86",
+        "type_line": "Creature — Elemental Horror",
+        "mana_cost": "{5}{R}"
+      },
+      "oracle_text": "When this creature enters, ask a person outside the game to high-five you. If they won't, this creature gains haste until end of turn.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

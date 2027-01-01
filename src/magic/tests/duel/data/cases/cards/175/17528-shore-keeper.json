@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Shore Keeper",
+  "csvid": 17528,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "9625773b-1976-49b3-88d2-93a4befb595c",
+        "mana_cost": "{U}",
+        "type_line": "Creature — Trilobite",
+        "power": "0",
+        "toughness": "3"
+      },
+      "oracle_text": "{7}{U}, {T}, Sacrifice this creature: Draw three cards.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

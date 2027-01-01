@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Prized Elephant",
+  "csvid": 12601,
+  "recipes": [
+    {
+      "family": "conditional_stats_control",
+      "version": 2,
+      "params": {
+        "oracle_id": "4b1674b1-2176-493f-a463-936e715d51a2",
+        "mana_cost": "{3}{W}",
+        "power": 3,
+        "toughness": 3,
+        "witnesses": [
+          [
+            "Forest",
+            1,
+            1
+          ]
+        ]
+      },
+      "oracle_text": "This creature gets +1/+1 as long as you control a Forest.\n{G}: This creature gains trample until end of turn. (It can deal excess combat damage to the player or planeswalker it's attacking.)",
+      "variants": [
+        "0_own_0",
+        "0_own_1",
+        "0_opposing_0",
+        "0_opposing_1"
+      ]
+    }
+  ]
+}

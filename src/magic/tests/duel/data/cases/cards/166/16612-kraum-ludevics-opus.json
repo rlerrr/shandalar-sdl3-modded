@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Kraum, Ludevic's Opus",
+  "csvid": 16612,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "5f694f2d-9349-4988-b2b4-788136d4293e",
+        "type_line": "Legendary Creature \u2014 Zombie Horror",
+        "power": "4",
+        "toughness": "4",
+        "keyword": "haste"
+      },
+      "oracle_text": "Flying, haste\nWhenever an opponent casts their second spell each turn, draw a card.\nPartner (You can have two commanders if both have partner.)",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

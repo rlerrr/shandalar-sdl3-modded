@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Grand Warlord Radha",
+  "csvid": 18418,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "0fb90df6-a62b-4a9f-ae79-db71d40466ce",
+        "type_line": "Legendary Creature \u2014 Elf Warrior",
+        "power": "3",
+        "toughness": "4",
+        "keyword": "haste"
+      },
+      "oracle_text": "Haste\nWhenever one or more creatures you control attack, add that much mana in any combination of {R} and/or {G}. Until end of turn, you don't lose this mana as steps and phases end.",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

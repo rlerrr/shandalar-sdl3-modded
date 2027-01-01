@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Avatar of the Resolute",
+  "csvid": 14853,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "15fd66db-f9dd-40ab-92bc-9e0575bd7489",
+        "type_line": "Creature \u2014 Avatar",
+        "power": "3",
+        "toughness": "2",
+        "keyword": "reach"
+      },
+      "oracle_text": "Reach, trample\nThis creature enters with a +1/+1 counter on it for each other creature you control with a +1/+1 counter on it.",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

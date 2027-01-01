@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Sky Tether",
+  "csvid": 19745,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "06548af1-4fda-435c-ac32-bbf7afafb34e",
+        "mana_cost": "{W}",
+        "target": "Grizzly Bears",
+        "own": false
+      },
+      "oracle_text": "Enchant creature\nEnchanted creature has defender and loses flying.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

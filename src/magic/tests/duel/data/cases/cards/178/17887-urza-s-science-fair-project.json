@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Urza's Science Fair Project",
+  "csvid": 17887,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "d071d5ca-64a4-47bc-aeb1-dd2dbc46a6a3",
+        "type_line": "Artifact Creature — Construct",
+        "mana_cost": "{6}"
+      },
+      "oracle_text": "{2}: Roll a six-sided die. This creature gets the indicated result.\n1 — It gets -2/-2 until end of turn.\n2 — Prevent all combat damage it would deal this turn.\n3 — It gains vigilance until end of turn.\n4 — It gains first strike until end of turn.\n5 — It gains flying until end of turn.\n6 — It gets +2/+2 until end of turn.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

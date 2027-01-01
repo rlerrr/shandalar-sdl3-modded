@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Crown of Convergence",
+  "csvid": 7809,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "316c265b-67e2-48b3-aac8-07a898dbb20f",
+        "mana_cost": "{2}",
+        "type_line": "Artifact",
+        "survives_destroy": false
+      },
+      "oracle_text": "Play with the top card of your library revealed.\nAs long as the top card of your library is a creature card, creatures you control that share a color with that card get +1/+1.\n{G}{W}: Put the top card of your library on the bottom of your library.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

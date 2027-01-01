@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Diregraf Escort",
+  "csvid": 12351,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "f28a67d8-05ec-4d72-aa17-670ce1136f5c",
+        "type_line": "Creature — Human Cleric",
+        "mana_cost": "{G}"
+      },
+      "oracle_text": "Soulbond (You may pair this creature with another unpaired creature when either enters. They remain paired for as long as you control both of them.)\nAs long as this creature is paired with another creature, both creatures have protection from Zombies.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

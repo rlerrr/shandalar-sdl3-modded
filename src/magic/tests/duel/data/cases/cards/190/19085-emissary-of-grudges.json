@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Emissary of Grudges",
+  "csvid": 19085,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "b415684e-40f0-43c1-b8d5-1a90b75c5a47",
+        "type_line": "Creature — Efreet",
+        "mana_cost": "{5}{R}"
+      },
+      "oracle_text": "Flying, haste\nAs this creature enters, secretly choose an opponent.\nReveal the player you chose: Choose new targets for target spell or ability if it's controlled by the chosen player and if it targets you or a permanent you control. Activate only once.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

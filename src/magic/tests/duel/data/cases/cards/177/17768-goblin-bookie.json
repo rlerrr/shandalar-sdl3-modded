@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Goblin Bookie",
+  "csvid": 17768,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "5160e929-48ea-4620-be54-20ea7b6fc964",
+        "type_line": "Creature — Goblin",
+        "mana_cost": "{R}"
+      },
+      "oracle_text": "{R}, {T}: Reflip any coin or reroll any die. (Activate only any time it makes sense.)",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

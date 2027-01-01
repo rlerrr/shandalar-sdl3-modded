@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Animation Module",
+  "csvid": 16281,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "af42079b-a3c0-448c-9bb2-b915252e87a9",
+        "mana_cost": "{1}",
+        "type_line": "Artifact",
+        "survives_destroy": false
+      },
+      "oracle_text": "Whenever one or more +1/+1 counters are put on a permanent you control, you may pay {1}. If you do, create a 1/1 colorless Servo artifact creature token.\n{3}, {T}: Choose a counter on target permanent or player. Give that permanent or player another counter of that kind.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

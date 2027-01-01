@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Ashnod's Coupon",
+  "csvid": 17691,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "4d4b7108-5287-4d52-94a1-a0f99c14c969",
+        "type_line": "Artifact",
+        "mana_cost": "{0}"
+      },
+      "oracle_text": "{T}, Sacrifice this artifact: Target player gets you target drink. You pay any costs for the drink.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

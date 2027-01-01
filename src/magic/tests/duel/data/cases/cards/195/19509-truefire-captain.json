@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Truefire Captain",
+  "csvid": 19509,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "3677e743-8d3d-4ec7-8bfe-21e36979a79b",
+        "mana_cost": "{R}{R}{W}{W}",
+        "type_line": "Creature — Human Knight",
+        "power": "4",
+        "toughness": "3"
+      },
+      "oracle_text": "Mentor (Whenever this creature attacks, put a +1/+1 counter on target attacking creature with lesser power.)\nWhenever this creature is dealt damage, it deals that much damage to target player.",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

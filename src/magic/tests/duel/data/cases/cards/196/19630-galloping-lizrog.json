@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Galloping Lizrog",
+  "csvid": 19630,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "3561cd52-961f-4098-9287-58ee43970f0f",
+        "type_line": "Creature — Frog Lizard",
+        "mana_cost": "{3}{G}{U}"
+      },
+      "oracle_text": "Trample\nWhen this creature enters, you may remove any number of +1/+1 counters from among creatures you control. If you do, put twice that many +1/+1 counters on this creature.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

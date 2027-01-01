@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Palisade Giant",
+  "csvid": 12784,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "f38fe1e9-8997-4b63-9109-7513034bac88",
+        "type_line": "Creature — Giant Soldier",
+        "mana_cost": "{4}{W}{W}"
+      },
+      "oracle_text": "All damage that would be dealt to you and other permanents you control is dealt to this creature instead.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

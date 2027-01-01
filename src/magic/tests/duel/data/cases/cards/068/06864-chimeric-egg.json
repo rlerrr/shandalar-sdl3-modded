@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Chimeric Egg",
+  "csvid": 6864,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "3fd23519-ef40-4c84-9407-2626d0c0d792",
+        "type_line": "Artifact",
+        "mana_cost": "{3}"
+      },
+      "oracle_text": "Whenever an opponent casts a nonartifact spell, put a charge counter on this artifact.\nRemove three charge counters from this artifact: This artifact becomes a 6/6 Construct artifact creature with trample until end of turn.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

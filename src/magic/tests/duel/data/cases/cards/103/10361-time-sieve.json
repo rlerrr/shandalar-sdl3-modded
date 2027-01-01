@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Time Sieve",
+  "csvid": 10361,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "3da5977a-36d4-4f32-ab9b-8b93809d818d",
+        "mana_cost": "{U}{B}",
+        "type_line": "Artifact",
+        "survives_destroy": false
+      },
+      "oracle_text": "{T}, Sacrifice five artifacts: Take an extra turn after this one.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

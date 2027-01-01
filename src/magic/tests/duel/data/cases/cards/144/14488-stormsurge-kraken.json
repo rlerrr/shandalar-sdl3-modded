@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Stormsurge Kraken",
+  "csvid": 14488,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "72bdc7ba-2906-436d-8405-6a8a3335fdae",
+        "type_line": "Creature \u2014 Kraken",
+        "power": "5",
+        "toughness": "5",
+        "keyword": "hexproof"
+      },
+      "oracle_text": "Hexproof\nLieutenant \u2014 As long as you control your commander, this creature gets +2/+2 and has \"Whenever this creature becomes blocked, you may draw two cards.\"",
+      "variants": [
+        "friendly_0",
+        "friendly_1",
+        "opposing_0",
+        "opposing_1"
+      ]
+    }
+  ]
+}

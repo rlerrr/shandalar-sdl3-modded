@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Hoisted Hireling",
+  "csvid": 17999,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "d6f22188-e9de-47d1-ba02-03e1f783204b",
+        "type_line": "Creature — Zombie",
+        "mana_cost": "{2}{B}"
+      },
+      "oracle_text": "This creature has flying as long as it's being held above the battlefield.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

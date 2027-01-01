@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Guildmages' Forum",
+  "csvid": 19387,
+  "recipes": [
+    {
+      "family": "land_play_limits",
+      "version": 2,
+      "params": {
+        "oracle_id": "ace6403d-9fac-4d0f-a6ea-eb2ff3da259d",
+        "type_line": "Land",
+        "tapped": false,
+        "sacrifice": false,
+        "gain": 0
+      },
+      "oracle_text": "{T}: Add {C}.\n{1}, {T}: Add one mana of any color. If that mana is spent on a multicolored creature spell, that creature enters with an additional +1/+1 counter on it.",
+      "variants": [
+        "spent_0",
+        "spent_1",
+        "offturn_0",
+        "offturn_1",
+        "play_0",
+        "play_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

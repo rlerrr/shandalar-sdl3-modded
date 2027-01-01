@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Jace's Sentinel",
+  "csvid": 17444,
+  "recipes": [
+    {
+      "family": "conditional_stats_control",
+      "version": 2,
+      "params": {
+        "oracle_id": "bfd2ef5d-618d-4062-9cb2-9dbef5432865",
+        "mana_cost": "{1}{U}",
+        "power": 1,
+        "toughness": 3,
+        "witnesses": [
+          [
+            "Jace, the Mind Sculptor",
+            1,
+            0
+          ]
+        ]
+      },
+      "oracle_text": "As long as you control a Jace planeswalker, this creature gets +1/+0 and can't be blocked.",
+      "variants": [
+        "0_own_0",
+        "0_own_1",
+        "0_opposing_0",
+        "0_opposing_1"
+      ]
+    }
+  ]
+}

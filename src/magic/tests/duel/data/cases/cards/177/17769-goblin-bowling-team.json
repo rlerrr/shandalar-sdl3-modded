@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Goblin Bowling Team",
+  "csvid": 17769,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "29d6b745-97be-4f38-88f7-9408302aae74",
+        "type_line": "Creature — Goblin",
+        "mana_cost": "{3}{R}"
+      },
+      "oracle_text": "If this creature would deal damage to a permanent or player, it deals that much damage plus the result of a six-sided die roll to that permanent or player instead.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Desecration Demon",
+  "csvid": 12702,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "ef75be00-1a88-47a1-a1ae-fe2c9881a798",
+        "mana_cost": "{2}{B}{B}",
+        "type_line": "Creature — Demon",
+        "power": "6",
+        "toughness": "6"
+      },
+      "oracle_text": "Flying\nAt the beginning of each combat, any opponent may sacrifice a creature of their choice. If a player does, tap this creature and put a +1/+1 counter on it.",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

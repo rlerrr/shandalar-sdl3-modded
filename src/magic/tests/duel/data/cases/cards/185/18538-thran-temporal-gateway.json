@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Thran Temporal Gateway",
+  "csvid": 18538,
+  "recipes": [
+    {
+      "family": "tap_ability_access",
+      "version": 2,
+      "params": {
+        "oracle_id": "36282c29-a44b-4156-9441-03aa4bf386a8",
+        "type_line": "Legendary Artifact",
+        "ability": "{4}, {T}: You may put a historic permanent card from your hand onto the battlefield. (Artifacts, legendaries, and Sagas are historic.)"
+      },
+      "oracle_text": "{4}, {T}: You may put a historic permanent card from your hand onto the battlefield. (Artifacts, legendaries, and Sagas are historic.)",
+      "variants": [
+        "matrix_0",
+        "matrix_1",
+        "tapped_0",
+        "tapped_1",
+        "short_0",
+        "short_1"
+      ]
+    }
+  ]
+}

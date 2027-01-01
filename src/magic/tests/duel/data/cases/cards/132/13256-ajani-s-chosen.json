@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Ajani's Chosen",
+  "csvid": 13256,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "9c77eb0a-543a-41db-ba1f-aa0163837ae0",
+        "type_line": "Creature — Cat Soldier",
+        "mana_cost": "{2}{W}{W}"
+      },
+      "oracle_text": "Whenever an enchantment you control enters, create a 2/2 white Cat creature token. If that enchantment is an Aura, you may attach it to the token.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

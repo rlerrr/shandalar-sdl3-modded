@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Hallar, the Firefletcher",
+  "csvid": 18422,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "04559759-1afd-4785-badc-c3416041f016",
+        "type_line": "Legendary Creature \u2014 Elf Archer",
+        "power": "3",
+        "toughness": "3",
+        "keyword": "trample"
+      },
+      "oracle_text": "Trample\nWhenever you cast a spell, if that spell was kicked, put a +1/+1 counter on Hallar, then Hallar deals damage equal to the number of +1/+1 counters on it to each opponent.",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

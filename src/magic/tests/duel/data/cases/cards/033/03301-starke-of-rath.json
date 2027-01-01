@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Starke of Rath",
+  "csvid": 3301,
+  "recipes": [
+    {
+      "family": "tap_ability_access",
+      "version": 2,
+      "params": {
+        "oracle_id": "07bc407e-7ba1-45aa-a562-0597ebe56044",
+        "type_line": "Legendary Creature \u2014 Human Rogue",
+        "ability": "{T}: Destroy target artifact or creature. That permanent's controller gains control of Starke. (This effect lasts indefinitely.)"
+      },
+      "oracle_text": "{T}: Destroy target artifact or creature. That permanent's controller gains control of Starke. (This effect lasts indefinitely.)",
+      "variants": [
+        "matrix_0",
+        "matrix_1",
+        "tapped_0",
+        "tapped_1",
+        "fresh_0",
+        "fresh_1"
+      ]
+    }
+  ]
+}

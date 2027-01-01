@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Anurid Brushhopper",
+  "csvid": 5902,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "bdecf59c-f8bd-4003-9058-685b70c08837",
+        "mana_cost": "{1}{G}{W}",
+        "type_line": "Creature — Frog Beast",
+        "power": "3",
+        "toughness": "4"
+      },
+      "oracle_text": "Discard two cards: Exile this creature. Return it to the battlefield under its owner's control at the beginning of the next end step.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

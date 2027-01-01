@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Distant Memories",
+  "csvid": 11439,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "12c78cc4-7fbe-4639-bef7-bf959a0d6d68",
+        "type_line": "Sorcery",
+        "mana_cost": "{2}{U}{U}"
+      },
+      "oracle_text": "Search your library for a card, exile it, then shuffle. Any opponent may have you put that card into your hand. If no player does, you draw three cards.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

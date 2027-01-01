@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Retraced Image",
+  "csvid": 5872,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "a97f2f2a-5a8c-4f8a-99d1-83ebc4b0bdba",
+        "type_line": "Sorcery",
+        "mana_cost": "{U}"
+      },
+      "oracle_text": "Reveal a card in your hand, then put that card onto the battlefield if it has the same name as a permanent.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Thran Foundry",
+  "csvid": 4201,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "88079144-8d8e-4f98-9bee-3762540c94ca",
+        "mana_cost": "{1}",
+        "type_line": "Artifact",
+        "survives_destroy": false
+      },
+      "oracle_text": "{1}, {T}, Exile this artifact: Target player shuffles their graveyard into their library.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

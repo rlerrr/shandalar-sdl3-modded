@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Hazoret's Favor",
+  "csvid": 16936,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "2071b712-2539-4797-8359-f9adb31889ae",
+        "mana_cost": "{2}{R}",
+        "type_line": "Enchantment",
+        "survives_destroy": false
+      },
+      "oracle_text": "At the beginning of combat on your turn, you may have target creature you control get +2/+0 and gain haste until end of turn. If you do, sacrifice it at the beginning of the next end step.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

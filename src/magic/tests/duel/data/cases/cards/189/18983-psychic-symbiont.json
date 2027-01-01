@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Psychic Symbiont",
+  "csvid": 18983,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "34439fb2-0272-4624-aa4c-9ea439b60489",
+        "type_line": "Creature \u2014 Nightmare Horror",
+        "power": "3",
+        "toughness": "3"
+      },
+      "oracle_text": "Flying\nWhen this creature enters, target opponent discards a card and you draw a card.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

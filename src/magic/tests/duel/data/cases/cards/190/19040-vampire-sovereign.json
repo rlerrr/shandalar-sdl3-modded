@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Vampire Sovereign",
+  "csvid": 19040,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "49c7b7c6-c8dc-4871-9103-b057d2034c3e",
+        "type_line": "Creature \u2014 Vampire Noble",
+        "power": "3",
+        "toughness": "4"
+      },
+      "oracle_text": "Flying\nWhen this creature enters, target opponent loses 3 life and you gain 3 life.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

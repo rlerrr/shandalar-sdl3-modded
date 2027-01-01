@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Storm Fleet Arsonist",
+  "csvid": 17547,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "36081fbb-413f-4924-a536-82add34e38be",
+        "type_line": "Creature — Orc Pirate",
+        "mana_cost": "{4}{R}"
+      },
+      "oracle_text": "Raid — When this creature enters, if you attacked this turn, target opponent sacrifices a permanent of their choice.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

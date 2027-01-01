@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Angel of Condemnation",
+  "csvid": 17082,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "2317a33f-665e-4cbc-bb5c-16b912ac2eef",
+        "type_line": "Creature \u2014 Angel",
+        "power": "3",
+        "toughness": "3"
+      },
+      "oracle_text": "Flying, vigilance\n{2}{W}, {T}: Exile another target creature. Return that card to the battlefield under its owner's control at the beginning of the next end step.\n{2}{W}, {T}, Exert this creature: Exile another target creature until this creature leaves the battlefield. (An exerted creature won't untap during your next untap step.)",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

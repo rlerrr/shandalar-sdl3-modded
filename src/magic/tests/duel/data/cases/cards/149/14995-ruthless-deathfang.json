@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Ruthless Deathfang",
+  "csvid": 14995,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "69c22788-cb90-4100-a64d-891124082dd4",
+        "type_line": "Creature \u2014 Dragon",
+        "power": "4",
+        "toughness": "4"
+      },
+      "oracle_text": "Flying\nWhenever you sacrifice a creature, target opponent sacrifices a creature of their choice.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

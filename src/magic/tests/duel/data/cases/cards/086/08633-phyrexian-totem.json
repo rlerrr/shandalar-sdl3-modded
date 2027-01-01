@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Phyrexian Totem",
+  "csvid": 8633,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "65afedc9-9446-4417-8576-807279061342",
+        "mana_cost": "{3}",
+        "type_line": "Artifact",
+        "survives_destroy": false
+      },
+      "oracle_text": "{T}: Add {B}.\n{2}{B}: This artifact becomes a 5/5 black Phyrexian Horror artifact creature with trample until end of turn.\nWhenever this permanent is dealt damage, if it's a creature, sacrifice that many permanents.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

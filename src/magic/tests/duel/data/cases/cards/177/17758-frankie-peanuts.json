@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Frankie Peanuts",
+  "csvid": 17758,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "477fe26f-faea-4f33-beda-86f7debfdd88",
+        "type_line": "Legendary Creature — Elephant Rogue",
+        "mana_cost": "{2}{W}{W}"
+      },
+      "oracle_text": "At the beginning of your upkeep, you may ask target player a yes-or-no question. If you do, that player answers the question truthfully and abides by that answer if able until end of turn.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

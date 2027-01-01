@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Alpha Brawl",
+  "csvid": 12132,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "cfc023e0-9e9d-48ac-bfb5-74bfd5977dee",
+        "mana_cost": "{6}{R}{R}",
+        "target": "Grizzly Bears",
+        "own": false
+      },
+      "oracle_text": "Target creature an opponent controls deals damage equal to its power to each other creature that player controls, then each of those creatures deals damage equal to its power to that creature.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

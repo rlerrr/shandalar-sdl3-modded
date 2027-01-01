@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Bazaar Trader",
+  "csvid": 10729,
+  "recipes": [
+    {
+      "family": "tap_ability_access",
+      "version": 2,
+      "params": {
+        "oracle_id": "21ad7067-3210-42d6-9009-0784b2834227",
+        "type_line": "Creature \u2014 Goblin",
+        "ability": "{T}: Target player gains control of target artifact, creature, or land you control."
+      },
+      "oracle_text": "{T}: Target player gains control of target artifact, creature, or land you control.",
+      "variants": [
+        "matrix_0",
+        "matrix_1",
+        "tapped_0",
+        "tapped_1",
+        "fresh_0",
+        "fresh_1"
+      ]
+    }
+  ]
+}

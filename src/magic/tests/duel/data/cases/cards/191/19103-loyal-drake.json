@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Loyal Drake",
+  "csvid": 19103,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "daebf011-ec85-4cbd-9445-02ac59675c58",
+        "type_line": "Creature \u2014 Drake",
+        "power": "2",
+        "toughness": "2"
+      },
+      "oracle_text": "Flying\nLieutenant \u2014 At the beginning of combat on your turn, if you control your commander, draw a card.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

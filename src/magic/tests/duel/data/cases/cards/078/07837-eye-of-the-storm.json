@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Eye of the Storm",
+  "csvid": 7837,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "01f8db27-1191-488e-b0d5-172821613c15",
+        "type_line": "Enchantment",
+        "mana_cost": "{5}{U}{U}"
+      },
+      "oracle_text": "Whenever a player casts an instant or sorcery card, exile it. Then that player copies each instant or sorcery card exiled with this enchantment. For each copy, the player may cast the copy without paying its mana cost.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

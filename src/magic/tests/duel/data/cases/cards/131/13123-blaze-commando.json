@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Blaze Commando",
+  "csvid": 13123,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "92e2f982-f8b9-4c3b-ab50-14c025370e5c",
+        "mana_cost": "{3}{R}{W}",
+        "type_line": "Creature — Minotaur Soldier",
+        "power": "5",
+        "toughness": "3"
+      },
+      "oracle_text": "Whenever an instant or sorcery spell you control deals damage, create two 1/1 red and white Soldier creature tokens with haste.",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Giant Solifuge",
+  "csvid": 8059,
+  "recipes": [
+    {
+      "family": "hybrid_counter_payment",
+      "version": 2,
+      "params": {
+        "oracle_id": "c590c1bd-430c-4515-9343-ba818c02bc5f",
+        "type_line": "Creature — Insect",
+        "mana_cost": "{2}{R/G}{R/G}",
+        "creature": true,
+        "payments": [
+          "{2}{G}{G}",
+          "{2}{R}{G}",
+          "{2}{R}{R}"
+        ]
+      },
+      "oracle_text": "({R/G} can be paid with either {R} or {G}.)\nTrample; haste; shroud (This creature can't be the target of spells or abilities.)",
+      "variants": [
+        "split0_0",
+        "split0_1",
+        "split1_0",
+        "split1_1",
+        "split2_0",
+        "split2_1"
+      ]
+    }
+  ]
+}

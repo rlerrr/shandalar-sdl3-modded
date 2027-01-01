@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Sea Legs",
+  "csvid": 18281,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "2e66dc2f-44f3-44f1-8ed7-7f991b3718be",
+        "mana_cost": "{U}",
+        "target": "Grizzly Bears",
+        "own": false
+      },
+      "oracle_text": "Flash\nEnchant creature\nEnchanted creature gets +0/+2 as long as it's a Pirate. Otherwise, it gets -2/-0.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

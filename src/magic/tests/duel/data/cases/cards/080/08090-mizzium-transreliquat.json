@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Mizzium Transreliquat",
+  "csvid": 8090,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "a1f73421-cda5-4029-9bcf-f2baee179e5c",
+        "mana_cost": "{3}",
+        "type_line": "Artifact",
+        "survives_destroy": false
+      },
+      "oracle_text": "{3}: This artifact becomes a copy of target artifact until end of turn.\n{1}{U}{R}: This artifact becomes a copy of target artifact, except it has this ability.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

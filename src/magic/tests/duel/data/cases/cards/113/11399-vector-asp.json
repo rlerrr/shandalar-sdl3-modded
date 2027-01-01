@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Vector Asp",
+  "csvid": 11399,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "1950067a-cc57-42a8-b1ee-f03e1b50591b",
+        "mana_cost": "{1}",
+        "type_line": "Artifact Creature — Phyrexian Snake",
+        "power": "1",
+        "toughness": "1"
+      },
+      "oracle_text": "{B}: This creature gains infect until end of turn. (It deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

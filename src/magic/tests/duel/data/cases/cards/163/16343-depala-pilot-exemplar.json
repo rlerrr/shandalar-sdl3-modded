@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Depala, Pilot Exemplar",
+  "csvid": 16343,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "cc913f28-18ef-485e-8d2b-ae0115523020",
+        "type_line": "Legendary Creature — Dwarf Pilot",
+        "mana_cost": "{1}{R}{W}"
+      },
+      "oracle_text": "Other Dwarves you control get +1/+1.\nEach Vehicle you control gets +1/+1 as long as it's a creature.\nWhenever Depala becomes tapped, you may pay {X}. If you do, reveal the top X cards of your library, put all Dwarf and Vehicle cards from among them into your hand, then put the rest on the bottom of your library in a random order.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

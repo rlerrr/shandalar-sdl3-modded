@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Storm the Vault",
+  "csvid": 18301,
+  "recipes": [
+    {
+      "family": "front_face_zones",
+      "version": 2,
+      "params": {
+        "oracle_id": "72205fac-a94a-45cc-94c6-40ece2fdce0e",
+        "front": "Storm the Vault",
+        "type_line": "Legendary Enchantment",
+        "mana_cost": "{2}{U}{R}",
+        "power": null,
+        "toughness": null,
+        "counter": "annul",
+        "removal": false
+      },
+      "oracle_text": "Whenever one or more creatures you control deal combat damage to a player, create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")\nAt the beginning of your end step, if you control five or more artifacts, transform Storm the Vault.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

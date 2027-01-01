@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Graveyard Marshal",
+  "csvid": 18934,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "216c5a72-ef87-4ada-bf52-437e50874be5",
+        "mana_cost": "{B}{B}",
+        "type_line": "Creature — Zombie Soldier",
+        "power": "3",
+        "toughness": "2"
+      },
+      "oracle_text": "{2}{B}, Exile a creature card from your graveyard: Create a tapped 2/2 black Zombie creature token.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

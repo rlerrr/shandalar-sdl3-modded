@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Alluring Siren",
+  "csvid": 10382,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "5f358544-7319-4f8e-9d60-a410c4feb774",
+        "mana_cost": "{1}{U}",
+        "type_line": "Creature — Siren",
+        "power": "1",
+        "toughness": "1"
+      },
+      "oracle_text": "{T}: Target creature an opponent controls attacks you this turn if able.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

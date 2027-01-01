@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Staying Power",
+  "csvid": 17865,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "4bf9818d-fec2-430c-9278-76ef2539d987",
+        "type_line": "Enchantment",
+        "mana_cost": "{2}{W}"
+      },
+      "oracle_text": "\"Until end of turn\" and \"this turn\" effects don't end.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

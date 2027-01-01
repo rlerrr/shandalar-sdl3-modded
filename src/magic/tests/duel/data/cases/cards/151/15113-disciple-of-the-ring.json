@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Disciple of the Ring",
+  "csvid": 15113,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "f06209e6-475e-47e0-b84c-3ec1215633a9",
+        "type_line": "Creature — Human Wizard",
+        "mana_cost": "{3}{U}{U}"
+      },
+      "oracle_text": "{1}, Exile an instant or sorcery card from your graveyard: Choose one —\n• Counter target noncreature spell unless its controller pays {2}.\n• This creature gets +1/+1 until end of turn.\n• Tap target creature.\n• Untap target creature.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

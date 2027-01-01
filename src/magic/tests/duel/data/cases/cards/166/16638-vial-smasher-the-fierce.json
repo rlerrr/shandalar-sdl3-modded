@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Vial Smasher the Fierce",
+  "csvid": 16638,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "1b355139-4891-436c-9079-0ce17ecc2d65",
+        "type_line": "Legendary Creature — Goblin Berserker",
+        "mana_cost": "{1}{B}{R}"
+      },
+      "oracle_text": "Whenever you cast your first spell each turn, choose an opponent at random. Vial Smasher deals damage equal to that spell's mana value to that player or a planeswalker that player controls.\nPartner (You can have two commanders if both have partner.)",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

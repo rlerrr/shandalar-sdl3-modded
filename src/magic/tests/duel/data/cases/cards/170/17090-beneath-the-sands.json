@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Beneath the Sands",
+  "csvid": 17090,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "27547519-9474-49fa-80e7-e604d61cb3ca",
+        "type_line": "Sorcery",
+        "mana_cost": "{2}{G}"
+      },
+      "oracle_text": "Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.\nCycling {2} ({2}, Discard this card: Draw a card.)",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

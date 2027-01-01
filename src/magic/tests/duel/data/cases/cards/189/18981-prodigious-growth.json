@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Prodigious Growth",
+  "csvid": 18981,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "15d63e5d-dc4d-4e5f-8043-78039a49732b",
+        "mana_cost": "{4}{G}{G}",
+        "target": "Grizzly Bears",
+        "own": false
+      },
+      "oracle_text": "Enchant creature\nEnchanted creature gets +7/+7 and has trample.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

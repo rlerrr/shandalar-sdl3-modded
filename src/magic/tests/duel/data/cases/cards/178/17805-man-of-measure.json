@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Man of Measure",
+  "csvid": 17805,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "1f0e0bf0-e812-4c96-83e3-30eaf9adad46",
+        "type_line": "Creature — Human Knight",
+        "mana_cost": "{1}{W}{W}"
+      },
+      "oracle_text": "As long as you're shorter than an opponent, Man of Measure gets +0/+1 and has first strike.\nAs long as you're taller than an opponent, Man of Measure gets +1/+0.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

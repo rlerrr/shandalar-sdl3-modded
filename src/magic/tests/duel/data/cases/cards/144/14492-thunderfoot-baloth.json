@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Thunderfoot Baloth",
+  "csvid": 14492,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "f55334d9-1ec2-4667-bf28-5a0384d6f053",
+        "type_line": "Creature \u2014 Beast",
+        "power": "5",
+        "toughness": "5",
+        "keyword": "trample"
+      },
+      "oracle_text": "Trample\nLieutenant \u2014 As long as you control your commander, this creature gets +2/+2 and other creatures you control get +2/+2 and have trample.",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Hanna's Custody",
+  "csvid": 3163,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "57b0205d-ad9d-45b7-8556-0733aa7a4987",
+        "type_line": "Enchantment",
+        "mana_cost": "{2}{W}"
+      },
+      "oracle_text": "All artifacts have shroud. (They can't be the targets of spells or abilities.)",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

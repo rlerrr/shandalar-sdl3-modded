@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Talara's Battalion",
+  "csvid": 9889,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "08c7a6f5-7e25-4f8d-9e4a-aec7248e45fa",
+        "type_line": "Creature \u2014 Elf Warrior",
+        "power": "4",
+        "toughness": "3",
+        "keyword": "trample"
+      },
+      "oracle_text": "Cast this spell only if you've cast another green spell this turn.\nTrample",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

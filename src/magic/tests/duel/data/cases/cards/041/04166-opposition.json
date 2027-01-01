@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Opposition",
+  "csvid": 4166,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "bf0b252d-1295-44e4-bac3-113b5732a2a9",
+        "mana_cost": "{2}{U}{U}",
+        "type_line": "Enchantment",
+        "survives_destroy": false
+      },
+      "oracle_text": "Tap an untapped creature you control: Tap target artifact, creature, or land.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

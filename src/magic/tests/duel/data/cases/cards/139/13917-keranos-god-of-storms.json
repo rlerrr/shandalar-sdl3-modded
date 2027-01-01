@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Keranos, God of Storms",
+  "csvid": 13917,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "2bd6f13a-ae02-426d-8f99-c20c5c08cf55",
+        "type_line": "Legendary Enchantment Creature — God",
+        "mana_cost": "{3}{U}{R}"
+      },
+      "oracle_text": "Indestructible\nAs long as your devotion to blue and red is less than seven, Keranos isn't a creature.\nReveal the first card you draw on each of your turns. Whenever you reveal a land card this way, draw a card. Whenever you reveal a nonland card this way, Keranos deals 3 damage to any target.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

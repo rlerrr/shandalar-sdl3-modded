@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Crypt of the Eternals",
+  "csvid": 17107,
+  "recipes": [
+    {
+      "family": "land_play_limits",
+      "version": 2,
+      "params": {
+        "oracle_id": "cc78776b-822b-4f11-8982-0805a25a9d36",
+        "type_line": "Land",
+        "tapped": false,
+        "sacrifice": false,
+        "gain": 1
+      },
+      "oracle_text": "When this land enters, you gain 1 life.\n{T}: Add {C}.\n{1}, {T}: Add {U}, {B}, or {R}.",
+      "variants": [
+        "spent_0",
+        "spent_1",
+        "offturn_0",
+        "offturn_1",
+        "play_0",
+        "play_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

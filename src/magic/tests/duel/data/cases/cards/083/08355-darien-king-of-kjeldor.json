@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Darien, King of Kjeldor",
+  "csvid": 8355,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "d05336cb-6157-47e7-942f-43becd67a5bf",
+        "mana_cost": "{4}{W}{W}",
+        "type_line": "Legendary Creature — Human Soldier",
+        "power": "3",
+        "toughness": "3"
+      },
+      "oracle_text": "Whenever you're dealt damage, you may create that many 1/1 white Soldier creature tokens.",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

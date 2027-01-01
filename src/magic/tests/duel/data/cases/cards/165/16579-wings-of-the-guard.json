@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Wings of the Guard",
+  "csvid": 16579,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "73c0a809-fb0e-4773-a385-a6e32feb03cd",
+        "mana_cost": "{1}{W}",
+        "type_line": "Creature — Bird",
+        "power": "1",
+        "toughness": "1"
+      },
+      "oracle_text": "Flying\nMelee (Whenever this creature attacks, it gets +1/+1 until end of turn for each opponent you attacked this combat.)",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

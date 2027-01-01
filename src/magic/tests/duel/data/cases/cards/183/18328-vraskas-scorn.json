@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Vraska's Scorn",
+  "csvid": 18328,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "020c26ba-ed46-47c3-925c-b9f32500f503",
+        "mana_cost": "{2}{B}{B}",
+        "target": "player",
+        "own": false
+      },
+      "oracle_text": "Target opponent loses 4 life. You may search your library and/or graveyard for a card named Vraska, Scheming Gorgon, reveal it, and put it into your hand. If you search your library this way, shuffle.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

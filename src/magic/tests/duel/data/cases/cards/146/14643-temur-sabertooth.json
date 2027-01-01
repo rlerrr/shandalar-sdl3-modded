@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Temur Sabertooth",
+  "csvid": 14643,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "8bf8e846-9d10-4dbc-a379-df37bb9fb6d4",
+        "mana_cost": "{2}{G}{G}",
+        "type_line": "Creature — Cat",
+        "power": "4",
+        "toughness": "3"
+      },
+      "oracle_text": "{1}{G}: You may return another creature you control to its owner's hand. If you do, this creature gains indestructible until end of turn.",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Atarka Pummeler",
+  "csvid": 14851,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "4b2831f5-70e3-4f4f-8393-4cd141c9da34",
+        "mana_cost": "{4}{R}",
+        "type_line": "Creature — Ogre Warrior",
+        "power": "4",
+        "toughness": "5"
+      },
+      "oracle_text": "Formidable — {3}{R}{R}: Creatures you control gain menace until end of turn. Activate only if creatures you control have total power 8 or greater. (They can't be blocked except by two or more creatures.)",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

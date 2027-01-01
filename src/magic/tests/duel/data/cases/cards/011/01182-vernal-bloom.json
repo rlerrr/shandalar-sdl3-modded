@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Vernal Bloom",
+  "csvid": 1182,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "238b270c-152a-48e5-a955-65f5cb80c174",
+        "type_line": "Enchantment",
+        "mana_cost": "{3}{G}"
+      },
+      "oracle_text": "Whenever a Forest is tapped for mana, its controller adds an additional {G}.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

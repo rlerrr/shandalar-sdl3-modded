@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Thopter Pie Network",
+  "csvid": 17337,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "7c4e3a25-6b72-45ab-bcb0-9c4a67a4c7b1",
+        "mana_cost": "{2}{U}{U}",
+        "type_line": "Enchantment",
+        "survives_destroy": false
+      },
+      "oracle_text": "At the beginning of your upkeep, if you're eating, create a 1/1 colorless Thopter artifact creature token with flying. Use food to represent the token.\nWhenever a creature token you control dies, if it's represented by food, eat it.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

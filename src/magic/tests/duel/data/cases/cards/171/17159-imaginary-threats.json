@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Imaginary Threats",
+  "csvid": 17159,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "b1bc4498-43c0-461c-afba-ef81d743e5aa",
+        "mana_cost": "{2}{U}{U}",
+        "target": "player",
+        "own": false
+      },
+      "oracle_text": "Creatures target opponent controls attack this turn if able. During that player's next untap step, creatures they control don't untap.\nCycling {2} ({2}, Discard this card: Draw a card.)",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

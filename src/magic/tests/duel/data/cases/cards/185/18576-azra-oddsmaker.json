@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Azra Oddsmaker",
+  "csvid": 18576,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "457470db-e664-4ca3-84ec-6cec2d4ae906",
+        "mana_cost": "{1}{B}{R}",
+        "type_line": "Creature — Azra Warrior",
+        "power": "3",
+        "toughness": "3"
+      },
+      "oracle_text": "At the beginning of combat on your turn, you may discard a card. If you do, choose a creature. Whenever that creature deals combat damage to a player this turn, you draw two cards.",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

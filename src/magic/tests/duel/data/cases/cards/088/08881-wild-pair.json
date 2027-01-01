@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Wild Pair",
+  "csvid": 8881,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "4fdde84f-4103-4209-a296-60d1bf94af65",
+        "type_line": "Enchantment",
+        "mana_cost": "{4}{G}{G}"
+      },
+      "oracle_text": "Whenever a creature enters, if you cast it from your hand, you may search your library for a creature card with the same total power and toughness, put it onto the battlefield, then shuffle.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

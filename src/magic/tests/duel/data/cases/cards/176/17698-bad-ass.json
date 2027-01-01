@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Bad Ass",
+  "csvid": 17698,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "77014a94-650a-46e4-8d62-abbd31ee5b99",
+        "type_line": "Creature — Donkey Zombie",
+        "mana_cost": "{2}{B}{B}"
+      },
+      "oracle_text": "{1}{B}, Growl: Regenerate this creature.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

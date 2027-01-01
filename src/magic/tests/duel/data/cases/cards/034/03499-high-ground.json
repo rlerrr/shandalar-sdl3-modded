@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "High Ground",
+  "csvid": 3499,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "b59053d5-b5f2-44aa-a29c-7f3908d86577",
+        "type_line": "Enchantment",
+        "mana_cost": "{W}"
+      },
+      "oracle_text": "Each creature you control can block an additional creature each combat.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

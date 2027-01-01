@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Boreas Charger",
+  "csvid": 19080,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "f6dae324-cc79-4093-8cce-667015c1de6d",
+        "type_line": "Creature — Pegasus",
+        "mana_cost": "{2}{W}"
+      },
+      "oracle_text": "Flying\nWhen this creature leaves the battlefield, choose an opponent who controls more lands than you. Search your library for a number of Plains cards equal to the difference, reveal those cards, put one of them onto the battlefield tapped and the rest into your hand, then shuffle.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

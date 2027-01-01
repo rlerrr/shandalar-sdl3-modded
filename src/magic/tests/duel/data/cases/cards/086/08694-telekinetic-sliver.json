@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Telekinetic Sliver",
+  "csvid": 8694,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "31ec6a73-f742-4dc6-809d-28d3c461c2a0",
+        "mana_cost": "{2}{U}{U}",
+        "type_line": "Creature — Sliver",
+        "power": "2",
+        "toughness": "2"
+      },
+      "oracle_text": "All Slivers have \"{T}: Tap target permanent.\"",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

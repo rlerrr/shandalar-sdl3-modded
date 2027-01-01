@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Desecrated Tomb",
+  "csvid": 18904,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "07ff619a-21ee-44b6-b666-ceab4a78096a",
+        "mana_cost": "{3}",
+        "type_line": "Artifact",
+        "survives_destroy": false
+      },
+      "oracle_text": "Whenever one or more creature cards leave your graveyard, create a 1/1 black Bat creature token with flying.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

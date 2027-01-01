@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Untamed Kavu",
+  "csvid": 18546,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "ce585b28-f22f-41ba-8858-aebc0164922d",
+        "type_line": "Creature \u2014 Kavu",
+        "power": "2",
+        "toughness": "2",
+        "keyword": "vigilance"
+      },
+      "oracle_text": "Kicker {3} (You may pay an additional {3} as you cast this spell.)\nVigilance, trample\nIf this creature was kicked, it enters with three +1/+1 counters on it.",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

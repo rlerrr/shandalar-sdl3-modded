@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Goblin Scouts",
+  "csvid": 2491,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "87b55d99-badc-45e3-8364-173a400c4d7e",
+        "type_line": "Sorcery",
+        "mana_cost": "{3}{R}{R}"
+      },
+      "oracle_text": "Create three 1/1 red Goblin Scout creature tokens with mountainwalk. (They can't be blocked as long as defending player controls a Mountain.)",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

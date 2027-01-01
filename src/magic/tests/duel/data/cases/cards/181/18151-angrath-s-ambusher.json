@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Angrath's Ambusher",
+  "csvid": 18151,
+  "recipes": [
+    {
+      "family": "conditional_stats_control",
+      "version": 2,
+      "params": {
+        "oracle_id": "85791f11-44ab-4405-b284-1d91c7e0afbb",
+        "mana_cost": "{2}{B}",
+        "power": 2,
+        "toughness": 3,
+        "witnesses": [
+          [
+            "Angrath, the Flame-Chained",
+            2,
+            0
+          ]
+        ]
+      },
+      "oracle_text": "This creature gets +2/+0 as long as you control an Angrath planeswalker.",
+      "variants": [
+        "0_own_0",
+        "0_own_1",
+        "0_opposing_0",
+        "0_opposing_1"
+      ]
+    }
+  ]
+}

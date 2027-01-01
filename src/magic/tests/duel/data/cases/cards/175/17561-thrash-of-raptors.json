@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Thrash of Raptors",
+  "csvid": 17561,
+  "recipes": [
+    {
+      "family": "conditional_stats_control",
+      "version": 2,
+      "params": {
+        "oracle_id": "5f554df8-c70f-4212-aec7-597fe8a88553",
+        "mana_cost": "{3}{R}",
+        "power": 3,
+        "toughness": 3,
+        "witnesses": [
+          [
+            "Colossal Dreadmaw",
+            2,
+            0
+          ]
+        ]
+      },
+      "oracle_text": "As long as you control another Dinosaur, this creature gets +2/+0 and has trample.",
+      "variants": [
+        "0_own_0",
+        "0_own_1",
+        "0_opposing_0",
+        "0_opposing_1"
+      ]
+    }
+  ]
+}

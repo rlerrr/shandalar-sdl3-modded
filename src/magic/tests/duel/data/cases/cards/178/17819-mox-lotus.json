@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Mox Lotus",
+  "csvid": 17819,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "6b3d54a0-278a-4785-a508-8ed928425356",
+        "type_line": "Artifact",
+        "mana_cost": "{15}"
+      },
+      "oracle_text": "{T}: Add {∞}.\n{100}: Add one mana of any color.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

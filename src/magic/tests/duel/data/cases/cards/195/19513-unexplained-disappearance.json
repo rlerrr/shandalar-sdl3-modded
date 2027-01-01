@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Unexplained Disappearance",
+  "csvid": 19513,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "18d16129-da25-4120-a343-64ce962abba2",
+        "mana_cost": "{1}{U}",
+        "target": "Grizzly Bears",
+        "own": false
+      },
+      "oracle_text": "Return target creature to its owner's hand.\nSurveil 1. (Look at the top card of your library. You may put that card into your graveyard.)",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

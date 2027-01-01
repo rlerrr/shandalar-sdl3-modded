@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Teferi's Care",
+  "csvid": 5142,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "6c5c7b26-9cd6-4f29-bbb2-a0745153ee5d",
+        "mana_cost": "{2}{W}",
+        "type_line": "Enchantment",
+        "survives_destroy": false
+      },
+      "oracle_text": "{W}, Sacrifice an enchantment: Destroy target enchantment.\n{3}{U}{U}: Counter target enchantment spell.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

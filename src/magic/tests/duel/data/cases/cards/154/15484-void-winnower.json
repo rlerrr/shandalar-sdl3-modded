@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Void Winnower",
+  "csvid": 15484,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "70ac902e-1eb5-4f83-a5a6-00ac89cfe50f",
+        "type_line": "Creature — Eldrazi",
+        "mana_cost": "{9}"
+      },
+      "oracle_text": "Your opponents can't cast spells with even mana values. (Zero is even.)\nYour opponents can't block with creatures with even mana values.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

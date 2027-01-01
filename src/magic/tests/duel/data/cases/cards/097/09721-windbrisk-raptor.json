@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Windbrisk Raptor",
+  "csvid": 9721,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "1fd729f6-27ea-4b07-81f0-885f2c0c00eb",
+        "type_line": "Creature \u2014 Bird",
+        "power": "5",
+        "toughness": "7"
+      },
+      "oracle_text": "Flying\nAttacking creatures you control have lifelink.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

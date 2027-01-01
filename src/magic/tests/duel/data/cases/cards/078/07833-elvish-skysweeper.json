@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Elvish Skysweeper",
+  "csvid": 7833,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "f557697a-4c1b-44f6-a989-4879bbe26eb5",
+        "mana_cost": "{G}",
+        "type_line": "Creature — Elf Warrior",
+        "power": "1",
+        "toughness": "1"
+      },
+      "oracle_text": "{4}{G}, Sacrifice a creature: Destroy target creature with flying.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

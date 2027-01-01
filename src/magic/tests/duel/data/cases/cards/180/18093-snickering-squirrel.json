@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Snickering Squirrel",
+  "csvid": 18093,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "ce20906f-a031-4d5f-972a-62f607570a43",
+        "type_line": "Creature — Squirrel Advisor",
+        "mana_cost": "{B}"
+      },
+      "oracle_text": "You may tap this creature to increase the result of a die any player rolled by 1.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

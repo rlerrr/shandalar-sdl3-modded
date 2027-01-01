@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Fulminator Mage",
+  "csvid": 9539,
+  "recipes": [
+    {
+      "family": "hybrid_counter_payment",
+      "version": 2,
+      "params": {
+        "oracle_id": "bd4c46a3-b723-4b35-9061-9a1dee7cc9d8",
+        "type_line": "Creature — Elemental Shaman",
+        "mana_cost": "{1}{B/R}{B/R}",
+        "creature": true,
+        "payments": [
+          "{1}{R}{R}",
+          "{1}{B}{R}",
+          "{1}{B}{B}"
+        ]
+      },
+      "oracle_text": "Sacrifice this creature: Destroy target nonbasic land.",
+      "variants": [
+        "split0_0",
+        "split0_1",
+        "split1_0",
+        "split1_1",
+        "split2_0",
+        "split2_1"
+      ]
+    }
+  ]
+}

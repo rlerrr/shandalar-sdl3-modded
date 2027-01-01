@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Thalia, Heretic Cathar",
+  "csvid": 16216,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "13be47e4-9da2-4f9e-baf0-db96f7777ccb",
+        "type_line": "Legendary Creature \u2014 Human Soldier",
+        "power": "3",
+        "toughness": "2",
+        "keyword": "first strike"
+      },
+      "oracle_text": "First strike\nCreatures and nonbasic lands your opponents control enter tapped.",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

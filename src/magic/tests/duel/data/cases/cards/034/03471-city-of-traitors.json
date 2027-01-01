@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "City of Traitors",
+  "csvid": 3471,
+  "recipes": [
+    {
+      "family": "land_play_limits",
+      "version": 2,
+      "params": {
+        "oracle_id": "f161111d-9747-47b3-bb10-3c8bded32e21",
+        "type_line": "Land",
+        "tapped": false,
+        "sacrifice": false,
+        "gain": 0
+      },
+      "oracle_text": "When you play another land, sacrifice this land.\n{T}: Add {C}{C}.",
+      "variants": [
+        "spent_0",
+        "spent_1",
+        "offturn_0",
+        "offturn_1",
+        "play_0",
+        "play_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

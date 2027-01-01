@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Khenra Scrapper",
+  "csvid": 17166,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "6ab8958b-10a2-4601-a609-7a372a47f36c",
+        "mana_cost": "{2}{R}",
+        "type_line": "Creature — Jackal Warrior",
+        "power": "2",
+        "toughness": "3"
+      },
+      "oracle_text": "Menace\nYou may exert this creature as it attacks. When you do, it gets +2/+0 until end of turn. (An exerted creature won't untap during your next untap step.)",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Heroic Intervention",
+  "csvid": 16718,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "24882fa2-3fe9-4c1b-aa3d-0e6488b9db27",
+        "type_line": "Instant",
+        "mana_cost": "{1}{G}"
+      },
+      "oracle_text": "Permanents you control gain hexproof and indestructible until end of turn.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

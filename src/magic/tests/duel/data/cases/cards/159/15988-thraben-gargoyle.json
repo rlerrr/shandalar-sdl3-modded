@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Thraben Gargoyle",
+  "csvid": 15988,
+  "recipes": [
+    {
+      "family": "front_face_zones",
+      "version": 2,
+      "params": {
+        "oracle_id": "9b5cf592-8385-4115-b27a-98f42bdf6329",
+        "front": "Thraben Gargoyle",
+        "type_line": "Artifact Creature — Gargoyle",
+        "mana_cost": "{1}",
+        "power": "2",
+        "toughness": "2",
+        "counter": "exclude",
+        "removal": true
+      },
+      "oracle_text": "Defender\n{6}: Transform this creature.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1",
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

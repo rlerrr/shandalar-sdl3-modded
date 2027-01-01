@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Lurking Chupacabra",
+  "csvid": 17461,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "178e73f9-fc6e-4425-870e-45f96644010a",
+        "mana_cost": "{3}{B}",
+        "type_line": "Creature — Beast Horror",
+        "power": "2",
+        "toughness": "3"
+      },
+      "oracle_text": "Whenever a creature you control explores, target creature an opponent controls gets -2/-2 until end of turn.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

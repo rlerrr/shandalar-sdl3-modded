@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Mindmoil",
+  "csvid": 7902,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "41e4ba67-d038-4d0a-b740-709cb2350192",
+        "type_line": "Enchantment",
+        "mana_cost": "{4}{R}"
+      },
+      "oracle_text": "Whenever you cast a spell, put the cards in your hand on the bottom of your library in any order, then draw that many cards.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Phyrexian Unlife",
+  "csvid": 11658,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "6598d988-d60e-4441-88b6-8d0995c4675a",
+        "type_line": "Enchantment",
+        "mana_cost": "{2}{W}"
+      },
+      "oracle_text": "You don't lose the game for having 0 or less life.\nAs long as you have 0 or less life, all damage is dealt to you as though its source had infect. (Damage is dealt to you in the form of poison counters.)",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "card": "Tamiyo, Field Researcher",
+  "csvid": 16210,
+  "recipes": [
+    {
+      "family": "planeswalker_entry_damage",
+      "version": 2,
+      "params": {
+        "oracle_id": "9cf99129-f51a-4418-a8cc-8ca2992b17fa",
+        "type_line": "Legendary Planeswalker — Tamiyo",
+        "mana_cost": "{1}{G}{W}{U}",
+        "loyalty": "4"
+      },
+      "oracle_text": "+1: Choose up to two target creatures. Until your next turn, whenever either of those creatures deals combat damage, you draw a card.\n−2: Tap up to two target nonland permanents. They don't untap during their controller's next untap step.\n−7: Draw three cards. You get an emblem with \"You may cast spells from your hand without paying their mana costs.\"",
+      "variants": [
+        "shock_0",
+        "shock_1",
+        "bolt_0",
+        "bolt_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

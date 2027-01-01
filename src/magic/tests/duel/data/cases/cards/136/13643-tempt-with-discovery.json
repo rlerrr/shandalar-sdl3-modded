@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Tempt with Discovery",
+  "csvid": 13643,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "4baa6145-216e-476b-b178-aaaa1e633701",
+        "type_line": "Sorcery",
+        "mana_cost": "{3}{G}"
+      },
+      "oracle_text": "Tempting offer — Search your library for a land card and put it onto the battlefield. Each opponent may search their library for a land card and put it onto the battlefield. For each opponent who searches a library this way, search your library for a land card and put it onto the battlefield. Then each player who searched a library this way shuffles.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

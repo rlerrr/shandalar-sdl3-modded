@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Scarblade Elite",
+  "csvid": 9427,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "e5fbd5c8-7b0c-4740-9430-456e86267966",
+        "mana_cost": "{B}{B}",
+        "type_line": "Creature — Elf Assassin",
+        "power": "2",
+        "toughness": "2"
+      },
+      "oracle_text": "{T}, Exile an Assassin card from your graveyard: Destroy target creature.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

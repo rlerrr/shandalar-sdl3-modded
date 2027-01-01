@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Dearly Departed",
+  "csvid": 11924,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "539be0f3-0863-4d44-87ee-5912dd003475",
+        "type_line": "Creature \u2014 Spirit",
+        "power": "5",
+        "toughness": "5"
+      },
+      "oracle_text": "Flying\nAs long as this creature is in your graveyard, each Human creature you control enters with an additional +1/+1 counter on it.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Fractured Powerstone",
+  "csvid": 12524,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "af4f192a-9565-4377-b359-835fe4396e85",
+        "mana_cost": "{2}",
+        "type_line": "Artifact",
+        "survives_destroy": false
+      },
+      "oracle_text": "{T}: Add {C}.\n{T}: Roll the planar die. Activate only as a sorcery.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

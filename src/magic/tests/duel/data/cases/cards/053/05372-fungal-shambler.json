@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Fungal Shambler",
+  "csvid": 5372,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "9991941e-436f-42d4-8b0c-1ee84234774b",
+        "mana_cost": "{4}{B}{G}{U}",
+        "type_line": "Creature — Fungus Beast",
+        "power": "6",
+        "toughness": "4"
+      },
+      "oracle_text": "Trample\nWhenever this creature deals damage to an opponent, you draw a card and that opponent discards a card.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

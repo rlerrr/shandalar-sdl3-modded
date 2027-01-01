@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Deadeye Quartermaster",
+  "csvid": 17381,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "40abba38-533b-4f51-99e9-a2b337d65171",
+        "type_line": "Creature — Human Pirate",
+        "mana_cost": "{3}{U}"
+      },
+      "oracle_text": "When this creature enters, you may search your library for an Equipment or Vehicle card, reveal it, put it into your hand, then shuffle.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

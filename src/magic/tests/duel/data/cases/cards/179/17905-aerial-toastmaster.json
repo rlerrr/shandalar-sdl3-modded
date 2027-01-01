@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Aerial Toastmaster",
+  "csvid": 17905,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "0812efc4-ae7b-474c-b385-55b5b73a811e",
+        "type_line": "Artifact Creature \u2014 Cyborg Rigger",
+        "power": "3",
+        "toughness": "2"
+      },
+      "oracle_text": "Flying\n{3}{W}, Sacrifice another artifact: This creature assembles a Contraption. (Put the top card of your Contraption deck face up onto one of your sprockets.)",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

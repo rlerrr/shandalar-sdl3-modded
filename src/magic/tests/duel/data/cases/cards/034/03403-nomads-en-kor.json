@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Nomads en-Kor",
+  "csvid": 3403,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "b8d395a3-0bfe-45c3-bb3a-820d4f235b88",
+        "type_line": "Creature — Kor Nomad Soldier",
+        "mana_cost": "{W}"
+      },
+      "oracle_text": "{0}: The next 1 damage that would be dealt to this creature this turn is dealt to target creature you control instead.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

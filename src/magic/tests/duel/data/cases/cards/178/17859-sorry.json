@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Sorry",
+  "csvid": 17859,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "91758c4c-5f8c-41c9-84bf-dbac6b6bc8da",
+        "type_line": "Enchantment",
+        "mana_cost": "{U}{U}"
+      },
+      "oracle_text": "Before any player casts a spell with the same name as a card in any graveyard, that player may say \"sorry.\" If they don't, any other player may say \"sorry\" as the spell is being cast. When another player says \"sorry\" this way, counter the spell.\nWhenever a player says \"sorry\" at any other time, Sorry deals 2 damage to that player.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

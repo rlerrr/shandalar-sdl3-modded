@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Sapphire Drake",
+  "csvid": 13044,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "1987bb61-a31b-4d5a-910f-88e9cbc6c8b3",
+        "type_line": "Creature \u2014 Drake",
+        "power": "4",
+        "toughness": "4"
+      },
+      "oracle_text": "Flying\nEach creature you control with a +1/+1 counter on it has flying.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

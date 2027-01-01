@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Rushblade Commander",
+  "csvid": 18628,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "14613521-a939-426e-9bd5-183186b51583",
+        "mana_cost": "{B}{R}",
+        "type_line": "Creature — Azra Warrior",
+        "power": "2",
+        "toughness": "2"
+      },
+      "oracle_text": "Warriors your team controls have haste.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

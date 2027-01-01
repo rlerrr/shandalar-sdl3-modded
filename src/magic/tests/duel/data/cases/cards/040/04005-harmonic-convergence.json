@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Harmonic Convergence",
+  "csvid": 4005,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "400adeec-11b4-4a9c-9466-dcab524d87ea",
+        "type_line": "Instant",
+        "mana_cost": "{2}{G}"
+      },
+      "oracle_text": "Put all enchantments on top of their owners' libraries.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

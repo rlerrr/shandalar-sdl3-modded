@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Veteran Bodyguard",
+  "csvid": 264,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "d29078c0-1fb8-437a-81d1-bb319f646941",
+        "type_line": "Creature — Human",
+        "mana_cost": "{3}{W}{W}"
+      },
+      "oracle_text": "As long as this creature is untapped, all damage that would be dealt to you by unblocked creatures is dealt to this creature instead.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

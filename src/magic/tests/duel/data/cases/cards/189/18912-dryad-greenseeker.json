@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Dryad Greenseeker",
+  "csvid": 18912,
+  "recipes": [
+    {
+      "family": "tap_ability_access",
+      "version": 2,
+      "params": {
+        "oracle_id": "5c43c1d7-1899-45c1-992b-443873890d78",
+        "type_line": "Creature \u2014 Dryad",
+        "ability": "{T}: Look at the top card of your library. If it's a land card, you may reveal it and put it into your hand."
+      },
+      "oracle_text": "{T}: Look at the top card of your library. If it's a land card, you may reveal it and put it into your hand.",
+      "variants": [
+        "matrix_0",
+        "matrix_1",
+        "tapped_0",
+        "tapped_1",
+        "fresh_0",
+        "fresh_1"
+      ]
+    }
+  ]
+}

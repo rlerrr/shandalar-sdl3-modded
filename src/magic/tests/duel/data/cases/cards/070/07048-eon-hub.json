@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Eon Hub",
+  "csvid": 7048,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "84342991-b925-4064-a88f-b6d60fd931e7",
+        "mana_cost": "{5}",
+        "type_line": "Artifact",
+        "survives_destroy": false
+      },
+      "oracle_text": "Players skip their upkeep steps.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

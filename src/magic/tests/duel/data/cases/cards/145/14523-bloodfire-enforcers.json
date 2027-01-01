@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Bloodfire Enforcers",
+  "csvid": 14523,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "5e4facd9-d416-4ade-ba71-6da32b12a891",
+        "type_line": "Creature — Human Monk",
+        "mana_cost": "{3}{R}"
+      },
+      "oracle_text": "This creature has first strike and trample as long as an instant card and a sorcery card are in your graveyard.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

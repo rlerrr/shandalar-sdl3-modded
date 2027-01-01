@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Pain's Reward",
+  "csvid": 7713,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "4608c663-e088-40ca-a915-b6e39253eb98",
+        "type_line": "Sorcery",
+        "mana_cost": "{2}{B}"
+      },
+      "oracle_text": "Each player may bid life. You start the bidding with a bid of any number. In turn order, each player may top the high bid. The bidding ends if the high bid stands. The high bidder loses life equal to the high bid and draws four cards.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "card": "Dryad Militant",
+  "csvid": 12714,
+  "recipes": [
+    {
+      "family": "hybrid_counter_payment",
+      "version": 2,
+      "params": {
+        "oracle_id": "b8ca5877-ac9e-4b15-8c23-c70f61b01895",
+        "type_line": "Creature — Dryad Soldier",
+        "mana_cost": "{G/W}",
+        "creature": true,
+        "payments": [
+          "{W}",
+          "{G}"
+        ]
+      },
+      "oracle_text": "({G/W} can be paid with either {G} or {W}.)\nIf an instant or sorcery card would be put into a graveyard from anywhere, exile it instead.",
+      "variants": [
+        "split0_0",
+        "split0_1",
+        "split1_0",
+        "split1_1"
+      ]
+    }
+  ]
+}

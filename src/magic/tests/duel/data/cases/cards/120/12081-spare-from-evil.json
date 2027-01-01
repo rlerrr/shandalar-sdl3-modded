@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Spare from Evil",
+  "csvid": 12081,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "557cc9a7-c8cc-4823-b108-2dfe648c789d",
+        "type_line": "Instant",
+        "mana_cost": "{1}{W}"
+      },
+      "oracle_text": "Creatures you control gain protection from non-Human creatures until end of turn.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

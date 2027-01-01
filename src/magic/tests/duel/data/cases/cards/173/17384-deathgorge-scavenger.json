@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Deathgorge Scavenger",
+  "csvid": 17384,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "17da3654-7517-473b-89e7-0303f6f030cb",
+        "type_line": "Creature — Dinosaur",
+        "mana_cost": "{2}{G}"
+      },
+      "oracle_text": "Whenever this creature enters or attacks, you may exile target card from a graveyard. If a creature card is exiled this way, you gain 2 life. If a noncreature card is exiled this way, this creature gets +1/+1 until end of turn.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

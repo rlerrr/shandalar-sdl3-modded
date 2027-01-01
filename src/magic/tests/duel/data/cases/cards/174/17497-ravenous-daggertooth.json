@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Ravenous Daggertooth",
+  "csvid": 17497,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "f5ef25fb-545e-41b7-8fed-d3cfff3d8668",
+        "mana_cost": "{2}{G}",
+        "type_line": "Creature — Dinosaur",
+        "power": "3",
+        "toughness": "2"
+      },
+      "oracle_text": "Enrage — Whenever this creature is dealt damage, you gain 2 life.",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Riptide Mangler",
+  "csvid": 6429,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "d5a4edda-fb04-43fa-8e0e-cc9f19b0776b",
+        "mana_cost": "{1}{U}",
+        "type_line": "Creature — Beast",
+        "power": "0",
+        "toughness": "3"
+      },
+      "oracle_text": "{1}{U}: This creature's base power becomes equal to target creature's power. (This effect lasts indefinitely.)",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

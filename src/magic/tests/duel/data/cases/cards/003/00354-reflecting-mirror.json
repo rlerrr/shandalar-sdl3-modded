@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Reflecting Mirror",
+  "csvid": 354,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "2fb505c6-3d28-4b83-9820-4b9db64c8304",
+        "mana_cost": "{4}",
+        "type_line": "Artifact",
+        "survives_destroy": false
+      },
+      "oracle_text": "{X}, {T}: Change the target of target spell with a single target if that target is you. The new target must be a player. X is twice the mana value of that spell.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

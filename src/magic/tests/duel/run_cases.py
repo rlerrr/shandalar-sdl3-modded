@@ -54,6 +54,13 @@ def expectation_pattern_counts(name, record):
     return counts
 
 
+def with_crash_code(text, kind, code):
+    # Native stack overflows can terminate before GoogleTest prints a diagnostic.
+    if kind == "crash" and code:
+        return text + f"\nDUEL_PROCESS_EXIT: 0x{code & 0xffffffff:08x}\n"
+    return text
+
+
 def classify_outcome(name, kind, assertion_count, text, baseline, unimplemented=None):
     missing = (unimplemented or {}).get(name)
     expected = baseline.get(name) or missing
@@ -259,6 +266,7 @@ def run_case(args, case, baseline, unimplemented=None):
         text = proc.stdout + proc.stderr
         code = proc.returncode
         kind, assertion_count = process_outcome(code, xml, text)
+        text = with_crash_code(text, kind, code)
     except subprocess.TimeoutExpired as error:
         def decode(s): return s.decode("utf-8", errors="replace") if isinstance(s, bytes) else s or ""
         text, code, kind = decode(error.stdout) + decode(error.stderr), None, "timeout"

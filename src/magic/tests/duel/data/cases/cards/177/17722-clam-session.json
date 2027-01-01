@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Clam Session",
+  "csvid": 17722,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "d0db0ada-b81f-4a34-814f-165ec6e57f5b",
+        "type_line": "Creature — Clamfolk",
+        "mana_cost": "{1}{U}{U}"
+      },
+      "oracle_text": "As this creature enters, choose a word.\nAt the beginning of your upkeep, you may sing at least six words of a song, at least one of which is the chosen word. If you don't, sacrifice this creature. You can't repeat a song.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

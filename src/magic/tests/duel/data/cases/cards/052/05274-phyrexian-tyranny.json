@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Phyrexian Tyranny",
+  "csvid": 5274,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "55082cd0-a33c-4f1d-9f46-9578f63e6bb6",
+        "type_line": "Enchantment",
+        "mana_cost": "{U}{B}{R}"
+      },
+      "oracle_text": "Whenever a player draws a card, that player loses 2 life unless they pay {2}.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

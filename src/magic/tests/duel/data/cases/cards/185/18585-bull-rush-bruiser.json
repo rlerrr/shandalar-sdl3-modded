@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Bull-Rush Bruiser",
+  "csvid": 18585,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "d5a7412a-2258-4d3e-9e0f-a150cc69081e",
+        "mana_cost": "{3}{R}",
+        "type_line": "Creature — Minotaur Warrior",
+        "power": "4",
+        "toughness": "3"
+      },
+      "oracle_text": "Whenever this creature attacks, if your team controls another Warrior, this creature gains first strike until end of turn.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

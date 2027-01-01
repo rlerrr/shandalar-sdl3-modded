@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Steam Catapult",
+  "csvid": 3676,
+  "recipes": [
+    {
+      "family": "tap_ability_access",
+      "version": 2,
+      "params": {
+        "oracle_id": "b6ea0c70-022a-43e4-aa40-3dc6a8b3b21e",
+        "type_line": "Creature \u2014 Human Soldier",
+        "ability": "{T}: Destroy target tapped creature. Activate only during your turn, before attackers are declared."
+      },
+      "oracle_text": "{T}: Destroy target tapped creature. Activate only during your turn, before attackers are declared.",
+      "variants": [
+        "matrix_0",
+        "matrix_1",
+        "tapped_0",
+        "tapped_1",
+        "fresh_0",
+        "fresh_1"
+      ]
+    }
+  ]
+}

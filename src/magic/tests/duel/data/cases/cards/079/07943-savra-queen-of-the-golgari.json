@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Savra, Queen of the Golgari",
+  "csvid": 7943,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "641db975-cf94-44c6-a391-f540a952e0d8",
+        "mana_cost": "{2}{B}{G}",
+        "type_line": "Legendary Creature — Elf Shaman",
+        "power": "2",
+        "toughness": "2"
+      },
+      "oracle_text": "Whenever you sacrifice a black creature, you may pay 2 life. If you do, each other player sacrifices a creature of their choice.\nWhenever you sacrifice a green creature, you may gain 2 life.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Vine Mare",
+  "csvid": 19043,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "499c7ee3-08a3-4f40-809a-3f7087ab9b24",
+        "type_line": "Creature \u2014 Elemental Horse",
+        "power": "5",
+        "toughness": "3",
+        "keyword": "hexproof"
+      },
+      "oracle_text": "Hexproof (This creature can't be the target of spells or abilities your opponents control.)\nThis creature can't be blocked by black creatures.",
+      "variants": [
+        "friendly_0",
+        "friendly_1",
+        "opposing_0",
+        "opposing_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Kari Zev, Skyship Raider",
+  "csvid": 16739,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "786baa29-afd4-40f0-95c8-920a972b9175",
+        "type_line": "Legendary Creature — Human Pirate",
+        "mana_cost": "{1}{R}"
+      },
+      "oracle_text": "First strike, menace\nWhenever Kari Zev attacks, create Ragavan, a legendary 2/1 red Monkey creature token. Ragavan enters tapped and attacking. Exile that token at end of combat.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

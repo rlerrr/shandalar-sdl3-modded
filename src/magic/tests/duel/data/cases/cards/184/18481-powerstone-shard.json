@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Powerstone Shard",
+  "csvid": 18481,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "769c45ae-5d49-4815-944e-98790ad4efb0",
+        "mana_cost": "{3}",
+        "type_line": "Artifact",
+        "survives_destroy": false
+      },
+      "oracle_text": "{T}: Add {C} for each artifact you control named Powerstone Shard.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

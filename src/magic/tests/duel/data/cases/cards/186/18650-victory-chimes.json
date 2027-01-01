@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Victory Chimes",
+  "csvid": 18650,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "be8b36ce-52c1-4ca0-9141-4c9a80dca3ea",
+        "mana_cost": "{3}",
+        "type_line": "Artifact",
+        "survives_destroy": false
+      },
+      "oracle_text": "Untap this artifact during each other player's untap step.\n{T}: A player of your choice adds {C}.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

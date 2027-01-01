@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Brawn",
+  "csvid": 5915,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "00876e98-d062-4a12-85e6-86a2b20cf867",
+        "type_line": "Creature \u2014 Incarnation",
+        "power": "3",
+        "toughness": "3",
+        "keyword": "trample"
+      },
+      "oracle_text": "Trample\nAs long as this card is in your graveyard and you control a Forest, creatures you control have trample.",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

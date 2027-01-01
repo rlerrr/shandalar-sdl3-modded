@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "card": "Liliana, the Necromancer",
+  "csvid": 18959,
+  "recipes": [
+    {
+      "family": "planeswalker_entry_damage",
+      "version": 2,
+      "params": {
+        "oracle_id": "f3ad60a6-05d0-48a1-a804-7900d306d613",
+        "type_line": "Legendary Planeswalker — Liliana",
+        "mana_cost": "{3}{B}{B}",
+        "loyalty": "4"
+      },
+      "oracle_text": "+1: Target player loses 2 life.\n−1: Return target creature card from your graveyard to your hand.\n−7: Destroy up to two target creatures. Put up to two creature cards from graveyards onto the battlefield under your control.",
+      "variants": [
+        "shock_0",
+        "shock_1",
+        "bolt_0",
+        "bolt_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

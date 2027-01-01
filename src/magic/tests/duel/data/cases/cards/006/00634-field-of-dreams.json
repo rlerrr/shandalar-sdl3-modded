@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Field of Dreams",
+  "csvid": 634,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "6dcc62f8-2fd9-473b-9e6a-2dd7e610f855",
+        "type_line": "World Enchantment",
+        "mana_cost": "{U}"
+      },
+      "oracle_text": "Players play with the top card of their libraries revealed.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

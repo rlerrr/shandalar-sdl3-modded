@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Ricochet",
+  "csvid": 17846,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "6fef4204-8fa8-4225-96c7-2394ed3a9ed5",
+        "type_line": "Enchantment",
+        "mana_cost": "{R}"
+      },
+      "oracle_text": "Whenever a player casts a spell that targets a single player, each player rolls a six-sided die. Change the target of that spell to the player with the lowest result. Reroll to break ties, if necessary.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

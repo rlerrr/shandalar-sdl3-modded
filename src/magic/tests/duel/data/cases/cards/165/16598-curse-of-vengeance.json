@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Curse of Vengeance",
+  "csvid": 16598,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "b9b1c644-041a-4b61-9d6d-bc73a3a95bb8",
+        "mana_cost": "{B}",
+        "target": "player",
+        "own": false
+      },
+      "oracle_text": "Enchant player\nWhenever enchanted player casts a spell, put a spite counter on this Aura.\nWhen enchanted player loses the game, you gain X life and draw X cards, where X is the number of spite counters on this Aura.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

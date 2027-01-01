@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Moniker Mage",
+  "csvid": 17814,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "6d28f786-e783-449f-b374-32e3de1b2f12",
+        "type_line": "Creature — Human Wizard",
+        "mana_cost": "{2}{U}"
+      },
+      "oracle_text": "{U}, Say your middle name: This creature gains shroud until end of turn.\n{U}, Say an opponent's middle name: This creature gains flying until end of turn.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

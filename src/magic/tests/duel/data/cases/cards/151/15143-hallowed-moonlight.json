@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Hallowed Moonlight",
+  "csvid": 15143,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "e9541db2-2874-4307-b896-c403f6d82e68",
+        "type_line": "Instant",
+        "mana_cost": "{1}{W}"
+      },
+      "oracle_text": "Until end of turn, if a creature would enter and it wasn't cast, exile it instead.\nDraw a card.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

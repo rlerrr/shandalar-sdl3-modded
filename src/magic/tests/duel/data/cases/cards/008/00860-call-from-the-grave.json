@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Call from the Grave",
+  "csvid": 860,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "252ff28e-3ea7-4e2c-a30c-3cb80aa278d0",
+        "type_line": "Sorcery",
+        "mana_cost": "{2}{B}"
+      },
+      "oracle_text": "Put a random creature from a random graveyard into play under your control. Call from the Grave deals to you an amount of damage equal to that creature's casting cost.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

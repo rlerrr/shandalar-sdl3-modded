@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Grenzo's Ruffians",
+  "csvid": 16400,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "3ed4ee5c-91da-41a3-894c-6181496ec955",
+        "mana_cost": "{2}{R}{R}",
+        "type_line": "Creature — Goblin",
+        "power": "2",
+        "toughness": "2"
+      },
+      "oracle_text": "Melee (Whenever this creature attacks, it gets +1/+1 until end of turn for each opponent you attacked this combat.)\nWhenever this creature deals combat damage to an opponent, it deals that much damage to each other opponent.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

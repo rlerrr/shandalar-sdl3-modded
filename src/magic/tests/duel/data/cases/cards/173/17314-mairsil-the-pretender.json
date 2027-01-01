@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Mairsil, the Pretender",
+  "csvid": 17314,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "ed5fbae0-2dca-44a5-84dc-62674b3a92a6",
+        "type_line": "Legendary Creature — Human Wizard",
+        "mana_cost": "{1}{U}{B}{R}"
+      },
+      "oracle_text": "When Mairsil enters, you may exile an artifact or creature card from your hand or graveyard and put a cage counter on it.\nMairsil has all activated abilities of all cards you own in exile with cage counters on them. You may activate each of those abilities only once each turn.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

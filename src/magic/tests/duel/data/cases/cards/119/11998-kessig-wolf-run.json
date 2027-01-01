@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Kessig Wolf Run",
+  "csvid": 11998,
+  "recipes": [
+    {
+      "family": "land_play_limits",
+      "version": 2,
+      "params": {
+        "oracle_id": "c6911265-54ef-4c16-bcf2-1ffb24b7d426",
+        "type_line": "Land",
+        "tapped": false,
+        "sacrifice": false,
+        "gain": 0
+      },
+      "oracle_text": "{T}: Add {C}.\n{X}{R}{G}, {T}: Target creature gets +X/+0 and gains trample until end of turn.",
+      "variants": [
+        "spent_0",
+        "spent_1",
+        "offturn_0",
+        "offturn_1",
+        "play_0",
+        "play_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

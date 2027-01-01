@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "The Big Idea",
+  "csvid": 18121,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "976fb4c7-f330-4b8b-8f87-e6839d9a2880",
+        "type_line": "Legendary Creature — Brainiac Villain",
+        "mana_cost": "{4}{R}{R}"
+      },
+      "oracle_text": "{2}{B/R}{B/R}, {T}: Roll a six-sided die. Create a number of 1/1 red Brainiac creature tokens equal to the result.\nTap three untapped Brainiacs you control: The next time you would roll a six-sided die, instead roll two six-sided dice and use the total of those results.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Bolrac-Clan Crusher",
+  "csvid": 19562,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "dbfa5409-5706-4de8-8152-e74b8d93910a",
+        "mana_cost": "{3}{R}{G}",
+        "type_line": "Creature — Ogre Warrior",
+        "power": "4",
+        "toughness": "4"
+      },
+      "oracle_text": "{T}, Remove a +1/+1 counter from a creature you control: This creature deals 2 damage to any target.",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

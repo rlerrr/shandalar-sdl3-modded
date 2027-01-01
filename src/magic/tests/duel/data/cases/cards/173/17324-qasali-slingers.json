@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Qasali Slingers",
+  "csvid": 17324,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "f763d118-3183-4604-a50c-7c3933e2185e",
+        "type_line": "Creature \u2014 Cat Warrior",
+        "power": "3",
+        "toughness": "5",
+        "keyword": "reach"
+      },
+      "oracle_text": "Reach\nWhenever this creature or another Cat you control enters, you may destroy target artifact or enchantment.",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

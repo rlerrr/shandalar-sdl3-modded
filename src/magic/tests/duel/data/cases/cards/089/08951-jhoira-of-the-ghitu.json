@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Jhoira of the Ghitu",
+  "csvid": 8951,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "ad3f4ec9-9905-421b-98ed-78bb6fc9b450",
+        "type_line": "Legendary Creature — Human Wizard",
+        "mana_cost": "{1}{U}{R}"
+      },
+      "oracle_text": "{2}, Exile a nonland card from your hand: Put four time counters on the exiled card. If it doesn't have suspend, it gains suspend. (At the beginning of your upkeep, remove a time counter. When the last is removed, you may cast it without paying its mana cost. If it's a creature, it has haste.)",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Seasinger",
+  "csvid": 1820,
+  "recipes": [
+    {
+      "family": "tap_ability_access",
+      "version": 2,
+      "params": {
+        "oracle_id": "13745b92-1e30-4075-9733-5d00da11408c",
+        "type_line": "Creature \u2014 Merfolk",
+        "ability": "{T}: Gain control of target creature whose controller controls an Island for as long as you control this creature and this creature remains tapped."
+      },
+      "oracle_text": "When you control no Islands, sacrifice this creature.\nYou may choose not to untap this creature during your untap step.\n{T}: Gain control of target creature whose controller controls an Island for as long as you control this creature and this creature remains tapped.",
+      "variants": [
+        "matrix_0",
+        "matrix_1",
+        "tapped_0",
+        "tapped_1",
+        "fresh_0",
+        "fresh_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Declaration of Naught",
+  "csvid": 9341,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "55c71732-6ba1-401d-8759-4d64dae22133",
+        "type_line": "Enchantment",
+        "mana_cost": "{U}{U}"
+      },
+      "oracle_text": "As this enchantment enters, choose a card name.\n{U}: Counter target spell with the chosen name.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

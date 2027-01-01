@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Vorinclex, Voice of Hunger",
+  "csvid": 11713,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "dbf0ad03-ab31-49d2-89b1-05b45948a61f",
+        "type_line": "Legendary Creature \u2014 Phyrexian Praetor",
+        "power": "7",
+        "toughness": "6",
+        "keyword": "trample"
+      },
+      "oracle_text": "Trample\nWhenever you tap a land for mana, add one mana of any type that land produced.\nWhenever an opponent taps a land for mana, that land doesn't untap during its controller's next untap step.",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

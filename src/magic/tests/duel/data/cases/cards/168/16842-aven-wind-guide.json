@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Aven Wind Guide",
+  "csvid": 16842,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "bb813ffa-2615-4177-a7fb-6e0dfb819fc2",
+        "type_line": "Creature \u2014 Bird Warrior",
+        "power": "2",
+        "toughness": "3"
+      },
+      "oracle_text": "Flying, vigilance\nCreature tokens you control have flying and vigilance.\nEmbalm {4}{W}{U} ({4}{W}{U}, Exile this card from your graveyard: Create a token that's a copy of it, except it's a white Zombie Bird Warrior with no mana cost. Embalm only as a sorcery.)",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

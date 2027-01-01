@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Trusty Companion",
+  "csvid": 16559,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "bd8c633c-ba99-47ac-a1d1-9e15aa948933",
+        "mana_cost": "{1}{W}",
+        "type_line": "Creature — Hyena",
+        "power": "3",
+        "toughness": "2"
+      },
+      "oracle_text": "Vigilance\nThis creature can't attack alone.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

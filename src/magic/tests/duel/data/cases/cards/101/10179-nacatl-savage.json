@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Nacatl Savage",
+  "csvid": 10179,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "475412c9-8960-4085-bd8f-5f8a7c7485b9",
+        "type_line": "Creature — Cat Warrior",
+        "mana_cost": "{1}{G}"
+      },
+      "oracle_text": "Protection from artifacts",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

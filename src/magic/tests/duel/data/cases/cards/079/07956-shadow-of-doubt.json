@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Shadow of Doubt",
+  "csvid": 7956,
+  "recipes": [
+    {
+      "family": "hybrid_counter_payment",
+      "version": 2,
+      "params": {
+        "oracle_id": "b4b724bb-4c1c-4002-8eb8-bc8dd3f88e62",
+        "type_line": "Instant",
+        "mana_cost": "{U/B}{U/B}",
+        "creature": false,
+        "payments": [
+          "{B}{B}",
+          "{U}{B}",
+          "{U}{U}"
+        ]
+      },
+      "oracle_text": "({U/B} can be paid with either {U} or {B}.)\nPlayers can't search libraries this turn.\nDraw a card.",
+      "variants": [
+        "split0_0",
+        "split0_1",
+        "split1_0",
+        "split1_1",
+        "split2_0",
+        "split2_1"
+      ]
+    }
+  ]
+}

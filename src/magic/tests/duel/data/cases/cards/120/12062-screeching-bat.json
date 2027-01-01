@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Screeching Bat",
+  "csvid": 12062,
+  "recipes": [
+    {
+      "family": "front_face_zones",
+      "version": 2,
+      "params": {
+        "oracle_id": "209de43d-0cdd-4075-9f41-88e3d2ff90df",
+        "front": "Screeching Bat",
+        "type_line": "Creature — Bat",
+        "mana_cost": "{2}{B}",
+        "power": "2",
+        "toughness": "2",
+        "counter": "exclude",
+        "removal": true
+      },
+      "oracle_text": "Flying\nAt the beginning of your upkeep, you may pay {2}{B}{B}. If you do, transform this creature.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1",
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

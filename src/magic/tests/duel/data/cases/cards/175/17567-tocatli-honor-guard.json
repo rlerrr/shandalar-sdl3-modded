@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Tocatli Honor Guard",
+  "csvid": 17567,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "ac946047-4933-4b55-a4eb-85abde1839bb",
+        "type_line": "Creature — Human Soldier",
+        "mana_cost": "{1}{W}"
+      },
+      "oracle_text": "Creatures entering don't cause abilities to trigger.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

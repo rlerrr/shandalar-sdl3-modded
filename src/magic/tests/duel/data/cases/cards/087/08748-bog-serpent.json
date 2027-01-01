@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Bog Serpent",
+  "csvid": 8748,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "9a9877b5-9f75-4c83-b11b-f006aecb075b",
+        "mana_cost": "{5}{B}",
+        "type_line": "Creature — Serpent",
+        "power": "5",
+        "toughness": "5",
+        "requires": "Swamps"
+      },
+      "oracle_text": "This creature can't attack unless defending player controls a Swamp.\nWhen you control no Swamps, sacrifice this creature.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1",
+        "withdraw_0",
+        "withdraw_1"
+      ]
+    }
+  ]
+}

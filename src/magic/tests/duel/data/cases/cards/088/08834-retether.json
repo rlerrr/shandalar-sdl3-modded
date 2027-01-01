@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Retether",
+  "csvid": 8834,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "b693c24f-07d9-40fa-aa4a-8f7ba61f3452",
+        "type_line": "Sorcery",
+        "mana_cost": "{3}{W}"
+      },
+      "oracle_text": "Return each Aura card from your graveyard to the battlefield. Only creatures can be enchanted this way. (Aura cards that can't enchant a creature on the battlefield remain in your graveyard.)",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

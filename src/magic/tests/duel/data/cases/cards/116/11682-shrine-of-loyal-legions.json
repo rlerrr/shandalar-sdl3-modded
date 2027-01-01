@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Shrine of Loyal Legions",
+  "csvid": 11682,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "9696ad3d-2e17-4ab7-88ee-3c56a632b7a8",
+        "type_line": "Artifact",
+        "mana_cost": "{2}"
+      },
+      "oracle_text": "At the beginning of your upkeep and whenever you cast a white spell, put a charge counter on this artifact.\n{3}, {T}, Sacrifice this artifact: Create a 1/1 colorless Phyrexian Myr artifact creature token for each charge counter on this artifact.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

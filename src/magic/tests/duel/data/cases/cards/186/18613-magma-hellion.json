@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Magma Hellion",
+  "csvid": 18613,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "88f6575d-a6cb-4b2c-90dd-c6239f3c6e4d",
+        "type_line": "Creature \u2014 Hellion",
+        "power": "5",
+        "toughness": "4",
+        "keyword": "haste"
+      },
+      "oracle_text": "Assist (Another player can pay up to {6} of this spell's cost.)\nTrample, haste",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

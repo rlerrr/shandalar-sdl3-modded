@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Sand Squid",
+  "csvid": 4589,
+  "recipes": [
+    {
+      "family": "tap_ability_access",
+      "version": 2,
+      "params": {
+        "oracle_id": "40578245-2cb8-4a6a-aeff-2252719c2d1c",
+        "type_line": "Creature \u2014 Squid Beast",
+        "ability": "{T}: Tap target creature. That creature doesn't untap during its controller's untap step for as long as this creature remains tapped."
+      },
+      "oracle_text": "Islandwalk (This creature can't be blocked as long as defending player controls an Island.)\nYou may choose not to untap this creature during your untap step.\n{T}: Tap target creature. That creature doesn't untap during its controller's untap step for as long as this creature remains tapped.",
+      "variants": [
+        "matrix_0",
+        "matrix_1",
+        "tapped_0",
+        "tapped_1",
+        "fresh_0",
+        "fresh_1"
+      ]
+    }
+  ]
+}

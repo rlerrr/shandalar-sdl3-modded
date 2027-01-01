@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Night Dealings",
+  "csvid": 7324,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "9d52641e-b9ad-4781-a374-1d2868eb32a8",
+        "type_line": "Enchantment",
+        "mana_cost": "{2}{B}{B}"
+      },
+      "oracle_text": "Whenever a source you control deals damage to another player, put that many theft counters on this enchantment.\n{2}{B}{B}, Remove X theft counters from this enchantment: Search your library for a nonland card with mana value X, reveal it, put it into your hand, then shuffle.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

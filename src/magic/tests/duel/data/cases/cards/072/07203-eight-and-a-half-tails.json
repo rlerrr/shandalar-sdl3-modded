@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Eight-and-a-Half-Tails",
+  "csvid": 7203,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "01c8d29f-4924-4d55-80bc-0c0c06bcb733",
+        "type_line": "Legendary Creature — Fox Cleric",
+        "mana_cost": "{W}{W}"
+      },
+      "oracle_text": "{1}{W}: Target permanent you control gains protection from white until end of turn.\n{1}: Target spell or permanent becomes white until end of turn.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

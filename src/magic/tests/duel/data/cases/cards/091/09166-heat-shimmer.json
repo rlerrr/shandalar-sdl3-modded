@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Heat Shimmer",
+  "csvid": 9166,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "5c80d39e-f3af-4d24-bca0-19f0bd0f5082",
+        "mana_cost": "{2}{R}",
+        "target": "Grizzly Bears",
+        "own": false
+      },
+      "oracle_text": "Create a token that's a copy of target creature, except it has haste and \"At the beginning of the end step, exile this token.\"",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

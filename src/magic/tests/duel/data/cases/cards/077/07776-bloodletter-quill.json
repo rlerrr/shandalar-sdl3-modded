@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Bloodletter Quill",
+  "csvid": 7776,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "79cf9c52-56e0-4237-a595-ec07824e5eed",
+        "type_line": "Artifact",
+        "mana_cost": "{3}"
+      },
+      "oracle_text": "{2}, {T}, Put a blood counter on this artifact: Draw a card, then you lose 1 life for each blood counter on this artifact.\n{U}{B}: Remove a blood counter from this artifact.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

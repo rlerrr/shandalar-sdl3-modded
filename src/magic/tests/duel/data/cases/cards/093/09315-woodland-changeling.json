@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Woodland Changeling",
+  "csvid": 9315,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "338f0ab6-f744-4e5a-a358-05e71b93758d",
+        "mana_cost": "{1}{G}",
+        "type_line": "Creature — Shapeshifter",
+        "power": "2",
+        "toughness": "2"
+      },
+      "oracle_text": "Changeling (This card is every creature type.)",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Fervent Paincaster",
+  "csvid": 17133,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "1d569df1-23cf-4e01-8ef9-a1a8b815f11e",
+        "mana_cost": "{2}{R}",
+        "type_line": "Creature — Human Wizard",
+        "power": "3",
+        "toughness": "1"
+      },
+      "oracle_text": "{T}: This creature deals 1 damage to target player or planeswalker.\n{T}, Exert this creature: It deals 1 damage to target creature. (An exerted creature won't untap during your next untap step.)",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

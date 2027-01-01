@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Elemental Resonance",
+  "csvid": 8201,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "1f4ff059-e505-4746-ba4f-6b78a502f523",
+        "mana_cost": "{2}{G}{G}",
+        "target": "Grizzly Bears",
+        "own": false
+      },
+      "oracle_text": "Enchant permanent\nAt the beginning of your first main phase, add mana equal to enchanted permanent's mana cost. (Mana cost includes color. If a mana symbol has multiple colors, choose one.)",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Benthic Biomancer",
+  "csvid": 19555,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "b9000917-4f09-42f4-ae85-fc1ac7571d93",
+        "mana_cost": "{U}",
+        "type_line": "Creature — Merfolk Wizard Mutant",
+        "power": "1",
+        "toughness": "1"
+      },
+      "oracle_text": "{1}{U}: Adapt 1. (If this creature has no +1/+1 counters on it, put a +1/+1 counter on it.)\nWhenever one or more +1/+1 counters are put on this creature, draw a card, then discard a card.",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

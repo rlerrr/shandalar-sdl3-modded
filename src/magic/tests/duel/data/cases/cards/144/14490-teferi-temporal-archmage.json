@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "card": "Teferi, Temporal Archmage",
+  "csvid": 14490,
+  "recipes": [
+    {
+      "family": "planeswalker_entry_damage",
+      "version": 2,
+      "params": {
+        "oracle_id": "07d0b06b-80cb-4518-92c9-84ea87a7e08a",
+        "type_line": "Legendary Planeswalker — Teferi",
+        "mana_cost": "{4}{U}{U}",
+        "loyalty": "5"
+      },
+      "oracle_text": "+1: Look at the top two cards of your library. Put one of them into your hand and the other on the bottom of your library.\n−1: Untap up to four target permanents.\n−10: You get an emblem with \"You may activate loyalty abilities of planeswalkers you control on any player's turn any time you could cast an instant.\"\nTeferi, Temporal Archmage can be your commander.",
+      "variants": [
+        "shock_0",
+        "shock_1",
+        "bolt_0",
+        "bolt_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

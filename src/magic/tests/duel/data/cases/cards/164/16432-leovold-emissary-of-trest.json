@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Leovold, Emissary of Trest",
+  "csvid": 16432,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "d5d91377-fd66-4dbe-a092-07f2ea379ca7",
+        "type_line": "Legendary Creature — Elf Advisor",
+        "mana_cost": "{B}{G}{U}"
+      },
+      "oracle_text": "Each opponent can't draw more than one card each turn.\nWhenever you or a permanent you control becomes the target of a spell or ability an opponent controls, you may draw a card.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

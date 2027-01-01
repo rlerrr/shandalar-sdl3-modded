@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Chosen of Markov",
+  "csvid": 12151,
+  "recipes": [
+    {
+      "family": "front_face_zones",
+      "version": 2,
+      "params": {
+        "oracle_id": "29328bcb-e991-4095-9439-f493c8fa3f82",
+        "front": "Chosen of Markov",
+        "type_line": "Creature — Human",
+        "mana_cost": "{2}{B}",
+        "power": "2",
+        "toughness": "2",
+        "counter": "exclude",
+        "removal": true
+      },
+      "oracle_text": "{T}, Tap an untapped Vampire you control: Transform this creature.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1",
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

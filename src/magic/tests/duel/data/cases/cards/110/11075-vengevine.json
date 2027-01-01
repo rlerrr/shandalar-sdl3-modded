@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Vengevine",
+  "csvid": 11075,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "7ed52301-81ea-4e7f-b985-cfab0593cae4",
+        "type_line": "Creature \u2014 Elemental",
+        "power": "4",
+        "toughness": "3",
+        "keyword": "haste"
+      },
+      "oracle_text": "Haste\nWhenever you cast a spell, if it's the second creature spell you cast this turn, you may return this card from your graveyard to the battlefield.",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

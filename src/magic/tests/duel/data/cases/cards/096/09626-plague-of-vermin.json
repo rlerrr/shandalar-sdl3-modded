@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Plague of Vermin",
+  "csvid": 9626,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "efc12acf-ffef-40a6-b2ce-fe93e89ad840",
+        "type_line": "Sorcery",
+        "mana_cost": "{6}{B}"
+      },
+      "oracle_text": "Starting with you, each player may pay any amount of life. Repeat this process until no one pays life. Each player creates a 1/1 black Rat creature token for each 1 life they paid this way.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

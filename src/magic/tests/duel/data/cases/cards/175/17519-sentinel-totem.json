@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Sentinel Totem",
+  "csvid": 17519,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "5432bd43-e92c-464b-9ad2-3515f3042799",
+        "type_line": "Artifact",
+        "mana_cost": "{1}"
+      },
+      "oracle_text": "When this artifact enters, scry 1. (Look at the top card of your library. You may put that card on the bottom.)\n{T}, Exile this artifact: Exile all graveyards.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

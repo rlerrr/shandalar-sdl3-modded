@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Shah of Naar Isle",
+  "csvid": 9013,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "31c978b4-06d7-4e9d-82da-bfa4ef16f470",
+        "type_line": "Creature \u2014 Efreet",
+        "power": "6",
+        "toughness": "6",
+        "keyword": "trample"
+      },
+      "oracle_text": "Trample\nEcho {0} (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)\nWhen this creature's echo cost is paid, each opponent may draw up to three cards.",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

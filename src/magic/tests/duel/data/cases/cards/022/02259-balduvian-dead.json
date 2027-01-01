@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Balduvian Dead",
+  "csvid": 2259,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "18d6b89a-3588-43d9-a247-4747a7d784fc",
+        "mana_cost": "{3}{B}",
+        "type_line": "Creature — Zombie",
+        "power": "2",
+        "toughness": "3"
+      },
+      "oracle_text": "{2}{R}, Exile a creature card from your graveyard: Create a 3/1 black and red Graveborn creature token with haste. Sacrifice it at the beginning of the next end step.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

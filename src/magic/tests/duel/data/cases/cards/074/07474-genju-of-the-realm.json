@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Genju of the Realm",
+  "csvid": 7474,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "1da3a0c0-43f0-4feb-b20a-414b023e710c",
+        "mana_cost": "{W}{U}{B}{R}{G}",
+        "target": "Forest",
+        "own": false
+      },
+      "oracle_text": "Enchant land\n{2}: Enchanted land becomes a legendary 8/12 Spirit creature with trample until end of turn. It's still a land.\nWhen enchanted land is put into a graveyard, you may return Genju of the Realm from your graveyard to your hand.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

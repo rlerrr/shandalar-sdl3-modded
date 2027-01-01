@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Deadeye Tracker",
+  "csvid": 17383,
+  "recipes": [
+    {
+      "family": "tap_ability_access",
+      "version": 2,
+      "params": {
+        "oracle_id": "26184baf-5d48-4919-8df2-c98ac460b78f",
+        "type_line": "Creature \u2014 Human Pirate",
+        "ability": "{1}{B}, {T}: Exile two target cards from an opponent's graveyard. This creature explores. (Reveal the top card of your library. Put that card into your hand if it's a land. Otherwise, put a +1/+1 counter on this creature, then put the card back or put it into your graveyard.)"
+      },
+      "oracle_text": "{1}{B}, {T}: Exile two target cards from an opponent's graveyard. This creature explores. (Reveal the top card of your library. Put that card into your hand if it's a land. Otherwise, put a +1/+1 counter on this creature, then put the card back or put it into your graveyard.)",
+      "variants": [
+        "matrix_0",
+        "matrix_1",
+        "tapped_0",
+        "tapped_1",
+        "fresh_0",
+        "fresh_1",
+        "short_0",
+        "short_1"
+      ]
+    }
+  ]
+}

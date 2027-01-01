@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Stadium Vendors",
+  "csvid": 18640,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "84904dd3-8987-47c2-b508-f87519157b00",
+        "type_line": "Creature — Goblin",
+        "mana_cost": "{3}{R}"
+      },
+      "oracle_text": "When this creature enters, choose a player. That player adds two mana of any one color they choose.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

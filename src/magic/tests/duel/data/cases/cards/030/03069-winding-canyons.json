@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Winding Canyons",
+  "csvid": 3069,
+  "recipes": [
+    {
+      "family": "land_play_limits",
+      "version": 2,
+      "params": {
+        "oracle_id": "622e2561-48b1-4aca-9abb-9a3c284dcceb",
+        "type_line": "Land",
+        "tapped": false,
+        "sacrifice": false,
+        "gain": 0
+      },
+      "oracle_text": "{T}: Add {C}.\n{2}, {T}: You may cast creature spells this turn as though they had flash.",
+      "variants": [
+        "spent_0",
+        "spent_1",
+        "offturn_0",
+        "offturn_1",
+        "play_0",
+        "play_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

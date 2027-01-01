@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Sentinel of the Pearl Trident",
+  "csvid": 18498,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "2bddbd7d-9b6b-4166-88de-368d91c7fe4f",
+        "type_line": "Creature — Merfolk Soldier",
+        "mana_cost": "{4}{U}"
+      },
+      "oracle_text": "Flash\nWhen this creature enters, you may exile target historic permanent you control. If you do, return that card to the battlefield under its owner's control at the beginning of the next end step. (Artifacts, legendaries, and Sagas are historic.)",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

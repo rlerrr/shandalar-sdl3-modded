@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Skatewing Spy",
+  "csvid": 19742,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "49701c15-c6f7-4b72-9e89-d34148e5c675",
+        "mana_cost": "{3}{U}",
+        "type_line": "Creature — Vedalken Rogue Mutant",
+        "power": "2",
+        "toughness": "3"
+      },
+      "oracle_text": "{5}{U}: Adapt 2. (If this creature has no +1/+1 counters on it, put two +1/+1 counters on it.)\nEach creature you control with a +1/+1 counter on it has flying.",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

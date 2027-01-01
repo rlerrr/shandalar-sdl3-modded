@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Manticore Eternal",
+  "csvid": 17174,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "d859e9b3-7804-418d-be95-e03a5de290ca",
+        "mana_cost": "{3}{R}{R}",
+        "type_line": "Creature — Zombie Manticore",
+        "power": "5",
+        "toughness": "4"
+      },
+      "oracle_text": "Afflict 3 (Whenever this creature becomes blocked, defending player loses 3 life.)\nThis creature attacks each combat if able.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

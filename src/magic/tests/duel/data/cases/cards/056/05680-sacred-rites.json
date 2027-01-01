@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Sacred Rites",
+  "csvid": 5680,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "860a0e32-135b-4972-a1af-ebac60cae08f",
+        "type_line": "Instant",
+        "mana_cost": "{W}"
+      },
+      "oracle_text": "Discard any number of cards. Creatures you control get +0/+1 until end of turn for each card discarded this way.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

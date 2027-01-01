@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Ramunap Excavator",
+  "csvid": 17200,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "4f819ba4-52ef-4fdd-8e4c-5ae3b2f44db5",
+        "mana_cost": "{2}{G}",
+        "type_line": "Creature — Snake Cleric",
+        "power": "2",
+        "toughness": "3"
+      },
+      "oracle_text": "You may play lands from your graveyard.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

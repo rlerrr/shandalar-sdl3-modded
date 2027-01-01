@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Razor Barrier",
+  "csvid": 6767,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "669701a5-fd7a-43f8-93f4-da7a8c4dd3dc",
+        "mana_cost": "{1}{W}",
+        "target": "Grizzly Bears",
+        "own": true
+      },
+      "oracle_text": "Target permanent you control gains protection from artifacts or from the color of your choice until end of turn.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

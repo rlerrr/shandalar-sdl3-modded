@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Clam-I-Am",
+  "csvid": 17723,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "cd60e1c7-7fb0-4331-ad59-1fa4a0ebb786",
+        "type_line": "Creature — Clamfolk",
+        "mana_cost": "{2}{U}"
+      },
+      "oracle_text": "If you roll a 3 on a six-sided die, you may reroll that die.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

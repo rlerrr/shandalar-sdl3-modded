@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Whippoorwill",
+  "csvid": 386,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "84050a10-e1f1-413e-aa21-5c1f47bb2a64",
+        "type_line": "Creature — Bird",
+        "mana_cost": "{G}"
+      },
+      "oracle_text": "{G}{G}, {T}: Target creature can't be regenerated this turn. Damage that would be dealt to that creature this turn can't be prevented or dealt instead to another permanent or player. When the creature dies this turn, exile the creature.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

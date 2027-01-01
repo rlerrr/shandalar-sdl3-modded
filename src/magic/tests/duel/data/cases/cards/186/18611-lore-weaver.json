@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Lore Weaver",
+  "csvid": 18611,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "040f6f11-7fbe-4635-b935-442e41f1e704",
+        "type_line": "Creature — Human Wizard",
+        "mana_cost": "{3}{U}"
+      },
+      "oracle_text": "Partner with Ley Weaver (When this creature enters, target player may put Ley Weaver into their hand from their library, then shuffle.)\n{5}{U}{U}: Target player draws two cards.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

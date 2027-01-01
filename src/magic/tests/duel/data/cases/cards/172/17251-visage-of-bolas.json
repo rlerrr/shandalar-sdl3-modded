@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Visage of Bolas",
+  "csvid": 17251,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "21bb3c03-c1c0-40ec-8df4-8d0054c3742b",
+        "type_line": "Artifact",
+        "mana_cost": "{4}"
+      },
+      "oracle_text": "When this artifact enters, you may search your library and/or graveyard for a card named Nicol Bolas, the Deceiver, reveal it, and put it into your hand. If you search your library this way, shuffle.\n{T}: Add {U}, {B}, or {R}.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

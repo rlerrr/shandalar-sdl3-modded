@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Oblivion Stone",
+  "csvid": 6749,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "2fd61c9f-44d2-48d7-a271-8e4208407cca",
+        "type_line": "Artifact",
+        "mana_cost": "{3}"
+      },
+      "oracle_text": "{4}, {T}: Put a fate counter on target permanent.\n{5}, {T}, Sacrifice this artifact: Destroy each nonland permanent without a fate counter on it, then remove all fate counters from all permanents.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

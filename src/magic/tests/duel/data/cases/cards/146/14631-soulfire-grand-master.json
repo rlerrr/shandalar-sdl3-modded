@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Soulfire Grand Master",
+  "csvid": 14631,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "e65769f4-50ae-482b-933b-ac5cf3843f2a",
+        "type_line": "Creature \u2014 Human Monk",
+        "power": "2",
+        "toughness": "2",
+        "keyword": "lifelink"
+      },
+      "oracle_text": "Lifelink\nInstant and sorcery spells you control have lifelink.\n{2}{U/R}{U/R}: The next time you cast an instant or sorcery spell from your hand this turn, put that card into your hand instead of into your graveyard as it resolves.",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Merciless Eternal",
+  "csvid": 17176,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "55c419e9-43f2-4d2d-8c13-057a48d47b53",
+        "mana_cost": "{2}{B}",
+        "type_line": "Creature — Zombie Cleric",
+        "power": "2",
+        "toughness": "2"
+      },
+      "oracle_text": "Afflict 2 (Whenever this creature becomes blocked, defending player loses 2 life.)\n{2}{B}, Discard a card: This creature gets +2/+2 until end of turn.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

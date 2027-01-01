@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Hotheaded Giant",
+  "csvid": 9807,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "f90b2cc6-9edb-4666-849a-7c1f6d669daa",
+        "type_line": "Creature \u2014 Giant Warrior",
+        "power": "4",
+        "toughness": "4",
+        "keyword": "haste"
+      },
+      "oracle_text": "Haste\nThis creature enters with two -1/-1 counters on it unless you've cast another red spell this turn.",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

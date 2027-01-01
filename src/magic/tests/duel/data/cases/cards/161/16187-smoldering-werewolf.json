@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Smoldering Werewolf",
+  "csvid": 16187,
+  "recipes": [
+    {
+      "family": "front_face_zones",
+      "version": 2,
+      "params": {
+        "oracle_id": "372a01f7-6e58-4424-9405-0ee4acbb9346",
+        "front": "Smoldering Werewolf",
+        "type_line": "Creature — Werewolf Horror",
+        "mana_cost": "{2}{R}{R}",
+        "power": "3",
+        "toughness": "2",
+        "counter": "exclude",
+        "removal": false
+      },
+      "oracle_text": "When this creature enters, it deals 1 damage to each of up to two target creatures.\n{4}{R}{R}: Transform this creature.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

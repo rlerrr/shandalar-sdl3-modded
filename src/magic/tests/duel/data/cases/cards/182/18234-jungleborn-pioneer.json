@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Jungleborn Pioneer",
+  "csvid": 18234,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "60662463-6050-46c6-84ab-64e203b67b4d",
+        "type_line": "Creature — Merfolk Scout",
+        "mana_cost": "{2}{G}"
+      },
+      "oracle_text": "When this creature enters, create a 1/1 blue Merfolk creature token with hexproof. (It can't be the target of spells or abilities your opponents control.)",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

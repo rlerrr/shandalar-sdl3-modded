@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Expose to Daylight",
+  "csvid": 19618,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "c8195fcd-1858-4f23-aa73-b654d25035aa",
+        "mana_cost": "{2}{W}",
+        "target": "Ornithopter",
+        "own": false
+      },
+      "oracle_text": "Destroy target artifact or enchantment. Scry 1.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

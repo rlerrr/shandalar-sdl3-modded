@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Whip Vine",
+  "csvid": 2381,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "4e90ddce-1765-44e4-9b3c-e576f3a1bcd4",
+        "type_line": "Creature — Plant Wall",
+        "mana_cost": "{2}{G}"
+      },
+      "oracle_text": "Defender; reach (This creature can block creatures with flying.)\nYou may choose not to untap this creature during your untap step.\n{T}: Tap target creature with flying blocked by this creature. That creature doesn't untap during its controller's untap step for as long as this creature remains tapped.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

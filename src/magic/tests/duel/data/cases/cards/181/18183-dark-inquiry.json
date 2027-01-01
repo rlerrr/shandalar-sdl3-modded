@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Dark Inquiry",
+  "csvid": 18183,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "fa04f161-4141-491b-ad6f-a16f69c862f3",
+        "mana_cost": "{2}{B}",
+        "target": "player",
+        "own": false
+      },
+      "oracle_text": "Target opponent reveals their hand. You choose a nonland card from it. That player discards that card.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

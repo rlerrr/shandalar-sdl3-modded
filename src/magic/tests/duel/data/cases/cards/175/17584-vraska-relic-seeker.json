@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "card": "Vraska, Relic Seeker",
+  "csvid": 17584,
+  "recipes": [
+    {
+      "family": "planeswalker_entry_damage",
+      "version": 2,
+      "params": {
+        "oracle_id": "3c037103-5af0-40a8-bbbe-7f3f5958b6e9",
+        "type_line": "Legendary Planeswalker — Vraska",
+        "mana_cost": "{4}{B}{G}",
+        "loyalty": "6"
+      },
+      "oracle_text": "+2: Create a 2/2 black Pirate creature token with menace.\n−3: Destroy target artifact, creature, or enchantment. Create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")\n−10: Target player's life total becomes 1.",
+      "variants": [
+        "shock_0",
+        "shock_1",
+        "bolt_0",
+        "bolt_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

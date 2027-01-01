@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Swaggering Corsair",
+  "csvid": 18308,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "48fa47c0-544e-4374-a0a6-ef8f65cdf0dd",
+        "type_line": "Creature — Human Pirate",
+        "mana_cost": "{2}{R}"
+      },
+      "oracle_text": "Raid — This creature enters with a +1/+1 counter on it if you attacked this turn.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

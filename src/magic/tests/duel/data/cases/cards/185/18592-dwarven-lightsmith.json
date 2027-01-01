@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Dwarven Lightsmith",
+  "csvid": 18592,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "cb9210eb-f5cb-430d-b893-b1d814117043",
+        "type_line": "Creature — Dwarf Cleric",
+        "mana_cost": "{5}{W}"
+      },
+      "oracle_text": "Assist (Another player can pay up to {5} of this spell's cost.)\nWhen this creature enters, creatures your team controls get +1/+1 until end of turn.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

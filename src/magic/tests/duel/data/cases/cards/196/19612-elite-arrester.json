@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Elite Arrester",
+  "csvid": 19612,
+  "recipes": [
+    {
+      "family": "tap_ability_access",
+      "version": 2,
+      "params": {
+        "oracle_id": "f25af8de-3edb-400b-9b6c-ec446a8314fa",
+        "type_line": "Creature \u2014 Human Soldier",
+        "ability": "{1}{U}, {T}: Tap target creature."
+      },
+      "oracle_text": "{1}{U}, {T}: Tap target creature.",
+      "variants": [
+        "matrix_0",
+        "matrix_1",
+        "tapped_0",
+        "tapped_1",
+        "fresh_0",
+        "fresh_1",
+        "short_0",
+        "short_1"
+      ]
+    }
+  ]
+}

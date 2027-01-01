@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Voltaic Servant",
+  "csvid": 18555,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "d0c2703b-bd74-41ac-b516-c46c654de1bb",
+        "mana_cost": "{2}",
+        "type_line": "Artifact Creature — Construct",
+        "power": "1",
+        "toughness": "3"
+      },
+      "oracle_text": "At the beginning of your end step, untap target artifact.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

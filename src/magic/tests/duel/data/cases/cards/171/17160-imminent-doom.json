@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Imminent Doom",
+  "csvid": 17160,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "6ded956d-30ed-49ca-8653-cbaaae676b0c",
+        "type_line": "Enchantment",
+        "mana_cost": "{2}{R}"
+      },
+      "oracle_text": "This enchantment enters with a doom counter on it.\nWhenever you cast a spell with mana value equal to the number of doom counters on this enchantment, this enchantment deals that much damage to any target. Then put a doom counter on this enchantment.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

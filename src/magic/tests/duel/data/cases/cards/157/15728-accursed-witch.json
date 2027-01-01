@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Accursed Witch",
+  "csvid": 15728,
+  "recipes": [
+    {
+      "family": "front_face_zones",
+      "version": 2,
+      "params": {
+        "oracle_id": "80b07882-e144-4815-8b6f-04b3ab343d97",
+        "front": "Accursed Witch",
+        "type_line": "Creature — Human Shaman",
+        "mana_cost": "{3}{B}",
+        "power": "4",
+        "toughness": "2",
+        "counter": "exclude",
+        "removal": false
+      },
+      "oracle_text": "Spells your opponents cast that target this creature cost {1} less to cast.\nWhen this creature dies, return it to the battlefield transformed under your control attached to target opponent.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

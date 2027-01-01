@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Blood of the Martyr",
+  "csvid": 301,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "0e69e6c2-fdc5-4c1a-bd96-c4283b82743a",
+        "type_line": "Instant",
+        "mana_cost": "{W}{W}{W}"
+      },
+      "oracle_text": "Until end of turn, if damage would be dealt to any creature, you may have that damage dealt to you instead.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

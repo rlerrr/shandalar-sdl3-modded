@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Nezumi Cutthroat",
+  "csvid": 7318,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "a323a3af-8a74-433c-8994-707a09ef3a0c",
+        "mana_cost": "{1}{B}",
+        "type_line": "Creature — Rat Warrior",
+        "power": "2",
+        "toughness": "1"
+      },
+      "oracle_text": "Fear (This creature can't be blocked except by artifact creatures and/or black creatures.)\nThis creature can't block.",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Graf Mole",
+  "csvid": 15838,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "5b2c6b44-99b3-496d-93ca-d5211222038f",
+        "mana_cost": "{2}{G}",
+        "type_line": "Creature — Mole Beast",
+        "power": "2",
+        "toughness": "4"
+      },
+      "oracle_text": "Whenever you sacrifice a Clue, you gain 3 life.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

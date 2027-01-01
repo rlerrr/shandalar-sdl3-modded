@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Endless Swarm",
+  "csvid": 7632,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "c62a9e10-cfc6-48cc-a3f7-68d624182a5a",
+        "type_line": "Sorcery",
+        "mana_cost": "{5}{G}{G}{G}"
+      },
+      "oracle_text": "Create a 1/1 green Snake creature token for each card in your hand.\nEpic (For the rest of the game, you can't cast spells. At the beginning of each of your upkeeps, copy this spell except for its epic ability.)",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

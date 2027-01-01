@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Attrition",
+  "csvid": 4094,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "a85ee0cf-39ce-49f2-874a-f6f54ca1775f",
+        "mana_cost": "{1}{B}{B}",
+        "type_line": "Enchantment",
+        "survives_destroy": false
+      },
+      "oracle_text": "{B}, Sacrifice a creature: Destroy target nonblack creature.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

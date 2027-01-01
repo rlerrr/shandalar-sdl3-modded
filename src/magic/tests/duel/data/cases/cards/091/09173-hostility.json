@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Hostility",
+  "csvid": 9173,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "be16e9d8-aa73-448b-919c-7d02e2e15911",
+        "type_line": "Creature \u2014 Elemental Incarnation",
+        "power": "6",
+        "toughness": "6",
+        "keyword": "haste"
+      },
+      "oracle_text": "Haste\nIf a spell you control would deal damage to an opponent, prevent that damage. Create a 3/1 red Elemental Shaman creature token with haste for each 1 damage prevented this way.\nWhen Hostility is put into a graveyard from anywhere, shuffle it into its owner's library.",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Suncleanser",
+  "csvid": 19019,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "437661f7-a32f-45c9-a006-05a1e38ee8d9",
+        "type_line": "Creature — Human Cleric",
+        "mana_cost": "{1}{W}"
+      },
+      "oracle_text": "When this creature enters, choose one —\n• Remove all counters from target creature. It can't have counters put on it for as long as this creature remains on the battlefield.\n• Target opponent loses all counters. That player can't get counters for as long as this creature remains on the battlefield.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

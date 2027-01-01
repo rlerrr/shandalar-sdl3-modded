@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Impetuous Protege",
+  "csvid": 18601,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "a03059dd-f499-407a-9346-6710b0468202",
+        "type_line": "Creature — Human Warrior",
+        "mana_cost": "{2}{R}"
+      },
+      "oracle_text": "Partner with Proud Mentor (When this creature enters, target player may put Proud Mentor into their hand from their library, then shuffle.)\nWhenever this creature attacks, it gets +X/+0 until end of turn, where X is the greatest power among tapped creatures your opponents control.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

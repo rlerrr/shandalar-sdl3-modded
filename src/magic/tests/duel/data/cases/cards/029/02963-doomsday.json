@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Doomsday",
+  "csvid": 2963,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "721eb5a2-d7cf-4db0-8013-ef3f596c52a5",
+        "type_line": "Sorcery",
+        "mana_cost": "{B}{B}{B}"
+      },
+      "oracle_text": "Search your library and graveyard for five cards and exile the rest. Put the chosen cards on top of your library in any order. You lose half your life, rounded up.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

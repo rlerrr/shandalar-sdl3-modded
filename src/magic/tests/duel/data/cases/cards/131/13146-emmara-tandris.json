@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Emmara Tandris",
+  "csvid": 13146,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "38a71429-e673-4de4-80a8-f59e5cf98acc",
+        "mana_cost": "{5}{G}{W}",
+        "type_line": "Legendary Creature — Elf Shaman",
+        "power": "5",
+        "toughness": "7"
+      },
+      "oracle_text": "Prevent all damage that would be dealt to creature tokens you control.",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

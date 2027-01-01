@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Eye for an Eye",
+  "csvid": 417,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "22647b1a-5a7c-41b5-b820-b2e9f49c7aad",
+        "type_line": "Instant",
+        "mana_cost": "{W}{W}"
+      },
+      "oracle_text": "The next time a source of your choice would deal damage to you this turn, instead that source deals that much damage to you and Eye for an Eye deals that much damage to that source's controller.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

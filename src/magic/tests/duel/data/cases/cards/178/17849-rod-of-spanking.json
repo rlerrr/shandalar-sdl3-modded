@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Rod of Spanking",
+  "csvid": 17849,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "046331b1-9e49-4c82-bff9-52fc9b14055c",
+        "type_line": "Artifact",
+        "mana_cost": "{1}"
+      },
+      "oracle_text": "{2}, {T}: This artifact deals 1 damage to target player. Then untap this artifact unless that player says \"Thank you, sir. May I have another?\"",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

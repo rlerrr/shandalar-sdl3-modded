@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Shellephant",
+  "csvid": 18083,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "544f35f0-56b7-44f9-ae82-3a425553c5cd",
+        "type_line": "Creature — Turtle and/or Elephant",
+        "mana_cost": "{1}{G}{G}"
+      },
+      "oracle_text": "{0}: Choose one. You may activate this ability while Shellephant is in any zone.\n• Shellephant has base power and toughness 1/4.\n• Shellephant has base power and toughness 3/3.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

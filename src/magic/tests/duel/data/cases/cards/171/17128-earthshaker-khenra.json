@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Earthshaker Khenra",
+  "csvid": 17128,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "df660a8e-39c2-455d-8860-522e2998a95e",
+        "type_line": "Creature — Jackal Warrior",
+        "mana_cost": "{1}{R}"
+      },
+      "oracle_text": "Haste\nWhen this creature enters, target creature with power less than or equal to this creature's power can't block this turn.\nEternalize {4}{R}{R} ({4}{R}{R}, Exile this card from your graveyard: Create a token that's a copy of it, except it's a 4/4 black Zombie Jackal Warrior with no mana cost. Eternalize only as a sorcery.)",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

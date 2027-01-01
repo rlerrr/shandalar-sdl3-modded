@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Corpsejack Menace",
+  "csvid": 12690,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "ca0cc02b-b106-4eca-9388-d4b48dd3be49",
+        "type_line": "Creature — Fungus",
+        "mana_cost": "{2}{B}{G}"
+      },
+      "oracle_text": "If one or more +1/+1 counters would be put on a creature you control, twice that many +1/+1 counters are put on it instead.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

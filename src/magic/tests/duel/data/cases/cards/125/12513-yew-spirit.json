@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Yew Spirit",
+  "csvid": 12513,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "0333cb81-5f44-4f31-9ee7-725e4f6af7b3",
+        "mana_cost": "{4}{G}",
+        "type_line": "Creature — Spirit Treefolk",
+        "power": "3",
+        "toughness": "3"
+      },
+      "oracle_text": "{2}{G}{G}: This creature gets +X/+X until end of turn, where X is its power.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

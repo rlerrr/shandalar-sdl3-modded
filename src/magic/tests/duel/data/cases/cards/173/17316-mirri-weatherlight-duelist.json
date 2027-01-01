@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Mirri, Weatherlight Duelist",
+  "csvid": 17316,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "60bc9cd2-2e03-4889-b1ef-fdab9a9a6d08",
+        "type_line": "Legendary Creature \u2014 Cat Warrior",
+        "power": "3",
+        "toughness": "2",
+        "keyword": "first strike"
+      },
+      "oracle_text": "First strike\nWhenever Mirri attacks, each opponent can't block with more than one creature this combat.\nAs long as Mirri is tapped, no more than one creature can attack you each combat.",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

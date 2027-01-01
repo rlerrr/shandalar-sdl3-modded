@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Cryptolith Fragment",
+  "csvid": 16065,
+  "recipes": [
+    {
+      "family": "front_face_zones",
+      "version": 2,
+      "params": {
+        "oracle_id": "60c8a1d4-8d0a-4906-bcaf-d3a09d57c452",
+        "front": "Cryptolith Fragment",
+        "type_line": "Artifact",
+        "mana_cost": "{3}",
+        "power": null,
+        "toughness": null,
+        "counter": "annul",
+        "removal": false
+      },
+      "oracle_text": "This artifact enters tapped.\n{T}: Add one mana of any color. Each player loses 1 life.\nAt the beginning of your upkeep, if each player has 10 or less life, transform this artifact.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

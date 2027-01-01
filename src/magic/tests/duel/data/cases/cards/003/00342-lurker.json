@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Lurker",
+  "csvid": 342,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "4aedbbaf-b6ae-4bf0-84eb-31b0b28cfdfa",
+        "type_line": "Creature — Beast",
+        "mana_cost": "{2}{G}"
+      },
+      "oracle_text": "This creature can't be the target of spells unless it attacked or blocked this turn.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

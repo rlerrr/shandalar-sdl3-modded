@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Fan Favorite",
+  "csvid": 18593,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "9991c9f2-cb6e-4cfe-a3b7-650212454195",
+        "type_line": "Creature — Human Rogue",
+        "mana_cost": "{3}{B}"
+      },
+      "oracle_text": "Assist (Another player can pay up to {3} of this spell's cost.)\n{2}: This creature gets +1/+1 until end of turn. Any player may activate this ability.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

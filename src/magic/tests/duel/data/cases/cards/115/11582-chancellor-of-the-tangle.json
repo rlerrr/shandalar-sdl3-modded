@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Chancellor of the Tangle",
+  "csvid": 11582,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "2a521811-7106-4531-b69c-631e207b8988",
+        "type_line": "Creature \u2014 Phyrexian Beast",
+        "power": "6",
+        "toughness": "7",
+        "keyword": "reach"
+      },
+      "oracle_text": "You may reveal this card from your opening hand. If you do, at the beginning of your first main phase of the game, add {G}.\nReach, vigilance",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

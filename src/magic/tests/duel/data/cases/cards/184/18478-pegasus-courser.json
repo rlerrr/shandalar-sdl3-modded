@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Pegasus Courser",
+  "csvid": 18478,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "24db5905-d513-42c6-9e9d-114ac5cbd21d",
+        "type_line": "Creature \u2014 Pegasus",
+        "power": "1",
+        "toughness": "3"
+      },
+      "oracle_text": "Flying\nWhenever this creature attacks, another target attacking creature gains flying until end of turn.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

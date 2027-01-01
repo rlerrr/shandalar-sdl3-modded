@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Dream Eater",
+  "csvid": 19346,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "4ec84bb3-796a-4074-ac9a-1bd277158896",
+        "type_line": "Creature — Nightmare Sphinx",
+        "mana_cost": "{4}{U}{U}"
+      },
+      "oracle_text": "Flash\nFlying\nWhen this creature enters, surveil 4. When you do, you may return target nonland permanent an opponent controls to its owner's hand. (To surveil 4, look at the top four cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Jodah's Avenger",
+  "csvid": 8796,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "c1b4a6cf-ac9c-410f-9982-31e371d49aed",
+        "type_line": "Creature — Shapeshifter",
+        "mana_cost": "{5}{U}"
+      },
+      "oracle_text": "{0}: Until end of turn, this creature gets -1/-1 and gains your choice of double strike, protection from red, vigilance, or shadow. (A creature with shadow can block or be blocked by only creatures with shadow.)",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

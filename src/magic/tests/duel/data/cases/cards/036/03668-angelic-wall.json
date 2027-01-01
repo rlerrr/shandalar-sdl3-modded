@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Angelic Wall",
+  "csvid": 3668,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "4502b24f-604b-4e36-9168-31c1a1ab4dab",
+        "type_line": "Creature \u2014 Wall",
+        "power": "0",
+        "toughness": "4",
+        "keyword": "defender"
+      },
+      "oracle_text": "Defender (This creature can't attack.)\nFlying",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

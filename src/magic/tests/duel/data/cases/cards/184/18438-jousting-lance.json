@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Jousting Lance",
+  "csvid": 18438,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "ab747483-2aa1-4b25-b2fa-cf7372a1b1dc",
+        "mana_cost": "{2}",
+        "type_line": "Artifact — Equipment",
+        "survives_destroy": false
+      },
+      "oracle_text": "Equipped creature gets +2/+0.\nDuring your turn, equipped creature has first strike.\nEquip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

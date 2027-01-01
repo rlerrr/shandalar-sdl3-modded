@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Volatile Chimera",
+  "csvid": 16567,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "f343e5c8-7c43-4c97-b922-2002c7ab51ab",
+        "mana_cost": "{2}{R}",
+        "type_line": "Creature — Elemental Chimera",
+        "power": "3",
+        "toughness": "2"
+      },
+      "oracle_text": "Before you shuffle your deck to start the game, you may reveal this card from your deck and exile three or more creature cards you drafted that aren't in your deck.\n{1}{R}: Choose a card at random you exiled with cards named Volatile Chimera. This creature becomes a copy of that card, except it has this ability.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

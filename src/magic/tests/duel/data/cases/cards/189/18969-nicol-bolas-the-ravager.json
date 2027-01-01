@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Nicol Bolas, the Ravager",
+  "csvid": 18969,
+  "recipes": [
+    {
+      "family": "front_face_zones",
+      "version": 2,
+      "params": {
+        "oracle_id": "55e4b27e-5447-4fc2-8cae-a03e344600c6",
+        "front": "Nicol Bolas, the Ravager",
+        "type_line": "Legendary Creature — Elder Dragon",
+        "mana_cost": "{1}{U}{B}{R}",
+        "power": "4",
+        "toughness": "4",
+        "counter": "exclude",
+        "removal": false
+      },
+      "oracle_text": "Flying\nWhen Nicol Bolas enters, each opponent discards a card.\n{4}{U}{B}{R}: Exile Nicol Bolas, then return him to the battlefield transformed under his owner's control. Activate only as a sorcery.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

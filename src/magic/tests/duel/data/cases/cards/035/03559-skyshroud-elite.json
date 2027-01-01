@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Skyshroud Elite",
+  "csvid": 3559,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "bd9f2c84-0589-4ffe-9bff-ea74be4f77a4",
+        "type_line": "Creature — Elf",
+        "mana_cost": "{G}"
+      },
+      "oracle_text": "This creature gets +1/+2 as long as an opponent controls a nonbasic land.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

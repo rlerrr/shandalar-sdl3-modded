@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Psychic Transfer",
+  "csvid": 2568,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "5554d422-6513-4c7e-866d-9d5f0403fc80",
+        "mana_cost": "{4}{U}",
+        "target": "player",
+        "own": false
+      },
+      "oracle_text": "If the difference between your life total and target player's life total is 5 or less, exchange life totals with that player.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Joraga Invocation",
+  "csvid": 15163,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "216d3eed-cb07-40c5-869a-962e074e757d",
+        "type_line": "Sorcery",
+        "mana_cost": "{4}{G}{G}"
+      },
+      "oracle_text": "Each creature you control gets +3/+3 until end of turn and must be blocked this turn if able.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

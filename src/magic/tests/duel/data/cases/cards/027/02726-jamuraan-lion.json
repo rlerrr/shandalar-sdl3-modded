@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Jamuraan Lion",
+  "csvid": 2726,
+  "recipes": [
+    {
+      "family": "tap_ability_access",
+      "version": 2,
+      "params": {
+        "oracle_id": "b558541f-ae57-41f7-a5bd-e23fa35e68b4",
+        "type_line": "Creature \u2014 Cat",
+        "ability": "{W}, {T}: Target creature can't block this turn."
+      },
+      "oracle_text": "{W}, {T}: Target creature can't block this turn.",
+      "variants": [
+        "matrix_0",
+        "matrix_1",
+        "tapped_0",
+        "tapped_1",
+        "fresh_0",
+        "fresh_1",
+        "short_0",
+        "short_1"
+      ]
+    }
+  ]
+}

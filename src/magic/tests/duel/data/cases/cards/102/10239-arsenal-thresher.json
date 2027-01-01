@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "card": "Arsenal Thresher",
+  "csvid": 10239,
+  "recipes": [
+    {
+      "family": "hybrid_counter_payment",
+      "version": 2,
+      "params": {
+        "oracle_id": "76bdc626-f51b-420a-ac5c-5ab33772fabe",
+        "type_line": "Artifact Creature — Construct",
+        "mana_cost": "{2}{W/B}{U}",
+        "creature": true,
+        "payments": [
+          "{2}{U}{B}",
+          "{2}{U}{W}"
+        ]
+      },
+      "oracle_text": "As this creature enters, you may reveal any number of other artifact cards from your hand. This creature enters with a +1/+1 counter on it for each card revealed this way.",
+      "variants": [
+        "split0_0",
+        "split0_1",
+        "split1_0",
+        "split1_1"
+      ]
+    }
+  ]
+}

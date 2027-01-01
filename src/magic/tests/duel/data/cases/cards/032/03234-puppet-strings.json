@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Puppet Strings",
+  "csvid": 3234,
+  "recipes": [
+    {
+      "family": "tap_ability_access",
+      "version": 2,
+      "params": {
+        "oracle_id": "eb810d5c-903e-4ab4-874c-e49a686ca367",
+        "type_line": "Artifact",
+        "ability": "{2}, {T}: You may tap or untap target creature."
+      },
+      "oracle_text": "{2}, {T}: You may tap or untap target creature.",
+      "variants": [
+        "matrix_0",
+        "matrix_1",
+        "tapped_0",
+        "tapped_1",
+        "short_0",
+        "short_1"
+      ]
+    }
+  ]
+}

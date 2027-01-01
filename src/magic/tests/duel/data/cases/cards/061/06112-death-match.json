@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Death Match",
+  "csvid": 6112,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "68d11f97-da97-4738-bb3e-e6730bd014e8",
+        "type_line": "Enchantment",
+        "mana_cost": "{3}{B}"
+      },
+      "oracle_text": "Whenever a creature enters, that creature's controller may have target creature of their choice get -3/-3 until end of turn.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

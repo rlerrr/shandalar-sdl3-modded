@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Mana Echoes",
+  "csvid": 6202,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "369e90e5-a31b-49cc-b594-8a853f244be1",
+        "type_line": "Enchantment",
+        "mana_cost": "{2}{R}{R}"
+      },
+      "oracle_text": "Whenever a creature enters, you may add an amount of {C} equal to the number of creatures you control that share a creature type with it.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

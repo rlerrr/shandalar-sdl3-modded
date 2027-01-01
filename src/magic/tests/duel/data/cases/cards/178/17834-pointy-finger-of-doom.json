@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Pointy Finger of Doom",
+  "csvid": 17834,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "6cd1be31-f009-4e88-a81c-23d3b664e296",
+        "type_line": "Artifact",
+        "mana_cost": "{4}"
+      },
+      "oracle_text": "{3}, {T}: Spin this artifact in the middle of the table so that it rotates completely at least once, then destroy the closest permanent the finger points to.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

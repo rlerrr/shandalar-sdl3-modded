@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Reprocess",
+  "csvid": 3871,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "27177cb0-1670-488e-82be-4610da5a7de3",
+        "type_line": "Sorcery",
+        "mana_cost": "{2}{B}{B}"
+      },
+      "oracle_text": "Sacrifice any number of artifacts, creatures, and/or lands. Draw a card for each permanent sacrificed this way.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

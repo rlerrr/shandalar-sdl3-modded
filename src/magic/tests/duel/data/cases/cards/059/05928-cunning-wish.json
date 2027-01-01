@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Cunning Wish",
+  "csvid": 5928,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "bdf80a55-b524-4d17-9be8-a0005403a0e7",
+        "type_line": "Instant",
+        "mana_cost": "{2}{U}"
+      },
+      "oracle_text": "You may reveal an instant card you own from outside the game and put it into your hand. Exile Cunning Wish.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

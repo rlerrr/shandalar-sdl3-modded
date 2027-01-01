@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Melek, Izzet Paragon",
+  "csvid": 13178,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "095d9719-0db6-43de-8e4f-a0035a4c65ed",
+        "type_line": "Legendary Creature — Weird Wizard",
+        "mana_cost": "{4}{U}{R}"
+      },
+      "oracle_text": "Play with the top card of your library revealed.\nYou may cast instant and sorcery spells from the top of your library.\nWhenever you cast an instant or sorcery spell from your library, copy it. You may choose new targets for the copy.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "card": "Vivien of the Arkbow",
+  "csvid": 19046,
+  "recipes": [
+    {
+      "family": "planeswalker_entry_damage",
+      "version": 2,
+      "params": {
+        "oracle_id": "34fe53c2-8909-4786-b5c0-331de997ff81",
+        "type_line": "Legendary Planeswalker — Vivien",
+        "mana_cost": "{4}{G}{G}",
+        "loyalty": "5"
+      },
+      "oracle_text": "+2: Put two +1/+1 counters on up to one target creature.\n−3: Target creature you control deals damage equal to its power to target creature you don't control.\n−9: Creatures you control get +4/+4 and gain trample until end of turn.",
+      "variants": [
+        "shock_0",
+        "shock_1",
+        "bolt_0",
+        "bolt_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

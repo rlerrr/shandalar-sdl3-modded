@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Goblin Haberdasher",
+  "csvid": 17981,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "6b390e06-e393-4ba5-aee6-6eb38bc0ee1c",
+        "type_line": "Creature — Goblin Hatificer",
+        "mana_cost": "{2}{R}"
+      },
+      "oracle_text": "Menace (This creature can't be blocked except by two or more creatures.)\nOther creatures you control wearing hats in their art have menace.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

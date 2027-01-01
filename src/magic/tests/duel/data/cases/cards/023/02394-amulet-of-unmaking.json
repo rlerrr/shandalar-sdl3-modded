@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Amulet of Unmaking",
+  "csvid": 2394,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "945d5351-ce7d-488c-bc63-269ad82b74cb",
+        "mana_cost": "{5}",
+        "type_line": "Artifact",
+        "survives_destroy": false
+      },
+      "oracle_text": "{5}, {T}, Exile this artifact: Exile target artifact, creature, or land. Activate only as a sorcery.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

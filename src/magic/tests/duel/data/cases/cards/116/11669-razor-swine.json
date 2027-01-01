@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Razor Swine",
+  "csvid": 11669,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "4d5649a1-5716-4560-a956-84300bf6a2f4",
+        "type_line": "Creature \u2014 Phyrexian Boar",
+        "power": "2",
+        "toughness": "1",
+        "keyword": "first strike"
+      },
+      "oracle_text": "First strike\nInfect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

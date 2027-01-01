@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Sidar Kondo of Jamuraa",
+  "csvid": 16629,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "331b6834-6bb4-40fa-b80b-22d67b34734f",
+        "type_line": "Legendary Creature — Human Knight",
+        "mana_cost": "{2}{G}{W}"
+      },
+      "oracle_text": "Flanking (Whenever a creature without flanking blocks this creature, the blocking creature gets -1/-1 until end of turn.)\nCreatures your opponents control without flying or reach can't block creatures with power 2 or less.\nPartner (You can have two commanders if both have partner.)",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

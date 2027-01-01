@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Jovial Evil",
+  "csvid": 692,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "274c5367-f02e-44a0-be8a-5ed03c831bda",
+        "mana_cost": "{2}{B}",
+        "target": "player",
+        "own": false
+      },
+      "oracle_text": "Jovial Evil deals X damage to target opponent, where X is twice the number of white creatures that player controls.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

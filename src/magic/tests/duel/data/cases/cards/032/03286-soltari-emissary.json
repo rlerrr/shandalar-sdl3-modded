@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Soltari Emissary",
+  "csvid": 3286,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "a8211eb1-332d-41c0-8086-4a18cd7a5832",
+        "mana_cost": "{1}{W}",
+        "type_line": "Creature — Soltari Soldier",
+        "power": "2",
+        "toughness": "1"
+      },
+      "oracle_text": "{W}: This creature gains shadow until end of turn. (It can block or be blocked by only creatures with shadow.)",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

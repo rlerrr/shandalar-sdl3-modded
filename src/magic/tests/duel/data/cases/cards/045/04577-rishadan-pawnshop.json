@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Rishadan Pawnshop",
+  "csvid": 4577,
+  "recipes": [
+    {
+      "family": "tap_ability_access",
+      "version": 2,
+      "params": {
+        "oracle_id": "9eef1d16-4405-40e0-8b8b-008e08aac4ac",
+        "type_line": "Artifact",
+        "ability": "{2}, {T}: Shuffle target nontoken permanent you control into its owner's library."
+      },
+      "oracle_text": "{2}, {T}: Shuffle target nontoken permanent you control into its owner's library.",
+      "variants": [
+        "matrix_0",
+        "matrix_1",
+        "tapped_0",
+        "tapped_1",
+        "short_0",
+        "short_1"
+      ]
+    }
+  ]
+}

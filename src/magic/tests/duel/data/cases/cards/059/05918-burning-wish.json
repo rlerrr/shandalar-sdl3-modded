@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Burning Wish",
+  "csvid": 5918,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "13a884b5-8970-4d71-9082-a8b6c8db9a01",
+        "type_line": "Sorcery",
+        "mana_cost": "{1}{R}"
+      },
+      "oracle_text": "You may reveal a sorcery card you own from outside the game and put it into your hand. Exile Burning Wish.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

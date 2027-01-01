@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "card": "Vraska, Golgari Queen",
+  "csvid": 19524,
+  "recipes": [
+    {
+      "family": "planeswalker_entry_damage",
+      "version": 2,
+      "params": {
+        "oracle_id": "131096a3-2d53-4ec2-96d3-fcb58e698a13",
+        "type_line": "Legendary Planeswalker — Vraska",
+        "mana_cost": "{2}{B}{G}",
+        "loyalty": "4"
+      },
+      "oracle_text": "+2: You may sacrifice another permanent. If you do, you gain 1 life and draw a card.\n−3: Destroy target nonland permanent with mana value 3 or less.\n−9: You get an emblem with \"Whenever a creature you control deals combat damage to a player, that player loses the game.\"",
+      "variants": [
+        "shock_0",
+        "shock_1",
+        "bolt_0",
+        "bolt_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

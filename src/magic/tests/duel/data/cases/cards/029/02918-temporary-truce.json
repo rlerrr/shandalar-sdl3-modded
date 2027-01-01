@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Temporary Truce",
+  "csvid": 2918,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "ffe6371c-d137-4062-8c6e-6e9794ab25bc",
+        "type_line": "Sorcery",
+        "mana_cost": "{1}{W}"
+      },
+      "oracle_text": "Each player may draw up to two cards. For each card less than two a player draws this way, that player gains 2 life.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

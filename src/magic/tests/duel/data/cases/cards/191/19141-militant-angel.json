@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Militant Angel",
+  "csvid": 19141,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "ad645324-204a-49d2-b128-f98eee7c9bb9",
+        "type_line": "Creature \u2014 Angel",
+        "power": "3",
+        "toughness": "4"
+      },
+      "oracle_text": "Flying, lifelink\nWhen this creature enters, create a number of 2/2 white Knight creature tokens with vigilance equal to the number of opponents you attacked this turn.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

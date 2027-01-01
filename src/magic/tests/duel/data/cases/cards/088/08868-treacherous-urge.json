@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Treacherous Urge",
+  "csvid": 8868,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "f44f2d2d-7899-4cf4-baf0-64d5bef60006",
+        "mana_cost": "{4}{B}",
+        "target": "player",
+        "own": false
+      },
+      "oracle_text": "Target opponent reveals their hand. You may put a creature card from it onto the battlefield under your control. That creature gains haste. Sacrifice it at the beginning of the next end step.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

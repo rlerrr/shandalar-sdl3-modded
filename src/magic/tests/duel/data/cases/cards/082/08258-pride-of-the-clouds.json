@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Pride of the Clouds",
+  "csvid": 8258,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "7d595158-73a8-4ebf-aac5-0b5193cef9b7",
+        "mana_cost": "{W}{U}",
+        "type_line": "Creature — Elemental Cat",
+        "power": "1",
+        "toughness": "1"
+      },
+      "oracle_text": "Flying\nThis creature gets +1/+1 for each other creature on the battlefield with flying.\nForecast — {2}{W}{U}, Reveal this creature from your hand: Create a 1/1 white and blue Bird creature token with flying. (Activate only during your upkeep and only once each turn.)",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

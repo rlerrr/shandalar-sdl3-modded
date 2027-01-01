@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Avid Reclaimer",
+  "csvid": 17088,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "a94bb381-74e2-488f-896d-a017a2b568ab",
+        "mana_cost": "{2}{G}",
+        "type_line": "Creature — Human Druid",
+        "power": "2",
+        "toughness": "2"
+      },
+      "oracle_text": "{T}: Add {G} or {U}. If you control a Nissa planeswalker, you gain 2 life.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

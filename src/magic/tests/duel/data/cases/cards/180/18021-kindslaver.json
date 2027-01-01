@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Kindslaver",
+  "csvid": 18021,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "ca391b1b-cd23-4028-887c-6ac06c067fc1",
+        "type_line": "Legendary Artifact",
+        "mana_cost": "{5}"
+      },
+      "oracle_text": "{5}, {T}, Sacrifice Kindslaver: A person outside the game controls target player during that player's next turn. Neither player may advise that person until the end of that turn.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

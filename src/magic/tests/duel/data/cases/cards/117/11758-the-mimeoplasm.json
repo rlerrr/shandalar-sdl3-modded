@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "The Mimeoplasm",
+  "csvid": 11758,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "55123455-d435-46d4-b0cd-0c1614343be2",
+        "type_line": "Legendary Creature — Ooze",
+        "mana_cost": "{2}{B}{G}{U}"
+      },
+      "oracle_text": "As The Mimeoplasm enters, you may exile two creature cards from graveyards. If you do, it enters as a copy of one of those cards with a number of additional +1/+1 counters on it equal to the power of the other card.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

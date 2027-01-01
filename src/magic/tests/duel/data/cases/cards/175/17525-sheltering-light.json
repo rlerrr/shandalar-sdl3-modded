@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Sheltering Light",
+  "csvid": 17525,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "551ac58e-3a27-4ee3-ac91-16873562c0bc",
+        "mana_cost": "{W}",
+        "target": "Grizzly Bears",
+        "own": false
+      },
+      "oracle_text": "Target creature gains indestructible until end of turn. Scry 1. (Damage and effects that say \"destroy\" don't destroy the creature.)",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

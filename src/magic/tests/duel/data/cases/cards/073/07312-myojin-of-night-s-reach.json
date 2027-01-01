@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Myojin of Night's Reach",
+  "csvid": 7312,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "5ac65688-0a74-4dc4-b6cb-12bdf8aed01e",
+        "type_line": "Legendary Creature — Spirit",
+        "mana_cost": "{5}{B}{B}{B}"
+      },
+      "oracle_text": "Myojin of Night's Reach enters with a divinity counter on it if you cast it from your hand.\nMyojin of Night's Reach has indestructible as long as it has a divinity counter on it.\nRemove a divinity counter from Myojin of Night's Reach: Each opponent discards their hand.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

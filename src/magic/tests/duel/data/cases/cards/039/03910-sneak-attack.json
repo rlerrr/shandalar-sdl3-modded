@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Sneak Attack",
+  "csvid": 3910,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "e7aee670-e6ac-4b3a-b3d1-7b7013db8f3d",
+        "type_line": "Enchantment",
+        "mana_cost": "{3}{R}"
+      },
+      "oracle_text": "{R}: You may put a creature card from your hand onto the battlefield. That creature gains haste. Sacrifice the creature at the beginning of the next end step.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

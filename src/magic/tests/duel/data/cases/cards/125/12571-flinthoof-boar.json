@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Flinthoof Boar",
+  "csvid": 12571,
+  "recipes": [
+    {
+      "family": "conditional_stats_control",
+      "version": 2,
+      "params": {
+        "oracle_id": "acb58839-2b26-4724-9e9b-b49b8217b13f",
+        "mana_cost": "{1}{G}",
+        "power": 2,
+        "toughness": 2,
+        "witnesses": [
+          [
+            "Mountain",
+            1,
+            1
+          ]
+        ]
+      },
+      "oracle_text": "This creature gets +1/+1 as long as you control a Mountain.\n{R}: This creature gains haste until end of turn. (It can attack and {T} this turn.)",
+      "variants": [
+        "0_own_0",
+        "0_own_1",
+        "0_opposing_0",
+        "0_opposing_1"
+      ]
+    }
+  ]
+}

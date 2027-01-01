@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Deeproot Waters",
+  "csvid": 17388,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "8e7b31eb-7a91-4992-b24a-d81173e1dbc8",
+        "type_line": "Enchantment",
+        "mana_cost": "{2}{U}"
+      },
+      "oracle_text": "Whenever you cast a Merfolk spell, create a 1/1 blue Merfolk creature token with hexproof. (A creature with hexproof can't be the target of spells or abilities your opponents control.)",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

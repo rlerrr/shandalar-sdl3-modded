@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Rousing of Souls",
+  "csvid": 14053,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "e5e42293-ce01-4872-be2a-a79ff4312992",
+        "type_line": "Sorcery",
+        "mana_cost": "{2}{W}"
+      },
+      "oracle_text": "Parley — Each player reveals the top card of their library. For each nonland card revealed this way, you create a 1/1 white Spirit creature token with flying. Then each player draws a card.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

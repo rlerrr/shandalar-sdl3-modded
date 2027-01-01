@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Golden Guardian",
+  "csvid": 18215,
+  "recipes": [
+    {
+      "family": "front_face_zones",
+      "version": 2,
+      "params": {
+        "oracle_id": "58afb897-4d57-4b53-a5c3-b532cb3d5180",
+        "front": "Golden Guardian",
+        "type_line": "Artifact Creature — Golem",
+        "mana_cost": "{4}",
+        "power": "4",
+        "toughness": "4",
+        "counter": "exclude",
+        "removal": true
+      },
+      "oracle_text": "Defender\n{2}: This creature fights another target creature you control. When this creature dies this turn, return it to the battlefield transformed under your control.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1",
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

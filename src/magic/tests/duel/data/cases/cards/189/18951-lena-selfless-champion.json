@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Lena, Selfless Champion",
+  "csvid": 18951,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "a8a8407c-d0e3-4311-82ed-1ab1f75159d9",
+        "type_line": "Legendary Creature — Human Knight",
+        "mana_cost": "{4}{W}{W}"
+      },
+      "oracle_text": "When Lena enters, create a 1/1 white Soldier creature token for each nontoken creature you control.\nSacrifice Lena: Creatures you control with power less than Lena's power gain indestructible until end of turn.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

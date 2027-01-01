@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Viridian Revel",
+  "csvid": 11405,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "c24b0c7d-1a4b-4eca-8d83-9e81ed3b3b27",
+        "type_line": "Enchantment",
+        "mana_cost": "{1}{G}{G}"
+      },
+      "oracle_text": "Whenever an artifact is put into an opponent's graveyard from the battlefield, you may draw a card.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

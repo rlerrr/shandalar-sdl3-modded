@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Scuttlegator",
+  "csvid": 19730,
+  "recipes": [
+    {
+      "family": "hybrid_counter_payment",
+      "version": 2,
+      "params": {
+        "oracle_id": "9bc0ca04-26ab-4743-bc65-0b5f4115c8f7",
+        "type_line": "Creature — Crab Turtle Crocodile",
+        "mana_cost": "{4}{G/U}{G/U}",
+        "creature": true,
+        "payments": [
+          "{4}{U}{U}",
+          "{4}{G}{U}",
+          "{4}{G}{G}"
+        ]
+      },
+      "oracle_text": "Defender\n{6}{G/U}{G/U}: Adapt 3. (If this creature has no +1/+1 counters on it, put three +1/+1 counters on it.)\nAs long as this creature has a +1/+1 counter on it, it can attack as though it didn't have defender.",
+      "variants": [
+        "split0_0",
+        "split0_1",
+        "split1_0",
+        "split1_1",
+        "split2_0",
+        "split2_1"
+      ]
+    }
+  ]
+}

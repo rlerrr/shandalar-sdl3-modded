@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Hinterland Drake",
+  "csvid": 16722,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "f457f182-69d0-468d-9bf0-7170363bac26",
+        "type_line": "Creature \u2014 Drake",
+        "power": "2",
+        "toughness": "3"
+      },
+      "oracle_text": "Flying\nThis creature can't block artifact creatures.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

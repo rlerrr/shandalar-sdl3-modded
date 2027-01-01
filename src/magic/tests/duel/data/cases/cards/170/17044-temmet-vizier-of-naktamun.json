@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Temmet, Vizier of Naktamun",
+  "csvid": 17044,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "e245d5c9-ae3a-4246-bd74-c6fed76b9fad",
+        "type_line": "Legendary Creature — Human Cleric",
+        "mana_cost": "{W}{U}"
+      },
+      "oracle_text": "At the beginning of combat on your turn, target creature token you control gets +1/+1 until end of turn and can't be blocked this turn.\nEmbalm {3}{W}{U} ({3}{W}{U}, Exile this card from your graveyard: Create a token that's a copy of it, except it's a white Zombie Human Cleric with no mana cost. Embalm only as a sorcery.)",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

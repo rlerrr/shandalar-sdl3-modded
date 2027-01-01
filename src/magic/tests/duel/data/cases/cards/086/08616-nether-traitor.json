@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Nether Traitor",
+  "csvid": 8616,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "6f16c3ac-a9b8-47e6-b18b-ae37c74d44a0",
+        "type_line": "Creature \u2014 Spirit",
+        "power": "1",
+        "toughness": "1",
+        "keyword": "haste"
+      },
+      "oracle_text": "Haste\nShadow (This creature can block or be blocked by only creatures with shadow.)\nWhenever another creature is put into your graveyard from the battlefield, you may pay {B}. If you do, return this card from your graveyard to the battlefield.",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Devoted Caretaker",
+  "csvid": 5540,
+  "recipes": [
+    {
+      "family": "tap_ability_access",
+      "version": 2,
+      "params": {
+        "oracle_id": "654bcf7f-9325-4a4b-8a50-41fdd2b7e514",
+        "type_line": "Creature \u2014 Human Cleric",
+        "ability": "{W}, {T}: Target permanent you control gains protection from instant spells and from sorcery spells until end of turn."
+      },
+      "oracle_text": "{W}, {T}: Target permanent you control gains protection from instant spells and from sorcery spells until end of turn.",
+      "variants": [
+        "matrix_0",
+        "matrix_1",
+        "tapped_0",
+        "tapped_1",
+        "fresh_0",
+        "fresh_1",
+        "short_0",
+        "short_1"
+      ]
+    }
+  ]
+}

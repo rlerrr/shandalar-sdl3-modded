@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Kraken of the Straits",
+  "csvid": 13745,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "c282581f-3d77-47ce-ac92-ed6217754e38",
+        "mana_cost": "{5}{U}{U}",
+        "type_line": "Creature — Kraken",
+        "power": "6",
+        "toughness": "6"
+      },
+      "oracle_text": "Creatures with power less than the number of Islands you control can't block this creature.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

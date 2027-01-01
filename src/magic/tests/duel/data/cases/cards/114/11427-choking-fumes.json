@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Choking Fumes",
+  "csvid": 11427,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "51bd7bc4-12cd-434e-8691-3123a018e634",
+        "type_line": "Instant",
+        "mana_cost": "{2}{W}"
+      },
+      "oracle_text": "Put a -1/-1 counter on each attacking creature.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

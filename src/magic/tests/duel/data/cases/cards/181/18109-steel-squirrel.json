@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Steel Squirrel",
+  "csvid": 18109,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "91207a94-640b-4e3e-a459-6d097e66418d",
+        "type_line": "Artifact Creature — Squirrel",
+        "mana_cost": "{2}"
+      },
+      "oracle_text": "Whenever you roll a 5 or higher on a die, this creature gets +X/+X until end of turn, where X is the result.\n{6}: Roll a six-sided die.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

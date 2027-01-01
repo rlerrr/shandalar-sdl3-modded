@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Cavalry Drillmaster",
+  "csvid": 18892,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "d89bbfe7-e7ef-4f1c-a6b5-6d8ef4079daa",
+        "type_line": "Creature — Human Knight",
+        "mana_cost": "{1}{W}"
+      },
+      "oracle_text": "When this creature enters, target creature gets +2/+0 and gains first strike until end of turn. (It deals combat damage before creatures without first strike.)",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

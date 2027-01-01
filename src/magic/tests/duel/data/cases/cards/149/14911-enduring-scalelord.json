@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Enduring Scalelord",
+  "csvid": 14911,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "270a21c1-4c44-46ef-8c4f-e08484f360e1",
+        "type_line": "Creature \u2014 Dragon",
+        "power": "4",
+        "toughness": "4"
+      },
+      "oracle_text": "Flying\nWhenever one or more +1/+1 counters are put on another creature you control, you may put a +1/+1 counter on this creature.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

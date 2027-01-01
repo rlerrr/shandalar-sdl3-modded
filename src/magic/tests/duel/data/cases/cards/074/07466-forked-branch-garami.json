@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Forked-Branch Garami",
+  "csvid": 7466,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "c918baa5-0e7c-4df2-8567-64a7fbef4df8",
+        "mana_cost": "{3}{G}{G}",
+        "type_line": "Creature — Spirit",
+        "power": "4",
+        "toughness": "4"
+      },
+      "oracle_text": "Soulshift 4, soulshift 4 (When this creature dies, you may return up to two target Spirit cards with mana value 4 or less from your graveyard to your hand.)",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

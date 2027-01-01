@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "card": "Mistmeadow Witch",
+  "csvid": 9606,
+  "recipes": [
+    {
+      "family": "hybrid_counter_payment",
+      "version": 2,
+      "params": {
+        "oracle_id": "38e274e2-bd04-48de-a1df-44f0ee987ba8",
+        "type_line": "Creature — Kithkin Wizard",
+        "mana_cost": "{1}{W/U}",
+        "creature": true,
+        "payments": [
+          "{1}{U}",
+          "{1}{W}"
+        ]
+      },
+      "oracle_text": "{2}{W}{U}: Exile target creature. Return that card to the battlefield under its owner's control at the beginning of the next end step.",
+      "variants": [
+        "split0_0",
+        "split0_1",
+        "split1_0",
+        "split1_1"
+      ]
+    }
+  ]
+}

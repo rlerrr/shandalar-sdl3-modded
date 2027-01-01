@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Triumph of Gerrard",
+  "csvid": 18544,
+  "recipes": [
+    {
+      "family": "saga_first_chapter",
+      "version": 2,
+      "params": {
+        "oracle_id": "426a5f3f-f161-49b3-97d0-02cda554752b",
+        "mana_cost": "{1}{W}",
+        "type_line": "Enchantment — Saga"
+      },
+      "oracle_text": "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI, II — Put a +1/+1 counter on target creature you control with the greatest power.\nIII — Target creature you control with the greatest power gains flying, first strike, and lifelink until end of turn.",
+      "variants": [
+        "entry_0",
+        "entry_1",
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1"
+      ]
+    }
+  ]
+}

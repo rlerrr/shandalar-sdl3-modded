@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Leapfrog",
+  "csvid": 19420,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "6614dbe5-d7c7-4a51-91db-912764050269",
+        "type_line": "Creature — Frog",
+        "mana_cost": "{2}{U}"
+      },
+      "oracle_text": "This creature has flying as long as you've cast an instant or sorcery spell this turn.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

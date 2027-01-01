@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Entangler",
+  "csvid": 4821,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "285cf707-df0c-4eb9-8f60-5d052ee8eb8c",
+        "mana_cost": "{2}{W}{W}",
+        "target": "Grizzly Bears",
+        "own": false
+      },
+      "oracle_text": "Enchant creature\nEnchanted creature can block any number of creatures.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

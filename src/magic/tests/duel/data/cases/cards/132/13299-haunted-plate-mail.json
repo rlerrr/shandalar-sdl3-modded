@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Haunted Plate Mail",
+  "csvid": 13299,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "84594f86-724b-4f6b-b374-2265a00db566",
+        "mana_cost": "{4}",
+        "type_line": "Artifact — Equipment",
+        "survives_destroy": false
+      },
+      "oracle_text": "Equipped creature gets +4/+4.\n{0}: Until end of turn, this permanent becomes a 4/4 Spirit artifact creature that's no longer an Equipment. Activate only if you control no creatures.\nEquip {4} ({4}: Attach to target creature you control. Equip only as a sorcery.)",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

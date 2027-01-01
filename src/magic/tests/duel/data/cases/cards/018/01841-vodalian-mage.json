@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Vodalian Mage",
+  "csvid": 1841,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "8dee4577-0315-4c9f-ab1c-0c68e2ab6a76",
+        "mana_cost": "{2}{U}",
+        "type_line": "Creature — Merfolk Wizard",
+        "power": "1",
+        "toughness": "1"
+      },
+      "oracle_text": "{U}, {T}: Counter target spell unless its controller pays {1}.",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

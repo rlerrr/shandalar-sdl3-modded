@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Animus of Predation",
+  "csvid": 16282,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "70ff487d-96b3-4322-9975-59bf3c6b517f",
+        "type_line": "Creature — Avatar",
+        "mana_cost": "{4}{G}"
+      },
+      "oracle_text": "Draft this card face up.\nAs you draft a card, you may remove it from the draft face up. (It isn't in your card pool.)\nIf you removed a creature card with flying from the draft with cards named Animus of Predation, this creature has flying. The same is true for first strike, double strike, deathtouch, haste, hexproof, indestructible, lifelink, menace, reach, and vigilance.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

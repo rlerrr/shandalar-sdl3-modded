@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Magosi, the Waterveil",
+  "csvid": 10601,
+  "recipes": [
+    {
+      "family": "land_play_limits",
+      "version": 2,
+      "params": {
+        "oracle_id": "4bdffa67-e6b3-4588-b76e-c11db6f043ca",
+        "type_line": "Land",
+        "tapped": true,
+        "sacrifice": false,
+        "gain": 0
+      },
+      "oracle_text": "This land enters tapped.\n{T}: Add {U}.\n{U}, {T}: Put an eon counter on this land. Skip your next turn.\n{T}, Remove an eon counter from this land and return it to its owner's hand: Take an extra turn after this one.",
+      "variants": [
+        "spent_0",
+        "spent_1",
+        "offturn_0",
+        "offturn_1",
+        "play_0",
+        "play_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

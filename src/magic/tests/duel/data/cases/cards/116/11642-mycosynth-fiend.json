@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Mycosynth Fiend",
+  "csvid": 11642,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "e7c4bc25-806c-4a75-85bf-a0e66308d5d8",
+        "type_line": "Creature — Phyrexian Horror",
+        "mana_cost": "{2}{G}"
+      },
+      "oracle_text": "This creature gets +1/+1 for each poison counter your opponents have.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

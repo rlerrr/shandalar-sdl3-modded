@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Archangel of Tithes",
+  "csvid": 15081,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "ff5caed4-0276-476d-8fae-edae2536df7f",
+        "type_line": "Creature — Angel",
+        "mana_cost": "{1}{W}{W}{W}"
+      },
+      "oracle_text": "Flying\nAs long as this creature is untapped, creatures can't attack you or planeswalkers you control unless their controller pays {1} for each of those creatures.\nAs long as this creature is attacking, creatures can't block unless their controller pays {1} for each of those creatures.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

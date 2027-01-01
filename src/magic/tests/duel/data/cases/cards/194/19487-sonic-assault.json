@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Sonic Assault",
+  "csvid": 19487,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "dfe9e485-c070-4efd-8c35-69d4eb3f58e4",
+        "mana_cost": "{1}{U}{R}",
+        "target": "Grizzly Bears",
+        "own": false
+      },
+      "oracle_text": "Tap target creature. Sonic Assault deals 2 damage to that creature's controller.\nJump-start (You may cast this card from your graveyard by discarding a card in addition to paying its other costs. Then exile this card.)",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

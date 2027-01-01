@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Sphinx of the Guildpact",
+  "csvid": 19753,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "5b410473-1df9-4d16-9b4d-c3ca8e4635b7",
+        "type_line": "Artifact Creature — Sphinx",
+        "mana_cost": "{7}"
+      },
+      "oracle_text": "Sphinx of the Guildpact is all colors.\nFlying\nHexproof from monocolored (This creature can't be the target of monocolored spells or abilities your opponents control.)",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

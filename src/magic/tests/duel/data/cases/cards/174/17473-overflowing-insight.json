@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Overflowing Insight",
+  "csvid": 17473,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "ff03a063-9634-4746-a208-9dbcde5c6bdb",
+        "mana_cost": "{4}{U}{U}{U}",
+        "target": "player",
+        "own": false
+      },
+      "oracle_text": "Target player draws seven cards.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

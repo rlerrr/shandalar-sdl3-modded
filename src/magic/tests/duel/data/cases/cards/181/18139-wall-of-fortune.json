@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Wall of Fortune",
+  "csvid": 18139,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "00378902-90f3-465a-b917-23c0e81a7400",
+        "type_line": "Artifact Creature — Wall",
+        "mana_cost": "{1}{U}"
+      },
+      "oracle_text": "Defender\nYou may tap an untapped Wall you control to have any player reroll a die that player rolled.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Contraption Cannon",
+  "csvid": 17934,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "56f998bb-9b06-4622-9b11-5572dd875314",
+        "type_line": "Artifact",
+        "mana_cost": "{4}"
+      },
+      "oracle_text": "{2}, Sacrifice this artifact: It deals damage to any target equal to the number of Contraptions you control.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

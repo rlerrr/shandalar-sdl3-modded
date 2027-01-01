@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Town Gossipmonger",
+  "csvid": 15995,
+  "recipes": [
+    {
+      "family": "front_face_zones",
+      "version": 2,
+      "params": {
+        "oracle_id": "8a8e225b-14e4-464f-bebe-89b4c9be7fe1",
+        "front": "Town Gossipmonger",
+        "type_line": "Creature — Human",
+        "mana_cost": "{W}",
+        "power": "1",
+        "toughness": "1",
+        "counter": "exclude",
+        "removal": true
+      },
+      "oracle_text": "{T}, Tap an untapped creature you control: Transform this creature.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1",
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

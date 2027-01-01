@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Thelonite Druid",
+  "csvid": 1831,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "adbc8970-1bbc-4f30-9a2e-eebaf074eae6",
+        "mana_cost": "{2}{G}",
+        "type_line": "Creature — Human Cleric Druid",
+        "power": "1",
+        "toughness": "1"
+      },
+      "oracle_text": "{1}{G}, {T}, Sacrifice a creature: Forests you control become 2/3 creatures until end of turn. They're still lands.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

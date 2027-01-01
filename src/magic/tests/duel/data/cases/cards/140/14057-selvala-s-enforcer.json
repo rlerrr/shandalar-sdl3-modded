@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Selvala's Enforcer",
+  "csvid": 14057,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "8ee2dd43-cda2-4cb7-9e4b-1946d5b7467e",
+        "type_line": "Creature — Elf Warrior",
+        "mana_cost": "{3}{G}"
+      },
+      "oracle_text": "Parley — When this creature enters, each player reveals the top card of their library. For each nonland card revealed this way, put a +1/+1 counter on this creature. Then each player draws a card.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Horncaller's Chant",
+  "csvid": 12746,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "8c069834-ed89-4298-989b-e67036d56196",
+        "type_line": "Sorcery",
+        "mana_cost": "{7}{G}"
+      },
+      "oracle_text": "Create a 4/4 green Rhino creature token with trample, then populate. (Create a token that's a copy of a creature token you control.)",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

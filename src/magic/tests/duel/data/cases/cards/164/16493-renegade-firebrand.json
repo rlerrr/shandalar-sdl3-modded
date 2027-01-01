@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Renegade Firebrand",
+  "csvid": 16493,
+  "recipes": [
+    {
+      "family": "conditional_stats_control",
+      "version": 2,
+      "params": {
+        "oracle_id": "d4b0a6e6-937d-428a-a469-bc09c30ac276",
+        "mana_cost": "{2}{R}",
+        "power": 3,
+        "toughness": 2,
+        "witnesses": [
+          [
+            "Chandra Nalaar",
+            1,
+            0
+          ]
+        ]
+      },
+      "oracle_text": "As long as you control a Chandra planeswalker, this creature gets +1/+0 and has first strike. (It deals combat damage before creatures without first strike.)",
+      "variants": [
+        "0_own_0",
+        "0_own_1",
+        "0_opposing_0",
+        "0_opposing_1"
+      ]
+    }
+  ]
+}

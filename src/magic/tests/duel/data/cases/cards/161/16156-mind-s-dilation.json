@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Mind's Dilation",
+  "csvid": 16156,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "d4b5e09b-9ca2-4b51-a4f8-080741810df8",
+        "type_line": "Enchantment",
+        "mana_cost": "{5}{U}{U}"
+      },
+      "oracle_text": "Whenever an opponent casts their first spell each turn, that player exiles the top card of their library. If it's a nonland card, you may cast it without paying its mana cost.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

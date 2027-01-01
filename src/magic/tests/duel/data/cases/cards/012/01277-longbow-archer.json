@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Longbow Archer",
+  "csvid": 1277,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "51531db1-ba59-4ccc-9a91-54de2887fc8b",
+        "type_line": "Creature \u2014 Human Soldier Archer",
+        "power": "2",
+        "toughness": "2",
+        "keyword": "reach"
+      },
+      "oracle_text": "Reach (This creature can block creatures with flying.)\nFirst strike",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Ruhan of the Fomori",
+  "csvid": 11761,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "82d109ea-3421-46eb-9bbf-f7f28b548ea6",
+        "mana_cost": "{1}{U}{R}{W}",
+        "type_line": "Legendary Creature — Giant Warrior",
+        "power": "7",
+        "toughness": "7"
+      },
+      "oracle_text": "At the beginning of combat on your turn, choose an opponent at random. Ruhan attacks that player this combat if able.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

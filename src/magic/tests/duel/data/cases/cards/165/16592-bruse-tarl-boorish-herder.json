@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Bruse Tarl, Boorish Herder",
+  "csvid": 16592,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "e39a1f6b-6b13-4a8b-ac0c-63ede4636812",
+        "type_line": "Legendary Creature — Human Ally",
+        "mana_cost": "{2}{R}{W}"
+      },
+      "oracle_text": "Whenever Bruse Tarl enters or attacks, target creature you control gains double strike and lifelink until end of turn.\nPartner (You can have two commanders if both have partner.)",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

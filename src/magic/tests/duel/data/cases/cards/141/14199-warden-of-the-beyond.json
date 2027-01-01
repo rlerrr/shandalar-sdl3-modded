@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Warden of the Beyond",
+  "csvid": 14199,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "6e9d5e5e-d571-4a1a-be8c-6672fd6b582f",
+        "type_line": "Creature \u2014 Human Wizard",
+        "power": "2",
+        "toughness": "2",
+        "keyword": "vigilance"
+      },
+      "oracle_text": "Vigilance (Attacking doesn't cause this creature to tap.)\nThis creature gets +2/+2 as long as an opponent owns a card in exile.",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

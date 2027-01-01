@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Mountain Titan",
+  "csvid": 2042,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "160c8e94-ccf9-4058-b7fd-04529456f0fa",
+        "type_line": "Creature — Giant",
+        "mana_cost": "{2}{B}{R}"
+      },
+      "oracle_text": "{1}{R}{R}: Until end of turn, whenever you cast a black spell, put a +1/+1 counter on this creature.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

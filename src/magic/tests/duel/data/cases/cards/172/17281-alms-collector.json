@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Alms Collector",
+  "csvid": 17281,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "278e51fe-3cd9-4c82-bd81-2164771f8611",
+        "type_line": "Creature — Cat Cleric",
+        "mana_cost": "{3}{W}"
+      },
+      "oracle_text": "Flash\nIf an opponent would draw two or more cards, instead you and that player each draw a card.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

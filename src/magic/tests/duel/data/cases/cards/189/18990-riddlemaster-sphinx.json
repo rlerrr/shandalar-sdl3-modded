@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Riddlemaster Sphinx",
+  "csvid": 18990,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "29f61caf-1aba-40cd-aff6-c3685a0997d7",
+        "type_line": "Creature \u2014 Sphinx",
+        "power": "5",
+        "toughness": "5"
+      },
+      "oracle_text": "Flying (This creature can't be blocked except by creatures with flying or reach.)\nWhen this creature enters, you may return target creature an opponent controls to its owner's hand.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

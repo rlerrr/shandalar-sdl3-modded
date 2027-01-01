@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Summary Dismissal",
+  "csvid": 16207,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "f69d65e0-4d8a-4e27-b4dd-dd8c50acb8eb",
+        "type_line": "Instant",
+        "mana_cost": "{2}{U}{U}"
+      },
+      "oracle_text": "Exile all other spells and counter all abilities.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

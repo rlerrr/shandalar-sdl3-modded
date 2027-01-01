@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Simic Manipulator",
+  "csvid": 13060,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "8f06fcc9-9018-4c55-af63-c44350a6cfeb",
+        "type_line": "Creature — Mutant Wizard",
+        "mana_cost": "{1}{U}{U}"
+      },
+      "oracle_text": "Evolve (Whenever a creature you control enters, if that creature has greater power or toughness than this creature, put a +1/+1 counter on this creature.)\n{T}, Remove one or more +1/+1 counters from this creature: Gain control of target creature with power less than or equal to the number of +1/+1 counters removed this way.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Tenth District Guard",
+  "csvid": 19502,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "83ce0859-cb88-45dd-8485-3317792235de",
+        "type_line": "Creature — Human Soldier",
+        "mana_cost": "{1}{W}"
+      },
+      "oracle_text": "When this creature enters, target creature gets +0/+1 until end of turn.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Jalum Grifter",
+  "csvid": 17786,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "fc127648-0f52-4219-990e-39abd7004bf2",
+        "type_line": "Legendary Creature — Devil",
+        "mana_cost": "{3}{R}{R}"
+      },
+      "oracle_text": "{1}{R}, {T}: Shuffle Jalum Grifter and two lands you control face down. Target opponent chooses one of those cards. Turn the cards face up. If they chose Jalum Grifter, sacrifice it. Otherwise, destroy target permanent.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

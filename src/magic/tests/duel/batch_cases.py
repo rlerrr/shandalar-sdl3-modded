@@ -8,7 +8,7 @@ import time
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from run_cases import ACCEPTED_STATUSES, child_launch, classify_outcome, process_outcome, run_case
+from run_cases import ACCEPTED_STATUSES, child_launch, classify_outcome, process_outcome, run_case, with_crash_code
 
 
 def read_journal(path, names):
@@ -130,6 +130,8 @@ def run_batch(args, cases, baseline, unimplemented, batch_index):
                     kind, count = "passed", 0
                     if "DUEL_HARNESS_ERROR:" in detail:
                         kind, count = process_outcome(1, Path("__missing_batch_xml__"), detail)
+            if record.get("incomplete"):
+                detail = with_crash_code(detail, kind, code)
             status = classify_outcome(name, kind, count, detail, baseline, unimplemented)
             result = dict(case, status=status, failure_kind=kind, assertion_count=count,
                           exit_code=code, elapsed_seconds=record.get("elapsed_ms", 0)/1000,

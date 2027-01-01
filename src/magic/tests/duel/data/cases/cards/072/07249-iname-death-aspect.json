@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Iname, Death Aspect",
+  "csvid": 7249,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "46c7f465-304c-4c4b-a1f6-9707706dbf94",
+        "type_line": "Legendary Creature — Spirit",
+        "mana_cost": "{4}{B}{B}"
+      },
+      "oracle_text": "When Iname enters, you may search your library for any number of Spirit cards, put them into your graveyard, then shuffle.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

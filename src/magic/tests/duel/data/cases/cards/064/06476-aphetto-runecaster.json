@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Aphetto Runecaster",
+  "csvid": 6476,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "949eb86a-94b2-4c9f-8040-f4ad8e1a7e33",
+        "mana_cost": "{3}{U}",
+        "type_line": "Creature — Human Wizard",
+        "power": "2",
+        "toughness": "3"
+      },
+      "oracle_text": "Whenever a permanent is turned face up, you may draw a card.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

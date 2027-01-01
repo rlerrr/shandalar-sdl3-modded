@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Baron Von Count",
+  "csvid": 17913,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "9e6ea8d0-616c-4b29-adf6-0a78625c0476",
+        "type_line": "Legendary Creature — Human Villain",
+        "mana_cost": "{1}{B}{R}"
+      },
+      "oracle_text": "Baron Von Count enters with a doom counter on \"5.\"\nWhenever you cast a spell with the indicated numeral in its mana cost, text box, power, or toughness, move the doom counter one numeral to the left.\nWhen the doom counter moves from \"1,\" destroy target player and put that doom counter on \"5.\"",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

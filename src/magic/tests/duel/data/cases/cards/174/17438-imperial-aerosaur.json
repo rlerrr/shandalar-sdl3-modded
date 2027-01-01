@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Imperial Aerosaur",
+  "csvid": 17438,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "6889a555-6fde-4728-9cf2-715f0730efb7",
+        "type_line": "Creature \u2014 Dinosaur",
+        "power": "3",
+        "toughness": "3"
+      },
+      "oracle_text": "Flying\nWhen this creature enters, another target creature you control gets +1/+1 and gains flying until end of turn.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

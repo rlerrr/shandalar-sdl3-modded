@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Warrior Angel",
+  "csvid": 1662,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "97140551-341a-40a1-93fe-0fcaa0c3be33",
+        "type_line": "Creature \u2014 Angel Warrior",
+        "power": "3",
+        "toughness": "4"
+      },
+      "oracle_text": "Flying\nWhenever this creature deals damage, you gain that much life.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

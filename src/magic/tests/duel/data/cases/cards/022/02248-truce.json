@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Truce",
+  "csvid": 2248,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "fe4aa72b-f176-461a-aca0-1519721609b2",
+        "type_line": "Instant",
+        "mana_cost": "{2}{W}"
+      },
+      "oracle_text": "Each player may draw up to two cards. For each card less than two a player draws this way, that player gains 2 life.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

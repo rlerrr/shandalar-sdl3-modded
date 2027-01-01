@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Naban, Dean of Iteration",
+  "csvid": 18470,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "cffb9b7f-d52c-43e0-a4a6-b06dea83eb53",
+        "type_line": "Legendary Creature — Human Wizard",
+        "mana_cost": "{1}{U}"
+      },
+      "oracle_text": "If a Wizard you control entering causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

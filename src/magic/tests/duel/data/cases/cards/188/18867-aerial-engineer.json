@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Aerial Engineer",
+  "csvid": 18867,
+  "recipes": [
+    {
+      "family": "conditional_stats_control",
+      "version": 2,
+      "params": {
+        "oracle_id": "27f5969e-d613-4cbc-87af-98899bb5c58a",
+        "mana_cost": "{2}{W}{U}",
+        "power": 2,
+        "toughness": 4,
+        "witnesses": [
+          [
+            "Ornithopter",
+            2,
+            0
+          ]
+        ]
+      },
+      "oracle_text": "As long as you control an artifact, this creature gets +2/+0 and has flying.",
+      "variants": [
+        "0_own_0",
+        "0_own_1",
+        "0_opposing_0",
+        "0_opposing_1"
+      ]
+    }
+  ]
+}

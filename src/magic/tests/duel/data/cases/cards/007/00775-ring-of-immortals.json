@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Ring of Immortals",
+  "csvid": 775,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "468a8c2e-0cc2-4108-809d-42ca1eb25ff2",
+        "mana_cost": "{5}",
+        "type_line": "Artifact",
+        "survives_destroy": false
+      },
+      "oracle_text": "{3}, {T}: Counter target instant or Aura spell that targets a permanent you control.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Moonlight Bargain",
+  "csvid": 7906,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "444dea65-9be7-4b64-afd1-eebe44b285be",
+        "type_line": "Instant",
+        "mana_cost": "{3}{B}{B}"
+      },
+      "oracle_text": "Look at the top five cards of your library. For each card, put that card into your graveyard unless you pay 2 life. Then put the rest into your hand.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

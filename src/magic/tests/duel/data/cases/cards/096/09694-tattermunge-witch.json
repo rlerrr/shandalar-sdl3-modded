@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "card": "Tattermunge Witch",
+  "csvid": 9694,
+  "recipes": [
+    {
+      "family": "hybrid_counter_payment",
+      "version": 2,
+      "params": {
+        "oracle_id": "b1696989-7f00-41ec-82a4-fd10aed7a7f9",
+        "type_line": "Creature — Goblin Shaman",
+        "mana_cost": "{1}{R/G}",
+        "creature": true,
+        "payments": [
+          "{1}{G}",
+          "{1}{R}"
+        ]
+      },
+      "oracle_text": "{R}{G}: Each blocked creature gets +1/+0 and gains trample until end of turn.",
+      "variants": [
+        "split0_0",
+        "split0_1",
+        "split1_0",
+        "split1_1"
+      ]
+    }
+  ]
+}

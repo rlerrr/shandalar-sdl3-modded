@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Flurry of Wings",
+  "csvid": 10278,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "259b3d11-02e2-43c6-9eed-4ffabb6f9fcf",
+        "type_line": "Instant",
+        "mana_cost": "{G}{W}{U}"
+      },
+      "oracle_text": "Create X 1/1 white Bird Soldier creature tokens with flying, where X is the number of attacking creatures.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

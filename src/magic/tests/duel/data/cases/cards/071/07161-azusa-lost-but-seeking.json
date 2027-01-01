@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Azusa, Lost but Seeking",
+  "csvid": 7161,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "6c2c8bf3-9bf8-4a86-89d3-3bb36260dc51",
+        "mana_cost": "{2}{G}",
+        "type_line": "Legendary Creature — Human Monk",
+        "power": "1",
+        "toughness": "2"
+      },
+      "oracle_text": "You may play two additional lands on each of your turns.",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

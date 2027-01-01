@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Collected Company",
+  "csvid": 14868,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "0bbcb563-09b3-499d-a9cc-3a6d7501dd81",
+        "type_line": "Instant",
+        "mana_cost": "{3}{G}"
+      },
+      "oracle_text": "Look at the top six cards of your library. Put up to two creature cards with mana value 3 or less from among them onto the battlefield. Put the rest on the bottom of your library in any order.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

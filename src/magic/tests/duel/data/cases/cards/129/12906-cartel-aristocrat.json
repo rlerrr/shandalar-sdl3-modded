@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Cartel Aristocrat",
+  "csvid": 12906,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "9603e553-f72d-40bf-94ab-596afb7d6db3",
+        "type_line": "Creature — Human Advisor",
+        "mana_cost": "{W}{B}"
+      },
+      "oracle_text": "Sacrifice another creature: This creature gains protection from the color of your choice until end of turn.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

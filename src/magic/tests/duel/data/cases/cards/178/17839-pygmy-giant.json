@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Pygmy Giant",
+  "csvid": 17839,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "e00ef3d4-bee7-4bdb-9e25-f0068bbe142d",
+        "type_line": "Creature — Giant",
+        "mana_cost": "{1}{R}{R}"
+      },
+      "oracle_text": "{R}, {T}, Sacrifice a creature: This creature deals X damage to target creature, where X is a number in the sacrificed creature's text box.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Myojin of Seeing Winds",
+  "csvid": 7313,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "87f746a3-ca6b-404e-99cc-290a0b23f9c4",
+        "type_line": "Legendary Creature — Spirit",
+        "mana_cost": "{7}{U}{U}{U}"
+      },
+      "oracle_text": "Myojin of Seeing Winds enters with a divinity counter on it if you cast it from your hand.\nMyojin of Seeing Winds has indestructible as long as it has a divinity counter on it.\nRemove a divinity counter from Myojin of Seeing Winds: Draw a card for each permanent you control.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

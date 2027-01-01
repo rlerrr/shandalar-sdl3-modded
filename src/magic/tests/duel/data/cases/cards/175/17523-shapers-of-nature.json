@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Shapers of Nature",
+  "csvid": 17523,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "744f79da-240f-4d14-a98c-e2796645ae88",
+        "mana_cost": "{1}{G}{U}",
+        "type_line": "Creature — Merfolk Shaman",
+        "power": "3",
+        "toughness": "3"
+      },
+      "oracle_text": "{3}{G}: Put a +1/+1 counter on target creature.\n{2}{U}, Remove a +1/+1 counter from a creature you control: Draw a card.",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

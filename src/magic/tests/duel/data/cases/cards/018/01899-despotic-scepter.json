@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "card": "Despotic Scepter",
+  "csvid": 1899,
+  "recipes": [
+    {
+      "family": "tap_ability_access",
+      "version": 2,
+      "params": {
+        "oracle_id": "34a85d7f-d4ea-4a0f-aa4c-bf0b0f4987bf",
+        "type_line": "Artifact",
+        "ability": "{T}: Destroy target permanent you own. It can't be regenerated."
+      },
+      "oracle_text": "{T}: Destroy target permanent you own. It can't be regenerated.",
+      "variants": [
+        "matrix_0",
+        "matrix_1",
+        "tapped_0",
+        "tapped_1"
+      ]
+    }
+  ]
+}

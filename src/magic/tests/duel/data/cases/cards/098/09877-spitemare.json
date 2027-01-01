@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Spitemare",
+  "csvid": 9877,
+  "recipes": [
+    {
+      "family": "hybrid_counter_payment",
+      "version": 2,
+      "params": {
+        "oracle_id": "cf4d8b19-fd11-4200-9871-896772019f4c",
+        "type_line": "Creature — Elemental",
+        "mana_cost": "{2}{R/W}{R/W}",
+        "creature": true,
+        "payments": [
+          "{2}{W}{W}",
+          "{2}{R}{W}",
+          "{2}{R}{R}"
+        ]
+      },
+      "oracle_text": "Whenever this creature is dealt damage, it deals that much damage to any target.",
+      "variants": [
+        "split0_0",
+        "split0_1",
+        "split1_0",
+        "split1_1",
+        "split2_0",
+        "split2_1"
+      ]
+    }
+  ]
+}

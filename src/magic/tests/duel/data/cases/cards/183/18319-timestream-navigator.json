@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Timestream Navigator",
+  "csvid": 18319,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "d0896996-ee31-402e-b642-4e7cca4929fe",
+        "type_line": "Creature — Human Pirate Wizard",
+        "mana_cost": "{1}{U}"
+      },
+      "oracle_text": "Ascend (If you control ten or more permanents, you get the city's blessing for the rest of the game.)\n{2}{U}{U}, {T}, Put this creature on the bottom of its owner's library: Take an extra turn after this one. Activate only if you have the city's blessing.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

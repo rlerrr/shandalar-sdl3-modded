@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Glaring Spotlight",
+  "csvid": 12958,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "21570481-190e-4cfa-a5fd-a0642e2af569",
+        "type_line": "Artifact",
+        "mana_cost": "{1}"
+      },
+      "oracle_text": "Creatures your opponents control with hexproof can be the targets of spells and abilities you control as though they didn't have hexproof.\n{3}, Sacrifice this artifact: Creatures you control gain hexproof until end of turn and can't be blocked this turn.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

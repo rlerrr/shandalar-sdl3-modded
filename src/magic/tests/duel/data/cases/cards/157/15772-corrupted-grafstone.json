@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Corrupted Grafstone",
+  "csvid": 15772,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "4c702b96-3288-435d-9154-5b7454419896",
+        "type_line": "Artifact",
+        "mana_cost": "{2}"
+      },
+      "oracle_text": "This artifact enters tapped.\n{T}: Choose a color of a card in your graveyard. Add one mana of that color.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

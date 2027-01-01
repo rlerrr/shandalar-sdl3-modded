@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Flesh Reaver",
+  "csvid": 3770,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "a143fdfe-f1aa-4eab-8c81-8c72a4dc1695",
+        "mana_cost": "{1}{B}",
+        "type_line": "Creature — Phyrexian Horror",
+        "power": "4",
+        "toughness": "4"
+      },
+      "oracle_text": "Whenever this creature deals damage to a creature or opponent, this creature deals that much damage to you.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

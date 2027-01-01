@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Hour of Devastation",
+  "csvid": 17153,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "b9ea0d4c-cd71-4817-8213-96899e1a14bb",
+        "type_line": "Sorcery",
+        "mana_cost": "{3}{R}{R}"
+      },
+      "oracle_text": "All creatures lose indestructible until end of turn. Hour of Devastation deals 5 damage to each creature and each non-Bolas planeswalker.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

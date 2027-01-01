@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Ensnaring Bridge",
+  "csvid": 965,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "dade5835-ccaf-45e3-b9a3-46017e0384b3",
+        "type_line": "Artifact",
+        "mana_cost": "{3}"
+      },
+      "oracle_text": "Creatures with power greater than the number of cards in your hand can't attack.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Ashes of the Abhorrent",
+  "csvid": 17346,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "a75d5b54-5cc9-49c4-8e8c-3bef22d4c01c",
+        "type_line": "Enchantment",
+        "mana_cost": "{1}{W}"
+      },
+      "oracle_text": "Players can't cast spells from graveyards or activate abilities of cards in graveyards.\nWhenever a creature dies, you gain 1 life.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

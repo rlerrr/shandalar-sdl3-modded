@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Call to Arms",
+  "csvid": 1884,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "72eaaa73-3263-46e9-aa86-5862d3aed20a",
+        "type_line": "Enchantment",
+        "mana_cost": "{1}{W}"
+      },
+      "oracle_text": "As this enchantment enters, choose a color and an opponent.\nWhite creatures get +1/+1 as long as the chosen color is the most common color among nontoken permanents the chosen player controls but isn't tied for most common.\nWhen the chosen color isn't the most common color among nontoken permanents the chosen player controls or is tied for most common, sacrifice this enchantment.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

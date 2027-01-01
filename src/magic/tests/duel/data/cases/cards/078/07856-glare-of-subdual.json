@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Glare of Subdual",
+  "csvid": 7856,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "bcfc112e-0482-4616-8ca9-32338a37fa82",
+        "mana_cost": "{2}{G}{W}",
+        "type_line": "Enchantment",
+        "survives_destroy": false
+      },
+      "oracle_text": "Tap an untapped creature you control: Tap target artifact or creature.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

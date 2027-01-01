@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Chrome Mox",
+  "csvid": 6632,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "ec3d4466-547c-4e02-b1b5-a156ec4637e9",
+        "type_line": "Artifact",
+        "mana_cost": "{0}"
+      },
+      "oracle_text": "Imprint — When this artifact enters, you may exile a nonartifact, nonland card from your hand.\n{T}: Add one mana of any of the exiled card's colors.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

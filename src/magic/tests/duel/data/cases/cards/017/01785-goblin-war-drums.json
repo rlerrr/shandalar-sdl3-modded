@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Goblin War Drums",
+  "csvid": 1785,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "29c21edd-781b-448e-824a-17bc8b8f4077",
+        "mana_cost": "{2}{R}",
+        "type_line": "Enchantment",
+        "survives_destroy": false
+      },
+      "oracle_text": "Creatures you control have menace. (They can't be blocked except by two or more creatures.)",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

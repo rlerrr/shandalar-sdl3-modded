@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Whalebone Glider",
+  "csvid": 2153,
+  "recipes": [
+    {
+      "family": "tap_ability_access",
+      "version": 2,
+      "params": {
+        "oracle_id": "a65fadeb-c9bc-409f-8e90-ff8e55485a4c",
+        "type_line": "Artifact",
+        "ability": "{2}, {T}: Target creature with power 3 or less gains flying until end of turn."
+      },
+      "oracle_text": "{2}, {T}: Target creature with power 3 or less gains flying until end of turn.",
+      "variants": [
+        "matrix_0",
+        "matrix_1",
+        "tapped_0",
+        "tapped_1",
+        "short_0",
+        "short_1"
+      ]
+    }
+  ]
+}

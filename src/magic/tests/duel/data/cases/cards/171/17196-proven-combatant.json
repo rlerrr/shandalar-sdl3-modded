@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Proven Combatant",
+  "csvid": 17196,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "24ce3dbe-2b61-43a6-ab16-32b37e385127",
+        "mana_cost": "{U}",
+        "type_line": "Creature — Human Warrior",
+        "power": "1",
+        "toughness": "1"
+      },
+      "oracle_text": "Eternalize {4}{U}{U} ({4}{U}{U}, Exile this card from your graveyard: Create a token that's a copy of it, except it's a 4/4 black Zombie Human Warrior with no mana cost. Eternalize only as a sorcery.)",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

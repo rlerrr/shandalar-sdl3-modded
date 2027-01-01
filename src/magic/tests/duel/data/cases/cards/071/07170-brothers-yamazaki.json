@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Brothers Yamazaki",
+  "csvid": 7170,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "5c820811-1775-4ea4-b003-721750a4d90f",
+        "mana_cost": "{2}{R}",
+        "type_line": "Legendary Creature — Human Samurai",
+        "power": "2",
+        "toughness": "1"
+      },
+      "oracle_text": "Bushido 1 (Whenever this creature blocks or becomes blocked, it gets +1/+1 until end of turn.)\nIf there are exactly two permanents named Brothers Yamazaki on the battlefield, the \"legend rule\" doesn't apply to them.\nEach other creature named Brothers Yamazaki gets +2/+2 and has haste.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

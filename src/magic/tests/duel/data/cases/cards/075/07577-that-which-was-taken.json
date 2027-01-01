@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "That Which Was Taken",
+  "csvid": 7577,
+  "recipes": [
+    {
+      "family": "tap_ability_access",
+      "version": 2,
+      "params": {
+        "oracle_id": "b3c5b7b6-8002-41f2-87fc-1ed7f9e103ee",
+        "type_line": "Legendary Artifact",
+        "ability": "{4}, {T}: Put a divinity counter on target permanent other than That Which Was Taken."
+      },
+      "oracle_text": "{4}, {T}: Put a divinity counter on target permanent other than That Which Was Taken.\nEach permanent with a divinity counter on it has indestructible.",
+      "variants": [
+        "matrix_0",
+        "matrix_1",
+        "tapped_0",
+        "tapped_1",
+        "short_0",
+        "short_1"
+      ]
+    }
+  ]
+}

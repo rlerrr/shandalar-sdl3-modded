@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Majestic Myriarch",
+  "csvid": 17173,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "c39dca94-3849-4edb-bba9-e7a2eefa5021",
+        "type_line": "Creature — Chimera",
+        "mana_cost": "{4}{G}"
+      },
+      "oracle_text": "Majestic Myriarch's power and toughness are each equal to twice the number of creatures you control.\nAt the beginning of each combat, this creature gains flying until end of turn if you control a creature with flying. The same is true for first strike, double strike, deathtouch, haste, hexproof, indestructible, lifelink, menace, reach, trample, and vigilance.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

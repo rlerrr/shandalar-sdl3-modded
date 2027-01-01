@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "The Great Aurora",
+  "csvid": 15232,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "b9d7341e-10e7-43f9-bee2-e8053b287acd",
+        "type_line": "Sorcery",
+        "mana_cost": "{6}{G}{G}{G}"
+      },
+      "oracle_text": "Each player shuffles all cards from their hand and all permanents they own into their library, then draws that many cards. Each player may put any number of land cards from their hand onto the battlefield. Exile The Great Aurora.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

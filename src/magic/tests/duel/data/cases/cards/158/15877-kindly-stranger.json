@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Kindly Stranger",
+  "csvid": 15877,
+  "recipes": [
+    {
+      "family": "front_face_zones",
+      "version": 2,
+      "params": {
+        "oracle_id": "7579e1a2-2747-4e37-9a7a-c13b62190195",
+        "front": "Kindly Stranger",
+        "type_line": "Creature — Human",
+        "mana_cost": "{2}{B}",
+        "power": "2",
+        "toughness": "3",
+        "counter": "exclude",
+        "removal": true
+      },
+      "oracle_text": "Delirium — {2}{B}: Transform this creature. Activate only if there are four or more card types among cards in your graveyard.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1",
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

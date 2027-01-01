@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Bitter Feud",
+  "csvid": 14444,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "e4add901-3f2b-4f92-bb26-7f599e288802",
+        "type_line": "Enchantment",
+        "mana_cost": "{4}{R}"
+      },
+      "oracle_text": "As this enchantment enters, choose two players.\nIf a source controlled by one of the chosen players would deal damage to the other chosen player or a permanent that player controls, that source deals double that damage to that player or permanent instead.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

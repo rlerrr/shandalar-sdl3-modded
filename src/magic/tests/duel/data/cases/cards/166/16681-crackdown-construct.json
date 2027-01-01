@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Crackdown Construct",
+  "csvid": 16681,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "bccbd5ae-4e3f-43ee-a51b-d0ec2c645238",
+        "mana_cost": "{4}",
+        "type_line": "Artifact Creature — Construct",
+        "power": "2",
+        "toughness": "2"
+      },
+      "oracle_text": "Whenever you activate an ability of an artifact or creature that isn't a mana ability, this creature gets +1/+1 until end of turn.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

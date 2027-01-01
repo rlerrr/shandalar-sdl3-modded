@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Guardians of Koilos",
+  "csvid": 18421,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "8f593bed-4be8-403d-bce2-fb769658e673",
+        "type_line": "Artifact Creature — Construct",
+        "mana_cost": "{5}"
+      },
+      "oracle_text": "When this creature enters, you may return another target historic permanent you control to its owner's hand. (Artifacts, legendaries, and Sagas are historic.)",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

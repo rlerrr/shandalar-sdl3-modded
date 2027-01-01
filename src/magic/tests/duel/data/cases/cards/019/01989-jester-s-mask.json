@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Jester's Mask",
+  "csvid": 1989,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "bcc797b9-d2e5-4fde-8d80-c890c871f344",
+        "type_line": "Artifact",
+        "mana_cost": "{5}"
+      },
+      "oracle_text": "This artifact enters tapped.\n{1}, {T}, Sacrifice this artifact: Target opponent puts the cards from their hand on top of their library. Search that player's library for that many cards. That player puts those cards into their hand, then shuffles.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

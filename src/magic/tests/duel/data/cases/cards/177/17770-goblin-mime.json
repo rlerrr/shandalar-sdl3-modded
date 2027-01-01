@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Goblin Mime",
+  "csvid": 17770,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "ed7dca6c-35b4-4793-84d5-e041b3ae2a68",
+        "type_line": "Creature — Goblin Mime",
+        "mana_cost": "{1}{R}"
+      },
+      "oracle_text": "When you speak, sacrifice this creature.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Encampment Keeper",
+  "csvid": 17407,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "86f2890d-3e5a-48db-bb22-a6cb8cbd39ce",
+        "type_line": "Creature \u2014 Dog",
+        "power": "1",
+        "toughness": "1",
+        "keyword": "first strike"
+      },
+      "oracle_text": "First strike\n{7}{W}, {T}, Sacrifice this creature: Creatures you control get +2/+2 until end of turn.",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

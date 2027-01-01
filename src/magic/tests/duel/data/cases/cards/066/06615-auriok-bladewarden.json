@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Auriok Bladewarden",
+  "csvid": 6615,
+  "recipes": [
+    {
+      "family": "tap_ability_access",
+      "version": 2,
+      "params": {
+        "oracle_id": "2884e332-707c-4a97-adc1-e1317a513ff4",
+        "type_line": "Creature \u2014 Human Soldier",
+        "ability": "{T}: Target creature gets +X/+X until end of turn, where X is this creature's power."
+      },
+      "oracle_text": "{T}: Target creature gets +X/+X until end of turn, where X is this creature's power.",
+      "variants": [
+        "matrix_0",
+        "matrix_1",
+        "tapped_0",
+        "tapped_1",
+        "fresh_0",
+        "fresh_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Evil Eye of Orms-by-Gore",
+  "csvid": 630,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "3f79780a-accd-4782-94a8-a6e71fb3ada7",
+        "mana_cost": "{4}{B}",
+        "type_line": "Creature — Eye",
+        "power": "3",
+        "toughness": "6"
+      },
+      "oracle_text": "Non-Eye creatures you control can't attack.\nThis creature can't be blocked except by Walls.",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

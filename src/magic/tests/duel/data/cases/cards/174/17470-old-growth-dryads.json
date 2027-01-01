@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Old-Growth Dryads",
+  "csvid": 17470,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "aa125d1c-ab8f-48ff-a6eb-d8fc2154322c",
+        "type_line": "Creature — Dryad",
+        "mana_cost": "{G}"
+      },
+      "oracle_text": "When this creature enters, each opponent may search their library for a basic land card, put it onto the battlefield tapped, then shuffle.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

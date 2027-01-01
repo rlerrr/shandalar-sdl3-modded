@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Mirran Crusader",
+  "csvid": 11480,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "fe69d9bd-2a60-4b33-a0d8-1ca18c2b6705",
+        "type_line": "Creature \u2014 Human Knight",
+        "power": "2",
+        "toughness": "2",
+        "keyword": "double strike"
+      },
+      "oracle_text": "Double strike, protection from black and from green",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

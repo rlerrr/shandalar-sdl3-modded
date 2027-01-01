@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Highland Berserker",
+  "csvid": 10568,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "633849f6-fad7-49d7-8bf5-2a3a4510965f",
+        "type_line": "Creature — Human Berserker Ally",
+        "mana_cost": "{1}{R}"
+      },
+      "oracle_text": "Whenever this creature or another Ally you control enters, you may have Ally creatures you control gain first strike until end of turn.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

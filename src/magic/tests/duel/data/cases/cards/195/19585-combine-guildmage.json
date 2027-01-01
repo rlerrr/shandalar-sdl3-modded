@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Combine Guildmage",
+  "csvid": 19585,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "90abb55d-5c05-453f-b4a6-c0741dc36694",
+        "type_line": "Creature — Merfolk Wizard",
+        "mana_cost": "{G}{U}"
+      },
+      "oracle_text": "{1}{G}, {T}: This turn, each creature you control enters with an additional +1/+1 counter on it.\n{1}{U}, {T}: Move a +1/+1 counter from target creature you control onto another target creature you control.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

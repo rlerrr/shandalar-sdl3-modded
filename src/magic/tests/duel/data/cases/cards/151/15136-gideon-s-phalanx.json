@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Gideon's Phalanx",
+  "csvid": 15136,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "f9489831-a9a2-47ab-abae-2f389c9fae2c",
+        "type_line": "Instant",
+        "mana_cost": "{5}{W}{W}"
+      },
+      "oracle_text": "Create four 2/2 white Knight creature tokens with vigilance.\nSpell mastery — If there are two or more instant and/or sorcery cards in your graveyard, creatures you control gain indestructible until end of turn.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

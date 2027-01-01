@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Shadowed Caravel",
+  "csvid": 17521,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "7986fcb6-bafb-4bbc-9f2f-fd9e2a5fcad1",
+        "type_line": "Artifact — Vehicle",
+        "mana_cost": "{2}"
+      },
+      "oracle_text": "Whenever a creature you control explores, put a +1/+1 counter on this Vehicle.\nCrew 2 (Tap any number of creatures you control with total power 2 or more: This Vehicle becomes an artifact creature until end of turn.)",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

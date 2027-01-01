@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Keldon Overseer",
+  "csvid": 18444,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "1b1dc78b-0102-49d6-8e54-89bc18a1628f",
+        "type_line": "Creature \u2014 Human Warrior",
+        "power": "3",
+        "toughness": "1",
+        "keyword": "haste"
+      },
+      "oracle_text": "Kicker {3}{R} (You may pay an additional {3}{R} as you cast this spell.)\nHaste\nWhen this creature enters, if it was kicked, gain control of target creature until end of turn. Untap that creature. It gains haste until end of turn.",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

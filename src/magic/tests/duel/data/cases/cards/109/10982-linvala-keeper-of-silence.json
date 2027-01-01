@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Linvala, Keeper of Silence",
+  "csvid": 10982,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "88dadc31-dfac-41b3-bf2a-65fa89e3c16d",
+        "type_line": "Legendary Creature \u2014 Angel",
+        "power": "3",
+        "toughness": "4"
+      },
+      "oracle_text": "Flying\nActivated abilities of creatures your opponents control can't be activated.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "City in a Bottle",
+  "csvid": 402,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "a83f25e3-4d84-4c9b-ab12-19b8d326e459",
+        "type_line": "Artifact",
+        "mana_cost": "{2}"
+      },
+      "oracle_text": "Whenever one or more other nontoken permanents with a name originally printed in the Arabian Nights expansion are on the battlefield, their controllers sacrifice them.\nPlayers can't cast spells or play lands with a name originally printed in the Arabian Nights expansion.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

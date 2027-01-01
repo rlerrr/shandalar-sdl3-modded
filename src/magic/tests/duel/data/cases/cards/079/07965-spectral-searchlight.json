@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Spectral Searchlight",
+  "csvid": 7965,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "511b1174-8ef7-4d17-93de-01b9b81bda6a",
+        "mana_cost": "{3}",
+        "type_line": "Artifact",
+        "survives_destroy": false
+      },
+      "oracle_text": "{T}: Choose a player. That player adds one mana of any color they choose.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

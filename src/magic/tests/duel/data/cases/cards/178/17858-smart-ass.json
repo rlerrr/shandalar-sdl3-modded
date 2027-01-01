@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Smart Ass",
+  "csvid": 17858,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "5d170890-4c9c-4a06-b16e-eef0932b9099",
+        "type_line": "Creature — Donkey Wizard",
+        "mana_cost": "{2}{U}"
+      },
+      "oracle_text": "Whenever this creature attacks, choose a card name. If defending player has no cards with the chosen name in their hand, they may reveal their hand. If they don't reveal their hand, this creature can't be blocked this turn.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

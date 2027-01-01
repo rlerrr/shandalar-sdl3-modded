@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Aquatic Incursion",
+  "csvid": 18155,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "e4212b05-d397-49fb-af8b-9e52a60e6d1e",
+        "type_line": "Enchantment",
+        "mana_cost": "{3}{U}"
+      },
+      "oracle_text": "When this enchantment enters, create two 1/1 blue Merfolk creature tokens with hexproof. (They can't be the targets of spells or abilities your opponents control.)\n{3}{U}: Target Merfolk can't be blocked this turn.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

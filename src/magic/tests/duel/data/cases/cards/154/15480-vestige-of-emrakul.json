@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Vestige of Emrakul",
+  "csvid": 15480,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "55187899-c445-48e9-80b9-235eaf42f803",
+        "type_line": "Creature \u2014 Eldrazi Drone",
+        "power": "3",
+        "toughness": "4",
+        "keyword": "trample"
+      },
+      "oracle_text": "Devoid (This card has no color.)\nTrample",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Nullmage Shepherd",
+  "csvid": 7914,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "4dcfd397-9d29-420c-8fd8-c7c2a99de122",
+        "mana_cost": "{3}{G}",
+        "type_line": "Creature — Elf Shaman",
+        "power": "2",
+        "toughness": "4"
+      },
+      "oracle_text": "Tap four untapped creatures you control: Destroy target artifact or enchantment.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

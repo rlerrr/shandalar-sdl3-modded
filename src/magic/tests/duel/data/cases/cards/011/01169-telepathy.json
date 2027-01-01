@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Telepathy",
+  "csvid": 1169,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "d2e647ac-717f-46e6-baa8-6a793e7bdc32",
+        "type_line": "Enchantment",
+        "mana_cost": "{U}"
+      },
+      "oracle_text": "Your opponents play with their hands revealed.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Deglamer",
+  "csvid": 9342,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "049d2e18-8fa9-44d9-8618-f675592cb624",
+        "mana_cost": "{1}{G}",
+        "target": "Ornithopter",
+        "own": false
+      },
+      "oracle_text": "Choose target artifact or enchantment. Its owner shuffles it into their library.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

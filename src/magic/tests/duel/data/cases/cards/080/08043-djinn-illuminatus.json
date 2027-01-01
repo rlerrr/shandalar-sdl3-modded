@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Djinn Illuminatus",
+  "csvid": 8043,
+  "recipes": [
+    {
+      "family": "hybrid_counter_payment",
+      "version": 2,
+      "params": {
+        "oracle_id": "d7dcf1be-2779-419d-8c90-03800f9e7ea2",
+        "type_line": "Creature — Djinn",
+        "mana_cost": "{5}{U/R}{U/R}",
+        "creature": true,
+        "payments": [
+          "{5}{R}{R}",
+          "{5}{U}{R}",
+          "{5}{U}{U}"
+        ]
+      },
+      "oracle_text": "({U/R} can be paid with either {U} or {R}.)\nFlying\nEach instant and sorcery spell you cast has replicate. The replicate cost is equal to its mana cost. (When you cast it, copy it for each time you paid its replicate cost. You may choose new targets for the copies.)",
+      "variants": [
+        "split0_0",
+        "split0_1",
+        "split1_0",
+        "split1_1",
+        "split2_0",
+        "split2_1"
+      ]
+    }
+  ]
+}

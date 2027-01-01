@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Simian Spirit Guide",
+  "csvid": 8851,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "44e0ffa3-8915-4c1f-8f1a-4aeea1365f07",
+        "mana_cost": "{2}{R}",
+        "type_line": "Creature — Ape Spirit",
+        "power": "2",
+        "toughness": "2"
+      },
+      "oracle_text": "Exile this card from your hand: Add {R}.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

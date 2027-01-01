@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Glorious End",
+  "csvid": 16921,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "e611a3e0-eb0e-466e-a771-51310eeb34cd",
+        "type_line": "Instant",
+        "mana_cost": "{2}{R}"
+      },
+      "oracle_text": "End the turn. (Exile all spells and abilities from the stack, including this card. The player whose turn it is discards down to their maximum hand size. Damage wears off, and \"this turn\" and \"until end of turn\" effects end.)\nAt the beginning of your next end step, you lose the game.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

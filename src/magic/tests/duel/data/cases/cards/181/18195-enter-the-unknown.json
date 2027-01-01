@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Enter the Unknown",
+  "csvid": 18195,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "4b031bb3-4bbc-4158-8485-b3fc42c6bd50",
+        "mana_cost": "{G}",
+        "target": "Grizzly Bears",
+        "own": true
+      },
+      "oracle_text": "Target creature you control explores. (Reveal the top card of your library. Put that card into your hand if it's a land. Otherwise, put a +1/+1 counter on the creature, then put the card back or put it into your graveyard.)\nYou may play an additional land this turn.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

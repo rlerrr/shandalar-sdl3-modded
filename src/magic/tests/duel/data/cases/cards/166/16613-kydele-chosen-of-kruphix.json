@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Kydele, Chosen of Kruphix",
+  "csvid": 16613,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "5fca0ce6-e6ba-4319-b3c4-b4d48901e9b4",
+        "type_line": "Legendary Creature — Human Wizard",
+        "mana_cost": "{2}{G}{U}"
+      },
+      "oracle_text": "{T}: Add {C} for each card you've drawn this turn.\nPartner (You can have two commanders if both have partner.)",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

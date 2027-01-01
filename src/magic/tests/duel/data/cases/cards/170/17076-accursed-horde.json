@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Accursed Horde",
+  "csvid": 17076,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "8f3cba20-e7a4-47f4-8bce-90168ce9cc5c",
+        "mana_cost": "{3}{B}",
+        "type_line": "Creature — Zombie",
+        "power": "3",
+        "toughness": "3"
+      },
+      "oracle_text": "{1}{B}: Target attacking Zombie gains indestructible until end of turn. (Damage and effects that say \"destroy\" don't destroy it. If its toughness is 0 or less, it still dies.)",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

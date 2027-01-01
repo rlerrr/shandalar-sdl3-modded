@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Chameleon Spirit",
+  "csvid": 4421,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "9ae547df-d280-41fb-81b4-24e52d60c25b",
+        "type_line": "Creature — Illusion Spirit",
+        "mana_cost": "{3}{U}"
+      },
+      "oracle_text": "As this creature enters, choose a color.\nChameleon Spirit's power and toughness are each equal to the number of permanents of the chosen color your opponents control.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Moodmark Painter",
+  "csvid": 19437,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "f5068b54-b1f8-4751-9a09-fc1b554e8115",
+        "type_line": "Creature — Human Shaman",
+        "mana_cost": "{2}{B}{B}"
+      },
+      "oracle_text": "Undergrowth — When this creature enters, target creature gains menace and gets +X/+0 until end of turn, where X is the number of creature cards in your graveyard. (It can't be blocked except by two or more creatures.)",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

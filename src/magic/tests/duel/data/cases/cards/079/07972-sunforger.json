@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Sunforger",
+  "csvid": 7972,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "d1421070-a3cc-4af3-bf91-0f97372f4161",
+        "type_line": "Artifact — Equipment",
+        "mana_cost": "{3}"
+      },
+      "oracle_text": "Equipped creature gets +4/+0.\n{R}{W}, Unattach this Equipment: Search your library for a red or white instant card with mana value 4 or less and cast that card without paying its mana cost. Then shuffle.\nEquip {3}",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Dr. Julius Jumblemorph",
+  "csvid": 17949,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "38f43685-7aab-4a0e-8a46-717632b50694",
+        "type_line": "Legendary Creature",
+        "mana_cost": "{2}{G}{W}"
+      },
+      "oracle_text": "Dr. Julius Jumblemorph is every creature type (even if this card isn't on the battlefield).\nWhenever a host you control enters, you may search your library and/or graveyard for a card with augment and combine it with that host. If you search your library this way, shuffle.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

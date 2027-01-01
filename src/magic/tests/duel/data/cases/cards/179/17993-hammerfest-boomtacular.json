@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Hammerfest Boomtacular",
+  "csvid": 17993,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "327c96dc-c7a6-4c32-b9cb-5ed11f5c932f",
+        "type_line": "Enchantment",
+        "mana_cost": "{3}{R}{R}"
+      },
+      "oracle_text": "Whenever you cast a spell with a Goblin Explosioneers watermark, this enchantment deals 2 damage to any target.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

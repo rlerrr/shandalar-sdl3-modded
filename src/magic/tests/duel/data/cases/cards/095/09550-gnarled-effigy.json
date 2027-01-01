@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Gnarled Effigy",
+  "csvid": 9550,
+  "recipes": [
+    {
+      "family": "tap_ability_access",
+      "version": 2,
+      "params": {
+        "oracle_id": "5fa3cc1a-09ee-4152-8c50-ea719510fc20",
+        "type_line": "Artifact",
+        "ability": "{4}, {T}: Put a -1/-1 counter on target creature."
+      },
+      "oracle_text": "{4}, {T}: Put a -1/-1 counter on target creature.",
+      "variants": [
+        "matrix_0",
+        "matrix_1",
+        "tapped_0",
+        "tapped_1",
+        "short_0",
+        "short_1"
+      ]
+    }
+  ]
+}

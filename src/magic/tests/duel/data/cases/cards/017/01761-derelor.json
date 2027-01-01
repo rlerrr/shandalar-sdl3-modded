@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Derelor",
+  "csvid": 1761,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "43f2969e-46eb-4fd4-8b2d-ff81aafcc24a",
+        "mana_cost": "{3}{B}",
+        "type_line": "Creature — Thrull",
+        "power": "4",
+        "toughness": "4"
+      },
+      "oracle_text": "Black spells you cast cost {B} more to cast.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

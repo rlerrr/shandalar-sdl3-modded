@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Ring of Gix",
+  "csvid": 4051,
+  "recipes": [
+    {
+      "family": "tap_ability_access",
+      "version": 2,
+      "params": {
+        "oracle_id": "e01fe9e9-a76c-4909-924c-a0cba403f975",
+        "type_line": "Artifact",
+        "ability": "{1}, {T}: Tap target artifact, creature, or land."
+      },
+      "oracle_text": "Echo {3} (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)\n{1}, {T}: Tap target artifact, creature, or land.",
+      "variants": [
+        "matrix_0",
+        "matrix_1",
+        "tapped_0",
+        "tapped_1",
+        "short_0",
+        "short_1"
+      ]
+    }
+  ]
+}

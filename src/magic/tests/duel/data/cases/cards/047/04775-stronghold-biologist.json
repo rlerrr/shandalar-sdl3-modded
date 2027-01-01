@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Stronghold Biologist",
+  "csvid": 4775,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "1e2c4508-54ad-45c2-b35f-678f8c376b27",
+        "mana_cost": "{2}{U}",
+        "type_line": "Creature — Human Spellshaper",
+        "power": "1",
+        "toughness": "1"
+      },
+      "oracle_text": "{U}{U}, {T}, Discard a card: Counter target creature spell.",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

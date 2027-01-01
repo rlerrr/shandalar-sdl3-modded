@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Archon of Valor's Reach",
+  "csvid": 18572,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "baff00b8-b109-4e31-942b-38aeb1e45ab2",
+        "type_line": "Creature — Archon",
+        "mana_cost": "{4}{G}{W}"
+      },
+      "oracle_text": "Flying, vigilance, trample\nAs this creature enters, choose artifact, enchantment, instant, sorcery, or planeswalker.\nPlayers can't cast spells of the chosen type.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

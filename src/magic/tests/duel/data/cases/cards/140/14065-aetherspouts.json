@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Aetherspouts",
+  "csvid": 14065,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "48369aec-a991-4bef-8554-01c84302b063",
+        "type_line": "Instant",
+        "mana_cost": "{3}{U}{U}"
+      },
+      "oracle_text": "For each attacking creature, its owner puts it on their choice of the top or bottom of their library.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

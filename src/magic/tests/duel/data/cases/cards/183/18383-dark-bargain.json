@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Dark Bargain",
+  "csvid": 18383,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "2f872417-3dbe-40ec-ac91-e3132c0b7514",
+        "type_line": "Instant",
+        "mana_cost": "{3}{B}"
+      },
+      "oracle_text": "Look at the top three cards of your library. Put two of them into your hand and the other into your graveyard. Dark Bargain deals 2 damage to you.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Proper Laboratory Attire",
+  "csvid": 18062,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "073678c4-bde9-4e7e-84ec-5284092d1d40",
+        "type_line": "Artifact — Equipment",
+        "mana_cost": "{1}"
+      },
+      "oracle_text": "Equipped creature gets +2/+1 and has protection from die rolls. (Nothing that lets a player roll a die can block, target, deal damage to, or attach to equipped creature.)\nEquip {2}",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

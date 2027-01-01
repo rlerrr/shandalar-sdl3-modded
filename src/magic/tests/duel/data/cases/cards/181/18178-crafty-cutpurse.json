@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Crafty Cutpurse",
+  "csvid": 18178,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "2ef53e18-0baf-4eee-b671-4c19b464cbfb",
+        "type_line": "Creature — Human Pirate",
+        "mana_cost": "{3}{U}"
+      },
+      "oracle_text": "Flash\nWhen this creature enters, each token that would be created under an opponent's control this turn is created under your control instead.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Disrupt Decorum",
+  "csvid": 17294,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "9b084cd4-cc21-4f3a-9ac5-1e1160a31aa6",
+        "type_line": "Sorcery",
+        "mana_cost": "{2}{R}{R}"
+      },
+      "oracle_text": "Goad all creatures you don't control. (Until your next turn, those creatures attack each combat if able and attack a player other than you if able.)",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

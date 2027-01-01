@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Arcane Adaptation",
+  "csvid": 17343,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "2188c03f-11b6-4651-914a-b4fdd59127e3",
+        "type_line": "Enchantment",
+        "mana_cost": "{2}{U}"
+      },
+      "oracle_text": "As this enchantment enters, choose a creature type.\nCreatures you control are the chosen type in addition to their other types. The same is true for creature spells you control and creature cards you own that aren't on the battlefield.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

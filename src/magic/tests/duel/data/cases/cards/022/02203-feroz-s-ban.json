@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Feroz's Ban",
+  "csvid": 2203,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "445dd350-5165-4516-8669-9233f5558605",
+        "type_line": "Artifact",
+        "mana_cost": "{6}"
+      },
+      "oracle_text": "Creature spells cost {2} more to cast.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

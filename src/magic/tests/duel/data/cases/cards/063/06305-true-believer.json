@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "True Believer",
+  "csvid": 6305,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "5a0cd4dd-2212-4408-819e-0cb7c150418b",
+        "type_line": "Creature — Human Cleric",
+        "mana_cost": "{W}{W}"
+      },
+      "oracle_text": "You have shroud. (You can't be the target of spells or abilities.)",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Furyblade Vampire",
+  "csvid": 16103,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "f8dbfc60-33e9-4068-a0dd-0d0ed5b9b42c",
+        "mana_cost": "{1}{R}",
+        "type_line": "Creature — Vampire Berserker",
+        "power": "1",
+        "toughness": "2"
+      },
+      "oracle_text": "Trample\nAt the beginning of combat on your turn, you may discard a card. If you do, this creature gets +3/+0 until end of turn.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

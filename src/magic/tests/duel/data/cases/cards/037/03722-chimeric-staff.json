@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Chimeric Staff",
+  "csvid": 3722,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "771f5e29-b4d1-4466-8510-ce3f89ad7173",
+        "mana_cost": "{4}",
+        "type_line": "Artifact",
+        "survives_destroy": false
+      },
+      "oracle_text": "{X}: This artifact becomes an X/X Construct artifact creature until end of turn.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

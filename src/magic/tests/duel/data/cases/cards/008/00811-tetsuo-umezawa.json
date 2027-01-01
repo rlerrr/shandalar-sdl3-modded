@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Tetsuo Umezawa",
+  "csvid": 811,
+  "recipes": [
+    {
+      "family": "tap_ability_access",
+      "version": 2,
+      "params": {
+        "oracle_id": "ff132d04-c3a9-4949-83ba-d80bcbcd7b9b",
+        "type_line": "Legendary Creature \u2014 Human Archer",
+        "ability": "{U}{B}{B}{R}, {T}: Destroy target tapped or blocking creature."
+      },
+      "oracle_text": "Tetsuo Umezawa can't be the target of Aura spells.\n{U}{B}{B}{R}, {T}: Destroy target tapped or blocking creature.",
+      "variants": [
+        "matrix_0",
+        "matrix_1",
+        "tapped_0",
+        "tapped_1",
+        "fresh_0",
+        "fresh_1",
+        "short_0",
+        "short_1"
+      ]
+    }
+  ]
+}

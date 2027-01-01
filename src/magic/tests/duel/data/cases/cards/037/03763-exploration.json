@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Exploration",
+  "csvid": 3763,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "0c2841bb-038c-4fbf-8360-bc0a1522b58d",
+        "type_line": "Enchantment",
+        "mana_cost": "{G}"
+      },
+      "oracle_text": "You may play an additional land on each of your turns.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Akoum Flameseeker",
+  "csvid": 15552,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "efae637f-3232-46f2-9839-f3386e2f447d",
+        "mana_cost": "{2}{R}",
+        "type_line": "Creature — Human Shaman Ally",
+        "power": "3",
+        "toughness": "2"
+      },
+      "oracle_text": "Cohort — {T}, Tap an untapped Ally you control: Discard a card. If you do, draw a card.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

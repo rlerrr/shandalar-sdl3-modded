@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Thallid Omnivore",
+  "csvid": 18530,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "b9bb1b0e-38ce-40f1-882b-85f6c95610ff",
+        "mana_cost": "{3}{B}",
+        "type_line": "Creature — Fungus",
+        "power": "3",
+        "toughness": "3"
+      },
+      "oracle_text": "{1}, Sacrifice another creature: This creature gets +2/+2 until end of turn. If a Saproling was sacrificed this way, you gain 2 life.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Spoils of Blood",
+  "csvid": 14486,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "26516566-c837-428d-bc81-582c74da2c28",
+        "type_line": "Instant",
+        "mana_cost": "{B}"
+      },
+      "oracle_text": "Create an X/X black Horror creature token, where X is the number of creatures that died this turn.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

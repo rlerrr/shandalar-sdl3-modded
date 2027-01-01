@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Attendant of Vraska",
+  "csvid": 19286,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "9a639f82-24b6-4b54-8b9e-1fbc0f0094bf",
+        "mana_cost": "{1}{B}{G}",
+        "type_line": "Creature — Zombie Soldier",
+        "power": "3",
+        "toughness": "3"
+      },
+      "oracle_text": "When this creature dies, if you control a Vraska planeswalker, you gain life equal to this creature's power.",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

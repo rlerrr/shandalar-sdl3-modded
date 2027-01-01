@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Leyline of the Meek",
+  "csvid": 8084,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "971f7b30-0088-4e12-bc1a-262acc7f5f90",
+        "type_line": "Enchantment",
+        "mana_cost": "{2}{W}{W}"
+      },
+      "oracle_text": "If this card is in your opening hand, you may begin the game with it on the battlefield.\nCreature tokens get +1/+1.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

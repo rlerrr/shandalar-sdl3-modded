@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Kumena, Tyrant of Orazca",
+  "csvid": 18238,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "e7125493-febc-4e8e-abdc-5fc4f94a281c",
+        "type_line": "Legendary Creature — Merfolk Shaman",
+        "mana_cost": "{1}{G}{U}"
+      },
+      "oracle_text": "Tap another untapped Merfolk you control: Kumena can't be blocked this turn.\nTap three untapped Merfolk you control: Draw a card.\nTap five untapped Merfolk you control: Put a +1/+1 counter on each Merfolk you control.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

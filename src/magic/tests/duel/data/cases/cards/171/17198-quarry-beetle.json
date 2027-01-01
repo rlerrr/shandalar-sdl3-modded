@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Quarry Beetle",
+  "csvid": 17198,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "fff66029-24bb-4354-a650-99a205fd168f",
+        "type_line": "Creature — Insect",
+        "mana_cost": "{4}{G}"
+      },
+      "oracle_text": "When this creature enters, you may return target land card from your graveyard to the battlefield.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

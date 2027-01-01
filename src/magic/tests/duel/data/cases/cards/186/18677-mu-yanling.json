@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "card": "Mu Yanling",
+  "csvid": 18677,
+  "recipes": [
+    {
+      "family": "planeswalker_entry_damage",
+      "version": 2,
+      "params": {
+        "oracle_id": "34e1477a-c0fb-4364-bb93-04a85c0c2517",
+        "type_line": "Legendary Planeswalker — Yanling",
+        "mana_cost": "{4}{U}{U}",
+        "loyalty": "5"
+      },
+      "oracle_text": "+2: Target creature can't be blocked this turn.\n−3: Draw two cards.\n−10: Tap all creatures your opponents control. You take an extra turn after this one.",
+      "variants": [
+        "shock_0",
+        "shock_1",
+        "bolt_0",
+        "bolt_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

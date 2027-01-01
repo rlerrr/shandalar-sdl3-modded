@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Aethershield Artificer",
+  "csvid": 18869,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "d2575513-72fa-49c7-be6b-9f6f85950f88",
+        "type_line": "Creature — Dwarf Artificer",
+        "mana_cost": "{3}{W}"
+      },
+      "oracle_text": "At the beginning of combat on your turn, target artifact creature you control gets +2/+2 and gains indestructible until end of turn. (Damage and effects that say \"destroy\" don't destroy it.)",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

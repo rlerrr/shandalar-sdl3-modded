@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Consulate Skygate",
+  "csvid": 16325,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "671db0d7-b103-4c13-9914-a444f2ecf9d6",
+        "type_line": "Artifact Creature \u2014 Wall",
+        "power": "0",
+        "toughness": "4",
+        "keyword": "defender"
+      },
+      "oracle_text": "Defender\nReach (This creature can block creatures with flying.)",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

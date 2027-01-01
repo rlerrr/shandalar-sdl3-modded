@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Jandor's Ring",
+  "csvid": 429,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "737db899-dcdb-48f9-8d30-cbbce3ae3434",
+        "type_line": "Artifact",
+        "mana_cost": "{6}"
+      },
+      "oracle_text": "{2}, {T}, Discard the last card you drew this turn: Draw a card.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

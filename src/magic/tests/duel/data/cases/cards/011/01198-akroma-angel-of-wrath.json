@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Akroma, Angel of Wrath",
+  "csvid": 1198,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "107f204c-9fd3-490d-8887-be63d14fc6a4",
+        "type_line": "Legendary Creature \u2014 Angel",
+        "power": "6",
+        "toughness": "6"
+      },
+      "oracle_text": "Flying, first strike, vigilance, trample, haste, protection from black and from red",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

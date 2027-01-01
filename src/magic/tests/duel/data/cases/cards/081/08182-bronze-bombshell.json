@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Bronze Bombshell",
+  "csvid": 8182,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "45754ecb-1da7-4d03-b98f-7c13dc2d4119",
+        "mana_cost": "{4}",
+        "type_line": "Artifact Creature — Construct",
+        "power": "4",
+        "toughness": "1"
+      },
+      "oracle_text": "When a player other than this creature's owner controls it, that player sacrifices it. If the player does, this creature deals 7 damage to the player.",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

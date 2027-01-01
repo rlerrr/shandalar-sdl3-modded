@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Marsh Viper",
+  "csvid": 939,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "5249df56-7571-46c0-882e-cf88e452fb4d",
+        "mana_cost": "{3}{G}",
+        "type_line": "Creature — Snake",
+        "power": "1",
+        "toughness": "2"
+      },
+      "oracle_text": "Whenever this creature deals damage to a player, that player gets two poison counters. (A player with ten or more poison counters loses the game.)",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

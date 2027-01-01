@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Seedborn Muse",
+  "csvid": 6433,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "463865bc-087e-477b-9e86-84e77f1ad931",
+        "mana_cost": "{3}{G}{G}",
+        "type_line": "Creature — Spirit",
+        "power": "2",
+        "toughness": "4"
+      },
+      "oracle_text": "Untap all permanents you control during each other player's untap step.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

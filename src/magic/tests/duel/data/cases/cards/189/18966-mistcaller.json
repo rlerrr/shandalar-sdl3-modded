@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Mistcaller",
+  "csvid": 18966,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "808d5a67-8c38-42f5-9413-8771d8b4ae38",
+        "type_line": "Creature — Merfolk Wizard",
+        "mana_cost": "{U}"
+      },
+      "oracle_text": "Sacrifice this creature: Until end of turn, if a nontoken creature would enter and it wasn't cast, exile it instead.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

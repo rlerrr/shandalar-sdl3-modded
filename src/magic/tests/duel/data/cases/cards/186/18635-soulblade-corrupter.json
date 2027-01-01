@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Soulblade Corrupter",
+  "csvid": 18635,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "8d708573-10b8-44fb-b61b-9ad65e3eb465",
+        "type_line": "Creature — Human Warrior",
+        "mana_cost": "{4}{B}"
+      },
+      "oracle_text": "Partner with Soulblade Renewer (When this creature enters, target player may put Soulblade Renewer into their hand from their library, then shuffle.)\nDeathtouch\nWhenever a creature with a +1/+1 counter on it attacks one of your opponents, that creature gains deathtouch until end of turn.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

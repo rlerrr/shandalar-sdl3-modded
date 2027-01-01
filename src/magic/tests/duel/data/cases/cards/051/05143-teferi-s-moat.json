@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Teferi's Moat",
+  "csvid": 5143,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "dafd319e-1d4a-4e08-9167-a82ad8670f6f",
+        "type_line": "Enchantment",
+        "mana_cost": "{3}{W}{U}"
+      },
+      "oracle_text": "As this enchantment enters, choose a color.\nCreatures of the chosen color without flying can't attack you.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

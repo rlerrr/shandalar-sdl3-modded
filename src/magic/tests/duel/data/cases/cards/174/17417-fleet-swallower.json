@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Fleet Swallower",
+  "csvid": 17417,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "52d349e7-4bd2-468a-ab26-df8cd262f6f6",
+        "mana_cost": "{5}{U}{U}",
+        "type_line": "Creature — Fish",
+        "power": "6",
+        "toughness": "6"
+      },
+      "oracle_text": "Whenever this creature attacks, target player mills half their library, rounded up.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

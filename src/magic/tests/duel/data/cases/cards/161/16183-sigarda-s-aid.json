@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Sigarda's Aid",
+  "csvid": 16183,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "4f5f2792-0cc4-4caa-b798-2ee9597f2524",
+        "type_line": "Enchantment",
+        "mana_cost": "{W}"
+      },
+      "oracle_text": "You may cast Aura and Equipment spells as though they had flash.\nWhenever an Equipment you control enters, you may attach it to target creature you control.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

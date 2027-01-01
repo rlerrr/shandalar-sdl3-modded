@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Circle of Protection: Art",
+  "csvid": 17720,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "d2b40c9a-e68a-415a-8112-b316b5be057b",
+        "type_line": "Enchantment",
+        "mana_cost": "{1}{W}"
+      },
+      "oracle_text": "As this enchantment enters, choose an artist.\n{1}{W}: The next time a source of your choice with art by the chosen artist would deal damage to you this turn, prevent that damage.\n{1}{W}: Return this enchantment to its owner's hand.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

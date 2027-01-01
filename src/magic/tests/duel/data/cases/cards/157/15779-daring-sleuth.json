@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Daring Sleuth",
+  "csvid": 15779,
+  "recipes": [
+    {
+      "family": "front_face_zones",
+      "version": 2,
+      "params": {
+        "oracle_id": "69ca69c7-403b-4b5d-be08-d9dce8ce410e",
+        "front": "Daring Sleuth",
+        "type_line": "Creature — Human Rogue",
+        "mana_cost": "{1}{U}",
+        "power": "2",
+        "toughness": "1",
+        "counter": "exclude",
+        "removal": true
+      },
+      "oracle_text": "When you sacrifice a Clue, transform this creature.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1",
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

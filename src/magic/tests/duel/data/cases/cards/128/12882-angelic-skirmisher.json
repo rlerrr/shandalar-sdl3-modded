@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Angelic Skirmisher",
+  "csvid": 12882,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "29e07d57-0f05-441c-844f-cf1d71102b2d",
+        "mana_cost": "{4}{W}{W}",
+        "type_line": "Creature — Angel",
+        "power": "4",
+        "toughness": "4"
+      },
+      "oracle_text": "Flying\nAt the beginning of each combat, choose first strike, vigilance, or lifelink. Creatures you control gain that ability until end of turn.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

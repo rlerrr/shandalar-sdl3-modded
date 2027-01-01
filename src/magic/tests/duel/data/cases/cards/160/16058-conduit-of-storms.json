@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Conduit of Storms",
+  "csvid": 16058,
+  "recipes": [
+    {
+      "family": "front_face_zones",
+      "version": 2,
+      "params": {
+        "oracle_id": "1c4cf7c9-9dc5-49da-8d43-1ecd41c74ad3",
+        "front": "Conduit of Storms",
+        "type_line": "Creature — Werewolf Horror",
+        "mana_cost": "{2}{R}",
+        "power": "2",
+        "toughness": "3",
+        "counter": "exclude",
+        "removal": true
+      },
+      "oracle_text": "Whenever this creature attacks, add {R} at the beginning of your next main phase this turn.\n{3}{R}{R}: Transform this creature.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1",
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

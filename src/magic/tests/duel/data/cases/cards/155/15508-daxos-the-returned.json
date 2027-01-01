@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Daxos the Returned",
+  "csvid": 15508,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "8a9e8f60-eb13-4ae8-82df-d4c46da74451",
+        "type_line": "Legendary Creature — Zombie Soldier",
+        "mana_cost": "{1}{W}{B}"
+      },
+      "oracle_text": "Whenever you cast an enchantment spell, you get an experience counter.\n{1}{W}{B}: Create a white and black Spirit enchantment creature token. It has \"This creature's power and toughness are each equal to the number of experience counters you have.\"",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

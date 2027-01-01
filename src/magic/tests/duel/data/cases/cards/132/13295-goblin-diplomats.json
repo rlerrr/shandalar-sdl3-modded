@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Goblin Diplomats",
+  "csvid": 13295,
+  "recipes": [
+    {
+      "family": "tap_ability_access",
+      "version": 2,
+      "params": {
+        "oracle_id": "84b55e6b-5ce3-49af-95fe-46c029e0260c",
+        "type_line": "Creature \u2014 Goblin",
+        "ability": "{T}: Each creature attacks this turn if able."
+      },
+      "oracle_text": "{T}: Each creature attacks this turn if able.",
+      "variants": [
+        "matrix_0",
+        "matrix_1",
+        "tapped_0",
+        "tapped_1",
+        "fresh_0",
+        "fresh_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Fat Ass",
+  "csvid": 17750,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "a02be9c1-ba28-4291-a026-657a642b8a2f",
+        "type_line": "Creature — Donkey Shaman",
+        "mana_cost": "{4}{G}"
+      },
+      "oracle_text": "This creature gets +2/+2 and has trample as long as you're eating. (Gum isn't food. We checked.)",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

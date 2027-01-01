@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Growth Spasm",
+  "csvid": 10942,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "6c022656-2b97-46c5-8f7b-72a71996457a",
+        "type_line": "Sorcery",
+        "mana_cost": "{2}{G}"
+      },
+      "oracle_text": "Search your library for a basic land card, put it onto the battlefield tapped, then shuffle. Create a 0/1 colorless Eldrazi Spawn creature token. It has \"Sacrifice this token: Add {C}.\"",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

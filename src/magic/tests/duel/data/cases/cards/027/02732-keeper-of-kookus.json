@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Keeper of Kookus",
+  "csvid": 2732,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "97417270-e525-4261-b7d9-0dde3360e666",
+        "type_line": "Creature — Goblin",
+        "mana_cost": "{R}"
+      },
+      "oracle_text": "{R}: This creature gains protection from red until end of turn.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

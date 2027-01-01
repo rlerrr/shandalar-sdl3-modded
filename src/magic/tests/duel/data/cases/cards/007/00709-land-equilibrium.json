@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Land Equilibrium",
+  "csvid": 709,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "a3711453-b17d-4b1c-b726-9b41f36d07ab",
+        "mana_cost": "{2}{U}{U}",
+        "type_line": "Enchantment",
+        "survives_destroy": false
+      },
+      "oracle_text": "If an opponent who controls at least as many lands as you do would put a land onto the battlefield, that player instead puts that land onto the battlefield then sacrifices a land of their choice.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

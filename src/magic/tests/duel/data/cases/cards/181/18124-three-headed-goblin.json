@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Three-Headed Goblin",
+  "csvid": 18124,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "0c7d18bc-7527-472e-bf0f-6b06ff1c541a",
+        "type_line": "Creature — Goblin Mutant",
+        "mana_cost": "{3}{R}{R}"
+      },
+      "oracle_text": "Triple strike (This creature deals first-strike, regular, and last-strike combat damage.)",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

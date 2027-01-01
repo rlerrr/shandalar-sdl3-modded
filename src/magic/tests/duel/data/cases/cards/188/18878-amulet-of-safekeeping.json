@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Amulet of Safekeeping",
+  "csvid": 18878,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "98709d61-4da4-4d3a-a654-bb2a7a0edb6b",
+        "mana_cost": "{2}",
+        "type_line": "Artifact",
+        "survives_destroy": false
+      },
+      "oracle_text": "Whenever you become the target of a spell or ability an opponent controls, counter that spell or ability unless its controller pays {1}.\nCreature tokens get -1/-0.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Capital Punishment",
+  "csvid": 16309,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "c2902f4f-b40e-49f7-8ab0-5b6a70021482",
+        "type_line": "Sorcery",
+        "mana_cost": "{4}{B}{B}"
+      },
+      "oracle_text": "Council's dilemma — Starting with you, each player votes for death or taxes. Each opponent sacrifices a creature of their choice for each death vote and discards a card for each taxes vote.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

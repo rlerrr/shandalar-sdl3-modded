@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Edgar Markov",
+  "csvid": 17295,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "41e2790d-49f5-4e98-b8d9-04179f47f13a",
+        "type_line": "Legendary Creature — Vampire Knight",
+        "mana_cost": "{3}{R}{W}{B}"
+      },
+      "oracle_text": "Eminence — Whenever you cast another Vampire spell, if Edgar is in the command zone or on the battlefield, create a 1/1 black Vampire creature token.\nFirst strike, haste\nWhenever Edgar attacks, put a +1/+1 counter on each Vampire you control.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

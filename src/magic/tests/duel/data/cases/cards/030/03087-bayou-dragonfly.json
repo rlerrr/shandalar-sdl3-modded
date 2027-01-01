@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Bayou Dragonfly",
+  "csvid": 3087,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "eeb58cb4-b3da-400b-8bfb-ee985cd60f4b",
+        "type_line": "Creature — Insect",
+        "mana_cost": "{1}{G}"
+      },
+      "oracle_text": "Flying; swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Goblin Banneret",
+  "csvid": 19377,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "a2d9554e-70c0-4213-ba5e-f0954ad32854",
+        "type_line": "Creature — Goblin Soldier",
+        "mana_cost": "{R}"
+      },
+      "oracle_text": "Mentor (Whenever this creature attacks, put a +1/+1 counter on target attacking creature with lesser power.)\n{1}{R}: This creature gets +2/+0 until end of turn.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

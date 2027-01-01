@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Laboratory Maniac",
+  "csvid": 12002,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "aa286dd5-aa19-446d-9003-684d81eb57ca",
+        "type_line": "Creature — Human Wizard",
+        "mana_cost": "{2}{U}"
+      },
+      "oracle_text": "If you would draw a card while your library has no cards in it, you win the game instead.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

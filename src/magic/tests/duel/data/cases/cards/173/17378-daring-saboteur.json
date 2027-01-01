@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Daring Saboteur",
+  "csvid": 17378,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "d36f64a0-53f7-4c56-9f40-a7927a5c2608",
+        "mana_cost": "{1}{U}",
+        "type_line": "Creature — Human Pirate",
+        "power": "2",
+        "toughness": "1"
+      },
+      "oracle_text": "{2}{U}: This creature can't be blocked this turn.\nWhenever this creature deals combat damage to a player, you may draw a card. If you do, discard a card.",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

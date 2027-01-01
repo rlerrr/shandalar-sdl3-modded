@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Avacynian Missionaries",
+  "csvid": 15747,
+  "recipes": [
+    {
+      "family": "front_face_zones",
+      "version": 2,
+      "params": {
+        "oracle_id": "5b356a01-900c-4fe5-93bd-45629528c484",
+        "front": "Avacynian Missionaries",
+        "type_line": "Creature — Human Cleric",
+        "mana_cost": "{3}{W}",
+        "power": "3",
+        "toughness": "3",
+        "counter": "exclude",
+        "removal": true
+      },
+      "oracle_text": "At the beginning of your end step, if this creature is equipped, transform it.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1",
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

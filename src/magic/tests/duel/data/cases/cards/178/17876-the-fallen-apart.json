@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "The Fallen Apart",
+  "csvid": 17876,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "bf622291-d6c5-4a8c-b3c3-81d73b6306f7",
+        "type_line": "Creature — Zombie",
+        "mana_cost": "{2}{B}{B}"
+      },
+      "oracle_text": "This creature enters with two arms and two legs.\nWhenever damage is dealt to this creature, remove an arm or a leg from it.\nThis creature can't attack if it has no legs and can't block if it has no arms.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

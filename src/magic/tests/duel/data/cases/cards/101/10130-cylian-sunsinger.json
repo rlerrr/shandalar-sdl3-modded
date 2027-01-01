@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Cylian Sunsinger",
+  "csvid": 10130,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "dcc82c14-d632-4333-be35-4a206a10b184",
+        "mana_cost": "{1}{G}",
+        "type_line": "Creature — Elf Shaman",
+        "power": "2",
+        "toughness": "2"
+      },
+      "oracle_text": "{R}{G}{W}: This creature and each other creature with the same name as it get +3/+3 until end of turn.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

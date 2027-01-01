@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Hackrobat",
+  "csvid": 19651,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "65ce903f-8c3e-4283-9b6e-ee9b3176f059",
+        "mana_cost": "{1}{B}{R}",
+        "type_line": "Creature — Human Rogue",
+        "power": "2",
+        "toughness": "3"
+      },
+      "oracle_text": "Spectacle {B}{R} (You may cast this spell for its spectacle cost rather than its mana cost if an opponent lost life this turn.)\n{B}: This creature gains deathtouch until end of turn.\n{R}: This creature gets +2/-2 until end of turn.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

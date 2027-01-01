@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Wojek Siren",
+  "csvid": 8014,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "164b21ce-834b-4ec2-9094-33e51a46f9ef",
+        "mana_cost": "{W}",
+        "target": "Grizzly Bears",
+        "own": false
+      },
+      "oracle_text": "Radiance \u2014 Target creature and each other creature that shares a color with it get +1/+1 until end of turn.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

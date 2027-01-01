@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Fire Servant",
+  "csvid": 11121,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "dbf64afa-ace6-44b9-b47f-750c7e52cc29",
+        "type_line": "Creature — Elemental",
+        "mana_cost": "{3}{R}{R}"
+      },
+      "oracle_text": "If a red instant or sorcery spell you control would deal damage, it deals double that damage instead.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

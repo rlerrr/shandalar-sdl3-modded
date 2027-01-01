@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Rocket-Powered Turbo Slug",
+  "csvid": 17848,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "8b7368a1-ac21-4bf4-a598-8f20c4ca5cb0",
+        "type_line": "Creature — Slug",
+        "mana_cost": "{3}{R}"
+      },
+      "oracle_text": "Super haste (This may attack the turn before you cast it. (You may put this card from your hand onto the battlefield tapped and attacking during your declare attackers step. If you do, you lose the game at the beginning of your next turn's end step unless you pay this card's mana cost during that turn.))",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Dragon Arch",
+  "csvid": 5360,
+  "recipes": [
+    {
+      "family": "tap_ability_access",
+      "version": 2,
+      "params": {
+        "oracle_id": "fdf21a39-7392-49b1-b9c4-ee8122631cab",
+        "type_line": "Artifact",
+        "ability": "{2}, {T}: You may put a multicolored creature card from your hand onto the battlefield."
+      },
+      "oracle_text": "{2}, {T}: You may put a multicolored creature card from your hand onto the battlefield.",
+      "variants": [
+        "matrix_0",
+        "matrix_1",
+        "tapped_0",
+        "tapped_1",
+        "short_0",
+        "short_1"
+      ]
+    }
+  ]
+}

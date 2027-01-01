@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Volrath's Shapeshifter",
+  "csvid": 3451,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "16e9a4ee-0398-4e76-bc7e-dd2d52056aaf",
+        "type_line": "Creature — Phyrexian Shapeshifter",
+        "mana_cost": "{1}{U}{U}"
+      },
+      "oracle_text": "As long as the top card of your graveyard is a creature card, this creature has the full text of that card and has the text \"{2}: Discard a card.\" (This creature has that card's name, mana cost, color, types, abilities, power, and toughness.)\n{2}: Discard a card.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

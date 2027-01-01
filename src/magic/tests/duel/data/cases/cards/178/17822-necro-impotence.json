@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Necro-Impotence",
+  "csvid": 17822,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "5b09c29d-97ff-4542-9aa9-64bafb8ec292",
+        "type_line": "Enchantment",
+        "mana_cost": "{B}{B}{B}"
+      },
+      "oracle_text": "Skip your untap step.\nAt the beginning of your upkeep, you may pay X life. If you do, untap X permanents.\nPay ½ life: Exile the top card of your library face down. Put that card into your hand at the beginning of the next end step.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

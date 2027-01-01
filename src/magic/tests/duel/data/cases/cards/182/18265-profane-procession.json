@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Profane Procession",
+  "csvid": 18265,
+  "recipes": [
+    {
+      "family": "front_face_zones",
+      "version": 2,
+      "params": {
+        "oracle_id": "a656ad7f-133f-4d93-919a-43bcf1f815f3",
+        "front": "Profane Procession",
+        "type_line": "Legendary Enchantment",
+        "mana_cost": "{1}{W}{B}",
+        "power": null,
+        "toughness": null,
+        "counter": "annul",
+        "removal": false
+      },
+      "oracle_text": "{3}{W}{B}: Exile target creature. Then if there are three or more cards exiled with Profane Procession, transform it.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

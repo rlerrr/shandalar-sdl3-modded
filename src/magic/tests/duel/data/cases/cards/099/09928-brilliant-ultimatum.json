@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Brilliant Ultimatum",
+  "csvid": 9928,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "a9d58cad-c1c2-4bd2-80f2-da9ce60801df",
+        "type_line": "Sorcery",
+        "mana_cost": "{W}{W}{U}{U}{U}{B}{B}"
+      },
+      "oracle_text": "Exile the top five cards of your library. An opponent separates those cards into two piles. You may play lands and cast spells from one of those piles. If you cast a spell this way, you cast it without paying its mana cost.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

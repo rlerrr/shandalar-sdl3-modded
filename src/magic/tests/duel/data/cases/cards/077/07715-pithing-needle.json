@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Pithing Needle",
+  "csvid": 7715,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "a188fe7e-68de-4c7c-806c-bfe8fc7b44bf",
+        "type_line": "Artifact",
+        "mana_cost": "{1}"
+      },
+      "oracle_text": "As this artifact enters, choose a card name.\nActivated abilities of sources with the chosen name can't be activated unless they're mana abilities.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

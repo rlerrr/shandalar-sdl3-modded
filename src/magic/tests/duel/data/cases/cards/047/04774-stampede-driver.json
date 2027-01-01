@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Stampede Driver",
+  "csvid": 4774,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "3c652a31-3b56-4050-9613-d0481e54dfd7",
+        "mana_cost": "{G}",
+        "type_line": "Creature — Human Spellshaper",
+        "power": "1",
+        "toughness": "1"
+      },
+      "oracle_text": "{1}{G}, {T}, Discard a card: Creatures you control get +1/+1 and gain trample until end of turn.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

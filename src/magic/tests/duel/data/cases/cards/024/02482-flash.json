@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Flash",
+  "csvid": 2482,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "3e057471-e415-4105-9064-8236a0a5047d",
+        "type_line": "Instant",
+        "mana_cost": "{1}{U}"
+      },
+      "oracle_text": "You may put a creature card from your hand onto the battlefield. If you do, sacrifice it unless you pay its mana cost reduced by {2}.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

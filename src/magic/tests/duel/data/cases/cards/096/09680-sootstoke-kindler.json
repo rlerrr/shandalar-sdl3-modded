@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Sootstoke Kindler",
+  "csvid": 9680,
+  "recipes": [
+    {
+      "family": "tap_ability_access",
+      "version": 2,
+      "params": {
+        "oracle_id": "16a96727-c53a-4563-8151-f8b7abb7e534",
+        "type_line": "Creature \u2014 Elemental Shaman",
+        "ability": "{T}: Target black or red creature gains haste until end of turn."
+      },
+      "oracle_text": "Haste\n{T}: Target black or red creature gains haste until end of turn.",
+      "variants": [
+        "matrix_0",
+        "matrix_1",
+        "tapped_0",
+        "tapped_1",
+        "fresh_0",
+        "fresh_1"
+      ]
+    }
+  ]
+}

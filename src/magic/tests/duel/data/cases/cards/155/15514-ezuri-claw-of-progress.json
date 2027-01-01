@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Ezuri, Claw of Progress",
+  "csvid": 15514,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "40eacdae-fae5-46b9-a9e5-9211469f74fc",
+        "type_line": "Legendary Creature — Phyrexian Elf Warrior",
+        "mana_cost": "{2}{G}{U}"
+      },
+      "oracle_text": "Whenever a creature you control with power 2 or less enters, you get an experience counter.\nAt the beginning of combat on your turn, put X +1/+1 counters on another target creature you control, where X is the number of experience counters you have.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

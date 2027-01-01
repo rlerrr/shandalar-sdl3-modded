@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "card": "Nivmagus Elemental",
+  "csvid": 12779,
+  "recipes": [
+    {
+      "family": "hybrid_counter_payment",
+      "version": 2,
+      "params": {
+        "oracle_id": "d2f9a8a0-509b-4c24-a8cc-f27f77c9eefd",
+        "type_line": "Creature — Elemental",
+        "mana_cost": "{U/R}",
+        "creature": true,
+        "payments": [
+          "{R}",
+          "{U}"
+        ]
+      },
+      "oracle_text": "Exile an instant or sorcery spell you control: Put two +1/+1 counters on this creature. (That spell won't resolve.)",
+      "variants": [
+        "split0_0",
+        "split0_1",
+        "split1_0",
+        "split1_1"
+      ]
+    }
+  ]
+}

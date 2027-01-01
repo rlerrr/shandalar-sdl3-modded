@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Hand of Justice",
+  "csvid": 1787,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "af8eb20a-dfa2-49a4-892b-26d7e276fcd2",
+        "mana_cost": "{5}{W}",
+        "type_line": "Creature — Avatar",
+        "power": "2",
+        "toughness": "6"
+      },
+      "oracle_text": "{T}, Tap three untapped white creatures you control: Destroy target creature.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

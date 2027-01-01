@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Die Young",
+  "csvid": 16346,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "4bcc54d1-8ab6-4ad3-91b6-97fb02b88cc0",
+        "mana_cost": "{1}{B}",
+        "target": "Grizzly Bears",
+        "own": false
+      },
+      "oracle_text": "Choose target creature. You get {E}{E} (two energy counters), then you may pay any amount of {E}. The creature gets -1/-1 until end of turn for each {E} paid this way.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

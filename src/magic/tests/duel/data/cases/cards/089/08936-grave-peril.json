@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Grave Peril",
+  "csvid": 8936,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "f5a74cee-6b17-4ed4-bc05-94fac53f87d7",
+        "type_line": "Enchantment",
+        "mana_cost": "{1}{B}"
+      },
+      "oracle_text": "When a nonblack creature enters, sacrifice this enchantment. If you do, destroy that creature.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

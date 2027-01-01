@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Gaddock Teeg",
+  "csvid": 9146,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "98dd6d43-cc56-4656-9e0c-240d0679b404",
+        "type_line": "Legendary Creature — Kithkin Advisor",
+        "mana_cost": "{G}{W}"
+      },
+      "oracle_text": "Noncreature spells with mana value 4 or greater can't be cast.\nNoncreature spells with {X} in their mana costs can't be cast.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

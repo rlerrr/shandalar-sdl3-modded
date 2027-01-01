@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Jackknight",
+  "csvid": 18016,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "81025603-f62b-4635-bbf1-5814cc60d615",
+        "type_line": "Artifact Creature — Cyborg Knight",
+        "mana_cost": "{1}{W}"
+      },
+      "oracle_text": "Whenever another artifact you control enters, put a +1/+1 counter on this creature. If that artifact is a Contraption, this creature gains lifelink until end of turn.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

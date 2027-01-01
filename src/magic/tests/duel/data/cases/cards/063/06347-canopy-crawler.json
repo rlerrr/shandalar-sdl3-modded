@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Canopy Crawler",
+  "csvid": 6347,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "7fc60ae2-75fc-49e1-9d56-aa5a43844210",
+        "type_line": "Creature — Beast",
+        "mana_cost": "{3}{G}"
+      },
+      "oracle_text": "Amplify 1 (As this creature enters, put a +1/+1 counter on it for each Beast card you reveal in your hand.)\n{T}: Target creature gets +1/+1 until end of turn for each +1/+1 counter on this creature.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

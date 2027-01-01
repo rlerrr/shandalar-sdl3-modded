@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Coral Reef",
+  "csvid": 2194,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "37a40a53-2668-4521-a786-c5747eedeeb2",
+        "type_line": "Enchantment",
+        "mana_cost": "{U}{U}"
+      },
+      "oracle_text": "This enchantment enters with four polyp counters on it.\nSacrifice an Island: Put two polyp counters on this enchantment.\n{U}, Tap an untapped blue creature you control, Remove a polyp counter from this enchantment: Put a +0/+1 counter on target creature.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

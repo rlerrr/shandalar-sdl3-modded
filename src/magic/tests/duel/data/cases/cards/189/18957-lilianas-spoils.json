@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Liliana's Spoils",
+  "csvid": 18957,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "751da0fa-0ab1-4b8c-81bb-d86a0a280ac4",
+        "mana_cost": "{3}{B}",
+        "target": "player",
+        "own": false
+      },
+      "oracle_text": "Target opponent discards a card.\nLook at the top five cards of your library. You may reveal a black card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

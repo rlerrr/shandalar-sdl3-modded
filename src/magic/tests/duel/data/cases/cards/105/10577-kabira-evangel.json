@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Kabira Evangel",
+  "csvid": 10577,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "83b480ea-77c5-4e00-99d0-bea2a60a1bfe",
+        "type_line": "Creature — Human Cleric Ally",
+        "mana_cost": "{2}{W}"
+      },
+      "oracle_text": "Whenever this creature or another Ally you control enters, you may choose a color. If you do, Allies you control gain protection from the chosen color until end of turn.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

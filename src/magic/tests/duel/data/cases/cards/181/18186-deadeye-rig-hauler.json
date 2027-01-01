@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Deadeye Rig-Hauler",
+  "csvid": 18186,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "1355424e-9909-41dc-8d43-b8d21b0919bf",
+        "type_line": "Creature — Human Pirate",
+        "mana_cost": "{3}{U}"
+      },
+      "oracle_text": "Raid — When this creature enters, if you attacked this turn, you may return target creature to its owner's hand.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Zombie Fanboy",
+  "csvid": 17898,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "3c813e0b-2454-4096-b314-6fc6ffd3eddc",
+        "type_line": "Creature — Zombie Gamer",
+        "mana_cost": "{2}{B}"
+      },
+      "oracle_text": "As this creature enters, choose an artist.\nWhenever a permanent with art by the chosen artist is put into a graveyard, put two +1/+1 counters on this creature.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

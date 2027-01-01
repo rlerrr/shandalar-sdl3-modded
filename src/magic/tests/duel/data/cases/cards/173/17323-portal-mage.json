@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Portal Mage",
+  "csvid": 17323,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "4d19ea6d-cabe-4a25-a911-dd744517dd73",
+        "type_line": "Creature — Human Wizard",
+        "mana_cost": "{2}{U}"
+      },
+      "oracle_text": "Flash\nWhen this creature enters during the declare attackers step, you may reselect which player or permanent target attacking creature is attacking. (It can't attack its controller or their permanents.)",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

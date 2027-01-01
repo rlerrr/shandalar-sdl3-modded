@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Stony Silence",
+  "csvid": 12090,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "12c63a45-7eb2-4262-b571-3358182f5610",
+        "mana_cost": "{1}{W}",
+        "type_line": "Enchantment",
+        "survives_destroy": false
+      },
+      "oracle_text": "Activated abilities of artifacts can't be activated.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

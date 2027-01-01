@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Burning-Tree Vandal",
+  "csvid": 19565,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "5bed3702-984d-436f-bb71-e16eaeffe902",
+        "type_line": "Creature — Human Rogue",
+        "mana_cost": "{2}{R}"
+      },
+      "oracle_text": "Riot (This creature enters with your choice of a +1/+1 counter or haste.)\nWhenever this creature attacks, you may discard a card. If you do, draw a card.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

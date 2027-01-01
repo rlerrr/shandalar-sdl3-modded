@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Pangosaur",
+  "csvid": 4549,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "0b350f23-9150-40c7-8ac7-86adfdb8ba52",
+        "mana_cost": "{2}{G}{G}",
+        "type_line": "Creature — Dinosaur",
+        "power": "6",
+        "toughness": "6"
+      },
+      "oracle_text": "Whenever a player plays a land, return this creature to its owner's hand.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

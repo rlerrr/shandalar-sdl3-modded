@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Collar the Culprit",
+  "csvid": 19314,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "adc03c37-33c7-4b92-b9fd-4608e6c372c4",
+        "mana_cost": "{3}{W}",
+        "target": "Air Elemental",
+        "own": false
+      },
+      "oracle_text": "Destroy target creature with toughness 4 or greater.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

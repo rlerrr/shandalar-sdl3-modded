@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Forbidding Spirit",
+  "csvid": 19627,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "efd8dc6c-8233-45b2-99bd-e38ca2e0b35f",
+        "type_line": "Creature — Spirit Cleric",
+        "mana_cost": "{1}{W}{W}"
+      },
+      "oracle_text": "When this creature enters, until your next turn, creatures can't attack you or planeswalkers you control unless their controller pays {2} for each of those creatures.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

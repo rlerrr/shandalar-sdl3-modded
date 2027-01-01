@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Mirror Image",
+  "csvid": 18965,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "7275fb8c-571a-4c4c-889a-829419332e51",
+        "type_line": "Creature — Shapeshifter",
+        "mana_cost": "{2}{U}"
+      },
+      "oracle_text": "You may have this creature enter as a copy of a creature you control.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

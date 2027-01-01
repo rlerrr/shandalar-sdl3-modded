@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Caller of the Pack",
+  "csvid": 15503,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "3b6cbd2a-02ba-4afb-a081-0f25d830a8ee",
+        "mana_cost": "{5}{G}{G}",
+        "type_line": "Creature — Beast",
+        "power": "8",
+        "toughness": "6"
+      },
+      "oracle_text": "Trample\nMyriad (Whenever this creature attacks, for each opponent other than defending player, you may create a token copy that's tapped and attacking that player or a planeswalker they control. Exile the tokens at end of combat.)",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

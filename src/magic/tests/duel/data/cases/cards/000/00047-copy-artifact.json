@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Copy Artifact",
+  "csvid": 47,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "80bc56a9-40e0-48da-ae86-190e39c8a4a3",
+        "type_line": "Enchantment",
+        "mana_cost": "{1}{U}"
+      },
+      "oracle_text": "You may have this enchantment enter as a copy of any artifact on the battlefield, except it's an enchantment in addition to its other types.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

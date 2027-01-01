@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Sacred White Deer",
+  "csvid": 18683,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "2d7bef31-3447-4de6-9d0e-bd6749e7ecd5",
+        "mana_cost": "{1}{G}",
+        "type_line": "Creature — Elk",
+        "power": "2",
+        "toughness": "2"
+      },
+      "oracle_text": "{3}{G}, {T}: You gain 4 life. Activate only if you control a Yanggu planeswalker.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

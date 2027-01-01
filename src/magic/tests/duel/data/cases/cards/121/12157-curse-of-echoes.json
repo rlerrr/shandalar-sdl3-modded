@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Curse of Echoes",
+  "csvid": 12157,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "c99bac4b-7eec-4fdf-b344-0cf9639ff073",
+        "mana_cost": "{4}{U}",
+        "target": "player",
+        "own": false
+      },
+      "oracle_text": "Enchant player\nWhenever enchanted player casts an instant or sorcery spell, each other player may copy that spell and may choose new targets for the copy they control.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Lyra Dawnbringer",
+  "csvid": 18456,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "592c91fc-6430-4c76-9460-65f047350f67",
+        "type_line": "Legendary Creature \u2014 Angel",
+        "power": "5",
+        "toughness": "5"
+      },
+      "oracle_text": "Flying\nFirst strike (This creature deals combat damage before creatures without first strike.)\nLifelink (Damage dealt by this creature also causes you to gain that much life.)\nOther Angels you control get +1/+1 and have lifelink.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

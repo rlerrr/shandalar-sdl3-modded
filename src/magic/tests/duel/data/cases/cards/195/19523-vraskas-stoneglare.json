@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Vraska's Stoneglare",
+  "csvid": 19523,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "c39e2046-173a-44b6-8e93-b22ede35485d",
+        "mana_cost": "{4}{B}{G}",
+        "target": "Grizzly Bears",
+        "own": false
+      },
+      "oracle_text": "Destroy target creature. You gain life equal to its toughness. You may search your library and/or graveyard for a card named Vraska, Regal Gorgon, reveal it, and put it into your hand. If you search your library this way, shuffle.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

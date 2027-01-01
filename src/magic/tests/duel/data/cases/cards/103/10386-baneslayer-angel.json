@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Baneslayer Angel",
+  "csvid": 10386,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "0e11792b-7fe5-4208-aa0b-e5d09b2b65fe",
+        "type_line": "Creature \u2014 Angel",
+        "power": "5",
+        "toughness": "5"
+      },
+      "oracle_text": "Flying, first strike, lifelink, protection from Demons and from Dragons",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

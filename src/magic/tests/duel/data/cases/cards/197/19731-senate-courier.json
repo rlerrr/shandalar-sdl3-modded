@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Senate Courier",
+  "csvid": 19731,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "4429e14f-a5f7-42e9-a8c3-b59428f92047",
+        "type_line": "Creature \u2014 Bird",
+        "power": "1",
+        "toughness": "4"
+      },
+      "oracle_text": "Flying\n{1}{W}: This creature gains vigilance until end of turn.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Vampire Nocturnus",
+  "csvid": 10480,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "2109c49e-dc81-4a10-8265-3cf8c90db523",
+        "type_line": "Creature — Vampire",
+        "mana_cost": "{1}{B}{B}{B}"
+      },
+      "oracle_text": "Play with the top card of your library revealed.\nAs long as the top card of your library is black, this creature and other Vampire creatures you control get +2/+1 and have flying.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

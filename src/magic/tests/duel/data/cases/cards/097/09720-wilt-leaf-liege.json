@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "card": "Wilt-Leaf Liege",
+  "csvid": 9720,
+  "recipes": [
+    {
+      "family": "hybrid_counter_payment",
+      "version": 2,
+      "params": {
+        "oracle_id": "2441696b-a9ba-4813-ba2e-e71f85281d05",
+        "type_line": "Creature — Elf Knight",
+        "mana_cost": "{1}{G/W}{G/W}{G/W}",
+        "creature": true,
+        "payments": [
+          "{1}{W}{W}{W}",
+          "{1}{G}{W}{W}",
+          "{1}{G}{G}{W}",
+          "{1}{G}{G}{G}"
+        ]
+      },
+      "oracle_text": "({G/W} can be paid with either {G} or {W}.)\nOther green creatures you control get +1/+1.\nOther white creatures you control get +1/+1.\nIf a spell or ability an opponent controls causes you to discard this card, put it onto the battlefield instead of putting it into your graveyard.",
+      "variants": [
+        "split0_0",
+        "split0_1",
+        "split1_0",
+        "split1_1",
+        "split2_0",
+        "split2_1",
+        "split3_0",
+        "split3_1"
+      ]
+    }
+  ]
+}

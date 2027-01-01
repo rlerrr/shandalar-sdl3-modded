@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Myojin of Cleansing Fire",
+  "csvid": 7309,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "c7b088d6-031b-4e50-aa07-69f4fd26df79",
+        "type_line": "Legendary Creature — Spirit",
+        "mana_cost": "{5}{W}{W}{W}"
+      },
+      "oracle_text": "Myojin of Cleansing Fire enters with a divinity counter on it if you cast it from your hand.\nMyojin of Cleansing Fire has indestructible as long as it has a divinity counter on it.\nRemove a divinity counter from Myojin of Cleansing Fire: Destroy all other creatures.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

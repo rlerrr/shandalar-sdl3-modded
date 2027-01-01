@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Lich's Mastery",
+  "csvid": 18452,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "785c306c-471c-4699-8ab2-43c253d569cf",
+        "type_line": "Legendary Enchantment",
+        "mana_cost": "{3}{B}{B}{B}"
+      },
+      "oracle_text": "Hexproof\nYou can't lose the game.\nWhenever you gain life, draw that many cards.\nWhenever you lose life, for each 1 life you lost, exile a permanent you control or a card from your hand or graveyard.\nWhen Lich's Mastery leaves the battlefield, you lose the game.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

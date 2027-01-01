@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Skull Saucer",
+  "csvid": 18085,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "5ea8afd8-e1ff-480e-809c-79487327a887",
+        "type_line": "Creature — Zombie Head",
+        "mana_cost": "{4}{B}{B}"
+      },
+      "oracle_text": "Flying\nWhen this creature enters, destroy target creature and put your head on the table. Sacrifice this creature when your head stops touching the table.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

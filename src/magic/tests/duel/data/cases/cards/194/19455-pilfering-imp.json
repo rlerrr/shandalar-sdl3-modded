@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Pilfering Imp",
+  "csvid": 19455,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "61017a67-653c-4f75-9ec3-22d2149340a8",
+        "mana_cost": "{B}",
+        "type_line": "Creature — Imp",
+        "power": "1",
+        "toughness": "1"
+      },
+      "oracle_text": "Flying\n{1}{B}, {T}, Sacrifice this creature: Target opponent reveals their hand. You choose a nonland card from it. That player discards that card. Activate only as a sorcery.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Kraul Swarm",
+  "csvid": 19416,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "ac97d8fc-15fa-4a60-96d3-4c09deafa83a",
+        "mana_cost": "{4}{B}",
+        "type_line": "Creature — Insect Warrior",
+        "power": "4",
+        "toughness": "1"
+      },
+      "oracle_text": "Flying\n{2}{B}, Discard a creature card: Return this card from your graveyard to your hand.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

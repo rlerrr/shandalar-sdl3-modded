@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Myojin of Infinite Rage",
+  "csvid": 7310,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "aba1d01e-c340-47a3-8432-9d8c4a5cdfe0",
+        "type_line": "Legendary Creature — Spirit",
+        "mana_cost": "{7}{R}{R}{R}"
+      },
+      "oracle_text": "Myojin of Infinite Rage enters with a divinity counter on it if you cast it from your hand.\nMyojin of Infinite Rage has indestructible as long as it has a divinity counter on it.\nRemove a divinity counter from Myojin of Infinite Rage: Destroy all lands.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

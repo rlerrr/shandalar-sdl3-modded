@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Goblins of the Flarg",
+  "csvid": 332,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "3a620d92-ec92-4733-8c05-7fa1b956bab6",
+        "type_line": "Creature — Goblin Warrior",
+        "mana_cost": "{R}"
+      },
+      "oracle_text": "Mountainwalk (This creature can't be blocked as long as defending player controls a Mountain.)\nWhen you control a Dwarf, sacrifice this creature.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

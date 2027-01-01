@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Erratic Cyclops",
+  "csvid": 19352,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "19a11c33-269a-45d3-86c7-827965053f26",
+        "type_line": "Creature — Cyclops Shaman",
+        "mana_cost": "{3}{R}"
+      },
+      "oracle_text": "Trample\nWhenever you cast an instant or sorcery spell, this creature gets +X/+0 until end of turn, where X is that spell's mana value.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

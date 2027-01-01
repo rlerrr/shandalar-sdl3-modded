@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Greater Werewolf",
+  "csvid": 2210,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "02847b0d-03a1-4e30-902e-60bdf6952c58",
+        "mana_cost": "{4}{B}",
+        "type_line": "Creature — Werewolf",
+        "power": "2",
+        "toughness": "4"
+      },
+      "oracle_text": "At end of combat, put a -0/-2 counter on each creature blocking or blocked by this creature.",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Kokusho, the Evening Star",
+  "csvid": 1562,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "cf631c93-b7fb-4e4f-b405-3778c15b1117",
+        "type_line": "Legendary Creature \u2014 Dragon Spirit",
+        "power": "5",
+        "toughness": "5"
+      },
+      "oracle_text": "Flying\nWhen Kokusho dies, each opponent loses 5 life. You gain life equal to the life lost this way.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

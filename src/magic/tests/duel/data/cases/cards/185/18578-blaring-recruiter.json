@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Blaring Recruiter",
+  "csvid": 18578,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "33e9db5a-986d-4731-88c9-87de6f967db4",
+        "type_line": "Creature — Elf Warrior",
+        "mana_cost": "{3}{W}"
+      },
+      "oracle_text": "Partner with Blaring Captain (When this creature enters, target player may put Blaring Captain into their hand from their library, then shuffle.)\n{2}{W}: Create a 1/1 white Warrior creature token.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

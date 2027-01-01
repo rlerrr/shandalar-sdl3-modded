@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Elvish Hunter",
+  "csvid": 1774,
+  "recipes": [
+    {
+      "family": "tap_ability_access",
+      "version": 2,
+      "params": {
+        "oracle_id": "49b351d8-8b63-4f9e-a323-344ed35fdfff",
+        "type_line": "Creature \u2014 Elf Archer",
+        "ability": "{1}{G}, {T}: Target creature doesn't untap during its controller's next untap step."
+      },
+      "oracle_text": "{1}{G}, {T}: Target creature doesn't untap during its controller's next untap step.",
+      "variants": [
+        "matrix_0",
+        "matrix_1",
+        "tapped_0",
+        "tapped_1",
+        "fresh_0",
+        "fresh_1",
+        "short_0",
+        "short_1"
+      ]
+    }
+  ]
+}

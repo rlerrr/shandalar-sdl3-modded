@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Daring Apprentice",
+  "csvid": 1006,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "863ad4b8-094b-46b3-b6cd-0640e1f01d6d",
+        "mana_cost": "{1}{U}{U}",
+        "type_line": "Creature — Human Wizard",
+        "power": "1",
+        "toughness": "1"
+      },
+      "oracle_text": "{T}, Sacrifice this creature: Counter target spell.",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

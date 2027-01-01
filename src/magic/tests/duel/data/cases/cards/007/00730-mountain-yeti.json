@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Mountain Yeti",
+  "csvid": 730,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "375ea10b-da68-4c66-b3eb-f5113c09ea4b",
+        "type_line": "Creature — Yeti",
+        "mana_cost": "{2}{R}{R}"
+      },
+      "oracle_text": "Mountainwalk (This creature can't be blocked as long as defending player controls a Mountain.)\nProtection from white",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

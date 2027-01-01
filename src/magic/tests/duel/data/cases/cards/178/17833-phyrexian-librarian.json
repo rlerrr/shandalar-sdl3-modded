@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Phyrexian Librarian",
+  "csvid": 17833,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "d3f2cd46-e4e4-4020-88c2-001085fad6b1",
+        "type_line": "Creature — Phyrexian Horror",
+        "mana_cost": "{3}{B}"
+      },
+      "oracle_text": "Flying, trample\nAt the beginning of your upkeep, exile the top card of your library and balance it on your body.\nWhen a balanced card falls or touches another balanced card, sacrifice this creature.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

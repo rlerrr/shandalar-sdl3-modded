@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Old Guard",
+  "csvid": 18052,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "e1819c5a-97ce-490b-81ab-1e3e23d942b3",
+        "type_line": "Artifact Creature — Cyborg Soldier",
+        "mana_cost": "{1}{W}"
+      },
+      "oracle_text": "{W}, {T}: Tap target creature without reminder text. (Reminder text is still any italicized text in parentheses that explains rules you already know.)",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

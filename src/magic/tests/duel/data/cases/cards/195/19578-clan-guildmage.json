@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Clan Guildmage",
+  "csvid": 19578,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "838eeca8-02f9-44fa-8170-1426622adf30",
+        "mana_cost": "{R}{G}",
+        "type_line": "Creature — Human Shaman",
+        "power": "2",
+        "toughness": "2"
+      },
+      "oracle_text": "{1}{R}, {T}: Target creature can't block this turn.\n{2}{G}, {T}: Target land you control becomes a 4/4 Elemental creature with haste until end of turn. It's still a land.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

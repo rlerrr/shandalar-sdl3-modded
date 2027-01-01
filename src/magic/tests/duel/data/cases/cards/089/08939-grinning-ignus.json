@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Grinning Ignus",
+  "csvid": 8939,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "eca27964-accc-46cc-8aff-a06183e61e9c",
+        "mana_cost": "{2}{R}",
+        "type_line": "Creature — Elemental",
+        "power": "2",
+        "toughness": "2"
+      },
+      "oracle_text": "{R}, Return this creature to its owner's hand: Add {C}{C}{R}. Activate only as a sorcery.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

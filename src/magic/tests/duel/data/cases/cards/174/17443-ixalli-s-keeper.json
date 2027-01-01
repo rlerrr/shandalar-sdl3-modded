@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Ixalli's Keeper",
+  "csvid": 17443,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "183e2796-2fc1-4f0e-b1be-95285d2ea046",
+        "mana_cost": "{1}{G}",
+        "type_line": "Creature — Human Shaman",
+        "power": "2",
+        "toughness": "2"
+      },
+      "oracle_text": "{7}{G}, {T}, Sacrifice this creature: Target creature gets +5/+5 and gains trample until end of turn.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

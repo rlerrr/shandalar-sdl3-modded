@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Awaken the Erstwhile",
+  "csvid": 19544,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "06fa6719-aa4f-4857-8029-e42d01232645",
+        "type_line": "Sorcery",
+        "mana_cost": "{3}{B}{B}"
+      },
+      "oracle_text": "Each player discards all the cards in their hand, then creates that many 2/2 black Zombie creature tokens.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

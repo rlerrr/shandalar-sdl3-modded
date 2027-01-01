@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Firestorm Phoenix",
+  "csvid": 636,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "5653b40f-c566-4a14-b188-a9268ea36218",
+        "type_line": "Creature \u2014 Phoenix",
+        "power": "3",
+        "toughness": "2"
+      },
+      "oracle_text": "Flying\nIf this creature would die, return it to its owner's hand instead. Until that player's next turn, that player plays with that card revealed in their hand and can't play it.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

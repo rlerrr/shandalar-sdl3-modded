@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Excruciator",
+  "csvid": 7836,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "9911c2f8-fafb-4979-898e-e86b726e3538",
+        "mana_cost": "{6}{R}{R}",
+        "type_line": "Creature — Avatar",
+        "power": "7",
+        "toughness": "7"
+      },
+      "oracle_text": "Damage that would be dealt by this creature can't be prevented.",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Lazav, the Multifarious",
+  "csvid": 19418,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "c14bcef2-6d49-4430-86d0-e5a87ba442d9",
+        "type_line": "Legendary Creature — Shapeshifter",
+        "mana_cost": "{U}{B}"
+      },
+      "oracle_text": "When Lazav enters, surveil 1. (Look at the top card of your library. You may put it into your graveyard.)\n{X}: Lazav becomes a copy of target creature card in your graveyard with mana value X, except its name is Lazav, the Multifarious, it's legendary in addition to its other types, and it has this ability.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

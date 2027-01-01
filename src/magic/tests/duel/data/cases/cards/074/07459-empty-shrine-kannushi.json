@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Empty-Shrine Kannushi",
+  "csvid": 7459,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "39a32629-8b05-4539-9ce7-1a6e467d0064",
+        "type_line": "Creature — Human Cleric",
+        "mana_cost": "{W}"
+      },
+      "oracle_text": "This creature has protection from each color among permanents you control.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

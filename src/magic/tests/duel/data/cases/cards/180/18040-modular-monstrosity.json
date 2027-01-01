@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Modular Monstrosity",
+  "csvid": 18040,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "c5d69038-d6c6-4c80-af86-a5df237d280f",
+        "type_line": "Artifact Creature — Construct",
+        "mana_cost": "{7}"
+      },
+      "oracle_text": "Whenever an opponent casts a spell, you have five seconds to choose a keyword you haven't chosen for a card named Modular Monstrosity today that's been printed on a creature card. If you do, this creature gains that ability. Otherwise, this creature loses all keyword abilities.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

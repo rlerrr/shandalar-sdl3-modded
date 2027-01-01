@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Tome of the Guildpact",
+  "csvid": 19780,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "3c7dd86d-25eb-4b24-9358-98b951248e04",
+        "type_line": "Artifact — Book",
+        "mana_cost": "{5}"
+      },
+      "oracle_text": "Whenever you cast a multicolored spell, draw a card.\n{T}: Add one mana of any color.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

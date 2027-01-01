@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Kozilek's Pathfinder",
+  "csvid": 15627,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "de5a8edb-c41a-4f3a-9231-c54486ba7739",
+        "mana_cost": "{6}",
+        "type_line": "Creature — Eldrazi",
+        "power": "5",
+        "toughness": "5"
+      },
+      "oracle_text": "{C}: Target creature can't block this creature this turn. ({C} represents colorless mana.)",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

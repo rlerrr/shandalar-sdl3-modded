@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Undercity's Embrace",
+  "csvid": 19785,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "5b7b1839-2b44-4446-80b4-ddb59e4e835e",
+        "mana_cost": "{2}{B}",
+        "target": "player",
+        "own": false
+      },
+      "oracle_text": "Target opponent sacrifices a creature of their choice. If you control a creature with power 4 or greater, you gain 4 life.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

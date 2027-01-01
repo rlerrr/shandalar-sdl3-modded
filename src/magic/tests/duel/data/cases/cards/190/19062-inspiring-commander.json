@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Inspiring Commander",
+  "csvid": 19062,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "b26b1d22-3882-4aa9-b86b-f3748a6c9a25",
+        "type_line": "Creature — Human Soldier",
+        "mana_cost": "{4}{W}{W}"
+      },
+      "oracle_text": "Whenever another creature you control with power 2 or less enters, you gain 1 life and draw a card.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

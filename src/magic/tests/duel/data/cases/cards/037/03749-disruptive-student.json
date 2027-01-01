@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Disruptive Student",
+  "csvid": 3749,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "74315869-46e3-43a2-abc0-d86d0a70d343",
+        "mana_cost": "{2}{U}",
+        "type_line": "Creature — Human Wizard",
+        "power": "1",
+        "toughness": "1"
+      },
+      "oracle_text": "{T}: Counter target spell unless its controller pays {1}.",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

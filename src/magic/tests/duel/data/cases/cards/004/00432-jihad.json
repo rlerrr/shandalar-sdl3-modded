@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Jihad",
+  "csvid": 432,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "b18b9869-8490-4875-a5bb-484c3299f2c5",
+        "type_line": "Enchantment",
+        "mana_cost": "{W}{W}{W}"
+      },
+      "oracle_text": "As this enchantment enters, choose a color and an opponent.\nWhite creatures get +2/+1 as long as the chosen player controls a nontoken permanent of the chosen color.\nWhen the chosen player controls no nontoken permanents of the chosen color, sacrifice this enchantment.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

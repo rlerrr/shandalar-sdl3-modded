@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Arcane Flight",
+  "csvid": 18345,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "40eee955-bec6-455a-addf-68cdb84c76b9",
+        "mana_cost": "{U}",
+        "target": "Grizzly Bears",
+        "own": false
+      },
+      "oracle_text": "Enchant creature\nEnchanted creature gets +1/+1 and has flying.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

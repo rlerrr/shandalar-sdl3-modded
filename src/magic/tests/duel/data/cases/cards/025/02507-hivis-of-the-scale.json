@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Hivis of the Scale",
+  "csvid": 2507,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "797adc7e-03a9-4221-bdaf-4c46dcb95701",
+        "type_line": "Legendary Creature — Lizard Shaman",
+        "mana_cost": "{3}{R}{R}"
+      },
+      "oracle_text": "You may choose not to untap Hivis during your untap step.\n{T}: Gain control of target Dragon for as long as you control Hivis and Hivis remains tapped.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

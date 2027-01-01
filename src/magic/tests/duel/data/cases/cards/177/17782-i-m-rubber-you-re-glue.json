@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "I'm Rubber, You're Glue",
+  "csvid": 17782,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "78abf265-7448-4896-b3b5-5654263e5686",
+        "type_line": "Enchantment",
+        "mana_cost": "{W}{W}"
+      },
+      "oracle_text": "When you speak in non-rhyming sentences, sacrifice this enchantment.\nSay \"I'm rubber, you're glue. Everything bounces off me and sticks to you\": Change the target of target spell or ability that targets only you.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

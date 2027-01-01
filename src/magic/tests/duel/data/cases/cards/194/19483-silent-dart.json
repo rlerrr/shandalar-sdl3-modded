@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Silent Dart",
+  "csvid": 19483,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "912bc348-9ba3-4001-90a8-104d2bb17527",
+        "mana_cost": "{1}",
+        "type_line": "Artifact",
+        "survives_destroy": false
+      },
+      "oracle_text": "{4}, {T}, Sacrifice this artifact: It deals 3 damage to target creature.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

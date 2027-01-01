@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Ley Weaver",
+  "csvid": 18610,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "24f1f0e9-8c9b-4f32-95ec-7af883bbeef4",
+        "type_line": "Creature — Human Druid",
+        "mana_cost": "{3}{G}"
+      },
+      "oracle_text": "Partner with Lore Weaver (When this creature enters, target player may put Lore Weaver into their hand from their library, then shuffle.)\n{T}: Untap two target lands.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

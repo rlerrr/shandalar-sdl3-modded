@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Abnormal Endurance",
+  "csvid": 18865,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "edbf1b87-2d1e-47e6-a04e-a2b1646af7d9",
+        "mana_cost": "{1}{B}",
+        "target": "Grizzly Bears",
+        "own": false
+      },
+      "oracle_text": "Until end of turn, target creature gets +2/+0 and gains \"When this creature dies, return it to the battlefield tapped under its owner's control.\"",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

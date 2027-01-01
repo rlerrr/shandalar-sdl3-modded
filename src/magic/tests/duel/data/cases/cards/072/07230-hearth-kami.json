@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Hearth Kami",
+  "csvid": 7230,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "2496424b-2312-40d9-acbf-e22272d90bad",
+        "mana_cost": "{1}{R}",
+        "type_line": "Creature — Spirit",
+        "power": "2",
+        "toughness": "1"
+      },
+      "oracle_text": "{X}, Sacrifice this creature: Destroy target artifact with mana value X.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Munda, Ambush Leader",
+  "csvid": 15379,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "4d5da73a-f22a-4446-b5f9-504dfabf1d52",
+        "type_line": "Legendary Creature — Kor Ally",
+        "mana_cost": "{2}{R}{W}"
+      },
+      "oracle_text": "Haste\nRally — Whenever Munda or another Ally you control enters, you may look at the top four cards of your library. If you do, reveal any number of Ally cards from among them, then put those cards on top of your library in any order and the rest on the bottom in any order.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

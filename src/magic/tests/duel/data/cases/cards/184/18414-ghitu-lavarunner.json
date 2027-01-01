@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Ghitu Lavarunner",
+  "csvid": 18414,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "8e3f4987-6f31-4bc5-8bcd-6adb0440ee7c",
+        "type_line": "Creature — Human Wizard",
+        "mana_cost": "{R}"
+      },
+      "oracle_text": "As long as there are two or more instant and/or sorcery cards in your graveyard, this creature gets +1/+0 and has haste. (It can attack and {T} as soon as it comes under your control.)",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

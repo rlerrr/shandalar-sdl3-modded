@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Hallowed Burial",
+  "csvid": 9798,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "dcaaddee-00b1-495c-9161-40c91c900aac",
+        "type_line": "Sorcery",
+        "mana_cost": "{3}{W}{W}"
+      },
+      "oracle_text": "Put all creatures on the bottom of their owners' libraries.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

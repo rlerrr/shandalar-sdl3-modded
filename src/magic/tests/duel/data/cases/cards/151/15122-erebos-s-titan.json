@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Erebos's Titan",
+  "csvid": 15122,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "1341b64e-1f8f-4613-abea-a337cd0169de",
+        "type_line": "Creature — Giant",
+        "mana_cost": "{1}{B}{B}{B}"
+      },
+      "oracle_text": "As long as your opponents control no creatures, this creature has indestructible. (Damage and effects that say \"destroy\" don't destroy it.)\nWhenever a creature card leaves an opponent's graveyard, you may discard a card. If you do, return this card from your graveyard to your hand.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

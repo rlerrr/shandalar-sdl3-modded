@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Omnath, Locus of Mana",
+  "csvid": 10805,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "9da896e1-2256-425b-b801-1ae6f0470559",
+        "type_line": "Legendary Creature — Elemental",
+        "mana_cost": "{2}{G}"
+      },
+      "oracle_text": "You don't lose unspent green mana as steps and phases end.\nOmnath gets +1/+1 for each unspent green mana you have.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

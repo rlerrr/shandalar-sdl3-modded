@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Hazardous Conditions",
+  "csvid": 16405,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "ebdd2ac6-5159-4e71-9a12-3005c843686b",
+        "type_line": "Sorcery",
+        "mana_cost": "{2}{B}{G}"
+      },
+      "oracle_text": "Creatures with no counters on them get -2/-2 until end of turn.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

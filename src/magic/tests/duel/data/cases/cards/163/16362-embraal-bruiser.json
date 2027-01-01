@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Embraal Bruiser",
+  "csvid": 16362,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "f432998f-7737-4f41-86b5-a4372bc5db2b",
+        "type_line": "Creature — Human Warrior",
+        "mana_cost": "{1}{B}"
+      },
+      "oracle_text": "This creature enters tapped.\nThis creature has menace as long as you control an artifact.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

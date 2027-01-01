@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Steeple Creeper",
+  "csvid": 19758,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "f53f33ed-5c8c-4835-bc5f-65a8acfa3f5b",
+        "mana_cost": "{2}{G}",
+        "type_line": "Creature — Frog Snake",
+        "power": "4",
+        "toughness": "2"
+      },
+      "oracle_text": "{3}{U}: This creature gains flying until end of turn.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Death or Glory",
+  "csvid": 4976,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "b2ae0968-28ed-4ebb-a4e8-69ff6e6a6f1d",
+        "type_line": "Sorcery",
+        "mana_cost": "{4}{W}"
+      },
+      "oracle_text": "Separate all creature cards in your graveyard into two piles. Exile the pile of an opponent's choice and return the other to the battlefield.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

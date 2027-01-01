@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Magmaroth",
+  "csvid": 17172,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "ac5c2069-0706-4b85-a811-a522db016e3e",
+        "type_line": "Creature — Elemental",
+        "mana_cost": "{3}{R}"
+      },
+      "oracle_text": "At the beginning of your upkeep, put a -1/-1 counter on this creature.\nWhenever you cast a noncreature spell, remove a -1/-1 counter from this creature.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

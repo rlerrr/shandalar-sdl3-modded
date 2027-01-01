@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Grim Captain's Call",
+  "csvid": 17425,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "94d3de8c-c8a2-4775-9096-d518f227f09a",
+        "type_line": "Sorcery",
+        "mana_cost": "{2}{B}"
+      },
+      "oracle_text": "Return a Pirate card from your graveyard to your hand, then do the same for Vampire, Dinosaur, and Merfolk.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

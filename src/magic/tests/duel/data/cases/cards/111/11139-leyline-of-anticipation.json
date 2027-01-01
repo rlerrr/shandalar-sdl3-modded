@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Leyline of Anticipation",
+  "csvid": 11139,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "9dc65ffe-17fc-4280-b4bd-78073ac7e12b",
+        "type_line": "Enchantment",
+        "mana_cost": "{2}{U}{U}"
+      },
+      "oracle_text": "If this card is in your opening hand, you may begin the game with it on the battlefield.\nYou may cast spells as though they had flash.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Somnophore",
+  "csvid": 3911,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "86541bba-7db8-4893-addf-8a4a42168ce4",
+        "type_line": "Creature \u2014 Illusion",
+        "power": "2",
+        "toughness": "2"
+      },
+      "oracle_text": "Flying\nWhenever this creature deals damage to a player, tap target creature that player controls. That creature doesn't untap during its controller's untap step for as long as this creature remains on the battlefield.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

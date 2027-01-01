@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Gideon's Avenger",
+  "csvid": 11808,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "5ca79852-d90d-47b0-8427-4da90779e205",
+        "mana_cost": "{1}{W}{W}",
+        "type_line": "Creature — Human Soldier",
+        "power": "2",
+        "toughness": "2"
+      },
+      "oracle_text": "Whenever a creature an opponent controls becomes tapped, put a +1/+1 counter on this creature.",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

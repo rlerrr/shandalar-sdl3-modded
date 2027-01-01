@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Elusive Tormentor",
+  "csvid": 15798,
+  "recipes": [
+    {
+      "family": "front_face_zones",
+      "version": 2,
+      "params": {
+        "oracle_id": "78b86f23-650b-4347-917c-3ee8c6007e4e",
+        "front": "Elusive Tormentor",
+        "type_line": "Creature — Vampire Wizard",
+        "mana_cost": "{2}{B}{B}",
+        "power": "4",
+        "toughness": "4",
+        "counter": "exclude",
+        "removal": true
+      },
+      "oracle_text": "{1}, Discard a card: Transform this creature.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1",
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

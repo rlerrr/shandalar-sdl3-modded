@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Spirit of the Labyrinth",
+  "csvid": 13811,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "1463795b-ec0c-44d6-ae1a-55f78d9843ec",
+        "mana_cost": "{1}{W}",
+        "type_line": "Enchantment Creature — Spirit",
+        "power": "3",
+        "toughness": "1"
+      },
+      "oracle_text": "Each player can't draw more than one card each turn.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

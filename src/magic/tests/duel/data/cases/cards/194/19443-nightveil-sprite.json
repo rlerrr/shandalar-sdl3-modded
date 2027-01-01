@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Nightveil Sprite",
+  "csvid": 19443,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "8ac23863-0aa7-41bc-b9b7-c5f0566172cf",
+        "type_line": "Creature \u2014 Faerie Rogue",
+        "power": "1",
+        "toughness": "2"
+      },
+      "oracle_text": "Flying\nWhenever this creature attacks, surveil 1. (Look at the top card of your library. You may put it into your graveyard.)",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

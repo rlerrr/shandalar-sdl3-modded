@@ -13,6 +13,21 @@ WORDS = {"a": 1, "two": 2, "three": 3, "four": 4}
 # Independently authored extensions share one narrow dispatcher contract.
 # Imports stay lazy so an unrelated worker never loads unfinished modules.
 EXTENSION_MODULES = {
+    "planeswalker_entry_damage": "planeswalker_entry_damage_recipes",
+    "noncreature_counter_destinations": "noncreature_counter_destinations_recipes",
+    "creature_exile_power": "creature_exile_power_recipes",
+    "conditional_stats_control": "conditional_stats_control_recipes",
+    "land_play_limits": "land_play_limits_recipes",
+    "hybrid_counter_payment": "hybrid_counter_payment_recipes",
+    "front_face_zones": "front_face_zones_recipes",
+    "saga_first_chapter": "saga_first_chapter_recipes",
+    "creature_counter_destinations": "creature_counter_destinations_recipes",
+    "creature_toughness_thresholds": "creature_toughness_thresholds_recipes",
+    "permanent_removal_timing": "permanent_removal_timing_recipes",
+    "single_target_responses": "single_target_responses_recipes",
+    "tap_ability_access": "tap_ability_access_recipes",
+    "combat_keyword_removal": "combat_keyword_removal_recipes",
+    "flying_interactions": "flying_interactions_recipes",
     "evasion_and_damage": "evasion_and_damage_recipes",
     "single_keyword_combat": "single_keyword_combat_recipes",
     'growth_counter_spell': 'growth_counter_spell_recipes',

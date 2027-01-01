@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "card": "Elvish Hexhunter",
+  "csvid": 9524,
+  "recipes": [
+    {
+      "family": "hybrid_counter_payment",
+      "version": 2,
+      "params": {
+        "oracle_id": "f8f450c1-f405-4ccc-aef3-f0186d1f5056",
+        "type_line": "Creature — Elf Shaman",
+        "mana_cost": "{G/W}",
+        "creature": true,
+        "payments": [
+          "{W}",
+          "{G}"
+        ]
+      },
+      "oracle_text": "{G/W}, {T}, Sacrifice this creature: Destroy target enchantment.",
+      "variants": [
+        "split0_0",
+        "split0_1",
+        "split1_0",
+        "split1_1"
+      ]
+    }
+  ]
+}

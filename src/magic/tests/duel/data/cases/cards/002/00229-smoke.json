@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Smoke",
+  "csvid": 229,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "8aa97d25-cd51-4ceb-b7eb-af64f0914a8c",
+        "mana_cost": "{R}{R}",
+        "type_line": "Enchantment",
+        "survives_destroy": false
+      },
+      "oracle_text": "Players can't untap more than one creature during their untap steps.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

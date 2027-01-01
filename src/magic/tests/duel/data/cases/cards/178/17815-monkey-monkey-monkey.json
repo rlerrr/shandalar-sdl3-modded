@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Monkey Monkey Monkey",
+  "csvid": 17815,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "74fd970e-ccfe-43f0-9a47-6a037b0ecd21",
+        "type_line": "Creature — Monkey",
+        "mana_cost": "{3}{G}"
+      },
+      "oracle_text": "As this creature enters, choose a letter.\nThis creature gets +1/+1 for each nonland permanent whose name begins with the chosen letter.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Emperor's Vanguard",
+  "csvid": 17406,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "5007425e-a626-46f7-ab7d-777af97ee724",
+        "mana_cost": "{3}{G}",
+        "type_line": "Creature — Human Scout",
+        "power": "4",
+        "toughness": "3"
+      },
+      "oracle_text": "Whenever this creature deals combat damage to a player, it explores. (Reveal the top card of your library. Put that card into your hand if it's a land. Otherwise, put a +1/+1 counter on this creature, then put the card back or put it into your graveyard.)",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

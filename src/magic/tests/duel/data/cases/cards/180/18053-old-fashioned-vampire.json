@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Old-Fashioned Vampire",
+  "csvid": 18053,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "1f187c40-9262-4fca-a696-7c09441b2594",
+        "type_line": "Creature — Vampyre",
+        "mana_cost": "{3}{B}{B}"
+      },
+      "oracle_text": "Flying\nThis creature gets +2/+2 and has deathtouch as long as it's dark outdoors.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Battletide Alchemist",
+  "csvid": 9324,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "4867cc47-de84-4958-b1de-4a0a5050210e",
+        "mana_cost": "{3}{W}{W}",
+        "type_line": "Creature — Kithkin Cleric",
+        "power": "3",
+        "toughness": "4"
+      },
+      "oracle_text": "If a source would deal damage to a player, you may prevent X of that damage, where X is the number of Clerics you control.",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "God-Pharaoh's Faithful",
+  "csvid": 17141,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "3f86e6c6-fca5-43e9-88cc-4546cdd5f0ec",
+        "type_line": "Creature — Human Wizard",
+        "mana_cost": "{W}"
+      },
+      "oracle_text": "Whenever you cast a blue, black, or red spell, you gain 1 life.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

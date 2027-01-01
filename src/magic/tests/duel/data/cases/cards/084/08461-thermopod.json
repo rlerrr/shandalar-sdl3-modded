@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Thermopod",
+  "csvid": 8461,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "c886fa01-bcee-4c73-9c46-2328711fc4f0",
+        "mana_cost": "{4}{R}",
+        "type_line": "Snow Creature — Slug",
+        "power": "4",
+        "toughness": "3"
+      },
+      "oracle_text": "{S}: This creature gains haste until end of turn. ({S} can be paid with one mana from a snow source.)\nSacrifice a creature: Add {R}.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

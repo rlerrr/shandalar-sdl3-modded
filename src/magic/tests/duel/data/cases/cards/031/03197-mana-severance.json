@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Mana Severance",
+  "csvid": 3197,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "34c66f52-dcbf-4d0a-bf7f-cb294bd93e9c",
+        "type_line": "Sorcery",
+        "mana_cost": "{1}{U}"
+      },
+      "oracle_text": "Search your library for any number of land cards, exile them, then shuffle.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

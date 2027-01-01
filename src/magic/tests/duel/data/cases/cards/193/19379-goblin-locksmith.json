@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Goblin Locksmith",
+  "csvid": 19379,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "d692adcf-8ab5-4208-85d1-c75285a85c59",
+        "mana_cost": "{1}{R}",
+        "type_line": "Creature — Goblin Rogue",
+        "power": "2",
+        "toughness": "1"
+      },
+      "oracle_text": "Whenever this creature attacks, creatures with defender can't block this turn.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

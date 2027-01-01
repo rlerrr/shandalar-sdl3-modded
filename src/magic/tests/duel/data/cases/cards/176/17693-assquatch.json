@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Assquatch",
+  "csvid": 17693,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "e516cfb5-7584-4c6b-af2b-a4f2df5d64ab",
+        "type_line": "Creature — Donkey",
+        "mana_cost": "{4}{R}"
+      },
+      "oracle_text": "Each other Donkey gets +1½/+1½.\nWhenever another Donkey enters, untap target creature and gain control of it until end of turn. That creature gains haste until end of turn.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Nettling Imp",
+  "csvid": 172,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "c58dfcbf-49e6-4ef0-bd31-ebd81b0cfa41",
+        "mana_cost": "{2}{B}",
+        "type_line": "Creature — Imp",
+        "power": "1",
+        "toughness": "1"
+      },
+      "oracle_text": "{T}: Choose target non-Wall creature the active player has controlled continuously since the beginning of the turn. That creature attacks this turn if able. Destroy it at the beginning of the next end step if it didn't attack this turn. Activate only during an opponent's turn, before attackers are declared.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

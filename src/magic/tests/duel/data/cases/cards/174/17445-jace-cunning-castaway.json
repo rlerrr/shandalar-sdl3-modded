@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "card": "Jace, Cunning Castaway",
+  "csvid": 17445,
+  "recipes": [
+    {
+      "family": "planeswalker_entry_damage",
+      "version": 2,
+      "params": {
+        "oracle_id": "d2341a16-ffde-42fa-9746-0d8888e812d4",
+        "type_line": "Legendary Planeswalker — Jace",
+        "mana_cost": "{1}{U}{U}",
+        "loyalty": "3"
+      },
+      "oracle_text": "+1: Whenever one or more creatures you control deal combat damage to a player this turn, draw a card, then discard a card.\n−2: Create a 2/2 blue Illusion creature token with \"When this token becomes the target of a spell, sacrifice it.\"\n−5: Create two tokens that are copies of Jace, except they're not legendary.",
+      "variants": [
+        "shock_0",
+        "shock_1",
+        "bolt_0",
+        "bolt_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

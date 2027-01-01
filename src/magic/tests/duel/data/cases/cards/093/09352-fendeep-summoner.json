@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Fendeep Summoner",
+  "csvid": 9352,
+  "recipes": [
+    {
+      "family": "tap_ability_access",
+      "version": 2,
+      "params": {
+        "oracle_id": "7f207f0d-0834-45fc-aec3-534ec73cdc58",
+        "type_line": "Creature \u2014 Treefolk Shaman",
+        "ability": "{T}: Up to two target Swamps each become 3/5 Treefolk Warrior creatures in addition to their other types until end of turn."
+      },
+      "oracle_text": "{T}: Up to two target Swamps each become 3/5 Treefolk Warrior creatures in addition to their other types until end of turn.",
+      "variants": [
+        "matrix_0",
+        "matrix_1",
+        "tapped_0",
+        "tapped_1",
+        "fresh_0",
+        "fresh_1"
+      ]
+    }
+  ]
+}

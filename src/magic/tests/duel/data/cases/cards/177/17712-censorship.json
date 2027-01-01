@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Censorship",
+  "csvid": 17712,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "53d0720d-a2dc-418f-94cc-f150fa47d23f",
+        "type_line": "Enchantment",
+        "mana_cost": "{U}"
+      },
+      "oracle_text": "As this enchantment enters, choose a word.\nWhenever a player says the chosen word, this enchantment deals 2 damage to that player.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

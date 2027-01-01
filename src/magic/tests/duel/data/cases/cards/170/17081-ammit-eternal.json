@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Ammit Eternal",
+  "csvid": 17081,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "c2f6ddc2-86bc-43da-9bdd-0c2af79c62fd",
+        "type_line": "Creature — Zombie Crocodile Demon",
+        "mana_cost": "{2}{B}"
+      },
+      "oracle_text": "Afflict 3 (Whenever this creature becomes blocked, defending player loses 3 life.)\nWhenever an opponent casts a spell, put a -1/-1 counter on this creature.\nWhenever this creature deals combat damage to a player, remove all -1/-1 counters from it.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

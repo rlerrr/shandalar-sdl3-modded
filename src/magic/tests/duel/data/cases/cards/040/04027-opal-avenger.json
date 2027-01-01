@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Opal Avenger",
+  "csvid": 4027,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "13a85c9f-f653-4d90-bea6-94022ee82527",
+        "type_line": "Enchantment",
+        "mana_cost": "{2}{W}"
+      },
+      "oracle_text": "When you have 10 or less life, if this permanent is an enchantment, it becomes a 3/5 Soldier creature.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

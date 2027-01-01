@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Blood Knight",
+  "csvid": 1298,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "67fba605-9cfa-499c-83e0-4fbd023bcfa0",
+        "type_line": "Creature \u2014 Human Knight",
+        "power": "2",
+        "toughness": "2",
+        "keyword": "first strike"
+      },
+      "oracle_text": "First strike, protection from white",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

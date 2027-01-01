@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Pilgrim of the Fires",
+  "csvid": 14602,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "53390f91-a159-482f-9f64-f5adc812680b",
+        "type_line": "Artifact Creature \u2014 Golem",
+        "power": "6",
+        "toughness": "4",
+        "keyword": "trample"
+      },
+      "oracle_text": "First strike, trample",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

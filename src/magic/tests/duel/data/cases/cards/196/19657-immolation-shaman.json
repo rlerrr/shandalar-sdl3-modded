@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Immolation Shaman",
+  "csvid": 19657,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "cf681c9e-a644-44c7-b744-34faafc67d50",
+        "mana_cost": "{1}{R}",
+        "type_line": "Creature — Lizard Shaman",
+        "power": "1",
+        "toughness": "3"
+      },
+      "oracle_text": "Whenever an opponent activates an ability of an artifact, creature, or land that isn't a mana ability, this creature deals 1 damage to that player.\n{3}{R}{R}: This creature gets +3/+3 and gains menace until end of turn.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

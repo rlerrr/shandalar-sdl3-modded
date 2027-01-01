@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Overburden",
+  "csvid": 4862,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "8104e454-77f5-4d38-894e-41ed0d74c17c",
+        "type_line": "Enchantment",
+        "mana_cost": "{1}{U}"
+      },
+      "oracle_text": "Whenever a player puts a nontoken creature onto the battlefield, that player returns a land they control to its owner's hand.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

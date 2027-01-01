@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Mox Diamond",
+  "csvid": 1546,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "f3c5978a-70fa-431f-933b-b954bd0db0ea",
+        "type_line": "Artifact",
+        "mana_cost": "{0}"
+      },
+      "oracle_text": "If this artifact would enter, you may discard a land card instead. If you do, put this artifact onto the battlefield. If you don't, put it into its owner's graveyard.\n{T}: Add one mana of any color.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

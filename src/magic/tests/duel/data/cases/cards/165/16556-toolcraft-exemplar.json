@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Toolcraft Exemplar",
+  "csvid": 16556,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "c51b0667-a24e-44c0-bc95-bf61b393f3cf",
+        "mana_cost": "{W}",
+        "type_line": "Creature — Dwarf Artificer",
+        "power": "1",
+        "toughness": "1"
+      },
+      "oracle_text": "At the beginning of combat on your turn, if you control an artifact, this creature gets +2/+1 until end of turn. If you control three or more artifacts, it also gains first strike until end of turn.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

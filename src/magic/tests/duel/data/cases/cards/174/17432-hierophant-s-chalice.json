@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Hierophant's Chalice",
+  "csvid": 17432,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "52732f93-b951-43c3-bb02-c254996606e5",
+        "type_line": "Artifact",
+        "mana_cost": "{3}"
+      },
+      "oracle_text": "When this artifact enters, target opponent loses 1 life and you gain 1 life.\n{T}: Add {C}.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

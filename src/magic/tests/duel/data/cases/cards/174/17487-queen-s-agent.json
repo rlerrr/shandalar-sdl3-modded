@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Queen's Agent",
+  "csvid": 17487,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "59104038-28c0-4ebd-9201-d7ae60d79c1c",
+        "type_line": "Creature — Vampire Scout",
+        "mana_cost": "{5}{B}"
+      },
+      "oracle_text": "Lifelink\nWhen this creature enters, it explores. (Reveal the top card of your library. Put that card into your hand if it's a land. Otherwise, put a +1/+1 counter on this creature, then put the card back or put it into your graveyard.)",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

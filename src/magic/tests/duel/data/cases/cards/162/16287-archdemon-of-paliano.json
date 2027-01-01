@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Archdemon of Paliano",
+  "csvid": 16287,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "6ca0078f-d6b5-4643-b801-e7a98706f21c",
+        "type_line": "Creature — Demon",
+        "mana_cost": "{2}{B}{B}"
+      },
+      "oracle_text": "Draft this card face up.\nAs long as this card is face up during the draft, you can't look at booster packs and must draft cards at random. After you draft three cards this way, turn this card face down. (You may look at cards as you draft them.)\nFlying",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

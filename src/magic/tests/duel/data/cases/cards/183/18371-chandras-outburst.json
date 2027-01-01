@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Chandra's Outburst",
+  "csvid": 18371,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "894a344e-a8a7-4ddc-833d-eea41f1918d7",
+        "mana_cost": "{3}{R}{R}",
+        "target": "player",
+        "own": false
+      },
+      "oracle_text": "Chandra's Outburst deals 4 damage to target player or planeswalker.\nSearch your library and/or graveyard for a card named Chandra, Bold Pyromancer, reveal it, and put it into your hand. If you search your library this way, shuffle.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

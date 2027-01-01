@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Frenetic Raptor",
+  "csvid": 6378,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "4b875669-f5c4-4f52-95be-ac52b0e33ce1",
+        "mana_cost": "{5}{R}",
+        "type_line": "Creature — Dinosaur Beast",
+        "power": "6",
+        "toughness": "6"
+      },
+      "oracle_text": "Beasts can't block.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Essence of the Wild",
+  "csvid": 11940,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "9d105f83-583d-438b-8f26-b39e818ed295",
+        "type_line": "Creature — Avatar",
+        "mana_cost": "{3}{G}{G}{G}"
+      },
+      "oracle_text": "Creatures you control enter as a copy of this creature.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

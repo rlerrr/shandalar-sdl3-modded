@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Saving Grace",
+  "csvid": 17216,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "50ddbea3-7ef4-4f6a-83c9-0c3ea1dfa3c9",
+        "mana_cost": "{1}{W}",
+        "target": "Grizzly Bears",
+        "own": true
+      },
+      "oracle_text": "Flash\nEnchant creature you control\nWhen this Aura enters, all damage that would be dealt this turn to you and permanents you control is dealt to enchanted creature instead.\nEnchanted creature gets +0/+3.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

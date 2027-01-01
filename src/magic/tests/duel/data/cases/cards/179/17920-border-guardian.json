@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Border Guardian",
+  "csvid": 17920,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "3d19561e-521f-417e-bd6b-963fc261f6d1",
+        "type_line": "Artifact Creature — Knight",
+        "mana_cost": "{4}"
+      },
+      "oracle_text": "Whenever you cast a silver-bordered spell, put a +1/+1 counter on this creature.\nWhenever you cast a black-bordered spell, this creature can't be blocked this turn.\nWhenever you cast a white-bordered spell, this creature gains double strike until end of turn.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

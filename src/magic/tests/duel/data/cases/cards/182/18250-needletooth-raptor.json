@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Needletooth Raptor",
+  "csvid": 18250,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "2c431df9-095a-44f1-993e-74eb215d75fe",
+        "type_line": "Creature — Dinosaur",
+        "mana_cost": "{3}{R}"
+      },
+      "oracle_text": "Enrage — Whenever this creature is dealt damage, it deals 5 damage to target creature an opponent controls.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

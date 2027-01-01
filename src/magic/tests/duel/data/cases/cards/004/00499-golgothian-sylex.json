@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Golgothian Sylex",
+  "csvid": 499,
+  "recipes": [
+    {
+      "family": "tap_ability_access",
+      "version": 2,
+      "params": {
+        "oracle_id": "95197f8f-c24e-4d13-a106-7186b3cc59e0",
+        "type_line": "Artifact",
+        "ability": "{1}, {T}: Each nontoken permanent with a name originally printed in the Antiquities expansion is sacrificed by its controller."
+      },
+      "oracle_text": "{1}, {T}: Each nontoken permanent with a name originally printed in the Antiquities expansion is sacrificed by its controller.",
+      "variants": [
+        "matrix_0",
+        "matrix_1",
+        "tapped_0",
+        "tapped_1",
+        "short_0",
+        "short_1"
+      ]
+    }
+  ]
+}

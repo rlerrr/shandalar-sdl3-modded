@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Boon Reflection",
+  "csvid": 9489,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "b86d3142-568a-4eea-b1ae-5fcfc1453533",
+        "type_line": "Enchantment",
+        "mana_cost": "{4}{W}"
+      },
+      "oracle_text": "If you would gain life, you gain twice that much life instead.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

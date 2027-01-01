@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Falkenrath Torturer",
+  "csvid": 12177,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "f578a5e0-77e2-4c35-90b2-6628ed9b218e",
+        "mana_cost": "{2}{B}",
+        "type_line": "Creature — Vampire",
+        "power": "2",
+        "toughness": "1"
+      },
+      "oracle_text": "Sacrifice a creature: This creature gains flying until end of turn. If the sacrificed creature was a Human, put a +1/+1 counter on this creature.",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

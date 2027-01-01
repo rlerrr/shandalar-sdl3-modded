@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Xanthic Statue",
+  "csvid": 3070,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "a8de92c4-84cb-40e7-8e34-428380726ed4",
+        "mana_cost": "{8}",
+        "type_line": "Artifact",
+        "survives_destroy": false
+      },
+      "oracle_text": "{5}: Until end of turn, this artifact becomes an 8/8 Golem artifact creature with trample.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

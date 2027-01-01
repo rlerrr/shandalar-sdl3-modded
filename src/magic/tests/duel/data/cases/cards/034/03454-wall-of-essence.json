@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Wall of Essence",
+  "csvid": 3454,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "1374ac18-01bd-452f-af72-a5f96285ed69",
+        "type_line": "Creature \u2014 Wall",
+        "power": "0",
+        "toughness": "4",
+        "keyword": "defender"
+      },
+      "oracle_text": "Defender (This creature can't attack.)\nWhenever this creature is dealt combat damage, you gain that much life.",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

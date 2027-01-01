@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Loyal Cathar",
+  "csvid": 12227,
+  "recipes": [
+    {
+      "family": "front_face_zones",
+      "version": 2,
+      "params": {
+        "oracle_id": "bf28a2ed-cad7-48a7-9dec-06e43af73e9c",
+        "front": "Loyal Cathar",
+        "type_line": "Creature — Human Soldier",
+        "mana_cost": "{W}{W}",
+        "power": "2",
+        "toughness": "2",
+        "counter": "exclude",
+        "removal": true
+      },
+      "oracle_text": "Vigilance\nWhen this creature dies, return it to the battlefield transformed under your control at the beginning of the next end step.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1",
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

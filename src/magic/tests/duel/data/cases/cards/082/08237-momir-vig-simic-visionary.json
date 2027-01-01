@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Momir Vig, Simic Visionary",
+  "csvid": 8237,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "6202d1cf-5359-4783-846d-7f35460e42b4",
+        "type_line": "Legendary Creature — Elf Wizard",
+        "mana_cost": "{3}{G}{U}"
+      },
+      "oracle_text": "Whenever you cast a green creature spell, you may search your library for a creature card, reveal it, then shuffle and put that card on top.\nWhenever you cast a blue creature spell, reveal the top card of your library. If it's a creature card, put that card into your hand.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

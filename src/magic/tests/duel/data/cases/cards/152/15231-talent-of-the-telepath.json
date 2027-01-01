@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Talent of the Telepath",
+  "csvid": 15231,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "a3a26df4-a9d5-48f5-942f-76862bdcd146",
+        "mana_cost": "{2}{U}{U}",
+        "target": "player",
+        "own": false
+      },
+      "oracle_text": "Target opponent reveals the top seven cards of their library. You may cast an instant or sorcery spell from among them without paying its mana cost. Then that player puts the rest into their graveyard.\nSpell mastery \u2014 If there are two or more instant and/or sorcery cards in your graveyard, you may cast up to two instant and/or sorcery spells from among the revealed cards instead of one.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

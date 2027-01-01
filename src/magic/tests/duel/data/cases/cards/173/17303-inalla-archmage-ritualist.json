@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Inalla, Archmage Ritualist",
+  "csvid": 17303,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "21bdba6e-3f9d-4ead-8212-0cbb0ce7f8cc",
+        "type_line": "Legendary Creature — Human Wizard",
+        "mana_cost": "{2}{U}{B}{R}"
+      },
+      "oracle_text": "Eminence — Whenever another nontoken Wizard you control enters, if Inalla is in the command zone or on the battlefield, you may pay {1}. If you do, create a token that's a copy of that Wizard. The token gains haste. Exile it at the beginning of the next end step.\nTap five untapped Wizards you control: Target player loses 7 life.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Norin the Wary",
+  "csvid": 8618,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "b8b51a29-a2be-4b97-a73c-ea512d3d5622",
+        "type_line": "Legendary Creature — Human Warrior",
+        "mana_cost": "{R}"
+      },
+      "oracle_text": "When a player casts a spell or a creature attacks, exile Norin. Return it to the battlefield under its owner's control at the beginning of the next end step.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

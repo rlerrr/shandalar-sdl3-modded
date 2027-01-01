@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Words of Wisdom",
+  "csvid": 5757,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "cff1b9bb-2a4c-4522-94a4-a674f942e376",
+        "type_line": "Instant",
+        "mana_cost": "{1}{U}"
+      },
+      "oracle_text": "You draw two cards, then each other player draws a card.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

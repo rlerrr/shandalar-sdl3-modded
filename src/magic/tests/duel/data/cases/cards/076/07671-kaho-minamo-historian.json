@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Kaho, Minamo Historian",
+  "csvid": 7671,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "395a7bd6-7c2d-448e-842c-ca53256d7008",
+        "type_line": "Legendary Creature — Human Wizard",
+        "mana_cost": "{2}{U}{U}"
+      },
+      "oracle_text": "When Kaho enters, search your library for up to three instant cards, exile them, then shuffle.\n{X}, {T}: You may cast a spell with mana value X from among cards exiled with Kaho without paying its mana cost.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

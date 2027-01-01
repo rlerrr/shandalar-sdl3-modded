@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Resolute Survivors",
+  "csvid": 17208,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "3d699db7-cc52-4ee3-947b-0ba291bf037a",
+        "mana_cost": "{1}{R}{W}",
+        "type_line": "Creature — Human Warrior",
+        "power": "3",
+        "toughness": "3"
+      },
+      "oracle_text": "You may exert this creature as it attacks. (It won't untap during your next untap step.)\nWhenever you exert a creature, this creature deals 1 damage to each opponent and you gain 1 life.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

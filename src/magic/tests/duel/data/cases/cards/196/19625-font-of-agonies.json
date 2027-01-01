@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Font of Agonies",
+  "csvid": 19625,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "ab44c6fe-6a66-42f0-9e75-8b25641e1f13",
+        "type_line": "Enchantment",
+        "mana_cost": "{B}"
+      },
+      "oracle_text": "Whenever you pay life, put that many blood counters on this enchantment.\n{1}{B}, Remove four blood counters from this enchantment: Destroy target creature.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

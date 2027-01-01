@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Ugin's Nexus",
+  "csvid": 14418,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "fe2afa18-54d0-4595-af27-256398793a42",
+        "type_line": "Legendary Artifact",
+        "mana_cost": "{5}"
+      },
+      "oracle_text": "If a player would begin an extra turn, that player skips that turn instead.\nIf Ugin's Nexus would be put into a graveyard from the battlefield, instead exile it and take an extra turn after this one.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

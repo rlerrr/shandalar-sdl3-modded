@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Serrated Biskelion",
+  "csvid": 3037,
+  "recipes": [
+    {
+      "family": "tap_ability_access",
+      "version": 2,
+      "params": {
+        "oracle_id": "c8552706-83f2-41d7-8068-75891abb8bde",
+        "type_line": "Artifact Creature \u2014 Construct",
+        "ability": "{T}: Put a -1/-1 counter on this creature and a -1/-1 counter on target creature."
+      },
+      "oracle_text": "{T}: Put a -1/-1 counter on this creature and a -1/-1 counter on target creature.",
+      "variants": [
+        "matrix_0",
+        "matrix_1",
+        "tapped_0",
+        "tapped_1",
+        "fresh_0",
+        "fresh_1"
+      ]
+    }
+  ]
+}

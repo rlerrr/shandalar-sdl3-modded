@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Sun-Crested Pterodon",
+  "csvid": 18306,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "747dbf0c-dcea-49d1-ab6c-d74016d580a4",
+        "type_line": "Creature \u2014 Dinosaur",
+        "power": "2",
+        "toughness": "5"
+      },
+      "oracle_text": "Flying\nThis creature has vigilance as long as you control another Dinosaur.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Goldenhide Ox",
+  "csvid": 13901,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "2934233a-b90c-45df-b604-ce462480bbb7",
+        "type_line": "Enchantment Creature — Ox",
+        "mana_cost": "{5}{G}"
+      },
+      "oracle_text": "Constellation — Whenever this creature or another enchantment you control enters, target creature must be blocked this turn if able.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

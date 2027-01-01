@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Squirrel-Powered Scheme",
+  "csvid": 18100,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "07e7bcff-f95b-4b02-9827-86ee319be5b8",
+        "type_line": "Enchantment",
+        "mana_cost": "{2}{B}"
+      },
+      "oracle_text": "Increase the result of each die you roll by 2.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

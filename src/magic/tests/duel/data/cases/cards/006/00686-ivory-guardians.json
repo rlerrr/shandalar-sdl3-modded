@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Ivory Guardians",
+  "csvid": 686,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "78171447-1bc8-4588-b427-5b82701324c5",
+        "type_line": "Creature — Giant Cleric",
+        "mana_cost": "{4}{W}{W}"
+      },
+      "oracle_text": "Protection from red\nCreatures named Ivory Guardians get +1/+1 as long as an opponent controls a nontoken red permanent.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

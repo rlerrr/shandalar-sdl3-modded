@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Ignition Team",
+  "csvid": 14040,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "9edaadc9-6bbd-4727-9884-1c6b13c778bb",
+        "type_line": "Creature — Goblin Warrior",
+        "mana_cost": "{5}{R}{R}"
+      },
+      "oracle_text": "This creature enters with X +1/+1 counters on it, where X is the number of tapped lands on the battlefield.\n{2}{R}, Remove a +1/+1 counter from this creature: Target land becomes a 4/4 red Elemental creature until end of turn. It's still a land.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Sunglasses of Urza",
+  "csvid": 238,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "eea64b1f-d6a9-4f72-8612-efab4b124b63",
+        "mana_cost": "{3}",
+        "type_line": "Artifact",
+        "survives_destroy": false
+      },
+      "oracle_text": "You may spend white mana as though it were red mana.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Kraul Foragers",
+  "csvid": 19413,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "f414f997-06f3-4741-a9a5-9753c182e862",
+        "type_line": "Creature — Insect Scout",
+        "mana_cost": "{4}{G}"
+      },
+      "oracle_text": "Undergrowth — When this creature enters, you gain 1 life for each creature card in your graveyard.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

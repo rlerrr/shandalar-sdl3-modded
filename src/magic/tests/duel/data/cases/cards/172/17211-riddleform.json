@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Riddleform",
+  "csvid": 17211,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "cc261487-060f-47e6-ac5e-a204254058b3",
+        "type_line": "Enchantment",
+        "mana_cost": "{1}{U}"
+      },
+      "oracle_text": "Whenever you cast a noncreature spell, you may have this enchantment become a 3/3 Sphinx creature with flying in addition to its other types until end of turn.\n{2}{U}: Scry 1. (Look at the top card of your library. You may put that card on the bottom.)",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

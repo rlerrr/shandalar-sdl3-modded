@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Martyr's Cry",
+  "csvid": 345,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "b636f17d-b54a-4a72-9a5e-ce13e7b4f00a",
+        "type_line": "Sorcery",
+        "mana_cost": "{W}{W}"
+      },
+      "oracle_text": "Exile all white creatures. For each creature exiled this way, its controller draws a card.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Cryptolith Rite",
+  "csvid": 15776,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "043f869d-b11c-4c0d-9591-2bf0df7bde55",
+        "mana_cost": "{1}{G}",
+        "type_line": "Enchantment",
+        "survives_destroy": false
+      },
+      "oracle_text": "Creatures you control have \"{T}: Add one mana of any color.\"",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

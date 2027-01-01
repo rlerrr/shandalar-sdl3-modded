@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Seer of the Last Tomorrow",
+  "csvid": 17219,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "dc5cb189-9eff-4b4e-a46d-7a8e62529c89",
+        "mana_cost": "{2}{U}",
+        "type_line": "Creature — Snake Cleric",
+        "power": "1",
+        "toughness": "4"
+      },
+      "oracle_text": "{U}, {T}, Discard a card: Target player mills three cards.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

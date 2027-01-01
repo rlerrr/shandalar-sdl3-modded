@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Storm Herd",
+  "csvid": 8143,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "30aa362b-7ab1-486e-9802-1171e0dc2416",
+        "type_line": "Sorcery",
+        "mana_cost": "{8}{W}{W}"
+      },
+      "oracle_text": "Create X 1/1 white Pegasus creature tokens with flying, where X is your life total.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

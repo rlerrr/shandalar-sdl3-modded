@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "card": "Jaya Ballard",
+  "csvid": 18431,
+  "recipes": [
+    {
+      "family": "planeswalker_entry_damage",
+      "version": 2,
+      "params": {
+        "oracle_id": "a56c5ca5-70eb-4d5f-8116-2acbe5f5a3cb",
+        "type_line": "Legendary Planeswalker — Jaya",
+        "mana_cost": "{2}{R}{R}{R}",
+        "loyalty": "5"
+      },
+      "oracle_text": "+1: Add {R}{R}{R}. Spend this mana only to cast instant or sorcery spells.\n+1: Discard up to three cards, then draw that many cards.\n−8: You get an emblem with \"You may cast instant and sorcery spells from your graveyard. If a spell cast this way would be put into your graveyard, exile it instead.\"",
+      "variants": [
+        "shock_0",
+        "shock_1",
+        "bolt_0",
+        "bolt_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

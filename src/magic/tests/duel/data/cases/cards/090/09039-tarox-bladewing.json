@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Tarox Bladewing",
+  "csvid": 9039,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "e195f2f8-2db7-46b8-948c-c3c27f2e5825",
+        "type_line": "Legendary Creature \u2014 Dragon",
+        "power": "4",
+        "toughness": "3"
+      },
+      "oracle_text": "Flying, haste\nGrandeur \u2014 Discard another card named Tarox Bladewing: Tarox Bladewing gets +X/+X until end of turn, where X is its power.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

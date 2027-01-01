@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Grand Abolisher",
+  "csvid": 11814,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "c749f23c-40c0-4159-b84c-a70cbb062c14",
+        "type_line": "Creature — Human Cleric",
+        "mana_cost": "{W}{W}"
+      },
+      "oracle_text": "During your turn, your opponents can't cast spells or activate abilities of artifacts, creatures, or enchantments.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

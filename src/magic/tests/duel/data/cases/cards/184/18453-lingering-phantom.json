@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Lingering Phantom",
+  "csvid": 18453,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "76164af1-275e-4d68-9df5-9801768512ef",
+        "type_line": "Creature — Spirit",
+        "mana_cost": "{5}{B}"
+      },
+      "oracle_text": "Whenever you cast a historic spell, you may pay {B}. If you do, return this card from your graveyard to your hand. (Artifacts, legendaries, and Sagas are historic.)",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

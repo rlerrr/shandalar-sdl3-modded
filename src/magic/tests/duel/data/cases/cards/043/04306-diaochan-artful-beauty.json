@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Diaochan, Artful Beauty",
+  "csvid": 4306,
+  "recipes": [
+    {
+      "family": "tap_ability_access",
+      "version": 2,
+      "params": {
+        "oracle_id": "bf20bc37-3205-45af-a3be-05d6835c0d87",
+        "type_line": "Legendary Creature \u2014 Human Advisor",
+        "ability": "{T}: Destroy target creature of your choice, then destroy target creature of an opponent's choice. Activate only during your turn, before attackers are declared."
+      },
+      "oracle_text": "{T}: Destroy target creature of your choice, then destroy target creature of an opponent's choice. Activate only during your turn, before attackers are declared.",
+      "variants": [
+        "matrix_0",
+        "matrix_1",
+        "tapped_0",
+        "tapped_1",
+        "fresh_0",
+        "fresh_1"
+      ]
+    }
+  ]
+}

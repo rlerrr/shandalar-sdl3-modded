@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Thorn Lieutenant",
+  "csvid": 19030,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "2b761ce6-4fb1-4f22-b51c-d9f25f62b39a",
+        "type_line": "Creature — Elf Warrior",
+        "mana_cost": "{1}{G}"
+      },
+      "oracle_text": "Whenever this creature becomes the target of a spell or ability an opponent controls, create a 1/1 green Elf Warrior creature token.\n{5}{G}: This creature gets +4/+4 until end of turn.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

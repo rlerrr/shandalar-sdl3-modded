@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Null Brooch",
+  "csvid": 3521,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "6f885041-3e57-4a69-84f2-fd207ff9f31b",
+        "type_line": "Artifact",
+        "mana_cost": "{4}"
+      },
+      "oracle_text": "{2}, {T}, Discard your hand: Counter target noncreature spell.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

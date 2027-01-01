@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Call to the Feast",
+  "csvid": 17363,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "30536d1f-8b1a-474f-a508-d3426480a532",
+        "type_line": "Sorcery",
+        "mana_cost": "{2}{W}{B}"
+      },
+      "oracle_text": "Create three 1/1 white Vampire creature tokens with lifelink.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Kwende, Pride of Femeref",
+  "csvid": 18451,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "3adebbbf-39fe-4b42-b719-2f8edb009693",
+        "type_line": "Legendary Creature \u2014 Human Knight",
+        "power": "2",
+        "toughness": "2",
+        "keyword": "double strike"
+      },
+      "oracle_text": "Double strike\nCreatures you control with first strike have double strike.",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

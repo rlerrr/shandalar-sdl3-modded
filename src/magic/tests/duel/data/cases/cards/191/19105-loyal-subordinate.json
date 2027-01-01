@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Loyal Subordinate",
+  "csvid": 19105,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "76f405a1-242a-47e6-9aa6-261e49a85b45",
+        "mana_cost": "{2}{B}",
+        "type_line": "Creature — Zombie",
+        "power": "3",
+        "toughness": "1"
+      },
+      "oracle_text": "Menace (This creature can't be blocked except by two or more creatures.)\nLieutenant — At the beginning of combat on your turn, if you control your commander, each opponent loses 3 life.",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

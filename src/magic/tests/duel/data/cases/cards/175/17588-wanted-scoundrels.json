@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Wanted Scoundrels",
+  "csvid": 17588,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "1c63c4ca-5d5a-4ab9-af0d-ed1254b581cc",
+        "mana_cost": "{1}{B}",
+        "type_line": "Creature — Human Pirate",
+        "power": "4",
+        "toughness": "3"
+      },
+      "oracle_text": "When this creature dies, target opponent creates two Treasure tokens. (They're artifacts with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

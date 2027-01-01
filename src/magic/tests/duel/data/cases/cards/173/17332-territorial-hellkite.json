@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Territorial Hellkite",
+  "csvid": 17332,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "1c772df4-bd88-4f7e-853c-5dd06f4cf70e",
+        "type_line": "Creature \u2014 Dragon",
+        "power": "6",
+        "toughness": "5"
+      },
+      "oracle_text": "Flying, haste\nAt the beginning of combat on your turn, choose an opponent at random that this creature didn't attack during your last combat. This creature attacks that player this combat if able. If you can't choose an opponent this way, tap this creature.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

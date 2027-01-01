@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Voyager Staff",
+  "csvid": 8006,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "4573f044-7011-412e-81bd-ae8d0c21283b",
+        "type_line": "Artifact",
+        "mana_cost": "{1}"
+      },
+      "oracle_text": "{2}, Sacrifice this artifact: Exile target creature. Return the exiled card to the battlefield under its owner's control at the beginning of the next end step.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

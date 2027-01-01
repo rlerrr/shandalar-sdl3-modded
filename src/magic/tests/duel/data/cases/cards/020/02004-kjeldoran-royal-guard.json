@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Kjeldoran Royal Guard",
+  "csvid": 2004,
+  "recipes": [
+    {
+      "family": "tap_ability_access",
+      "version": 2,
+      "params": {
+        "oracle_id": "8137e765-4df9-469f-a527-dee91d58fb7e",
+        "type_line": "Creature \u2014 Human Soldier",
+        "ability": "{T}: All combat damage that would be dealt to you by unblocked creatures this turn is dealt to this creature instead."
+      },
+      "oracle_text": "{T}: All combat damage that would be dealt to you by unblocked creatures this turn is dealt to this creature instead.",
+      "variants": [
+        "matrix_0",
+        "matrix_1",
+        "tapped_0",
+        "tapped_1",
+        "fresh_0",
+        "fresh_1"
+      ]
+    }
+  ]
+}

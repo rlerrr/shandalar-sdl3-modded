@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Hurr Jackal",
+  "csvid": 425,
+  "recipes": [
+    {
+      "family": "tap_ability_access",
+      "version": 2,
+      "params": {
+        "oracle_id": "d17f5afa-a884-4b99-aa9e-89ddb3d43b22",
+        "type_line": "Creature \u2014 Jackal",
+        "ability": "{T}: Target creature can't be regenerated this turn."
+      },
+      "oracle_text": "{T}: Target creature can't be regenerated this turn.",
+      "variants": [
+        "matrix_0",
+        "matrix_1",
+        "tapped_0",
+        "tapped_1",
+        "fresh_0",
+        "fresh_1"
+      ]
+    }
+  ]
+}

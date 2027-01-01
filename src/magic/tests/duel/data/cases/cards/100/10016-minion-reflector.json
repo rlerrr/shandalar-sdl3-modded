@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Minion Reflector",
+  "csvid": 10016,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "0124977f-06e6-430a-a874-f7d05883a97c",
+        "type_line": "Artifact",
+        "mana_cost": "{5}"
+      },
+      "oracle_text": "Whenever a nontoken creature you control enters, you may pay {2}. If you do, create a token that's a copy of that creature, except it has haste and \"At the beginning of the end step, sacrifice this permanent.\"",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

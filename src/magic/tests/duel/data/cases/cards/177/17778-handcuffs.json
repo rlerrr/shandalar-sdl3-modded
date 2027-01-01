@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Handcuffs",
+  "csvid": 17778,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "53a78dde-dfd9-4d36-bb69-0dd6eedd1250",
+        "type_line": "Enchantment",
+        "mana_cost": "{3}{B}{B}"
+      },
+      "oracle_text": "As this enchantment enters, choose a player.\nWhen the chosen player's hands aren't touching each other, sacrifice this enchantment and that player sacrifices three permanents.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

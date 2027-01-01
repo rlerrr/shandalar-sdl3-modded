@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Dimensional Breach",
+  "csvid": 6507,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "70d4f764-fca1-477a-9b0f-bbfcc1f7dfb1",
+        "type_line": "Sorcery",
+        "mana_cost": "{5}{W}{W}"
+      },
+      "oracle_text": "Exile all permanents. For as long as any of those cards remain exiled, at the beginning of each player's upkeep, that player returns one of the exiled cards they own to the battlefield.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

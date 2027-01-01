@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Conqueror's Galleon",
+  "csvid": 17372,
+  "recipes": [
+    {
+      "family": "front_face_zones",
+      "version": 2,
+      "params": {
+        "oracle_id": "88b18901-50cd-461c-b1bc-be900210be8e",
+        "front": "Conqueror's Galleon",
+        "type_line": "Artifact — Vehicle",
+        "mana_cost": "{4}",
+        "power": "2",
+        "toughness": "10",
+        "counter": "annul",
+        "removal": false
+      },
+      "oracle_text": "When this Vehicle attacks, exile it at end of combat, then return it to the battlefield transformed under your control.\nCrew 4 (Tap any number of creatures you control with total power 4 or more: This Vehicle becomes an artifact creature until end of turn.)",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Trollbred Guardian",
+  "csvid": 19781,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "e9c756a5-f4d4-4b84-be60-ad4bc0d1acf9",
+        "mana_cost": "{4}{G}",
+        "type_line": "Creature — Troll Frog Warrior",
+        "power": "5",
+        "toughness": "5"
+      },
+      "oracle_text": "{2}{G}: Adapt 2. (If this creature has no +1/+1 counters on it, put two +1/+1 counters on it.)\nEach creature you control with a +1/+1 counter on it has trample.",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

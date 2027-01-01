@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Knight of the Widget",
+  "csvid": 18028,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "2bd08110-ece1-4d64-a8bf-ce0d3332290e",
+        "type_line": "Artifact Creature — Cyborg Knight",
+        "mana_cost": "{2}{W}"
+      },
+      "oracle_text": "Vigilance\nKnight of the Widget's power and toughness are each equal to the number of Order of the Widget watermarks among permanents you control.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

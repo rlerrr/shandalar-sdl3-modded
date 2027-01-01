@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Soul-Scar Mage",
+  "csvid": 17028,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "009240f3-b7f8-4cbe-a3e9-974da66fb62c",
+        "type_line": "Creature — Human Wizard",
+        "mana_cost": "{R}"
+      },
+      "oracle_text": "Prowess\nIf a source you control would deal noncombat damage to a creature an opponent controls, put that many -1/-1 counters on that creature instead.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

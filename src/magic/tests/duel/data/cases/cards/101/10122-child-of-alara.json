@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Child of Alara",
+  "csvid": 10122,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "70dbe8a9-505d-41c2-9b5b-a991d13ab459",
+        "type_line": "Legendary Creature \u2014 Avatar",
+        "power": "6",
+        "toughness": "6",
+        "keyword": "trample"
+      },
+      "oracle_text": "Trample\nWhen Child of Alara dies, destroy all nonland permanents. They can't be regenerated.",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

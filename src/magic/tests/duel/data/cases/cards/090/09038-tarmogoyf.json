@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Tarmogoyf",
+  "csvid": 9038,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "45900b2f-f6a9-4c42-9642-008f3c1cf6dd",
+        "type_line": "Creature — Lhurgoyf",
+        "mana_cost": "{1}{G}"
+      },
+      "oracle_text": "Tarmogoyf's power is equal to the number of card types among cards in all graveyards and its toughness is equal to that number plus 1.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

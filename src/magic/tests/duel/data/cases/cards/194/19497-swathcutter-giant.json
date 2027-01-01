@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Swathcutter Giant",
+  "csvid": 19497,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "fc16a2ce-a570-454f-8498-f9c604c0d68b",
+        "type_line": "Creature \u2014 Giant Soldier",
+        "power": "5",
+        "toughness": "5",
+        "keyword": "vigilance"
+      },
+      "oracle_text": "Vigilance\nWhenever this creature attacks, it deals 1 damage to each creature defending player controls.",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

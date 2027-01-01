@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Deathgrip",
+  "csvid": 58,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "20ae75a7-14ca-4366-af0a-3f3f02159f3f",
+        "mana_cost": "{B}{B}",
+        "type_line": "Enchantment",
+        "survives_destroy": false
+      },
+      "oracle_text": "{B}{B}: Counter target green spell.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

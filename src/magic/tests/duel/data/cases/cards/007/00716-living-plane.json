@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Living Plane",
+  "csvid": 716,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "30e99293-3212-4e3f-b543-b1c7c416575d",
+        "type_line": "World Enchantment",
+        "mana_cost": "{2}{G}{G}"
+      },
+      "oracle_text": "All lands are 1/1 creatures that are still lands.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

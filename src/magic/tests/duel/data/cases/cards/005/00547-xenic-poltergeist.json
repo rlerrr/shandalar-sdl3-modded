@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Xenic Poltergeist",
+  "csvid": 547,
+  "recipes": [
+    {
+      "family": "tap_ability_access",
+      "version": 2,
+      "params": {
+        "oracle_id": "fb8f80cc-6214-4ab9-a9a9-1873ab9feb0c",
+        "type_line": "Creature \u2014 Spirit",
+        "ability": "{T}: Until your next upkeep, target noncreature artifact becomes an artifact creature with power and toughness each equal to its mana value."
+      },
+      "oracle_text": "{T}: Until your next upkeep, target noncreature artifact becomes an artifact creature with power and toughness each equal to its mana value.",
+      "variants": [
+        "matrix_0",
+        "matrix_1",
+        "tapped_0",
+        "tapped_1",
+        "fresh_0",
+        "fresh_1"
+      ]
+    }
+  ]
+}

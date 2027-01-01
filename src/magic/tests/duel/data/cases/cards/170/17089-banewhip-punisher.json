@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Banewhip Punisher",
+  "csvid": 17089,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "d46c397c-e772-4a29-bbd2-1d7b47a461e8",
+        "type_line": "Creature — Human Warrior",
+        "mana_cost": "{2}{B}"
+      },
+      "oracle_text": "When this creature enters, you may put a -1/-1 counter on target creature.\n{B}, Sacrifice this creature: Destroy target creature that has a -1/-1 counter on it.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

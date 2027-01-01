@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Dissipation Field",
+  "csvid": 11241,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "35426427-4268-4c8f-9fe1-270f2ce43d97",
+        "type_line": "Enchantment",
+        "mana_cost": "{2}{U}{U}"
+      },
+      "oracle_text": "Whenever a permanent deals damage to you, return it to its owner's hand.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

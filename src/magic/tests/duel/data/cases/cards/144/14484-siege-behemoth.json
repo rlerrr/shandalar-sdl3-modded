@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Siege Behemoth",
+  "csvid": 14484,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "cadf7be1-4a74-4163-bb2f-6bfbbb557973",
+        "type_line": "Creature \u2014 Beast",
+        "power": "7",
+        "toughness": "4",
+        "keyword": "hexproof"
+      },
+      "oracle_text": "Hexproof\nAs long as this creature is attacking, for each creature you control, you may have that creature assign its combat damage as though it weren't blocked.",
+      "variants": [
+        "friendly_0",
+        "friendly_1",
+        "opposing_0",
+        "opposing_1"
+      ]
+    }
+  ]
+}

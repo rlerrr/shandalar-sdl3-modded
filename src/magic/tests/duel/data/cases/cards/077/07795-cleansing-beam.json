@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Cleansing Beam",
+  "csvid": 7795,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "5c208258-f987-4d41-8eee-62e188d47ffb",
+        "mana_cost": "{4}{R}",
+        "target": "Grizzly Bears",
+        "own": false
+      },
+      "oracle_text": "Radiance \u2014 Cleansing Beam deals 2 damage to target creature and each other creature that shares a color with it.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

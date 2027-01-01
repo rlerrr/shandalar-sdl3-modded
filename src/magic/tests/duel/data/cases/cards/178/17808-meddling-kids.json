@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Meddling Kids",
+  "csvid": 17808,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "39701169-d61e-4bc8-be4b-72f905080859",
+        "type_line": "Creature — Human Child",
+        "mana_cost": "{2}{W}{U}"
+      },
+      "oracle_text": "As this creature enters, choose a word with four or more letters.\nSpells with the chosen word in their text box can't be cast.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

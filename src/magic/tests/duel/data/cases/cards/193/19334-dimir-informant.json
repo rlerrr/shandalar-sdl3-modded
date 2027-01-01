@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Dimir Informant",
+  "csvid": 19334,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "fa66d63b-dfb7-42b8-8249-4d60e89058ac",
+        "type_line": "Creature — Human Rogue",
+        "mana_cost": "{2}{U}"
+      },
+      "oracle_text": "When this creature enters, surveil 2. (Look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

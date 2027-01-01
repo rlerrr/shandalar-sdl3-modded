@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Memorial to War",
+  "csvid": 18463,
+  "recipes": [
+    {
+      "family": "land_play_limits",
+      "version": 2,
+      "params": {
+        "oracle_id": "f98db69c-b330-4560-ac53-10857674466b",
+        "type_line": "Land",
+        "tapped": true,
+        "sacrifice": false,
+        "gain": 0
+      },
+      "oracle_text": "This land enters tapped.\n{T}: Add {R}.\n{4}{R}, {T}, Sacrifice this land: Destroy target land.",
+      "variants": [
+        "spent_0",
+        "spent_1",
+        "offturn_0",
+        "offturn_1",
+        "play_0",
+        "play_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

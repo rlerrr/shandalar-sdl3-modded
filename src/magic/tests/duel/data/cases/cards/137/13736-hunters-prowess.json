@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Hunter's Prowess",
+  "csvid": 13736,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "e1a776d2-fb3a-4215-a14e-4b6e9bda95df",
+        "mana_cost": "{4}{G}",
+        "target": "Grizzly Bears",
+        "own": false
+      },
+      "oracle_text": "Until end of turn, target creature gets +3/+3 and gains trample and \"Whenever this creature deals combat damage to a player, draw that many cards.\"",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

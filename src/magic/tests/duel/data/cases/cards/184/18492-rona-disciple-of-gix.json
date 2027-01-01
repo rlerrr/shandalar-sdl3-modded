@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Rona, Disciple of Gix",
+  "csvid": 18492,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "409305b3-5373-4376-8096-c04a73184cef",
+        "type_line": "Legendary Creature — Human Artificer",
+        "mana_cost": "{1}{U}{B}"
+      },
+      "oracle_text": "When Rona enters, you may exile target historic card from your graveyard. (Artifacts, legendaries, and Sagas are historic.)\nYou may cast spells from among cards exiled with Rona.\n{4}, {T}: Exile the top card of your library.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

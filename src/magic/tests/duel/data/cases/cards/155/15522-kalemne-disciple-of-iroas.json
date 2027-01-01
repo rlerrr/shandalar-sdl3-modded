@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Kalemne, Disciple of Iroas",
+  "csvid": 15522,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "e100f9fc-b6fb-42ab-b9b3-796bede6804d",
+        "type_line": "Legendary Creature \u2014 Giant Soldier",
+        "power": "3",
+        "toughness": "3",
+        "keyword": "vigilance"
+      },
+      "oracle_text": "Double strike, vigilance\nWhenever you cast a creature spell with mana value 5 or greater, you get an experience counter.\nKalemne gets +1/+1 for each experience counter you have.",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

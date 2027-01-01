@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Goblin Racketeer",
+  "csvid": 16398,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "9336a62c-f2f9-45a8-bf69-86060aa0ce59",
+        "mana_cost": "{3}{R}",
+        "type_line": "Creature — Goblin Rogue",
+        "power": "4",
+        "toughness": "2"
+      },
+      "oracle_text": "Whenever this creature attacks, you may goad target creature defending player controls. (Until your next turn, that creature attacks each combat if able and attacks a player other than you if able.)",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

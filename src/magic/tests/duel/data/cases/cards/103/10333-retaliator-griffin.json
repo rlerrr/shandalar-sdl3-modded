@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Retaliator Griffin",
+  "csvid": 10333,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "dd4b9e5a-b3ab-4b70-b200-228c8add9f52",
+        "type_line": "Creature \u2014 Griffin",
+        "power": "2",
+        "toughness": "2"
+      },
+      "oracle_text": "Flying\nWhenever a source an opponent controls deals damage to you, you may put that many +1/+1 counters on this creature.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

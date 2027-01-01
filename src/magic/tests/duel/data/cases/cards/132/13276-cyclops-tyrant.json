@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Cyclops Tyrant",
+  "csvid": 13276,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "40ac0cb0-bdf7-447d-9875-0eb3cc5d0adc",
+        "mana_cost": "{5}{R}",
+        "type_line": "Creature — Cyclops",
+        "power": "3",
+        "toughness": "4"
+      },
+      "oracle_text": "Intimidate (This creature can't be blocked except by artifact creatures and/or creatures that share a color with it.)\nThis creature can't block creatures with power 2 or less.",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

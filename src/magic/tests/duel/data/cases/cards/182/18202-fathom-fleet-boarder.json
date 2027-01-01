@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Fathom Fleet Boarder",
+  "csvid": 18202,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "cffcd887-660c-4646-9333-bcc8549f6609",
+        "type_line": "Creature — Orc Pirate",
+        "mana_cost": "{2}{B}"
+      },
+      "oracle_text": "When this creature enters, you lose 2 life unless you control another Pirate.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

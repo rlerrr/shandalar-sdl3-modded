@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Navigator's Ruin",
+  "csvid": 17467,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "cd830c46-3444-488d-ae5b-0a2533158a13",
+        "mana_cost": "{2}{U}",
+        "type_line": "Enchantment",
+        "survives_destroy": false
+      },
+      "oracle_text": "Raid — At the beginning of your end step, if you attacked this turn, target opponent mills four cards.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

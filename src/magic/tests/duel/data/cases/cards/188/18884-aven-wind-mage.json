@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Aven Wind Mage",
+  "csvid": 18884,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "ad5f9a18-89a5-4bcb-9cd7-5399ffd252d3",
+        "type_line": "Creature \u2014 Bird Wizard",
+        "power": "2",
+        "toughness": "2"
+      },
+      "oracle_text": "Flying\nWhenever you cast an instant or sorcery spell, this creature gets +1/+1 until end of turn.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

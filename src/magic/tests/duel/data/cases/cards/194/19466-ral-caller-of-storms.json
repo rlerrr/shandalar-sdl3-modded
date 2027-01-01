@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "card": "Ral, Caller of Storms",
+  "csvid": 19466,
+  "recipes": [
+    {
+      "family": "planeswalker_entry_damage",
+      "version": 2,
+      "params": {
+        "oracle_id": "d7b10518-b6dc-4a39-881a-edd346034f28",
+        "type_line": "Legendary Planeswalker — Ral",
+        "mana_cost": "{4}{U}{R}",
+        "loyalty": "4"
+      },
+      "oracle_text": "+1: Draw a card.\n−2: Ral deals 3 damage divided as you choose among one, two, or three targets.\n−7: Draw seven cards. Ral deals 7 damage to each creature your opponents control.",
+      "variants": [
+        "shock_0",
+        "shock_1",
+        "bolt_0",
+        "bolt_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

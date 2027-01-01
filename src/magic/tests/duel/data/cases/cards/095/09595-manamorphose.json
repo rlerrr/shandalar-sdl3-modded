@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "card": "Manamorphose",
+  "csvid": 9595,
+  "recipes": [
+    {
+      "family": "hybrid_counter_payment",
+      "version": 2,
+      "params": {
+        "oracle_id": "89c83a6d-f6c8-4984-a888-0db62dfb93b1",
+        "type_line": "Instant",
+        "mana_cost": "{1}{R/G}",
+        "creature": false,
+        "payments": [
+          "{1}{G}",
+          "{1}{R}"
+        ]
+      },
+      "oracle_text": "Add two mana in any combination of colors.\nDraw a card.",
+      "variants": [
+        "split0_0",
+        "split0_1",
+        "split1_0",
+        "split1_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Mishra's Helix",
+  "csvid": 3828,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "6b1552f2-df64-485a-8509-b1916edf19cf",
+        "mana_cost": "{5}",
+        "type_line": "Artifact",
+        "survives_destroy": false
+      },
+      "oracle_text": "{X}, {T}: Tap X target lands.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Collector Protector",
+  "csvid": 17726,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "cdba6a13-cae9-44ba-a722-be060e59517d",
+        "type_line": "Creature — Human Gamer",
+        "mana_cost": "{3}{W}{W}"
+      },
+      "oracle_text": "{W}, Give an opponent a nonland card you own from outside the game: Prevent the next 1 damage that would be dealt to you or this creature this turn.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Escaped Shapeshifter",
+  "csvid": 3138,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "17f2342b-4dd8-445a-a7c1-4a15a5688294",
+        "type_line": "Creature — Shapeshifter",
+        "mana_cost": "{3}{U}{U}"
+      },
+      "oracle_text": "As long as an opponent controls a creature with flying not named Escaped Shapeshifter, this creature has flying. The same is true for first strike, trample, and protection from any color.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

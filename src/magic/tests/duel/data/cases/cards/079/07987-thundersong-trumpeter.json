@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Thundersong Trumpeter",
+  "csvid": 7987,
+  "recipes": [
+    {
+      "family": "tap_ability_access",
+      "version": 2,
+      "params": {
+        "oracle_id": "6ad87598-5b57-496c-96ec-c04fe0616b6b",
+        "type_line": "Creature \u2014 Human Soldier",
+        "ability": "{T}: Target creature can't attack or block this turn."
+      },
+      "oracle_text": "{T}: Target creature can't attack or block this turn.",
+      "variants": [
+        "matrix_0",
+        "matrix_1",
+        "tapped_0",
+        "tapped_1",
+        "fresh_0",
+        "fresh_1"
+      ]
+    }
+  ]
+}

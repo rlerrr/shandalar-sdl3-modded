@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Curious Homunculus",
+  "csvid": 16068,
+  "recipes": [
+    {
+      "family": "front_face_zones",
+      "version": 2,
+      "params": {
+        "oracle_id": "c38db10f-c0b7-4391-b49a-77079a4d087c",
+        "front": "Curious Homunculus",
+        "type_line": "Creature — Homunculus",
+        "mana_cost": "{1}{U}",
+        "power": "1",
+        "toughness": "1",
+        "counter": "exclude",
+        "removal": true
+      },
+      "oracle_text": "{T}: Add {C}. Spend this mana only to cast an instant or sorcery spell.\nAt the beginning of your upkeep, if there are three or more instant and/or sorcery cards in your graveyard, transform this creature.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1",
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

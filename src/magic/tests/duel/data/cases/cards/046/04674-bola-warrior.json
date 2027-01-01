@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Bola Warrior",
+  "csvid": 4674,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "13f41253-364f-40a5-a7cd-84d8785b2460",
+        "mana_cost": "{1}{R}",
+        "type_line": "Creature — Human Spellshaper Warrior",
+        "power": "1",
+        "toughness": "1"
+      },
+      "oracle_text": "{R}, {T}, Discard a card: Target creature can't block this turn.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

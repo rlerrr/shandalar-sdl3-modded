@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Spellweaver Duo",
+  "csvid": 18638,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "1fd4204f-f627-4919-9d48-79b172f4560e",
+        "type_line": "Creature — Human Wizard",
+        "mana_cost": "{6}{U}"
+      },
+      "oracle_text": "Assist (Another player can pay up to {6} of this spell's cost.)\nWhen this creature enters, you may return target tapped creature to its owner's hand.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

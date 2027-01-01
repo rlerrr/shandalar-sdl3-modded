@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Norwood Priestess",
+  "csvid": 3638,
+  "recipes": [
+    {
+      "family": "tap_ability_access",
+      "version": 2,
+      "params": {
+        "oracle_id": "902a7588-602c-456f-8250-c94f35e56d3a",
+        "type_line": "Creature \u2014 Elf Druid",
+        "ability": "{T}: You may put a green creature card from your hand onto the battlefield. Activate only during your turn, before attackers are declared."
+      },
+      "oracle_text": "{T}: You may put a green creature card from your hand onto the battlefield. Activate only during your turn, before attackers are declared.",
+      "variants": [
+        "matrix_0",
+        "matrix_1",
+        "tapped_0",
+        "tapped_1",
+        "fresh_0",
+        "fresh_1"
+      ]
+    }
+  ]
+}

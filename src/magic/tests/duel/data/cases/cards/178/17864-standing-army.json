@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Standing Army",
+  "csvid": 17864,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "ae4725e4-7455-4aa7-9360-81e957d7afa8",
+        "type_line": "Creature — Human Soldier",
+        "mana_cost": "{2}{W}{W}"
+      },
+      "oracle_text": "As long as you're standing, this creature has vigilance.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

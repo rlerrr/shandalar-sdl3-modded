@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Legion Conquistador",
+  "csvid": 17454,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "b20671e6-d740-4ef6-b408-bf8a0465c0da",
+        "type_line": "Creature — Vampire Soldier",
+        "mana_cost": "{2}{W}"
+      },
+      "oracle_text": "When this creature enters, you may search your library for any number of cards named Legion Conquistador, reveal them, put them into your hand, then shuffle.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

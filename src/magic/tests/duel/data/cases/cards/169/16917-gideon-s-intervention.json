@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Gideon's Intervention",
+  "csvid": 16917,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "02fe8ed4-3c5d-4875-b584-b33b819c47be",
+        "type_line": "Enchantment",
+        "mana_cost": "{2}{W}{W}"
+      },
+      "oracle_text": "As this enchantment enters, choose a card name.\nYour opponents can't cast spells with the chosen name.\nPrevent all damage that would be dealt to you and permanents you control by sources with the chosen name.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Feral Animist",
+  "csvid": 8051,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "beebed34-3a9b-4b51-aacb-1e85d76cf326",
+        "mana_cost": "{1}{R}{G}",
+        "type_line": "Creature — Goblin Shaman",
+        "power": "2",
+        "toughness": "1"
+      },
+      "oracle_text": "{3}: This creature gets +X/+0 until end of turn, where X is its power.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

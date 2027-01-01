@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Shanna, Sisay's Legacy",
+  "csvid": 18503,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "546201d0-3fa5-44e4-a526-ab0945711e49",
+        "type_line": "Legendary Creature — Human Warrior",
+        "mana_cost": "{G}{W}"
+      },
+      "oracle_text": "Shanna can't be the target of abilities your opponents control.\nShanna gets +1/+1 for each creature you control.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

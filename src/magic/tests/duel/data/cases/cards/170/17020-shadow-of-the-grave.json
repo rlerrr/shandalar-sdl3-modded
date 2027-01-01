@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Shadow of the Grave",
+  "csvid": 17020,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "f33d1132-064d-42f1-8814-95d27fde8bf8",
+        "type_line": "Instant",
+        "mana_cost": "{1}{B}"
+      },
+      "oracle_text": "Return to your hand all cards in your graveyard that you cycled or discarded this turn.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

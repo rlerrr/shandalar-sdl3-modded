@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Goblin Gathering",
+  "csvid": 19638,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "01f06642-015f-40b4-a940-af576ad9e82c",
+        "type_line": "Sorcery",
+        "mana_cost": "{2}{R}"
+      },
+      "oracle_text": "Create a number of 1/1 red Goblin creature tokens equal to two plus the number of cards named Goblin Gathering in your graveyard.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

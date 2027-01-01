@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Kor Castigator",
+  "csvid": 15360,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "fbb9dafa-b1aa-401a-b26c-c0c7e8b7222f",
+        "mana_cost": "{1}{W}",
+        "type_line": "Creature — Kor Wizard Ally",
+        "power": "3",
+        "toughness": "1"
+      },
+      "oracle_text": "This creature can't be blocked by Eldrazi Scions.",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

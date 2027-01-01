@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Ravenous Demon",
+  "csvid": 12244,
+  "recipes": [
+    {
+      "family": "front_face_zones",
+      "version": 2,
+      "params": {
+        "oracle_id": "18932bb9-e054-4ad6-80c8-d2f177312da0",
+        "front": "Ravenous Demon",
+        "type_line": "Creature — Demon",
+        "mana_cost": "{3}{B}{B}",
+        "power": "4",
+        "toughness": "4",
+        "counter": "exclude",
+        "removal": true
+      },
+      "oracle_text": "Sacrifice a Human: Transform this creature. Activate only as a sorcery.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1",
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

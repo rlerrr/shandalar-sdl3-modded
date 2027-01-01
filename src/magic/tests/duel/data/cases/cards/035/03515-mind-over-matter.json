@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Mind Over Matter",
+  "csvid": 3515,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "656afde2-cdf3-4907-a0fc-7ac93f5d3e03",
+        "mana_cost": "{2}{U}{U}{U}{U}",
+        "type_line": "Enchantment",
+        "survives_destroy": false
+      },
+      "oracle_text": "Discard a card: You may tap or untap target artifact, creature, or land.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Sunscourge Champion",
+  "csvid": 17231,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "f5e9c69f-b949-4e9a-91d8-e0d52f8d8d3e",
+        "type_line": "Creature — Human Wizard",
+        "mana_cost": "{2}{W}"
+      },
+      "oracle_text": "When this creature enters, you gain life equal to its power.\nEternalize—{2}{W}{W}, Discard a card. ({2}{W}{W}, Discard a card, Exile this card from your graveyard: Create a token that's a copy of it, except it's a 4/4 black Zombie Human Wizard with no mana cost. Eternalize only as a sorcery.)",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

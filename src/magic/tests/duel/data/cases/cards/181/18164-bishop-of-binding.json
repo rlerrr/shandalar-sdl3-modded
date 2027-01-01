@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Bishop of Binding",
+  "csvid": 18164,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "c2dd6c78-e482-4a3c-ad9c-7dd71b3e34d2",
+        "type_line": "Creature — Vampire Cleric",
+        "mana_cost": "{3}{W}"
+      },
+      "oracle_text": "When this creature enters, exile target creature an opponent controls until this creature leaves the battlefield.\nWhenever this creature attacks, target Vampire gets +X/+X until end of turn, where X is the power of the exiled card.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

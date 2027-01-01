@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Dragonlord Dromoka",
+  "csvid": 14895,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "82cdd612-3322-4372-810f-1ff106ea8e6a",
+        "type_line": "Legendary Creature \u2014 Elder Dragon",
+        "power": "5",
+        "toughness": "7",
+        "keyword": "lifelink"
+      },
+      "oracle_text": "This spell can't be countered.\nFlying, lifelink\nYour opponents can't cast spells during your turn.",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

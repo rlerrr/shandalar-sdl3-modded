@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Netter en-Dal",
+  "csvid": 4723,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "8cd65dcd-e36d-47b1-b011-961c79004cb0",
+        "mana_cost": "{W}",
+        "type_line": "Creature — Human Spellshaper",
+        "power": "1",
+        "toughness": "1"
+      },
+      "oracle_text": "{W}, {T}, Discard a card: Target creature can't attack this turn.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

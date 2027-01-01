@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Intimidation",
+  "csvid": 4502,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "a345d7d1-5d30-49a0-b139-a46f9419c50f",
+        "mana_cost": "{2}{B}{B}{B}",
+        "type_line": "Enchantment",
+        "survives_destroy": false
+      },
+      "oracle_text": "Creatures you control have fear. (They can't be blocked except by artifact creatures and/or black creatures.)",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

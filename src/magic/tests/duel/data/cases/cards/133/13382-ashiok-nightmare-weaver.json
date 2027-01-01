@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "card": "Ashiok, Nightmare Weaver",
+  "csvid": 13382,
+  "recipes": [
+    {
+      "family": "planeswalker_entry_damage",
+      "version": 2,
+      "params": {
+        "oracle_id": "b6f52260-9ad5-4024-acf9-d77f3c08c872",
+        "type_line": "Legendary Planeswalker — Ashiok",
+        "mana_cost": "{1}{U}{B}",
+        "loyalty": "3"
+      },
+      "oracle_text": "+2: Exile the top three cards of target opponent's library.\n−X: Put a creature card with mana value X exiled with Ashiok onto the battlefield under your control. That creature is a Nightmare in addition to its other types.\n−10: Exile all cards from all opponents' hands and graveyards.",
+      "variants": [
+        "shock_0",
+        "shock_1",
+        "bolt_0",
+        "bolt_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

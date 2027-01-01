@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Knowledge and Power",
+  "csvid": 13921,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "ed68b5ca-c52a-40e0-89ac-6276a3c4fdeb",
+        "mana_cost": "{4}{R}",
+        "type_line": "Enchantment",
+        "survives_destroy": false
+      },
+      "oracle_text": "Whenever you scry, you may pay {2}. If you do, this enchantment deals 2 damage to any target.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

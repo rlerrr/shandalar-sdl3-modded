@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Glint Hawk Idol",
+  "csvid": 11266,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "575f032a-6ae8-4f4f-ab0b-983e7c76ad7f",
+        "type_line": "Artifact",
+        "mana_cost": "{2}"
+      },
+      "oracle_text": "Whenever another artifact you control enters, you may have this artifact become a 2/2 Bird artifact creature with flying until end of turn.\n{W}: This artifact becomes a 2/2 Bird artifact creature with flying until end of turn.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

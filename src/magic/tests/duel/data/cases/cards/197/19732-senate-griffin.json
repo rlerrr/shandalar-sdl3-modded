@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Senate Griffin",
+  "csvid": 19732,
+  "recipes": [
+    {
+      "family": "hybrid_counter_payment",
+      "version": 2,
+      "params": {
+        "oracle_id": "7ddf9c12-8f75-481c-a218-d42f925c6503",
+        "type_line": "Creature — Griffin",
+        "mana_cost": "{2}{W/U}{W/U}",
+        "creature": true,
+        "payments": [
+          "{2}{U}{U}",
+          "{2}{W}{U}",
+          "{2}{W}{W}"
+        ]
+      },
+      "oracle_text": "Flying\nWhen this creature enters, scry 1.",
+      "variants": [
+        "split0_0",
+        "split0_1",
+        "split1_0",
+        "split1_1",
+        "split2_0",
+        "split2_1"
+      ]
+    }
+  ]
+}

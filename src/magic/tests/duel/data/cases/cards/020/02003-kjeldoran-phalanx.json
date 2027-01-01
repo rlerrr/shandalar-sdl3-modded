@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Kjeldoran Phalanx",
+  "csvid": 2003,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "a8563a4f-a23b-4cb5-b6e5-795bf8d74ee6",
+        "mana_cost": "{5}{W}",
+        "type_line": "Creature — Human Soldier",
+        "power": "2",
+        "toughness": "5"
+      },
+      "oracle_text": "First strike; banding (Any creatures with banding, and up to one without, can attack in a band. Bands are blocked as a group. If any creatures with banding you control are blocking or being blocked by a creature, you divide that creature's combat damage, not its controller, among any of the creatures it's being blocked by or is blocking.)",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

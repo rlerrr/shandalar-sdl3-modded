@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Kindred Discovery",
+  "csvid": 17309,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "005ee549-1bf5-478f-bc3f-3e791bd7eecf",
+        "type_line": "Enchantment",
+        "mana_cost": "{3}{U}{U}"
+      },
+      "oracle_text": "As this enchantment enters, choose a creature type.\nWhenever a creature you control of the chosen type enters or attacks, draw a card.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

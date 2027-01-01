@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Letter Bomb",
+  "csvid": 17798,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "bd7da02c-172b-41d9-91af-d0fc0f7d6400",
+        "type_line": "Artifact",
+        "mana_cost": "{6}"
+      },
+      "oracle_text": "When this artifact enters, sign it and shuffle it into target player's library. That player reveals each card they draw until they draw this card. When that player draws this card, it deals 19½ damage to them.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

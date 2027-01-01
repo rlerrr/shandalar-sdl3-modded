@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "card": "Navigator's Compass",
+  "csvid": 18472,
+  "recipes": [
+    {
+      "family": "tap_ability_access",
+      "version": 2,
+      "params": {
+        "oracle_id": "c994e148-1bb5-4113-a9f2-73e6dab8f72d",
+        "type_line": "Artifact",
+        "ability": "{T}: Until end of turn, target land you control becomes the basic land type of your choice in addition to its other types."
+      },
+      "oracle_text": "When this artifact enters, you gain 3 life.\n{T}: Until end of turn, target land you control becomes the basic land type of your choice in addition to its other types.",
+      "variants": [
+        "matrix_0",
+        "matrix_1",
+        "tapped_0",
+        "tapped_1"
+      ]
+    }
+  ]
+}

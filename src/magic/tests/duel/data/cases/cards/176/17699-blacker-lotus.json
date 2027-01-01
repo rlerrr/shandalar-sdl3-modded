@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Blacker Lotus",
+  "csvid": 17699,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "41dd29b9-f08d-4ccc-8dc0-da11d2d456e9",
+        "type_line": "Artifact",
+        "mana_cost": "{0}"
+      },
+      "oracle_text": "{T}: Tear this artifact into pieces. Add four mana of any one color. Remove the pieces from the game.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Gorm the Great",
+  "csvid": 18598,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "a7195e9f-53fa-4fb5-b1f1-099c0a772090",
+        "type_line": "Legendary Creature \u2014 Giant Warrior",
+        "power": "2",
+        "toughness": "7",
+        "keyword": "vigilance"
+      },
+      "oracle_text": "Partner with Virtus the Veiled (When this creature enters, target player may put Virtus into their hand from their library, then shuffle.)\nVigilance\nGorm must be blocked if able, and Gorm must be blocked by two or more creatures if able.",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

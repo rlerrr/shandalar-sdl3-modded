@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Vhati il-Dal",
+  "csvid": 3325,
+  "recipes": [
+    {
+      "family": "tap_ability_access",
+      "version": 2,
+      "params": {
+        "oracle_id": "1759547a-52b3-4bae-817a-658a6fd047e3",
+        "type_line": "Legendary Creature \u2014 Human Warrior",
+        "ability": "{T}: Until end of turn, target creature has base power 1 or base toughness 1."
+      },
+      "oracle_text": "{T}: Until end of turn, target creature has base power 1 or base toughness 1.",
+      "variants": [
+        "matrix_0",
+        "matrix_1",
+        "tapped_0",
+        "tapped_1",
+        "fresh_0",
+        "fresh_1"
+      ]
+    }
+  ]
+}

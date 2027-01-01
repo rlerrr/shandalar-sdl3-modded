@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Necromantic Selection",
+  "csvid": 14477,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "b48a149c-aead-43b2-a99e-c964d6d28aa0",
+        "type_line": "Sorcery",
+        "mana_cost": "{4}{B}{B}{B}"
+      },
+      "oracle_text": "Destroy all creatures, then return a creature card put into a graveyard this way to the battlefield under your control. It's a black Zombie in addition to its other colors and types. Exile Necromantic Selection.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

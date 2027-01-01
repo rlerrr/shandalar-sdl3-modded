@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Avacyn, Angel of Hope",
+  "csvid": 12310,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "216cb26e-8da9-478b-bfbc-8030f7adee72",
+        "type_line": "Legendary Creature \u2014 Angel",
+        "power": "8",
+        "toughness": "8"
+      },
+      "oracle_text": "Flying, vigilance, indestructible\nOther permanents you control have indestructible.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

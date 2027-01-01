@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Incite",
+  "csvid": 11133,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "304da0e0-9852-4ba5-a896-3c6bd703a64c",
+        "mana_cost": "{R}",
+        "target": "Grizzly Bears",
+        "own": false
+      },
+      "oracle_text": "Target creature becomes red until end of turn and attacks this turn if able.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

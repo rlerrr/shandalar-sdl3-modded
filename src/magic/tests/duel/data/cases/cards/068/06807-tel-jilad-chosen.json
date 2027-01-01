@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Tel-Jilad Chosen",
+  "csvid": 6807,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "de6854d1-bdb0-4b9a-b442-08d4d90a538d",
+        "type_line": "Creature — Elf Warrior",
+        "mana_cost": "{1}{G}"
+      },
+      "oracle_text": "Protection from artifacts",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

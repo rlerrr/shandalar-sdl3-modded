@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Pernicious Deed",
+  "csvid": 5416,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "62e44e0d-eda0-4275-8367-49dab9a087c3",
+        "mana_cost": "{1}{B}{G}",
+        "type_line": "Enchantment",
+        "survives_destroy": false
+      },
+      "oracle_text": "{X}, Sacrifice this enchantment: Destroy each artifact, creature, and enchantment with mana value X or less.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

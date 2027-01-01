@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Rubblebelt Runner",
+  "csvid": 19721,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "3bfa51dd-daed-473a-8377-7bb34a2c3371",
+        "mana_cost": "{1}{R}{G}",
+        "type_line": "Creature — Lizard Warrior",
+        "power": "3",
+        "toughness": "3"
+      },
+      "oracle_text": "This creature can't be blocked by creature tokens.",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

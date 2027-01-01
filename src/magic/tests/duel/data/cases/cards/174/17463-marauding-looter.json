@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Marauding Looter",
+  "csvid": 17463,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "427bf4eb-3dfd-4747-be92-4a4a3d96a228",
+        "mana_cost": "{2}{U}{R}",
+        "type_line": "Creature — Human Pirate",
+        "power": "4",
+        "toughness": "3"
+      },
+      "oracle_text": "Raid — At the beginning of your end step, if you attacked this turn, you may draw a card. If you do, discard a card.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

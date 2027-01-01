@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Graveyard Busybody",
+  "csvid": 17983,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "f3db778f-4405-4b5b-94f2-25d0c7b8828b",
+        "type_line": "Creature — Human Spy",
+        "mana_cost": "{4}{U}{U}"
+      },
+      "oracle_text": "All graveyards are also your graveyards.\nGraveyard Busybody's power and toughness are each equal to the number of cards with flavor text in your graveyards.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

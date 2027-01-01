@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Mishra's Self-Replicator",
+  "csvid": 18466,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "5546d127-a961-4e33-bbc9-06ee14b0cb04",
+        "type_line": "Artifact Creature — Assembly-Worker",
+        "mana_cost": "{5}"
+      },
+      "oracle_text": "Whenever you cast a historic spell, you may pay {1}. If you do, create a token that's a copy of this creature. (Artifacts, legendaries, and Sagas are historic.)",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

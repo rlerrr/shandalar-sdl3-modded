@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Bloodline Keeper",
+  "csvid": 11887,
+  "recipes": [
+    {
+      "family": "front_face_zones",
+      "version": 2,
+      "params": {
+        "oracle_id": "434e82b5-abd4-41ac-a5b1-2dd01c667374",
+        "front": "Bloodline Keeper",
+        "type_line": "Creature — Vampire",
+        "mana_cost": "{2}{B}{B}",
+        "power": "3",
+        "toughness": "3",
+        "counter": "exclude",
+        "removal": true
+      },
+      "oracle_text": "Flying\n{T}: Create a 2/2 black Vampire creature token with flying.\n{B}: Transform this creature. Activate only if you control five or more Vampires.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1",
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

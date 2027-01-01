@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Fraction Jackson",
+  "csvid": 17756,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "5070215e-b604-44df-afd3-1f6d4bbd035b",
+        "type_line": "Creature — Human Hero",
+        "mana_cost": "{2}{G}"
+      },
+      "oracle_text": "{G}, {T}: Return target card with a ½ on it from your graveyard to your hand.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

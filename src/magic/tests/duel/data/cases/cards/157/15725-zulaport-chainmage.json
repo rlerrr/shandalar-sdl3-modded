@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Zulaport Chainmage",
+  "csvid": 15725,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "017f4471-db5a-4ad0-97b3-b1f12b52578a",
+        "mana_cost": "{3}{B}",
+        "type_line": "Creature — Human Shaman Ally",
+        "power": "4",
+        "toughness": "2"
+      },
+      "oracle_text": "Cohort — {T}, Tap an untapped Ally you control: Target opponent loses 2 life.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

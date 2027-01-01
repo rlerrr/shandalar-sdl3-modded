@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Hydra Omnivore",
+  "csvid": 11747,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "8f504855-f3df-4284-a189-e799bcddf620",
+        "mana_cost": "{4}{G}{G}",
+        "type_line": "Creature — Hydra",
+        "power": "8",
+        "toughness": "8"
+      },
+      "oracle_text": "Whenever this creature deals combat damage to an opponent, it deals that much damage to each other opponent.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

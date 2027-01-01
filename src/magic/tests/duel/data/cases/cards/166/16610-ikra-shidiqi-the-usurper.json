@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Ikra Shidiqi, the Usurper",
+  "csvid": 16610,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "a1a1761c-88e5-40b4-ba4c-60735c054b09",
+        "type_line": "Legendary Creature — Snake Wizard",
+        "mana_cost": "{3}{B}{G}"
+      },
+      "oracle_text": "Menace\nWhenever a creature you control deals combat damage to a player, you gain life equal to that creature's toughness.\nPartner (You can have two commanders if both have partner.)",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Invader Parasite",
+  "csvid": 11621,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "fe4c0dc1-f6a9-4828-9c19-4239c4f955a7",
+        "type_line": "Creature — Phyrexian Insect",
+        "mana_cost": "{3}{R}{R}"
+      },
+      "oracle_text": "Imprint — When this creature enters, exile target land.\nWhenever a land an opponent controls with the same name as the exiled card enters, this creature deals 2 damage to that player.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

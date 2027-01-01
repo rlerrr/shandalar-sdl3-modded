@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Journey for the Elixir",
+  "csvid": 18674,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "e87606d5-5a23-4507-aece-8fdd044e7185",
+        "type_line": "Sorcery",
+        "mana_cost": "{2}{G}"
+      },
+      "oracle_text": "Search your library and graveyard for a basic land card and a card named Jiang Yanggu, reveal them, put them into your hand, then shuffle.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

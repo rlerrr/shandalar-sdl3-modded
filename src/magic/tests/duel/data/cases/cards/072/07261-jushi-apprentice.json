@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Jushi Apprentice",
+  "csvid": 7261,
+  "recipes": [
+    {
+      "family": "front_face_zones",
+      "version": 2,
+      "params": {
+        "oracle_id": "2b565791-1b94-4dad-a48d-be7fc2198e19",
+        "front": "Jushi Apprentice",
+        "type_line": "Creature — Human Wizard",
+        "mana_cost": "{1}{U}",
+        "power": "1",
+        "toughness": "2",
+        "counter": "exclude",
+        "removal": true
+      },
+      "oracle_text": "{2}{U}, {T}: Draw a card. If you have nine or more cards in hand, flip this creature.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1",
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

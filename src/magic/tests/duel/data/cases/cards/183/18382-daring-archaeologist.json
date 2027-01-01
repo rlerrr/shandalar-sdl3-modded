@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Daring Archaeologist",
+  "csvid": 18382,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "b9d89f7c-a362-48dc-a335-f0e556e83f35",
+        "type_line": "Creature — Human Artificer",
+        "mana_cost": "{3}{W}"
+      },
+      "oracle_text": "When this creature enters, you may return target artifact card from your graveyard to your hand.\nWhenever you cast a historic spell, put a +1/+1 counter on this creature. (Artifacts, legendaries, and Sagas are historic.)",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

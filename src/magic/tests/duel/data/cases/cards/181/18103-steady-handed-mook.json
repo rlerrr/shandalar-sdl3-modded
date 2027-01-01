@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Steady-Handed Mook",
+  "csvid": 18103,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "4928262c-96eb-475f-ae91-2db82f749cd0",
+        "type_line": "Creature — Human Rigger",
+        "mana_cost": "{2}{B}"
+      },
+      "oracle_text": "Deathtouch\nWhen this creature enters, it assembles a Contraption. (Put the top card of your Contraption deck face up onto one of your sprockets.)",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

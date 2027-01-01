@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "card": "Invert the Skies",
+  "csvid": 9813,
+  "recipes": [
+    {
+      "family": "hybrid_counter_payment",
+      "version": 2,
+      "params": {
+        "oracle_id": "ea5ef11d-635f-4f62-908d-6d14465eb921",
+        "type_line": "Instant",
+        "mana_cost": "{3}{G/U}",
+        "creature": false,
+        "payments": [
+          "{3}{U}",
+          "{3}{G}"
+        ]
+      },
+      "oracle_text": "Creatures your opponents control lose flying until end of turn if {G} was spent to cast this spell, and creatures you control gain flying until end of turn if {U} was spent to cast this spell. (Do both if {G}{U} was spent.)",
+      "variants": [
+        "split0_0",
+        "split0_1",
+        "split1_0",
+        "split1_1"
+      ]
+    }
+  ]
+}

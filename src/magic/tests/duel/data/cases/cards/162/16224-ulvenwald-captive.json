@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Ulvenwald Captive",
+  "csvid": 16224,
+  "recipes": [
+    {
+      "family": "front_face_zones",
+      "version": 2,
+      "params": {
+        "oracle_id": "0272ca81-e727-4f4b-b06e-072d70bb5558",
+        "front": "Ulvenwald Captive",
+        "type_line": "Creature — Werewolf Horror",
+        "mana_cost": "{1}{G}",
+        "power": "1",
+        "toughness": "2",
+        "counter": "exclude",
+        "removal": true
+      },
+      "oracle_text": "Defender\n{T}: Add {G}.\n{5}{G}{G}: Transform this creature.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1",
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

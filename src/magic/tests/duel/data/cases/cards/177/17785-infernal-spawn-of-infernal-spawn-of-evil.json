@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Infernal Spawn of Infernal Spawn of Evil",
+  "csvid": 17785,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "cc2eb755-1260-461f-803e-b74adaf041ac",
+        "type_line": "Creature — Demon Child",
+        "mana_cost": "{8}{B}{B}"
+      },
+      "oracle_text": "Flying, first strike, trample\nOnce each turn, while you're searching your library, you may pay {1}{B}, reveal this card from your library and say \"I'm coming, too\" If you do, this card deals 2 damage to a player of your choice.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

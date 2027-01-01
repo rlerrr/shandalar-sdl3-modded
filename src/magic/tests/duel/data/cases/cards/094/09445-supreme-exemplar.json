@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Supreme Exemplar",
+  "csvid": 9445,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "bb9ed5c8-0437-4705-9133-9863786e6af8",
+        "type_line": "Creature — Elemental",
+        "mana_cost": "{6}{U}"
+      },
+      "oracle_text": "Flying\nChampion an Elemental (When this enters, sacrifice it unless you exile another Elemental you control. When this leaves the battlefield, that card returns to the battlefield.)",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

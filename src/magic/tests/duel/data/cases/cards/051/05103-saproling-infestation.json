@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Saproling Infestation",
+  "csvid": 5103,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "dd257eb3-4112-41e5-9c7d-00d1f683dbdb",
+        "mana_cost": "{1}{G}",
+        "type_line": "Enchantment",
+        "survives_destroy": false
+      },
+      "oracle_text": "Whenever a player kicks a spell, you create a 1/1 green Saproling creature token.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

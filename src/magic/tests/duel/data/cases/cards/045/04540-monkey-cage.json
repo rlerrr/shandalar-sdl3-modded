@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Monkey Cage",
+  "csvid": 4540,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "33a11c01-89a6-446b-84da-e48fd1f27446",
+        "type_line": "Artifact",
+        "mana_cost": "{5}"
+      },
+      "oracle_text": "When a creature enters, sacrifice this artifact and create X 2/2 green Monkey creature tokens, where X is that creature's mana value.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

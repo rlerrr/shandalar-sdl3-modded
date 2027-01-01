@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Frazzled Editor",
+  "csvid": 17759,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "6490aceb-9f3a-49c1-9ae0-7797d0d92967",
+        "type_line": "Creature — Human Bureaucrat",
+        "mana_cost": "{1}{R}"
+      },
+      "oracle_text": "Protection from wordy (Something is wordy if it has four or more lines of rules text.)",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

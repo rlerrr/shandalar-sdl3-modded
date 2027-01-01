@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Volrath's Laboratory",
+  "csvid": 3450,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "f2a6e26c-6bd6-4fca-ba9f-d52d01fc03ef",
+        "type_line": "Artifact",
+        "mana_cost": "{5}"
+      },
+      "oracle_text": "As this artifact enters, choose a color and a creature type.\n{5}, {T}: Create a 2/2 creature token of the chosen color and type.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

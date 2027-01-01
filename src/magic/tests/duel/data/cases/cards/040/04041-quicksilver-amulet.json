@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Quicksilver Amulet",
+  "csvid": 4041,
+  "recipes": [
+    {
+      "family": "tap_ability_access",
+      "version": 2,
+      "params": {
+        "oracle_id": "e1096a98-a631-43f5-97d8-325001d608b3",
+        "type_line": "Artifact",
+        "ability": "{4}, {T}: You may put a creature card from your hand onto the battlefield."
+      },
+      "oracle_text": "{4}, {T}: You may put a creature card from your hand onto the battlefield.",
+      "variants": [
+        "matrix_0",
+        "matrix_1",
+        "tapped_0",
+        "tapped_1",
+        "short_0",
+        "short_1"
+      ]
+    }
+  ]
+}

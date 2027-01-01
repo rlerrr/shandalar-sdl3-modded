@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Prickleboar",
+  "csvid": 15197,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "a023deaa-c393-44f9-9c9c-6bb9aae05c1a",
+        "mana_cost": "{4}{R}",
+        "type_line": "Creature — Boar",
+        "power": "3",
+        "toughness": "3",
+        "turn_bonus": [
+          2,
+          0
+        ]
+      },
+      "oracle_text": "During your turn, this creature gets +2/+0 and has first strike. (It deals combat damage before creatures without first strike.)",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

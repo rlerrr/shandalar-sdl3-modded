@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Favor of the Mighty",
+  "csvid": 9135,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "f2ad82e6-4669-4d87-bea3-f2ac6ebe5ba9",
+        "type_line": "Kindred Enchantment — Giant",
+        "mana_cost": "{1}{W}"
+      },
+      "oracle_text": "Each creature with the greatest mana value has protection from each color.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

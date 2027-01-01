@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Dragonlord Silumgar",
+  "csvid": 14898,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "44581d4f-746b-43b8-a34d-16dc383ab70e",
+        "type_line": "Legendary Creature \u2014 Elder Dragon",
+        "power": "3",
+        "toughness": "5"
+      },
+      "oracle_text": "Flying, deathtouch\nWhen Dragonlord Silumgar enters, gain control of target creature or planeswalker for as long as you control Dragonlord Silumgar.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

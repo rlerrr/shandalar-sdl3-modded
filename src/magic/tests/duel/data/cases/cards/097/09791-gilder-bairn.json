@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Gilder Bairn",
+  "csvid": 9791,
+  "recipes": [
+    {
+      "family": "hybrid_counter_payment",
+      "version": 2,
+      "params": {
+        "oracle_id": "a4441c7d-e22a-4e19-8365-34d52da9fe86",
+        "type_line": "Creature — Ouphe",
+        "mana_cost": "{1}{G/U}{G/U}",
+        "creature": true,
+        "payments": [
+          "{1}{U}{U}",
+          "{1}{G}{U}",
+          "{1}{G}{G}"
+        ]
+      },
+      "oracle_text": "{2}{G/U}, {Q}: Double the number of each kind of counter on target permanent. ({Q} is the untap symbol.)",
+      "variants": [
+        "split0_0",
+        "split0_1",
+        "split1_0",
+        "split1_1",
+        "split2_0",
+        "split2_1"
+      ]
+    }
+  ]
+}

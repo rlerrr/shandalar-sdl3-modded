@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Chainer, Dementia Master",
+  "csvid": 5790,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "cb905eb0-bb20-41c0-9695-0f5c71972561",
+        "type_line": "Legendary Creature — Human Minion",
+        "mana_cost": "{3}{B}{B}"
+      },
+      "oracle_text": "All Nightmares get +1/+1.\n{B}{B}{B}, Pay 3 life: Put target creature card from a graveyard onto the battlefield under your control. That creature is black and is a Nightmare in addition to its other creature types.\nWhen Chainer leaves the battlefield, exile all Nightmares.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

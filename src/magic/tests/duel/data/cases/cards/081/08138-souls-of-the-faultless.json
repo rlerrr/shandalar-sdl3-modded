@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Souls of the Faultless",
+  "csvid": 8138,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "5a12e989-d6bc-441e-88dd-779e68a9fee3",
+        "type_line": "Creature \u2014 Spirit",
+        "power": "0",
+        "toughness": "4",
+        "keyword": "defender"
+      },
+      "oracle_text": "Defender (This creature can't attack.)\nWhenever this creature is dealt combat damage, you gain that much life and attacking player loses that much life.",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Valduk, Keeper of the Flame",
+  "csvid": 18551,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "102b0a65-f2e0-4ef3-a9dc-4a85557b852e",
+        "mana_cost": "{2}{R}",
+        "type_line": "Legendary Creature — Human Shaman",
+        "power": "3",
+        "toughness": "2"
+      },
+      "oracle_text": "At the beginning of combat on your turn, for each Aura and Equipment attached to Valduk, create a 3/1 red Elemental creature token with trample and haste. Exile those tokens at the beginning of the next end step.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

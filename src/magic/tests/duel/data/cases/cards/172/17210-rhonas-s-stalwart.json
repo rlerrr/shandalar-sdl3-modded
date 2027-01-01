@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Rhonas's Stalwart",
+  "csvid": 17210,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "8c95230b-7a4a-4293-ab5f-2070d951082b",
+        "type_line": "Creature — Human Warrior",
+        "mana_cost": "{1}{G}"
+      },
+      "oracle_text": "You may exert this creature as it attacks. When you do, it gets +1/+1 until end of turn and can't be blocked by creatures with power 2 or less this turn. (An exerted creature won't untap during your next untap step.)",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

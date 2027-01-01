@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Bone Shaman",
+  "csvid": 1877,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "690ba846-964e-44ba-8637-9a1ce62f5931",
+        "mana_cost": "{2}{R}{R}",
+        "type_line": "Creature — Giant Shaman",
+        "power": "3",
+        "toughness": "3"
+      },
+      "oracle_text": "{B}: Until end of turn, this creature gains \"Creatures dealt damage by this creature this turn can't be regenerated this turn.\"",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

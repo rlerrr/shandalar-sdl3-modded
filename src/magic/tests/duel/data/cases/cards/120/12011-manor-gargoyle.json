@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Manor Gargoyle",
+  "csvid": 12011,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "edb6c7ea-b4e1-4cb7-b5a9-8c5644a2aad9",
+        "type_line": "Artifact Creature \u2014 Gargoyle",
+        "power": "4",
+        "toughness": "4",
+        "keyword": "defender"
+      },
+      "oracle_text": "Defender\nThis creature has indestructible as long as it has defender.\n{1}: Until end of turn, this creature loses defender and gains flying.",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

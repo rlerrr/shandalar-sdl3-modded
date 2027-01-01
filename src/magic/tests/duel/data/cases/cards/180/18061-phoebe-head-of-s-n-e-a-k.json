@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Phoebe, Head of S.N.E.A.K.",
+  "csvid": 18061,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "19a94c0a-df0c-437b-96ce-a219a10ceaa0",
+        "type_line": "Legendary Creature — Human Spy",
+        "mana_cost": "{1}{U}{B}"
+      },
+      "oracle_text": "Phoebe can't be blocked by creatures with flavor text.\n{2}{U}{B}: Phoebe permanently steals target creature's text box. (That creature loses all rules text, flavor text, and watermarks. This creature gains them.)",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

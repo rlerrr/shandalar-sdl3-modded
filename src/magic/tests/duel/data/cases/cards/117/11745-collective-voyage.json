@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Collective Voyage",
+  "csvid": 11745,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "00f82f84-81a5-45e5-9c35-9d627a180950",
+        "type_line": "Sorcery",
+        "mana_cost": "{G}"
+      },
+      "oracle_text": "Join forces — Starting with you, each player may pay any amount of mana. Each player searches their library for up to X basic land cards, where X is the total amount of mana paid this way, puts them onto the battlefield tapped, then shuffles.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

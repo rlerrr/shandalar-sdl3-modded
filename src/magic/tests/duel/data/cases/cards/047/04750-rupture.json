@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Rupture",
+  "csvid": 4750,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "d2179a54-4b45-4b67-a31c-aa1a7bcfda2c",
+        "type_line": "Sorcery",
+        "mana_cost": "{2}{R}"
+      },
+      "oracle_text": "Sacrifice a creature. Rupture deals damage equal to that creature's power to each creature without flying and each player.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

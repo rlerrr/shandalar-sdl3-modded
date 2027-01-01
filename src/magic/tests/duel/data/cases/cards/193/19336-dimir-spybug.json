@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Dimir Spybug",
+  "csvid": 19336,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "3bb7041c-4f3e-4123-9181-3442ea0c98e8",
+        "mana_cost": "{U}{B}",
+        "type_line": "Creature — Insect",
+        "power": "1",
+        "toughness": "1"
+      },
+      "oracle_text": "Flying\nMenace (This creature can't be blocked except by two or more creatures.)\nWhenever you surveil, put a +1/+1 counter on this creature.",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

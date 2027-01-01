@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Clone Legion",
+  "csvid": 14866,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "690bd111-5b32-4156-b650-9afad3d6ef3d",
+        "mana_cost": "{7}{U}{U}",
+        "target": "player",
+        "own": false
+      },
+      "oracle_text": "For each creature target player controls, create a token that's a copy of that creature.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

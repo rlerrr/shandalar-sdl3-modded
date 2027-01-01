@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Aerial Guide",
+  "csvid": 17079,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "b56c0846-e465-4251-93ea-2e3e7be8dffc",
+        "type_line": "Creature \u2014 Drake",
+        "power": "2",
+        "toughness": "2"
+      },
+      "oracle_text": "Flying\nWhenever this creature attacks, another target attacking creature gains flying until end of turn.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

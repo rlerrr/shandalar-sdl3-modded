@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Marrow-Gnawer",
+  "csvid": 7299,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "2b934761-5720-477b-94b7-d1d91dc581a6",
+        "mana_cost": "{3}{B}{B}",
+        "type_line": "Legendary Creature — Rat Rogue",
+        "power": "2",
+        "toughness": "3"
+      },
+      "oracle_text": "All Rats have fear.\n{T}, Sacrifice a Rat: Create X 1/1 black Rat creature tokens, where X is the number of Rats you control.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "O-Kagachi, Vengeful Kami",
+  "csvid": 17320,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "300715a0-4f95-4212-9e13-558434c9d1a4",
+        "type_line": "Legendary Creature \u2014 Dragon Spirit",
+        "power": "6",
+        "toughness": "6"
+      },
+      "oracle_text": "Flying, trample\nWhenever O-Kagachi deals combat damage to a player, if that player attacked you during their last turn, exile target nonland permanent that player controls.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

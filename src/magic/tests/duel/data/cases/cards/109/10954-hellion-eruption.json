@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Hellion Eruption",
+  "csvid": 10954,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "e1894a57-0faa-4e0d-8ab9-e4785f0457a4",
+        "type_line": "Sorcery",
+        "mana_cost": "{5}{R}"
+      },
+      "oracle_text": "Sacrifice all creatures you control, then create that many 4/4 red Hellion creature tokens.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

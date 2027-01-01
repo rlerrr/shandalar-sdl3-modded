@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Smoke Teller",
+  "csvid": 14383,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "387a5937-cdbd-4e8e-8efb-4d444aa9cbc9",
+        "mana_cost": "{1}{G}",
+        "type_line": "Creature — Human Shaman",
+        "power": "2",
+        "toughness": "2"
+      },
+      "oracle_text": "{1}{U}: Look at target face-down creature.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

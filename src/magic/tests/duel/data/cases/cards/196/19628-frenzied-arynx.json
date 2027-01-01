@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Frenzied Arynx",
+  "csvid": 19628,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "772873f4-74b9-44da-bd69-e4c8de797a26",
+        "type_line": "Creature — Cat Beast",
+        "mana_cost": "{2}{R}{G}"
+      },
+      "oracle_text": "Riot (This creature enters with your choice of a +1/+1 counter or haste.)\nTrample\n{4}{R}{G}: This creature gets +3/+0 until end of turn.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Thoughtcutter Agent",
+  "csvid": 10086,
+  "recipes": [
+    {
+      "family": "tap_ability_access",
+      "version": 2,
+      "params": {
+        "oracle_id": "06ada754-da78-4eda-8be7-3ac4f06115c4",
+        "type_line": "Artifact Creature \u2014 Human Rogue",
+        "ability": "{U}{B}, {T}: Target player loses 1 life and reveals their hand."
+      },
+      "oracle_text": "{U}{B}, {T}: Target player loses 1 life and reveals their hand.",
+      "variants": [
+        "matrix_0",
+        "matrix_1",
+        "tapped_0",
+        "tapped_1",
+        "fresh_0",
+        "fresh_1",
+        "short_0",
+        "short_1"
+      ]
+    }
+  ]
+}

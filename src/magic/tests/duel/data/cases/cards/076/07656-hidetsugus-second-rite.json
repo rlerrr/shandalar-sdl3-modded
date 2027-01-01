@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Hidetsugu's Second Rite",
+  "csvid": 7656,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "749683c9-8cc0-4e8e-8d90-adda5e5f4e93",
+        "mana_cost": "{3}{R}",
+        "target": "player",
+        "own": false
+      },
+      "oracle_text": "If target player has exactly 10 life, Hidetsugu's Second Rite deals 10 damage to that player.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

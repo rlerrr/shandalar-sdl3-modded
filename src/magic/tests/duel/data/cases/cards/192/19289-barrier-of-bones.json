@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Barrier of Bones",
+  "csvid": 19289,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "4f25b125-1ded-4a34-9ed1-e6ce087ec48d",
+        "type_line": "Creature — Skeleton Wall",
+        "mana_cost": "{B}"
+      },
+      "oracle_text": "Defender\nWhen this creature enters, surveil 1. (Look at the top card of your library. You may put that card into your graveyard.)",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

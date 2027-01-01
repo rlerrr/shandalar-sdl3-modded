@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Pyramids",
+  "csvid": 449,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "da2f0d16-3cb4-492d-8535-52a31dbae95e",
+        "mana_cost": "{6}",
+        "type_line": "Artifact",
+        "survives_destroy": false
+      },
+      "oracle_text": "{2}: Choose one —\n• Destroy target Aura attached to a land.\n• The next time target land would be destroyed this turn, remove all damage marked on it instead.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

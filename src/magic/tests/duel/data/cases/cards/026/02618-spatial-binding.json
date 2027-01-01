@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Spatial Binding",
+  "csvid": 2618,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "52fc8217-5a14-40b5-a8fc-b6fc45af5f33",
+        "type_line": "Enchantment",
+        "mana_cost": "{U}{B}"
+      },
+      "oracle_text": "Pay 1 life: Until your next upkeep, target permanent can't phase out.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

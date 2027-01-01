@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Wakening Sun's Avatar",
+  "csvid": 17585,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "3c2aec69-ffd9-4a34-888c-58adbbb99bb5",
+        "type_line": "Creature — Dinosaur Avatar",
+        "mana_cost": "{5}{W}{W}{W}"
+      },
+      "oracle_text": "When this creature enters, if you cast it from your hand, destroy all non-Dinosaur creatures.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

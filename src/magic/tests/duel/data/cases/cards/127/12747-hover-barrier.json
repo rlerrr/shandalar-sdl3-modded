@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Hover Barrier",
+  "csvid": 12747,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "a09cce6f-c957-49d7-af99-a7b2bce786e8",
+        "type_line": "Creature \u2014 Illusion Wall",
+        "power": "0",
+        "toughness": "6"
+      },
+      "oracle_text": "Defender, flying",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Labyrinth Guardian",
+  "csvid": 16956,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "867ee3e7-88df-4e4b-b199-f441a8460573",
+        "type_line": "Creature — Illusion Warrior",
+        "mana_cost": "{1}{U}"
+      },
+      "oracle_text": "When this creature becomes the target of a spell, sacrifice it.\nEmbalm {3}{U} ({3}{U}, Exile this card from your graveyard: Create a token that's a copy of it, except it's a white Zombie Illusion Warrior with no mana cost. Embalm only as a sorcery.)",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

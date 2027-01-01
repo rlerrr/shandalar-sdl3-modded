@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Fang of the Pack",
+  "csvid": 16374,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "ae8dffde-e59f-4f4f-8e7f-e7dc34f62e92",
+        "mana_cost": "{5}{G}",
+        "type_line": "Creature — Wolf",
+        "power": "5",
+        "toughness": "3"
+      },
+      "oracle_text": "Melee (Whenever this creature attacks, it gets +1/+1 until end of turn for each opponent you attacked this combat.)\nAt the beginning of combat on your turn, another target creature you control gains melee until end of turn. (If a creature has multiple instances of melee, each triggers separately.)",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

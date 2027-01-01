@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Soltari Monk",
+  "csvid": 3290,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "5fed5377-07cf-4ad9-86fd-1efe1f182088",
+        "type_line": "Creature — Soltari Monk Cleric",
+        "mana_cost": "{W}{W}"
+      },
+      "oracle_text": "Protection from black\nShadow (This creature can block or be blocked by only creatures with shadow.)",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Body Double",
+  "csvid": 8747,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "895527a6-e3b2-454d-a3be-c0036630ec73",
+        "type_line": "Creature — Shapeshifter",
+        "mana_cost": "{4}{U}"
+      },
+      "oracle_text": "You may have this creature enter as a copy of any creature card in a graveyard.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

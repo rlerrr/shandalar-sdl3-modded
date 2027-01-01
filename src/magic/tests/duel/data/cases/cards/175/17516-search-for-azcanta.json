@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Search for Azcanta",
+  "csvid": 17516,
+  "recipes": [
+    {
+      "family": "front_face_zones",
+      "version": 2,
+      "params": {
+        "oracle_id": "f74c4d96-bc4a-4d32-9519-a753d192144e",
+        "front": "Search for Azcanta",
+        "type_line": "Legendary Enchantment",
+        "mana_cost": "{1}{U}",
+        "power": null,
+        "toughness": null,
+        "counter": "annul",
+        "removal": false
+      },
+      "oracle_text": "At the beginning of your upkeep, surveil 1. Then if you have seven or more cards in your graveyard, you may transform Search for Azcanta. (Look at the top card of your library. You may put that card into your graveyard.)",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Vivien's Jaguar",
+  "csvid": 19048,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "32412a41-2929-4417-90bc-21c5659eeb72",
+        "type_line": "Creature \u2014 Cat Spirit",
+        "power": "3",
+        "toughness": "2",
+        "keyword": "reach"
+      },
+      "oracle_text": "Reach (This creature can block creatures with flying.)\n{2}{G}: Return this card from your graveyard to your hand. Activate only if you control a Vivien planeswalker.",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

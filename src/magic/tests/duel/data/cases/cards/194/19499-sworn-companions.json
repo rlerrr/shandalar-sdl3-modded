@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Sworn Companions",
+  "csvid": 19499,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "d1a9fd14-fecb-4d2a-983c-70143238275b",
+        "type_line": "Sorcery",
+        "mana_cost": "{2}{W}"
+      },
+      "oracle_text": "Create two 1/1 white Soldier creature tokens with lifelink.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Rallying Roar",
+  "csvid": 17492,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "40ee79dd-cf53-415c-8e3c-d1a125a735db",
+        "type_line": "Instant",
+        "mana_cost": "{2}{W}"
+      },
+      "oracle_text": "Creatures you control get +1/+1 until end of turn. Untap them.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

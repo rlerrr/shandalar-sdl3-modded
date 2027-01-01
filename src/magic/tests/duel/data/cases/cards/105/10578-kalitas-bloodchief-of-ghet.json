@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Kalitas, Bloodchief of Ghet",
+  "csvid": 10578,
+  "recipes": [
+    {
+      "family": "tap_ability_access",
+      "version": 2,
+      "params": {
+        "oracle_id": "003bf21f-6815-4098-a186-aa15f5947541",
+        "type_line": "Legendary Creature \u2014 Vampire Warrior",
+        "ability": "{B}{B}{B}, {T}: Destroy target creature. If that creature dies this way, create a black Vampire creature token. Its power is equal to that creature's power and its toughness is equal to that creature's toughness."
+      },
+      "oracle_text": "{B}{B}{B}, {T}: Destroy target creature. If that creature dies this way, create a black Vampire creature token. Its power is equal to that creature's power and its toughness is equal to that creature's toughness.",
+      "variants": [
+        "matrix_0",
+        "matrix_1",
+        "tapped_0",
+        "tapped_1",
+        "fresh_0",
+        "fresh_1",
+        "short_0",
+        "short_1"
+      ]
+    }
+  ]
+}

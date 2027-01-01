@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Spirit of the Night",
+  "csvid": 1299,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "73016220-2436-4072-96dd-65c0cb05fff4",
+        "type_line": "Legendary Creature \u2014 Demon Spirit",
+        "power": "6",
+        "toughness": "5"
+      },
+      "oracle_text": "Flying, trample, haste, protection from black\nSpirit of the Night has first strike as long as it's attacking.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Spontaneous Generation",
+  "csvid": 4616,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "d5b021e3-a0c1-471b-9088-a76816806354",
+        "type_line": "Sorcery",
+        "mana_cost": "{3}{G}"
+      },
+      "oracle_text": "Create a 1/1 green Saproling creature token for each card in your hand.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

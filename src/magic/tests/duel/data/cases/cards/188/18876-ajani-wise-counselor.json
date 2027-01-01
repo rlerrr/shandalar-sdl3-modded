@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "card": "Ajani, Wise Counselor",
+  "csvid": 18876,
+  "recipes": [
+    {
+      "family": "planeswalker_entry_damage",
+      "version": 2,
+      "params": {
+        "oracle_id": "341f198b-beb6-4a44-af91-a64a5989c865",
+        "type_line": "Legendary Planeswalker — Ajani",
+        "mana_cost": "{3}{W}{W}",
+        "loyalty": "5"
+      },
+      "oracle_text": "+2: You gain 1 life for each creature you control.\n−3: Creatures you control get +2/+2 until end of turn.\n−9: Put X +1/+1 counters on target creature, where X is your life total.",
+      "variants": [
+        "shock_0",
+        "shock_1",
+        "bolt_0",
+        "bolt_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

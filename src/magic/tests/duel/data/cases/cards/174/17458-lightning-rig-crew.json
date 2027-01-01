@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Lightning-Rig Crew",
+  "csvid": 17458,
+  "recipes": [
+    {
+      "family": "tap_ability_access",
+      "version": 2,
+      "params": {
+        "oracle_id": "8e0f93d7-7208-4902-bd92-e7bf66d35fef",
+        "type_line": "Creature \u2014 Goblin Pirate",
+        "ability": "{T}: This creature deals 1 damage to each opponent."
+      },
+      "oracle_text": "{T}: This creature deals 1 damage to each opponent.\nWhenever you cast a Pirate spell, untap this creature.",
+      "variants": [
+        "matrix_0",
+        "matrix_1",
+        "tapped_0",
+        "tapped_1",
+        "fresh_0",
+        "fresh_1"
+      ]
+    }
+  ]
+}

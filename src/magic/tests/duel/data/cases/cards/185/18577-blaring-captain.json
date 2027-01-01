@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Blaring Captain",
+  "csvid": 18577,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "1675476c-25b1-46c2-81ce-fef9a2360bcc",
+        "type_line": "Creature — Azra Warrior",
+        "mana_cost": "{3}{B}"
+      },
+      "oracle_text": "Partner with Blaring Recruiter (When this creature enters, target player may put Blaring Recruiter into their hand from their library, then shuffle.)\nWhenever this creature attacks, attacking Warriors get +1/+1 until end of turn.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

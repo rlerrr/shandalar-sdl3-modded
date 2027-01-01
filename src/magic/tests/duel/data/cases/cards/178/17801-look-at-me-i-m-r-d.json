@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Look at Me, I'm R&D",
+  "csvid": 17801,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "464daad1-5877-4612-8eb5-7e581317f03d",
+        "type_line": "Enchantment",
+        "mana_cost": "{2}{W}"
+      },
+      "oracle_text": "As this enchantment enters, choose a number and a second number one higher or one lower than the first number.\nAll instances of the first chosen number in the full text of each permanent, spell, and card in any zone are changed to the second chosen number.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

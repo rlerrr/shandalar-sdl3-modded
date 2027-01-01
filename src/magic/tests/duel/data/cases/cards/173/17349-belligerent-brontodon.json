@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Belligerent Brontodon",
+  "csvid": 17349,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "fa2d8440-a44a-44fe-8624-0e8b4be53f44",
+        "mana_cost": "{5}{G}{W}",
+        "type_line": "Creature — Dinosaur",
+        "power": "4",
+        "toughness": "6"
+      },
+      "oracle_text": "Each creature you control assigns combat damage equal to its toughness rather than its power.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

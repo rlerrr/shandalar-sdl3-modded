@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Carnivorous Death-Parrot",
+  "csvid": 17711,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "f82c32d2-1ef0-4de2-a863-960447227c14",
+        "type_line": "Creature — Bird",
+        "mana_cost": "{1}{U}"
+      },
+      "oracle_text": "Flying\nAt the beginning of your upkeep, sacrifice this creature unless you say its flavor text.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

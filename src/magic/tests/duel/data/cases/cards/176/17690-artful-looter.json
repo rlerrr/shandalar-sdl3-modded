@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Artful Looter",
+  "csvid": 17690,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "68097fd5-b2c4-4542-a07e-4e51bcfccdc6",
+        "type_line": "Creature — Human Wizard",
+        "mana_cost": "{2}{U}"
+      },
+      "oracle_text": "{T}: Draw a card, then discard a card.\nWhenever a permanent that shares an artist with another permanent you control enters, untap this creature.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

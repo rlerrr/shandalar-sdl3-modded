@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Patron Wizard",
+  "csvid": 5650,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "2d70b4fe-7aaf-4ffd-920c-023b44707e1f",
+        "mana_cost": "{U}{U}{U}",
+        "type_line": "Creature — Human Wizard",
+        "power": "2",
+        "toughness": "2"
+      },
+      "oracle_text": "Tap an untapped Wizard you control: Counter target spell unless its controller pays {1}.",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

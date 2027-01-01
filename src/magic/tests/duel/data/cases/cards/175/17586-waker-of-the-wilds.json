@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Waker of the Wilds",
+  "csvid": 17586,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "ebf6ef9f-97b2-48cf-855e-d68dc7b11de4",
+        "mana_cost": "{2}{G}{G}",
+        "type_line": "Creature — Merfolk Shaman",
+        "power": "3",
+        "toughness": "3"
+      },
+      "oracle_text": "{X}{G}{G}: Put X +1/+1 counters on target land you control. That land becomes a 0/0 Elemental creature with haste. It's still a land.",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

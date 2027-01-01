@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Stalking Leonin",
+  "csvid": 17328,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "6ec98a34-5c04-423c-98e5-8cf3047135c1",
+        "type_line": "Creature — Cat Archer",
+        "mana_cost": "{2}{W}"
+      },
+      "oracle_text": "When this creature enters, secretly choose an opponent.\nReveal the player you chose: Exile target creature that's attacking you if it's controlled by the chosen player. Activate only once.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

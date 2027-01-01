@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Righteous War",
+  "csvid": 2770,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "acaab3fe-8b12-4f11-9714-7ca278674975",
+        "type_line": "Enchantment",
+        "mana_cost": "{1}{W}{B}"
+      },
+      "oracle_text": "White creatures you control have protection from black.\nBlack creatures you control have protection from white.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

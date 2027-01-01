@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Nightveil Predator",
+  "csvid": 19442,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "b94591b8-2e99-4983-8f36-9b52207bfd2e",
+        "type_line": "Creature \u2014 Vampire",
+        "power": "3",
+        "toughness": "3"
+      },
+      "oracle_text": "Flying, deathtouch\nHexproof (This creature can't be the target of spells or abilities your opponents control.)",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

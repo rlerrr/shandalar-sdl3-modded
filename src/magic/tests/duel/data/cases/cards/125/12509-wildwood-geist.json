@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Wildwood Geist",
+  "csvid": 12509,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "9fb4aa2d-6414-4176-9070-e5230e100c6a",
+        "mana_cost": "{4}{G}",
+        "type_line": "Creature — Spirit",
+        "power": "3",
+        "toughness": "3",
+        "turn_bonus": [
+          2,
+          2
+        ]
+      },
+      "oracle_text": "During your turn, this creature gets +2/+2.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

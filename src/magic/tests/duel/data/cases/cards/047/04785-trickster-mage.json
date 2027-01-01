@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Trickster Mage",
+  "csvid": 4785,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "d5a9fd97-535c-4aa4-9777-6cf8a413b6ec",
+        "mana_cost": "{U}",
+        "type_line": "Creature — Human Spellshaper",
+        "power": "1",
+        "toughness": "1"
+      },
+      "oracle_text": "{U}, {T}, Discard a card: You may tap or untap target artifact, creature, or land.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

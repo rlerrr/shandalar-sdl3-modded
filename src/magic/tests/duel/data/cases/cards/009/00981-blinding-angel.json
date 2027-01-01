@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Blinding Angel",
+  "csvid": 981,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "cb479ce1-59e8-4531-9a21-f7c97d334817",
+        "type_line": "Creature \u2014 Angel",
+        "power": "2",
+        "toughness": "4"
+      },
+      "oracle_text": "Flying (This creature can't be blocked except by creatures with flying or reach.)\nWhenever this creature deals combat damage to a player, that player skips their next combat phase.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

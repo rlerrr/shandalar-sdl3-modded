@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Pestilent Souleater",
+  "csvid": 11652,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "c4779671-2a01-4eef-847c-ede36091fc4a",
+        "mana_cost": "{5}",
+        "type_line": "Artifact Creature — Phyrexian Insect",
+        "power": "3",
+        "toughness": "3"
+      },
+      "oracle_text": "{B/P}: This creature gains infect until end of turn. ({B/P} can be paid with either {B} or 2 life. A creature with infect deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

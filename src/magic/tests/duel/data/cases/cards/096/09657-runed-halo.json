@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Runed Halo",
+  "csvid": 9657,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "14cefb15-d833-4c70-80c9-f2d34b6c846b",
+        "type_line": "Enchantment",
+        "mana_cost": "{W}{W}"
+      },
+      "oracle_text": "As this enchantment enters, choose a card name.\nYou have protection from the chosen card name. (You can't be targeted, dealt damage, or enchanted by anything with that name.)",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

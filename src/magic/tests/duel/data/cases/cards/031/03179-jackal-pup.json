@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Jackal Pup",
+  "csvid": 3179,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "993e41e6-0643-4a1f-8ada-b7a4aae486d9",
+        "mana_cost": "{R}",
+        "type_line": "Creature — Jackal",
+        "power": "2",
+        "toughness": "1"
+      },
+      "oracle_text": "Whenever this creature is dealt damage, it deals that much damage to you.",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

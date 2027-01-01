@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Attunement",
+  "csvid": 3700,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "5ea46ccf-5e36-4889-bf64-00d4f327e9b2",
+        "type_line": "Enchantment",
+        "mana_cost": "{2}{U}"
+      },
+      "oracle_text": "Return this enchantment to its owner's hand: Draw three cards, then discard four cards.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

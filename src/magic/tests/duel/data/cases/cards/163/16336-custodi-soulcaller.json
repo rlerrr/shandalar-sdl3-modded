@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Custodi Soulcaller",
+  "csvid": 16336,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "dc25bdde-1c73-4c61-99d8-b772aae278cd",
+        "mana_cost": "{1}{W}{W}",
+        "type_line": "Creature — Human Cleric",
+        "power": "1",
+        "toughness": "2"
+      },
+      "oracle_text": "Melee (Whenever this creature attacks, it gets +1/+1 until end of turn for each opponent you attacked this combat.)\nWhenever this creature attacks, return target creature card with mana value X or less from your graveyard to the battlefield, where X is the number of players you attacked this combat.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Chance for Glory",
+  "csvid": 19308,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "324af60d-142b-4b6c-afe9-6aa36267d5ee",
+        "type_line": "Instant",
+        "mana_cost": "{1}{R}{W}"
+      },
+      "oracle_text": "Creatures you control gain indestructible. Take an extra turn after this one. At the beginning of that turn's end step, you lose the game.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Yukora, the Prisoner",
+  "csvid": 7596,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "10026343-a8cd-4a99-b4d9-ff7611f52052",
+        "type_line": "Legendary Creature — Demon Spirit",
+        "mana_cost": "{2}{B}{B}"
+      },
+      "oracle_text": "When Yukora leaves the battlefield, sacrifice all non-Ogre creatures you control.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

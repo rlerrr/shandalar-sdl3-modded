@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Hidden Herd",
+  "csvid": 3797,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "8e7c5649-41c2-4a0c-b873-e6f6c5908567",
+        "mana_cost": "{G}",
+        "type_line": "Enchantment",
+        "survives_destroy": false
+      },
+      "oracle_text": "When an opponent plays a nonbasic land, if this permanent is an enchantment, it becomes a 3/3 Beast creature.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Deepfire Elemental",
+  "csvid": 8358,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "c8119ebe-aedd-4bdb-8f7f-368674a049fd",
+        "mana_cost": "{4}{B}{R}",
+        "type_line": "Creature — Elemental",
+        "power": "4",
+        "toughness": "4"
+      },
+      "oracle_text": "{X}{X}{1}: Destroy target artifact or creature with mana value X.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

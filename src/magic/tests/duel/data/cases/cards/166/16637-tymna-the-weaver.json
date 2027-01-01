@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Tymna the Weaver",
+  "csvid": 16637,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "d15642e4-e61c-4d29-af48-de837991245e",
+        "type_line": "Legendary Creature \u2014 Human Cleric",
+        "power": "2",
+        "toughness": "2",
+        "keyword": "lifelink"
+      },
+      "oracle_text": "Lifelink\nAt the beginning of each of your postcombat main phases, you may pay X life, where X is the number of opponents that were dealt combat damage this turn. If you do, draw X cards.\nPartner (You can have two commanders if both have partner.)",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

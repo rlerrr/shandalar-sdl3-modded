@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Goldnight Castigator",
+  "csvid": 15836,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "d46a6e0b-d39e-42ad-b95f-6902e1b72e62",
+        "type_line": "Creature \u2014 Angel",
+        "power": "4",
+        "toughness": "9"
+      },
+      "oracle_text": "Flying, haste\nIf a source would deal damage to you, it deals double that damage to you instead.\nIf a source would deal damage to this creature, it deals double that damage to this creature instead.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

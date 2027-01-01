@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Ruthless Knave",
+  "csvid": 17511,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "00225c40-27ff-410f-a591-5c788c6a2bd6",
+        "mana_cost": "{2}{B}",
+        "type_line": "Creature — Orc Pirate",
+        "power": "3",
+        "toughness": "2"
+      },
+      "oracle_text": "{2}{B}, Sacrifice a creature: Create two Treasure tokens. (They're artifacts with \"{T}, Sacrifice this token: Add one mana of any color.\")\nSacrifice three Treasures: Draw a card.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

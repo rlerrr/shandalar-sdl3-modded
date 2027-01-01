@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Mundungu",
+  "csvid": 2746,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "3fb4161d-a5b9-411d-942c-2fdb039e7bde",
+        "mana_cost": "{1}{U}{B}",
+        "type_line": "Creature — Human Wizard",
+        "power": "1",
+        "toughness": "1"
+      },
+      "oracle_text": "{T}: Counter target spell unless its controller pays {1} and 1 life.",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "card": "Domri, City Smasher",
+  "csvid": 19604,
+  "recipes": [
+    {
+      "family": "planeswalker_entry_damage",
+      "version": 2,
+      "params": {
+        "oracle_id": "d8fe9672-0ead-4f47-abd8-e1ee133c5c60",
+        "type_line": "Legendary Planeswalker — Domri",
+        "mana_cost": "{4}{R}{G}",
+        "loyalty": "4"
+      },
+      "oracle_text": "+2: Creatures you control get +1/+1 and gain haste until end of turn.\n−3: Domri deals 3 damage to any target.\n−8: Put three +1/+1 counters on each creature you control. Those creatures gain trample until end of turn.",
+      "variants": [
+        "shock_0",
+        "shock_1",
+        "bolt_0",
+        "bolt_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

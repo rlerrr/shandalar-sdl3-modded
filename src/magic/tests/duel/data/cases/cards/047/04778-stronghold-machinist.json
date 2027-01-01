@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Stronghold Machinist",
+  "csvid": 4778,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "50bbbb39-4709-478f-bb51-716c7e4f8323",
+        "mana_cost": "{2}{U}",
+        "type_line": "Creature — Human Spellshaper",
+        "power": "1",
+        "toughness": "1"
+      },
+      "oracle_text": "{U}{U}, {T}, Discard a card: Counter target noncreature spell.",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

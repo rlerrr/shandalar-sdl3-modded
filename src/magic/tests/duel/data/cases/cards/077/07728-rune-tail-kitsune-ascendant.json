@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Rune-Tail, Kitsune Ascendant",
+  "csvid": 7728,
+  "recipes": [
+    {
+      "family": "front_face_zones",
+      "version": 2,
+      "params": {
+        "oracle_id": "710f1f8a-e5f7-4889-9f12-2611f42d5c73",
+        "front": "Rune-Tail, Kitsune Ascendant",
+        "type_line": "Legendary Creature — Fox Monk",
+        "mana_cost": "{2}{W}",
+        "power": "2",
+        "toughness": "2",
+        "counter": "exclude",
+        "removal": true
+      },
+      "oracle_text": "When you have 30 or more life, flip Rune-Tail.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1",
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

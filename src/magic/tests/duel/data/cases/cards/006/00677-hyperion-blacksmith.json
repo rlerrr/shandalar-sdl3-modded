@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Hyperion Blacksmith",
+  "csvid": 677,
+  "recipes": [
+    {
+      "family": "tap_ability_access",
+      "version": 2,
+      "params": {
+        "oracle_id": "bafad165-c2aa-45d1-8f99-05e752450dfd",
+        "type_line": "Creature \u2014 Human Artificer",
+        "ability": "{T}: You may tap or untap target artifact an opponent controls."
+      },
+      "oracle_text": "{T}: You may tap or untap target artifact an opponent controls.",
+      "variants": [
+        "matrix_0",
+        "matrix_1",
+        "tapped_0",
+        "tapped_1",
+        "fresh_0",
+        "fresh_1"
+      ]
+    }
+  ]
+}

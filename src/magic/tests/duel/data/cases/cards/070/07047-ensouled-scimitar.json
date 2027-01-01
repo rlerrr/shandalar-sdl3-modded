@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Ensouled Scimitar",
+  "csvid": 7047,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "aa5865f5-aafc-4e46-995b-f005aeefde91",
+        "mana_cost": "{3}",
+        "type_line": "Artifact — Equipment",
+        "survives_destroy": false
+      },
+      "oracle_text": "{3}: This artifact becomes a 1/5 Spirit artifact creature with flying until end of turn. (Equipment that's a creature can't equip a creature.)\nEquipped creature gets +1/+5.\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

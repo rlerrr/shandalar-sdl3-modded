@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Apocalypse Chime",
+  "csvid": 2178,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "995e2412-3f69-4aaf-a5d6-ae0ecbb95061",
+        "mana_cost": "{2}",
+        "type_line": "Artifact",
+        "survives_destroy": false
+      },
+      "oracle_text": "{2}, {T}, Sacrifice this artifact: Destroy all nontoken permanents with a name originally printed in the Homelands expansion. They can't be regenerated.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Screeching Phoenix",
+  "csvid": 18684,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "2b75759a-c3cc-432d-9609-4f8fa2456870",
+        "type_line": "Creature \u2014 Phoenix",
+        "power": "4",
+        "toughness": "4"
+      },
+      "oracle_text": "Flying\n{2}{R}: Creatures you control get +1/+0 until end of turn.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

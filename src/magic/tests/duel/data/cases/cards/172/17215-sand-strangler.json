@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Sand Strangler",
+  "csvid": 17215,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "c429716b-bd3a-4060-b8a3-82e3d6aecd88",
+        "type_line": "Creature — Beast",
+        "mana_cost": "{3}{R}"
+      },
+      "oracle_text": "When this creature enters, if you control a Desert or there is a Desert card in your graveyard, you may have this creature deal 3 damage to target creature.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

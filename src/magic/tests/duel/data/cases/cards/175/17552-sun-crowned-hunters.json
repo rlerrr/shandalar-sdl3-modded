@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Sun-Crowned Hunters",
+  "csvid": 17552,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "9e6e6458-9e0e-404c-af07-225c4665eaec",
+        "mana_cost": "{4}{R}{R}",
+        "type_line": "Creature — Dinosaur",
+        "power": "5",
+        "toughness": "4"
+      },
+      "oracle_text": "Enrage — Whenever this creature is dealt damage, it deals 3 damage to target opponent or planeswalker.",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Satyr Piper",
+  "csvid": 13539,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "d15eed8e-6c2c-4427-9f72-a46e90c562b9",
+        "mana_cost": "{2}{G}",
+        "type_line": "Creature — Satyr Rogue",
+        "power": "2",
+        "toughness": "1"
+      },
+      "oracle_text": "{3}{G}: Target creature must be blocked this turn if able.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

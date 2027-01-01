@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Tephraderm",
+  "csvid": 6293,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "57d411c6-68d8-441d-885f-17412f6503c2",
+        "mana_cost": "{4}{R}",
+        "type_line": "Creature — Beast",
+        "power": "4",
+        "toughness": "5"
+      },
+      "oracle_text": "Whenever a creature deals damage to this creature, this creature deals that much damage to that creature.\nWhenever a spell deals damage to this creature, this creature deals that much damage to that spell's controller.",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

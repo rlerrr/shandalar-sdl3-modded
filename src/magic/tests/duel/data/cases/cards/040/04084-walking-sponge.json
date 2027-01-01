@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Walking Sponge",
+  "csvid": 4084,
+  "recipes": [
+    {
+      "family": "tap_ability_access",
+      "version": 2,
+      "params": {
+        "oracle_id": "000e5d65-96c3-498b-bd01-72b1a1991850",
+        "type_line": "Creature \u2014 Sponge",
+        "ability": "{T}: Target creature loses your choice of flying, first strike, or trample until end of turn."
+      },
+      "oracle_text": "{T}: Target creature loses your choice of flying, first strike, or trample until end of turn.",
+      "variants": [
+        "matrix_0",
+        "matrix_1",
+        "tapped_0",
+        "tapped_1",
+        "fresh_0",
+        "fresh_1"
+      ]
+    }
+  ]
+}

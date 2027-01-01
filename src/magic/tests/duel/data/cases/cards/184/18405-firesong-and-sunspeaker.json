@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Firesong and Sunspeaker",
+  "csvid": 18405,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "fffaa634-42a0-4038-b027-24f28754fec7",
+        "mana_cost": "{4}{R}{W}",
+        "type_line": "Legendary Creature — Minotaur Cleric",
+        "power": "4",
+        "toughness": "6"
+      },
+      "oracle_text": "Red instant and sorcery spells you control have lifelink.\nWhenever a white instant or sorcery spell causes you to gain life, Firesong and Sunspeaker deals 3 damage to target creature or player.",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

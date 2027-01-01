@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Free-for-All",
+  "csvid": 17761,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "ee0f8b3d-5c40-43e0-9ed7-9963831a1013",
+        "type_line": "Enchantment",
+        "mana_cost": "{3}{U}"
+      },
+      "oracle_text": "When this enchantment enters, exile all creatures face down.\nAt the beginning of each player's upkeep, that player chooses a card exiled with this enchantment at random and puts it onto the battlefield.\nWhen this enchantment leaves the battlefield, put all cards exiled with it into their owners' graveyards.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Elvish Clancaller",
+  "csvid": 18915,
+  "recipes": [
+    {
+      "family": "tap_ability_access",
+      "version": 2,
+      "params": {
+        "oracle_id": "a8f5440e-5d4b-420a-8cfd-27a3c72be0d2",
+        "type_line": "Creature \u2014 Elf Druid",
+        "ability": "{4}{G}{G}, {T}: Search your library for a card named Elvish Clancaller, put it onto the battlefield, then shuffle."
+      },
+      "oracle_text": "Other Elves you control get +1/+1.\n{4}{G}{G}, {T}: Search your library for a card named Elvish Clancaller, put it onto the battlefield, then shuffle.",
+      "variants": [
+        "matrix_0",
+        "matrix_1",
+        "tapped_0",
+        "tapped_1",
+        "fresh_0",
+        "fresh_1",
+        "short_0",
+        "short_1"
+      ]
+    }
+  ]
+}

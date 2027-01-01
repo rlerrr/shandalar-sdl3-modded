@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Flameshadow Conjuring",
+  "csvid": 15131,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "343460ea-7999-4d9e-b425-97fa1621f9d6",
+        "type_line": "Enchantment",
+        "mana_cost": "{3}{R}"
+      },
+      "oracle_text": "Whenever a nontoken creature you control enters, you may pay {R}. If you do, create a token that's a copy of that creature. That token gains haste. Exile it at the beginning of the next end step.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

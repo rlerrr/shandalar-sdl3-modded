@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Fraying Sanity",
+  "csvid": 17135,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "ab4e9284-7904-413e-97b0-69793be79cc5",
+        "mana_cost": "{2}{U}",
+        "target": "player",
+        "own": false
+      },
+      "oracle_text": "Enchant player\nAt the beginning of each end step, enchanted player mills X cards, where X is the number of cards put into their graveyard from anywhere this turn.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

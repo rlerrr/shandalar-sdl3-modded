@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Syndicate Guildmage",
+  "csvid": 19765,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "ec484fd1-aa9a-4056-becf-1d8c710272fd",
+        "mana_cost": "{W}{B}",
+        "type_line": "Creature — Human Cleric",
+        "power": "2",
+        "toughness": "2"
+      },
+      "oracle_text": "{1}{W}, {T}: Tap target creature with power 4 or greater.\n{4}{B}, {T}: This creature deals 2 damage to target opponent or planeswalker.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

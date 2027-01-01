@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Mirror Universe",
+  "csvid": 725,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "8d231d2f-5274-4b55-8262-9eb95654d183",
+        "type_line": "Artifact",
+        "mana_cost": "{6}"
+      },
+      "oracle_text": "{T}, Sacrifice this artifact: Exchange life totals with target opponent. Activate only during your upkeep.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

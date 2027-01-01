@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Cult of the Waxing Moon",
+  "csvid": 15777,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "4ea5409e-9b39-434c-bdb8-8c798128f199",
+        "mana_cost": "{4}{G}",
+        "type_line": "Creature — Human Shaman",
+        "power": "5",
+        "toughness": "4"
+      },
+      "oracle_text": "Whenever a permanent you control transforms into a non-Human creature, create a 2/2 green Wolf creature token.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

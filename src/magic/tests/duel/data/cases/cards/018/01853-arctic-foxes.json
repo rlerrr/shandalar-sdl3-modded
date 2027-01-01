@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Arctic Foxes",
+  "csvid": 1853,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "898f0824-cf4c-4e34-8407-9a32fdae6dcb",
+        "type_line": "Creature — Fox",
+        "mana_cost": "{1}{W}"
+      },
+      "oracle_text": "This creature can't be blocked by creatures with power 2 or greater as long as defending player controls a snow land.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

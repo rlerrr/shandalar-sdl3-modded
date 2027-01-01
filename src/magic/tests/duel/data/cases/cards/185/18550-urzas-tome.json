@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Urza's Tome",
+  "csvid": 18550,
+  "recipes": [
+    {
+      "family": "tap_ability_access",
+      "version": 2,
+      "params": {
+        "oracle_id": "4734b73e-104c-4b25-ab52-0145f361c9d1",
+        "type_line": "Artifact \u2014 Book",
+        "ability": "{3}, {T}: Draw a card. Then discard a card unless you exile a historic card from your graveyard. (Artifacts, legendaries, and Sagas are historic.)"
+      },
+      "oracle_text": "{3}, {T}: Draw a card. Then discard a card unless you exile a historic card from your graveyard. (Artifacts, legendaries, and Sagas are historic.)",
+      "variants": [
+        "matrix_0",
+        "matrix_1",
+        "tapped_0",
+        "tapped_1",
+        "short_0",
+        "short_1"
+      ]
+    }
+  ]
+}

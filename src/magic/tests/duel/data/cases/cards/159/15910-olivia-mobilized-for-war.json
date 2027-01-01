@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Olivia, Mobilized for War",
+  "csvid": 15910,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "1f8d387e-e4bb-4e76-a173-f46f7b107b95",
+        "type_line": "Legendary Creature \u2014 Vampire Knight",
+        "power": "3",
+        "toughness": "3"
+      },
+      "oracle_text": "Flying\nWhenever another creature you control enters, you may discard a card. If you do, put a +1/+1 counter on that creature, it gains haste until end of turn, and it becomes a Vampire in addition to its other types.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

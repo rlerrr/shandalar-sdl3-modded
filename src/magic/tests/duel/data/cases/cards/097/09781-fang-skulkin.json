@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Fang Skulkin",
+  "csvid": 9781,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "54bed864-fe2e-4359-b0ac-c27a2c225487",
+        "mana_cost": "{2}",
+        "type_line": "Artifact Creature — Scarecrow",
+        "power": "2",
+        "toughness": "1"
+      },
+      "oracle_text": "{2}: Target black creature gains wither until end of turn. (It deals damage to creatures in the form of -1/-1 counters.)",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

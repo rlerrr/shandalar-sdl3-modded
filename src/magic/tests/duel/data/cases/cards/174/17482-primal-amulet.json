@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Primal Amulet",
+  "csvid": 17482,
+  "recipes": [
+    {
+      "family": "front_face_zones",
+      "version": 2,
+      "params": {
+        "oracle_id": "8e4d0da0-c7d8-4a20-9bfd-02c1331a7a49",
+        "front": "Primal Amulet",
+        "type_line": "Artifact",
+        "mana_cost": "{4}",
+        "power": null,
+        "toughness": null,
+        "counter": "annul",
+        "removal": false
+      },
+      "oracle_text": "Instant and sorcery spells you cast cost {1} less to cast.\nWhenever you cast an instant or sorcery spell, put a charge counter on this artifact. Then if there are four or more charge counters on it, you may remove those counters and transform it.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

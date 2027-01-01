@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Act of Heroism",
+  "csvid": 17077,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "25edb501-11b5-4617-8a65-2eb4869cccd5",
+        "mana_cost": "{1}{W}",
+        "target": "Grizzly Bears",
+        "own": false
+      },
+      "oracle_text": "Untap target creature. It gets +2/+2 until end of turn and can block an additional creature this turn.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

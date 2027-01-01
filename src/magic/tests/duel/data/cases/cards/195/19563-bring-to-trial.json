@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Bring to Trial",
+  "csvid": 19563,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "968b6277-584c-4947-98ac-4d6e5f8d6754",
+        "mana_cost": "{2}{W}",
+        "target": "Air Elemental",
+        "own": false
+      },
+      "oracle_text": "Exile target creature with power 4 or greater.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

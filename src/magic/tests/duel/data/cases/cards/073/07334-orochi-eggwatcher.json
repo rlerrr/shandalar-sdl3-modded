@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Orochi Eggwatcher",
+  "csvid": 7334,
+  "recipes": [
+    {
+      "family": "front_face_zones",
+      "version": 2,
+      "params": {
+        "oracle_id": "e448e27c-f66d-4369-8215-7f7275e456e1",
+        "front": "Orochi Eggwatcher",
+        "type_line": "Creature — Snake Shaman",
+        "mana_cost": "{2}{G}",
+        "power": "1",
+        "toughness": "1",
+        "counter": "exclude",
+        "removal": true
+      },
+      "oracle_text": "{2}{G}, {T}: Create a 1/1 green Snake creature token. If you control ten or more creatures, flip this creature.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1",
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

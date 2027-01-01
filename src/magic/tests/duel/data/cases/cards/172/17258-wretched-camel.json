@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Wretched Camel",
+  "csvid": 17258,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "525d1562-4fb6-4df3-ab6d-ab6a94c866e0",
+        "mana_cost": "{1}{B}",
+        "type_line": "Creature — Zombie Camel",
+        "power": "2",
+        "toughness": "1"
+      },
+      "oracle_text": "When this creature dies, if you control a Desert or there is a Desert card in your graveyard, target player discards a card.",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

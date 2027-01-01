@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Karplusan Hound",
+  "csvid": 18442,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "7af53dd7-3994-48f1-9ae1-44380ac56ee0",
+        "mana_cost": "{3}{R}",
+        "type_line": "Creature — Dog",
+        "power": "3",
+        "toughness": "3"
+      },
+      "oracle_text": "Whenever this creature attacks, if you control a Chandra planeswalker, this creature deals 2 damage to any target.",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

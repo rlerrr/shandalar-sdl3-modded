@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Ethereal Ambush",
+  "csvid": 14545,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "c0604afb-eae2-41c8-b390-dbc0f7e025ed",
+        "type_line": "Instant",
+        "mana_cost": "{3}{G}{U}"
+      },
+      "oracle_text": "Manifest the top two cards of your library. (To manifest a card, put it onto the battlefield face down as a 2/2 creature. Turn it face up any time for its mana cost if it's a creature card.)",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

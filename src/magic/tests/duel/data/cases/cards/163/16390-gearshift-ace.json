@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Gearshift Ace",
+  "csvid": 16390,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "dde61c4c-1815-45b3-9e68-3097c28c363c",
+        "type_line": "Creature \u2014 Dwarf Pilot",
+        "power": "2",
+        "toughness": "1",
+        "keyword": "first strike"
+      },
+      "oracle_text": "First strike\nWhenever this creature crews a Vehicle, that Vehicle gains first strike until end of turn.",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

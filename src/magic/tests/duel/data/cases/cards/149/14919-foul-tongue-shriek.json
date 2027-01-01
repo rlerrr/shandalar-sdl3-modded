@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Foul-Tongue Shriek",
+  "csvid": 14919,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "a4dc1fea-427c-424c-99c8-af2e6d3ad2a9",
+        "mana_cost": "{B}",
+        "target": "player",
+        "own": false
+      },
+      "oracle_text": "Target opponent loses 1 life for each attacking creature you control. You gain that much life.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

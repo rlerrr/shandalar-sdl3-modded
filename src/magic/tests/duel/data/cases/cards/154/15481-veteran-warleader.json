@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Veteran Warleader",
+  "csvid": 15481,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "784bda96-5bc1-47bc-a69e-e38b047ed914",
+        "type_line": "Creature — Human Soldier Ally",
+        "mana_cost": "{1}{G}{W}"
+      },
+      "oracle_text": "Veteran Warleader's power and toughness are each equal to the number of creatures you control.\nTap another untapped Ally you control: This creature gains your choice of first strike, vigilance, or trample until end of turn.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

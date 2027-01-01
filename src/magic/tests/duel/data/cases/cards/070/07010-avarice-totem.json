@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Avarice Totem",
+  "csvid": 7010,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "c4698dcc-baa0-44c5-a283-22f9dfe150f5",
+        "mana_cost": "{1}",
+        "type_line": "Artifact",
+        "survives_destroy": false
+      },
+      "oracle_text": "{5}: Exchange control of this artifact and target nonland permanent.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

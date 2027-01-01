@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Cabal Paladin",
+  "csvid": 18364,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "1104a746-169c-450a-80ad-bea0493c0576",
+        "type_line": "Creature — Human Knight",
+        "mana_cost": "{3}{B}"
+      },
+      "oracle_text": "Whenever you cast a historic spell, this creature deals 2 damage to each opponent. (Artifacts, legendaries, and Sagas are historic.)",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

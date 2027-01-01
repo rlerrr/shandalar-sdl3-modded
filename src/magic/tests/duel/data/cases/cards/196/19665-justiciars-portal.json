@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Justiciar's Portal",
+  "csvid": 19665,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "0214805d-d207-42da-a25f-2a8e1990904e",
+        "mana_cost": "{1}{W}",
+        "target": "Grizzly Bears",
+        "own": true
+      },
+      "oracle_text": "Exile target creature you control, then return that card to the battlefield under its owner's control. It gains first strike until end of turn.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Three Wishes",
+  "csvid": 2796,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "6b3110a5-fd38-4d09-9073-c8a6f3f17840",
+        "type_line": "Instant",
+        "mana_cost": "{1}{U}{U}"
+      },
+      "oracle_text": "Exile the top three cards of your library face down. You may look at those cards for as long as they remain exiled. Until your next turn, you may play those cards. At the beginning of your next upkeep, put any of those cards you didn't play into your graveyard.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Timber Wolves",
+  "csvid": 247,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "35d07ac9-b184-4b5f-8192-34b1db042f69",
+        "mana_cost": "{G}",
+        "type_line": "Creature — Wolf",
+        "power": "1",
+        "toughness": "1"
+      },
+      "oracle_text": "Banding (Any creatures with banding, and up to one without, can attack in a band. Bands are blocked as a group. If any creatures with banding you control are blocking or being blocked by a creature, you divide that creature's combat damage, not its controller, among any of the creatures it's being blocked by or is blocking.)",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

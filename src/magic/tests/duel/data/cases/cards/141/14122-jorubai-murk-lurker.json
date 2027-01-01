@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Jorubai Murk Lurker",
+  "csvid": 14122,
+  "recipes": [
+    {
+      "family": "conditional_stats_control",
+      "version": 2,
+      "params": {
+        "oracle_id": "12e091d0-3fd0-4058-84a9-529023b74c74",
+        "mana_cost": "{2}{U}",
+        "power": 1,
+        "toughness": 3,
+        "witnesses": [
+          [
+            "Swamp",
+            1,
+            1
+          ]
+        ]
+      },
+      "oracle_text": "This creature gets +1/+1 as long as you control a Swamp.\n{1}{B}: Target creature gains lifelink until end of turn. (Damage dealt by the creature also causes its controller to gain that much life.)",
+      "variants": [
+        "0_own_0",
+        "0_own_1",
+        "0_opposing_0",
+        "0_opposing_1"
+      ]
+    }
+  ]
+}

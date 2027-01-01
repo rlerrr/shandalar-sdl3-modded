@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Chakram Slinger",
+  "csvid": 18587,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "5a2568fd-4c22-413e-87e2-a384002ded38",
+        "type_line": "Creature — Human Warrior",
+        "mana_cost": "{4}{R}"
+      },
+      "oracle_text": "Partner with Chakram Retriever (When this creature enters, target player may put Chakram Retriever into their hand from their library, then shuffle.)\n{R}, {T}: This creature deals 2 damage to target player or planeswalker.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

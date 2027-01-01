@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Goblin Flotilla",
+  "csvid": 1782,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "014ca38f-d4ac-4417-bfa8-785a7d6fce43",
+        "type_line": "Creature — Goblin",
+        "mana_cost": "{2}{R}"
+      },
+      "oracle_text": "Islandwalk (This creature can't be blocked as long as defending player controls an Island.)\nAt the beginning of each combat, unless you pay {R}, whenever this creature blocks or becomes blocked by a creature this combat, that creature gains first strike until end of turn.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

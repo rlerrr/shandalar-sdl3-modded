@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Omnispell Adept",
+  "csvid": 19448,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "b575449b-591d-4357-92b7-55137fc7966a",
+        "mana_cost": "{4}{U}",
+        "type_line": "Creature — Human Wizard",
+        "power": "3",
+        "toughness": "4"
+      },
+      "oracle_text": "{2}{U}, {T}: You may cast an instant or sorcery spell from your hand without paying its mana cost.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

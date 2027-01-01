@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Richard Garfield, Ph.D.",
+  "csvid": 17845,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "f2a71b45-85dd-448c-9dc0-6564b3411adf",
+        "type_line": "Legendary Creature — Human Designer",
+        "mana_cost": "{3}{U}{U}"
+      },
+      "oracle_text": "You may play cards as though they were other cards of your choice with the same mana cost. You can't choose the same card twice. (Mana cost includes color.)",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

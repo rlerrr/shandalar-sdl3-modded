@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Hellkite Whelp",
+  "csvid": 19392,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "a9b1dd4a-2eaf-4448-a767-da705d3ec32b",
+        "type_line": "Creature \u2014 Dragon",
+        "power": "3",
+        "toughness": "3"
+      },
+      "oracle_text": "Flying\nWhenever this creature attacks, it deals 1 damage to target creature defending player controls.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

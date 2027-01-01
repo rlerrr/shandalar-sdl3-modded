@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Mina and Denn, Wildborn",
+  "csvid": 15641,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "e091718c-0c26-46d9-b694-f95effbac3e5",
+        "mana_cost": "{2}{R}{G}",
+        "type_line": "Legendary Creature — Elf Ally",
+        "power": "4",
+        "toughness": "4"
+      },
+      "oracle_text": "You may play an additional land on each of your turns.\n{R}{G}, Return a land you control to its owner's hand: Target creature gains trample until end of turn.",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

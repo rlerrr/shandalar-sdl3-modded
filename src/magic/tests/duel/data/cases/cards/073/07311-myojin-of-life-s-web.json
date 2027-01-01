@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Myojin of Life's Web",
+  "csvid": 7311,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "8e3eafd7-5823-4cc1-bdb8-c456580e395a",
+        "type_line": "Legendary Creature — Spirit",
+        "mana_cost": "{6}{G}{G}{G}"
+      },
+      "oracle_text": "Myojin of Life's Web enters with a divinity counter on it if you cast it from your hand.\nMyojin of Life's Web has indestructible as long as it has a divinity counter on it.\nRemove a divinity counter from Myojin of Life's Web: Put any number of creature cards from your hand onto the battlefield.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

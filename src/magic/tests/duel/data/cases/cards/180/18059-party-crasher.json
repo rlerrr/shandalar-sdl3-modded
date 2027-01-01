@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Party Crasher",
+  "csvid": 18059,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "198c75e0-b9fc-4c83-ae15-dd9122017431",
+        "type_line": "Creature — Goblin Berserker",
+        "mana_cost": "{4}{R}"
+      },
+      "oracle_text": "Haste\nYou can attack with this creature once each combat during each opponent's turn.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

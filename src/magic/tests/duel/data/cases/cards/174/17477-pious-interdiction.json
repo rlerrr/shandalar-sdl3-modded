@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Pious Interdiction",
+  "csvid": 17477,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "e6762a65-5c88-4652-ac3d-b9de220634c7",
+        "mana_cost": "{3}{W}",
+        "target": "Grizzly Bears",
+        "own": false
+      },
+      "oracle_text": "Enchant creature\nWhen this Aura enters, you gain 2 life.\nEnchanted creature can't attack or block.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

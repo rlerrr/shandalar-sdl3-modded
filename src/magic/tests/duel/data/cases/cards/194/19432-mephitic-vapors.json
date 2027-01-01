@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Mephitic Vapors",
+  "csvid": 19432,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "5731ecb5-6ddc-4452-990c-b69986367f25",
+        "type_line": "Sorcery",
+        "mana_cost": "{2}{B}"
+      },
+      "oracle_text": "All creatures get -1/-1 until end of turn.\nSurveil 2. (Look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

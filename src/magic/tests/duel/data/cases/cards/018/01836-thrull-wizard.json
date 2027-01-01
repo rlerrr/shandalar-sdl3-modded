@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Thrull Wizard",
+  "csvid": 1836,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "3cae0e4b-1827-4ed2-832f-98f8e79941a5",
+        "mana_cost": "{2}{B}",
+        "type_line": "Creature — Thrull Wizard",
+        "power": "1",
+        "toughness": "1"
+      },
+      "oracle_text": "{1}{B}: Counter target black spell unless that spell's controller pays {B} or {3}.",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

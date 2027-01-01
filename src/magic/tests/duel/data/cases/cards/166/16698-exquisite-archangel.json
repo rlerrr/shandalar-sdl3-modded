@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Exquisite Archangel",
+  "csvid": 16698,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "472efb69-47c8-4c93-b60a-f6dba4364b8c",
+        "type_line": "Creature \u2014 Angel",
+        "power": "5",
+        "toughness": "5"
+      },
+      "oracle_text": "Flying\nIf you would lose the game, instead exile this creature and your life total becomes equal to your starting life total.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Thassa's Ire",
+  "csvid": 13996,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "fb3b365b-eb8c-4695-bfd6-88060ad20741",
+        "mana_cost": "{U}",
+        "type_line": "Enchantment",
+        "survives_destroy": false
+      },
+      "oracle_text": "{3}{U}: You may tap or untap target creature.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

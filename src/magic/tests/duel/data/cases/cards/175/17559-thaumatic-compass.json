@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Thaumatic Compass",
+  "csvid": 17559,
+  "recipes": [
+    {
+      "family": "front_face_zones",
+      "version": 2,
+      "params": {
+        "oracle_id": "f9085e55-2833-41b7-9100-a35dc04dee93",
+        "front": "Thaumatic Compass",
+        "type_line": "Artifact",
+        "mana_cost": "{2}",
+        "power": null,
+        "toughness": null,
+        "counter": "annul",
+        "removal": false
+      },
+      "oracle_text": "{3}, {T}: Search your library for a basic land card, reveal it, put it into your hand, then shuffle.\nAt the beginning of your end step, if you control seven or more lands, transform this artifact.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Reyhan, Last of the Abzan",
+  "csvid": 16624,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "3e7df01c-75af-440d-97fd-1b1b794281b9",
+        "type_line": "Legendary Creature — Human Warrior",
+        "mana_cost": "{1}{B}{G}"
+      },
+      "oracle_text": "Reyhan enters with three +1/+1 counters on it.\nWhenever a creature you control dies or is put into the command zone, if it had one or more +1/+1 counters on it, you may put that many +1/+1 counters on target creature.\nPartner (You can have two commanders if both have partner.)",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

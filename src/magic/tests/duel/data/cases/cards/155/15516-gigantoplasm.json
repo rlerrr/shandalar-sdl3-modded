@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Gigantoplasm",
+  "csvid": 15516,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "52fdfe4b-10a7-421d-80ea-f6c39013062b",
+        "type_line": "Creature — Shapeshifter",
+        "mana_cost": "{3}{U}"
+      },
+      "oracle_text": "You may have this creature enter as a copy of any creature on the battlefield, except it has \"{X}: This creature has base power and toughness X/X.\"",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

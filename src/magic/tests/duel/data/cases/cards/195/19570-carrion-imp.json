@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Carrion Imp",
+  "csvid": 19570,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "bba44fad-b3ca-4892-b7d1-2d03478062af",
+        "type_line": "Creature \u2014 Imp",
+        "power": "2",
+        "toughness": "3"
+      },
+      "oracle_text": "Flying\nWhen this creature enters, you may exile target creature card from a graveyard. If you do, you gain 2 life.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

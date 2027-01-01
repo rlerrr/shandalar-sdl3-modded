@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Glittering Wish",
+  "csvid": 8934,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "45c29ac0-f9ca-4ab9-b93e-8b678509bcd7",
+        "type_line": "Sorcery",
+        "mana_cost": "{G}{W}"
+      },
+      "oracle_text": "You may reveal a multicolored card you own from outside the game and put it into your hand. Exile Glittering Wish.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

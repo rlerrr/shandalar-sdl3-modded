@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Unwinding Clock",
+  "csvid": 11703,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "153fac93-5d2b-4348-a468-a5eef6a12da3",
+        "mana_cost": "{4}",
+        "type_line": "Artifact",
+        "survives_destroy": false
+      },
+      "oracle_text": "Untap all artifacts you control during each other player's untap step.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "King's Assassin",
+  "csvid": 2826,
+  "recipes": [
+    {
+      "family": "tap_ability_access",
+      "version": 2,
+      "params": {
+        "oracle_id": "4e3f89e2-2be6-4b96-b81c-007b6840af82",
+        "type_line": "Creature \u2014 Human Assassin",
+        "ability": "{T}: Destroy target tapped creature. Activate only during your turn, before attackers are declared."
+      },
+      "oracle_text": "{T}: Destroy target tapped creature. Activate only during your turn, before attackers are declared.",
+      "variants": [
+        "matrix_0",
+        "matrix_1",
+        "tapped_0",
+        "tapped_1",
+        "fresh_0",
+        "fresh_1"
+      ]
+    }
+  ]
+}

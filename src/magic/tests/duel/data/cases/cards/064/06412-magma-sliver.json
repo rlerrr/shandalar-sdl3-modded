@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Magma Sliver",
+  "csvid": 6412,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "008ac258-763c-4379-bfcd-b9cc4d7296dd",
+        "mana_cost": "{3}{R}",
+        "type_line": "Creature — Sliver",
+        "power": "3",
+        "toughness": "3"
+      },
+      "oracle_text": "All Slivers have \"{T}: Target Sliver creature gets +X/+0 until end of turn, where X is the number of Slivers on the battlefield.\"",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

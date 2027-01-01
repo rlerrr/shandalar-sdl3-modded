@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Metathran Elite",
+  "csvid": 4160,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "c8a1b3dd-bc36-4d97-8f93-1151446f04e2",
+        "type_line": "Creature — Metathran Soldier",
+        "mana_cost": "{1}{U}{U}"
+      },
+      "oracle_text": "This creature can't be blocked as long as it's enchanted.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

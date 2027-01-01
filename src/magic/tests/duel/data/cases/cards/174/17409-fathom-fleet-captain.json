@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Fathom Fleet Captain",
+  "csvid": 17409,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "7bcf3090-95c6-4384-a857-9fe571e6da85",
+        "mana_cost": "{1}{B}",
+        "type_line": "Creature — Human Pirate",
+        "power": "2",
+        "toughness": "1"
+      },
+      "oracle_text": "Menace\nWhenever this creature attacks, if you control another nontoken Pirate, you may pay {2}. If you do, create a 2/2 black Pirate creature token with menace.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

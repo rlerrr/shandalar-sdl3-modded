@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Leyline of Punishment",
+  "csvid": 11140,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "2608df54-dfbe-417d-aef5-49afbdfb03da",
+        "type_line": "Enchantment",
+        "mana_cost": "{2}{R}{R}"
+      },
+      "oracle_text": "If this card is in your opening hand, you may begin the game with it on the battlefield.\nPlayers can't gain life.\nDamage can't be prevented.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

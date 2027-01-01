@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Hammer Jammer",
+  "csvid": 17992,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "f1325784-47f3-4a47-ae57-1d658525d460",
+        "type_line": "Creature — Goblin Warrior",
+        "mana_cost": "{3}{R}"
+      },
+      "oracle_text": "As this creature enters, roll a six-sided die. This creature enters with a number of +1/+1 counters on it equal to the result.\nWhenever you roll a die, remove all +1/+1 counters from this creature, then put a number of +1/+1 counters on it equal to the result.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

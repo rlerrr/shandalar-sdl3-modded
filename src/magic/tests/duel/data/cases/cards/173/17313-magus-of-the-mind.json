@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Magus of the Mind",
+  "csvid": 17313,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "b39d98c3-0173-4d7c-83d0-f80db82fc9ba",
+        "mana_cost": "{4}{U}{U}",
+        "type_line": "Creature — Human Wizard",
+        "power": "4",
+        "toughness": "5"
+      },
+      "oracle_text": "{U}, {T}, Sacrifice this creature: Shuffle your library, then exile the top X cards, where X is one plus the number of spells cast this turn. Until end of turn, you may play lands and cast spells from among cards exiled this way without paying their mana costs.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

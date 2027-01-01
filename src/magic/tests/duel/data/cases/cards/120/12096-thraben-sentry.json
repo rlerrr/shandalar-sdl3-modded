@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Thraben Sentry",
+  "csvid": 12096,
+  "recipes": [
+    {
+      "family": "front_face_zones",
+      "version": 2,
+      "params": {
+        "oracle_id": "9636073e-e361-4d2a-92f6-5fe049e5eb23",
+        "front": "Thraben Sentry",
+        "type_line": "Creature — Human Soldier",
+        "mana_cost": "{3}{W}",
+        "power": "2",
+        "toughness": "2",
+        "counter": "exclude",
+        "removal": true
+      },
+      "oracle_text": "Vigilance\nWhenever another creature you control dies, you may transform this creature.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1",
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

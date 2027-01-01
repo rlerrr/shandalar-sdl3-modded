@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Orcish Paratroopers",
+  "csvid": 17827,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "38211d9d-bf49-4612-a55f-8ce18711c7c8",
+        "type_line": "Creature — Orc Paratrooper",
+        "mana_cost": "{2}{R}"
+      },
+      "oracle_text": "When this creature enters, flip it from a height of at least one foot. Sacrifice this creature unless it turns over completely at least once during the flip and lands face up.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Altar of Shadows",
+  "csvid": 6610,
+  "recipes": [
+    {
+      "family": "tap_ability_access",
+      "version": 2,
+      "params": {
+        "oracle_id": "4b34a324-d939-453a-97e3-a21c584a0c74",
+        "type_line": "Artifact",
+        "ability": "{7}, {T}: Destroy target creature. Then put a charge counter on this artifact."
+      },
+      "oracle_text": "At the beginning of your first main phase, add {B} for each charge counter on this artifact.\n{7}, {T}: Destroy target creature. Then put a charge counter on this artifact.",
+      "variants": [
+        "matrix_0",
+        "matrix_1",
+        "tapped_0",
+        "tapped_1",
+        "short_0",
+        "short_1"
+      ]
+    }
+  ]
+}

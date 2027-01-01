@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Enduring Ideal",
+  "csvid": 7633,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "d2045055-197c-436a-9874-199db5fe1c96",
+        "type_line": "Sorcery",
+        "mana_cost": "{5}{W}{W}"
+      },
+      "oracle_text": "Search your library for an enchantment card, put it onto the battlefield, then shuffle.\nEpic (For the rest of the game, you can't cast spells. At the beginning of each of your upkeeps, copy this spell except for its epic ability.)",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

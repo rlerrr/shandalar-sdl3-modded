@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Aminatou's Augury",
+  "csvid": 19075,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "c9160997-0305-47f5-9a2f-77588d167da0",
+        "type_line": "Sorcery",
+        "mana_cost": "{6}{U}{U}"
+      },
+      "oracle_text": "Exile the top eight cards of your library. You may put a land card from among them onto the battlefield. Until end of turn, for each nonland card type, you may cast a spell of that type from among the exiled cards without paying its mana cost.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

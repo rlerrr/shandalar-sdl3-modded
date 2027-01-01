@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Bladebrand",
+  "csvid": 19560,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "b9cf9f1e-0280-43b6-9d58-262052dcb8a8",
+        "mana_cost": "{1}{B}",
+        "target": "Grizzly Bears",
+        "own": false
+      },
+      "oracle_text": "Target creature gains deathtouch until end of turn.\nDraw a card.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Wrecking Beast",
+  "csvid": 19796,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "181a7b5a-3794-46ae-b6ff-48849ee1470f",
+        "type_line": "Creature — Beast",
+        "mana_cost": "{5}{G}{G}"
+      },
+      "oracle_text": "Riot (This creature enters with your choice of a +1/+1 counter or haste.)\nTrample",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

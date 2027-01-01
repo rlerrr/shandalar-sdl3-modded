@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Generator Servant",
+  "csvid": 14106,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "68ac061a-e4a3-46df-9169-62f6a8481584",
+        "mana_cost": "{1}{R}",
+        "type_line": "Creature — Elemental",
+        "power": "2",
+        "toughness": "1"
+      },
+      "oracle_text": "{T}, Sacrifice this creature: Add {C}{C}. If any of that mana is spent on a creature spell, it gains haste until end of turn. (That creature can attack and {T} as soon as it comes under your control.)",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

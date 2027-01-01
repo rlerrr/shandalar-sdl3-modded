@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Lotleth Giant",
+  "csvid": 19426,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "5e0bd136-e7e9-49f0-910b-a9fb0b9c481a",
+        "type_line": "Creature — Zombie Giant",
+        "mana_cost": "{6}{B}"
+      },
+      "oracle_text": "Undergrowth — When this creature enters, it deals 1 damage to target opponent for each creature card in your graveyard.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

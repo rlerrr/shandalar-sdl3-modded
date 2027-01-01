@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "card": "Urza, Academy Headmaster",
+  "csvid": 18131,
+  "recipes": [
+    {
+      "family": "planeswalker_entry_damage",
+      "version": 2,
+      "params": {
+        "oracle_id": "298fd21f-8ac8-49a4-8ed6-689576ff4241",
+        "type_line": "Legendary Planeswalker — Urza",
+        "mana_cost": "{W}{U}{B}{R}{G}",
+        "loyalty": "4"
+      },
+      "oracle_text": "+1: Head to AskUrza.com and click +1.\n−1: Head to AskUrza.com and click -1.\n−6: Head to AskUrza.com and click -6.",
+      "variants": [
+        "shock_0",
+        "shock_1",
+        "bolt_0",
+        "bolt_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

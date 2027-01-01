@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Cardpecker",
+  "csvid": 17710,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "64fecad5-8c6e-47d4-802d-b4c5ead5eed8",
+        "type_line": "Creature — Bird",
+        "mana_cost": "{1}{W}"
+      },
+      "oracle_text": "Flying\nGotcha — If an opponent touches the table with their hand, you may say \"Gotcha!\" When you do, return this card from your graveyard to your hand.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

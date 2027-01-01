@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "card": "Unnerving Assault",
+  "csvid": 9898,
+  "recipes": [
+    {
+      "family": "hybrid_counter_payment",
+      "version": 2,
+      "params": {
+        "oracle_id": "023f9e20-51fc-493d-a7aa-c9fcbdc7cd04",
+        "type_line": "Instant",
+        "mana_cost": "{2}{U/R}",
+        "creature": false,
+        "payments": [
+          "{2}{R}",
+          "{2}{U}"
+        ]
+      },
+      "oracle_text": "Creatures your opponents control get -1/-0 until end of turn if {U} was spent to cast this spell, and creatures you control get +1/+0 until end of turn if {R} was spent to cast this spell. (Do both if {U}{R} was spent.)",
+      "variants": [
+        "split0_0",
+        "split0_1",
+        "split1_0",
+        "split1_1"
+      ]
+    }
+  ]
+}

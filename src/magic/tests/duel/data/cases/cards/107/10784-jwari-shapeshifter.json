@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Jwari Shapeshifter",
+  "csvid": 10784,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "0b0c02eb-4d9e-4fea-bad6-9ef5d7bb5295",
+        "type_line": "Creature — Shapeshifter Ally",
+        "mana_cost": "{1}{U}"
+      },
+      "oracle_text": "You may have this creature enter as a copy of any Ally creature on the battlefield.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

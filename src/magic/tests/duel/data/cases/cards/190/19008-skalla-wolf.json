@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Skalla Wolf",
+  "csvid": 19008,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "22da0659-7cd0-4277-b6d2-7d954dcd7729",
+        "type_line": "Creature — Wolf Spirit",
+        "mana_cost": "{3}{G}{G}"
+      },
+      "oracle_text": "When this creature enters, look at the top five cards of your library. You may reveal a green card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

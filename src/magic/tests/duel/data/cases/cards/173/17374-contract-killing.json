@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Contract Killing",
+  "csvid": 17374,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "a7a0e473-77c1-4a85-b6d7-b0dfdadb696f",
+        "mana_cost": "{3}{B}{B}",
+        "target": "Grizzly Bears",
+        "own": false
+      },
+      "oracle_text": "Destroy target creature. Create two Treasure tokens. (They're artifacts with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Silhana Ledgewalker",
+  "csvid": 8127,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "5b15dcac-38dc-4957-bc01-40153ea07559",
+        "type_line": "Creature \u2014 Elf Rogue",
+        "power": "1",
+        "toughness": "1",
+        "keyword": "hexproof"
+      },
+      "oracle_text": "Hexproof (This creature can't be the target of spells or abilities your opponents control.)\nThis creature can't be blocked except by creatures with flying.",
+      "variants": [
+        "friendly_0",
+        "friendly_1",
+        "opposing_0",
+        "opposing_1"
+      ]
+    }
+  ]
+}

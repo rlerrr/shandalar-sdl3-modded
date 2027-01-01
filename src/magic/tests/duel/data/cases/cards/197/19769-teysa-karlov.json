@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Teysa Karlov",
+  "csvid": 19769,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "644eeefd-e684-4ca8-8aef-a892ca130c07",
+        "mana_cost": "{2}{W}{B}",
+        "type_line": "Legendary Creature — Human Advisor",
+        "power": "2",
+        "toughness": "4"
+      },
+      "oracle_text": "If a creature dying causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.\nCreature tokens you control have vigilance and lifelink.",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

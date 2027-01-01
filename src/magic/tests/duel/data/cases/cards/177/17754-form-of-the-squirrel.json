@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Form of the Squirrel",
+  "csvid": 17754,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "4cdea12f-f221-4afa-9a41-21007bbbacc8",
+        "type_line": "Enchantment",
+        "mana_cost": "{G}"
+      },
+      "oracle_text": "As this enchantment enters, create a 1/1 green Squirrel creature token. You lose the game when that creature leaves the battlefield.\nCreatures can't attack you.\nYou have shroud.\nYou can't cast spells.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

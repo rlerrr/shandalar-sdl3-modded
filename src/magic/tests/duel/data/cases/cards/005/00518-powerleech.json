@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Powerleech",
+  "csvid": 518,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "877d42be-f74d-4521-87b7-bb59824d0acc",
+        "type_line": "Enchantment",
+        "mana_cost": "{G}{G}"
+      },
+      "oracle_text": "Whenever an artifact an opponent controls becomes tapped or an opponent activates an artifact's ability without {T} in its activation cost, you gain 1 life.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

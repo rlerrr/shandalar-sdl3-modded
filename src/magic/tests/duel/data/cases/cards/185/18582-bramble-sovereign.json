@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Bramble Sovereign",
+  "csvid": 18582,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "5e26a688-67d7-48a5-8862-653851bf3784",
+        "type_line": "Creature — Dryad",
+        "mana_cost": "{2}{G}{G}"
+      },
+      "oracle_text": "Whenever another nontoken creature enters, you may pay {1}{G}. If you do, that creature's controller creates a token that's a copy of that creature.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

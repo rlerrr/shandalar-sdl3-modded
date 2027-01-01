@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Command the Storm",
+  "csvid": 19315,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "1dc816b5-8918-4a0c-bb10-74abe579a98c",
+        "mana_cost": "{4}{R}",
+        "target": "Grizzly Bears",
+        "own": false
+      },
+      "oracle_text": "Command the Storm deals 5 damage to target creature.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

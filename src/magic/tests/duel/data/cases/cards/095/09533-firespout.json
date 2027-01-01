@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "card": "Firespout",
+  "csvid": 9533,
+  "recipes": [
+    {
+      "family": "hybrid_counter_payment",
+      "version": 2,
+      "params": {
+        "oracle_id": "eb2524ae-899a-4f91-9feb-0716cf689db3",
+        "type_line": "Sorcery",
+        "mana_cost": "{2}{R/G}",
+        "creature": false,
+        "payments": [
+          "{2}{G}",
+          "{2}{R}"
+        ]
+      },
+      "oracle_text": "Firespout deals 3 damage to each creature without flying if {R} was spent to cast this spell and 3 damage to each creature with flying if {G} was spent to cast this spell. (Do both if {R}{G} was spent.)",
+      "variants": [
+        "split0_0",
+        "split0_1",
+        "split1_0",
+        "split1_1"
+      ]
+    }
+  ]
+}

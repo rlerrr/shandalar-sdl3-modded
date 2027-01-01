@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Goblin Mutant",
+  "csvid": 1954,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "540e1371-baa9-412f-a17a-22ea833ea3e8",
+        "type_line": "Creature \u2014 Goblin Mutant",
+        "power": "5",
+        "toughness": "3",
+        "keyword": "trample"
+      },
+      "oracle_text": "Trample\nThis creature can't attack if defending player controls an untapped creature with power 3 or greater.\nThis creature can't block creatures with power 3 or greater.",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

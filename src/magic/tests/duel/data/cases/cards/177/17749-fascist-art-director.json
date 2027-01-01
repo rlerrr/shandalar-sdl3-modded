@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Fascist Art Director",
+  "csvid": 17749,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "c82e07e9-8e91-4f4c-a749-ebe97d9acf73",
+        "type_line": "Creature — Human Horror",
+        "mana_cost": "{1}{W}{W}"
+      },
+      "oracle_text": "{W}{W}: This creature gains protection from the artist of your choice until end of turn.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

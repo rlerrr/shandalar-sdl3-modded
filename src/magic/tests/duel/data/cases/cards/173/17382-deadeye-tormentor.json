@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Deadeye Tormentor",
+  "csvid": 17382,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "ab735456-f831-4988-84c6-50ca14351990",
+        "type_line": "Creature — Human Pirate",
+        "mana_cost": "{2}{B}"
+      },
+      "oracle_text": "Raid — When this creature enters, if you attacked this turn, target opponent discards a card.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

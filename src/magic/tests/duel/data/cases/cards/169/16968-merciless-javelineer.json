@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Merciless Javelineer",
+  "csvid": 16968,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "dd2b59b4-281e-4b51-8998-9b20a846ddbf",
+        "mana_cost": "{2}{B}{R}",
+        "type_line": "Creature — Minotaur Warrior",
+        "power": "4",
+        "toughness": "2"
+      },
+      "oracle_text": "{2}, Discard a card: Put a -1/-1 counter on target creature. That creature can't block this turn.",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

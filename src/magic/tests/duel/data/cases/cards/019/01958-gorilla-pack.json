@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Gorilla Pack",
+  "csvid": 1958,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "f2c8814b-581b-483b-a7ae-d3d7b962aec1",
+        "mana_cost": "{2}{G}",
+        "type_line": "Creature — Ape",
+        "power": "3",
+        "toughness": "3",
+        "requires": "Forests"
+      },
+      "oracle_text": "This creature can't attack unless defending player controls a Forest.\nWhen you control no Forests, sacrifice this creature.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1",
+        "withdraw_0",
+        "withdraw_1"
+      ]
+    }
+  ]
+}

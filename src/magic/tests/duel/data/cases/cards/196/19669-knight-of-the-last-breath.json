@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Knight of the Last Breath",
+  "csvid": 19669,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "67791323-bf21-4c72-bf57-32197d3d5775",
+        "mana_cost": "{5}{W}{B}",
+        "type_line": "Creature — Giant Knight",
+        "power": "4",
+        "toughness": "4"
+      },
+      "oracle_text": "{3}, Sacrifice another nontoken creature: Create a 1/1 white and black Spirit creature token with flying.\nAfterlife 3 (When this creature dies, create three 1/1 white and black Spirit creature tokens with flying.)",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

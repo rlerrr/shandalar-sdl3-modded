@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Thorned Moloch",
+  "csvid": 17240,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "d2a49109-6db8-4f08-828c-da7a456a78a7",
+        "type_line": "Creature — Lizard",
+        "mana_cost": "{2}{R}"
+      },
+      "oracle_text": "Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)\nThis creature has first strike as long as it's attacking.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

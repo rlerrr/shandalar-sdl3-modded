@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Charging Binox",
+  "csvid": 18588,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "0f10f9d1-f9f9-4356-9208-0f21f44bfb97",
+        "type_line": "Creature \u2014 Beast",
+        "power": "7",
+        "toughness": "5",
+        "keyword": "trample"
+      },
+      "oracle_text": "Assist (Another player can pay up to {7} of this spell's cost.)\nTrample",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

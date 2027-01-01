@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Mons's Goblin Waiters",
+  "csvid": 17816,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "20578bbb-7dc9-4ea1-a974-fa149b0e6438",
+        "type_line": "Creature — Goblin Waiter",
+        "mana_cost": "{R}"
+      },
+      "oracle_text": "Sacrifice a creature or land: Add {HR}.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

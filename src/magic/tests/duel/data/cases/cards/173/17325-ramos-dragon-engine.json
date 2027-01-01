@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Ramos, Dragon Engine",
+  "csvid": 17325,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "3ed41d2d-211b-4013-8562-8c64d54cc43a",
+        "type_line": "Legendary Artifact Creature \u2014 Dragon",
+        "power": "4",
+        "toughness": "4"
+      },
+      "oracle_text": "Flying\nWhenever you cast a spell, put a +1/+1 counter on Ramos for each of that spell's colors.\nRemove five +1/+1 counters from Ramos: Add {W}{W}{U}{U}{B}{B}{R}{R}{G}{G}. Activate only once each turn.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

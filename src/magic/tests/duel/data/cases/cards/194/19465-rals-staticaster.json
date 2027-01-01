@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Ral's Staticaster",
+  "csvid": 19465,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "eae7dd41-3d5f-49a7-baaa-2c03bb341c3a",
+        "type_line": "Creature \u2014 Lizard Wizard",
+        "power": "3",
+        "toughness": "3",
+        "keyword": "trample"
+      },
+      "oracle_text": "Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)\nWhenever this creature attacks, if you control a Ral planeswalker, this creature gets +1/+0 for each card in your hand until end of turn.",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

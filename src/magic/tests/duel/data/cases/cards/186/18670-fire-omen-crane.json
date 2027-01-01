@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Fire-Omen Crane",
+  "csvid": 18670,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "2306386d-5913-429e-8d8b-ba780841bf6e",
+        "type_line": "Creature \u2014 Bird Spirit",
+        "power": "3",
+        "toughness": "3"
+      },
+      "oracle_text": "Flying (This creature can't be blocked except by creatures with flying or reach.)\nWhenever this creature attacks, it deals 1 damage to target creature an opponent controls.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Ward of Bones",
+  "csvid": 9902,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "c3ea1497-63ac-46bb-95e9-d98b93a880b3",
+        "type_line": "Artifact",
+        "mana_cost": "{6}"
+      },
+      "oracle_text": "Each opponent who controls more creatures than you can't cast creature spells. The same is true for artifacts and enchantments.\nEach opponent who controls more lands than you can't play lands.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

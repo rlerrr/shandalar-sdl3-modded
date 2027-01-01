@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Warlord's Fury",
+  "csvid": 18557,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "7340199d-60c7-4c27-9a0f-047790273db0",
+        "type_line": "Sorcery",
+        "mana_cost": "{R}"
+      },
+      "oracle_text": "Creatures you control gain first strike until end of turn.\nDraw a card.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Nature's Revolt",
+  "csvid": 3214,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "0df0503b-25e7-499b-a703-a867f2da790c",
+        "mana_cost": "{3}{G}{G}",
+        "type_line": "Enchantment",
+        "survives_destroy": false
+      },
+      "oracle_text": "All lands are 2/2 creatures that are still lands.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

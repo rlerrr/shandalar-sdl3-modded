@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Valakut, the Molten Pinnacle",
+  "csvid": 10700,
+  "recipes": [
+    {
+      "family": "land_play_limits",
+      "version": 2,
+      "params": {
+        "oracle_id": "1bc44216-4e06-4f66-89b7-5c327004604e",
+        "type_line": "Land",
+        "tapped": true,
+        "sacrifice": false,
+        "gain": 0
+      },
+      "oracle_text": "This land enters tapped.\nWhenever a Mountain you control enters, if you control at least five other Mountains, you may have this land deal 3 damage to any target.\n{T}: Add {R}.",
+      "variants": [
+        "spent_0",
+        "spent_1",
+        "offturn_0",
+        "offturn_1",
+        "play_0",
+        "play_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

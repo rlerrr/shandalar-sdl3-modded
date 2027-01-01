@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "card": "Chandra, Bold Pyromancer",
+  "csvid": 18372,
+  "recipes": [
+    {
+      "family": "planeswalker_entry_damage",
+      "version": 2,
+      "params": {
+        "oracle_id": "1cdba3c1-19e1-43c3-a0d8-5fb2b88060d8",
+        "type_line": "Legendary Planeswalker — Chandra",
+        "mana_cost": "{4}{R}{R}",
+        "loyalty": "5"
+      },
+      "oracle_text": "+1: Add {R}{R}. Chandra deals 2 damage to target player.\n−3: Chandra deals 3 damage to target creature or planeswalker.\n−7: Chandra deals 10 damage to target player and each creature and planeswalker they control.",
+      "variants": [
+        "shock_0",
+        "shock_1",
+        "bolt_0",
+        "bolt_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

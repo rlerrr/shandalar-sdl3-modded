@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Goring Ceratops",
+  "csvid": 17422,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "34f5383b-21fe-45f5-9598-7382ee4c5b12",
+        "type_line": "Creature \u2014 Dinosaur",
+        "power": "3",
+        "toughness": "3",
+        "keyword": "double strike"
+      },
+      "oracle_text": "Double strike\nWhenever this creature attacks, other creatures you control gain double strike until end of turn.",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

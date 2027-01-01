@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Leonin Abunas",
+  "csvid": 6696,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "10064324-34a0-47eb-a58e-01db10234ed9",
+        "type_line": "Creature — Cat Cleric",
+        "mana_cost": "{3}{W}"
+      },
+      "oracle_text": "Artifacts you control have hexproof. (They can't be the targets of spells or abilities your opponents control.)",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

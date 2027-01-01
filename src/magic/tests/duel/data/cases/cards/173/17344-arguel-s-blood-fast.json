@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Arguel's Blood Fast",
+  "csvid": 17344,
+  "recipes": [
+    {
+      "family": "front_face_zones",
+      "version": 2,
+      "params": {
+        "oracle_id": "be2a4bc4-8af6-48c5-9421-32d26272e71a",
+        "front": "Arguel's Blood Fast",
+        "type_line": "Legendary Enchantment",
+        "mana_cost": "{1}{B}",
+        "power": null,
+        "toughness": null,
+        "counter": "annul",
+        "removal": false
+      },
+      "oracle_text": "{1}{B}, Pay 2 life: Draw a card.\nAt the beginning of your upkeep, if you have 5 or less life, you may transform Arguel's Blood Fast.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

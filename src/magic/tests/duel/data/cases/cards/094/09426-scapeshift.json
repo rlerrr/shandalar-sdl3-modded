@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Scapeshift",
+  "csvid": 9426,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "c235015e-a7a9-4f8d-bf4a-cf68b3847f83",
+        "type_line": "Sorcery",
+        "mana_cost": "{2}{G}{G}"
+      },
+      "oracle_text": "Sacrifice any number of lands. Search your library for up to that many land cards, put them onto the battlefield tapped, then shuffle.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Isareth the Awakener",
+  "csvid": 18945,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "7af0e2da-9163-42d9-bf69-439cc61cd28d",
+        "type_line": "Legendary Creature \u2014 Human Wizard",
+        "power": "3",
+        "toughness": "3",
+        "keyword": "deathtouch"
+      },
+      "oracle_text": "Deathtouch\nWhenever Isareth attacks, you may pay {X}. When you do, return target creature card with mana value X from your graveyard to the battlefield with a corpse counter on it. If that creature would leave the battlefield, exile it instead of putting it anywhere else.",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

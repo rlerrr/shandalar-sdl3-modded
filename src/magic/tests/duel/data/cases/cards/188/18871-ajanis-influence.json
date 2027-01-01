@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Ajani's Influence",
+  "csvid": 18871,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "2a3e3f3b-1f74-4ac7-b5ac-7c3cb9cc38a6",
+        "mana_cost": "{2}{W}{W}",
+        "target": "Grizzly Bears",
+        "own": false
+      },
+      "oracle_text": "Put two +1/+1 counters on target creature.\nLook at the top five cards of your library. You may reveal a white card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

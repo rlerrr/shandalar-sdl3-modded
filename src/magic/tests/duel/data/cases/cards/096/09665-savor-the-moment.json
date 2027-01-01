@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Savor the Moment",
+  "csvid": 9665,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "d5b9b75d-4bf0-4328-9bb3-7b260a0c46af",
+        "type_line": "Sorcery",
+        "mana_cost": "{1}{U}{U}"
+      },
+      "oracle_text": "Take an extra turn after this one. Skip the untap step of that turn.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

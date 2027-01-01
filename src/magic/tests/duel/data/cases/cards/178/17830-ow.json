@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Ow",
+  "csvid": 17830,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "4c716cff-1f9c-4e34-8e56-e6de61b3f645",
+        "type_line": "Enchantment",
+        "mana_cost": "{B}"
+      },
+      "oracle_text": "Whenever a creature deals damage to a player, that player may say \"Ow\" once for each permanent named Ow. If the player doesn't, this enchantment deals 1 damage to them.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Glaive of the Guildpact",
+  "csvid": 19375,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "178a1b0b-30af-4afd-8976-4a0e2133007a",
+        "mana_cost": "{2}",
+        "type_line": "Artifact — Equipment",
+        "survives_destroy": false
+      },
+      "oracle_text": "Equipped creature gets +1/+0 for each Gate you control and has vigilance and menace. (A creature with menace can't be blocked except by two or more creatures.)\nEquip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

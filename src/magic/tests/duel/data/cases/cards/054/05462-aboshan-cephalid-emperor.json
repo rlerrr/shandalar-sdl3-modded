@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Aboshan, Cephalid Emperor",
+  "csvid": 5462,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "d4d44264-b276-4bd7-8fbe-6af292b08773",
+        "mana_cost": "{4}{U}{U}",
+        "type_line": "Legendary Creature — Octopus Noble",
+        "power": "3",
+        "toughness": "3"
+      },
+      "oracle_text": "Tap an untapped Octopus you control: Tap target permanent.\n{U}{U}{U}: Tap all creatures without flying.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

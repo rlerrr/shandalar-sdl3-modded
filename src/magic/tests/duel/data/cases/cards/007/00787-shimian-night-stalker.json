@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Shimian Night Stalker",
+  "csvid": 787,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "09b9e6fd-7a61-4ed4-a121-61b64fbf03f4",
+        "type_line": "Creature — Nightstalker",
+        "mana_cost": "{3}{B}{B}"
+      },
+      "oracle_text": "{B}, {T}: All damage that would be dealt to you this turn by target attacking creature is dealt to this creature instead.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

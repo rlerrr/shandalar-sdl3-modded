@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Gnarlroot Trapper",
+  "csvid": 15138,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "d3cc22ea-2ccf-409b-b471-51adb63c7fda",
+        "mana_cost": "{B}",
+        "type_line": "Creature — Elf Druid",
+        "power": "1",
+        "toughness": "1"
+      },
+      "oracle_text": "{T}, Pay 1 life: Add {G}. Spend this mana only to cast an Elf creature spell.\n{T}: Target attacking Elf you control gains deathtouch until end of turn. (Any amount of damage it deals to a creature is enough to destroy it.)",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

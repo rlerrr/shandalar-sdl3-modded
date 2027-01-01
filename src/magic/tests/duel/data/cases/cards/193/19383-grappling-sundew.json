@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Grappling Sundew",
+  "csvid": 19383,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "a13e5a6c-e1aa-44dc-871e-120ea0390026",
+        "type_line": "Creature \u2014 Plant",
+        "power": "0",
+        "toughness": "4",
+        "keyword": "defender"
+      },
+      "oracle_text": "Defender, reach\n{4}{G}: This creature gains indestructible until end of turn. (Damage and effects that say \"destroy\" don't destroy this creature.)",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

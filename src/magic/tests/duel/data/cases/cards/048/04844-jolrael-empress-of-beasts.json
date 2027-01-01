@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Jolrael, Empress of Beasts",
+  "csvid": 4844,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "7972d118-c105-4b33-8c3b-ec85da538471",
+        "mana_cost": "{3}{G}{G}",
+        "type_line": "Legendary Creature — Human Spellshaper",
+        "power": "3",
+        "toughness": "3"
+      },
+      "oracle_text": "{2}{G}, {T}, Discard two cards: All lands target player controls become 3/3 creatures until end of turn. They're still lands.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

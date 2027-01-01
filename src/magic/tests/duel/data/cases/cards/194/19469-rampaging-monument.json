@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Rampaging Monument",
+  "csvid": 19469,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "3984478b-debb-4a65-ab5b-4bc134e03d82",
+        "type_line": "Artifact Creature — Cleric",
+        "mana_cost": "{4}"
+      },
+      "oracle_text": "Trample\nThis creature enters with three +1/+1 counters on it.\nWhenever you cast a multicolored spell, put a +1/+1 counter on this creature.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

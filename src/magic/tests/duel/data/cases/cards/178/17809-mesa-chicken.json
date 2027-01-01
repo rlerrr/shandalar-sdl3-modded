@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Mesa Chicken",
+  "csvid": 17809,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "afe04e75-ebfd-448a-96de-699b3f5a4ed8",
+        "type_line": "Creature — Bird",
+        "mana_cost": "{W}{W}"
+      },
+      "oracle_text": "Stand up, Flap your arms, Cluck like a chicken: This creature gains flying until end of turn.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

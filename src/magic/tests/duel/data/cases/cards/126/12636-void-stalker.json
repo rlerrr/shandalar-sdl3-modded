@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Void Stalker",
+  "csvid": 12636,
+  "recipes": [
+    {
+      "family": "tap_ability_access",
+      "version": 2,
+      "params": {
+        "oracle_id": "2313eef6-5414-462c-bf2f-f3283786735f",
+        "type_line": "Creature \u2014 Elemental",
+        "ability": "{2}{U}, {T}: Put this creature and target creature on top of their owners' libraries, then those players shuffle their libraries."
+      },
+      "oracle_text": "{2}{U}, {T}: Put this creature and target creature on top of their owners' libraries, then those players shuffle their libraries.",
+      "variants": [
+        "matrix_0",
+        "matrix_1",
+        "tapped_0",
+        "tapped_1",
+        "fresh_0",
+        "fresh_1",
+        "short_0",
+        "short_1"
+      ]
+    }
+  ]
+}

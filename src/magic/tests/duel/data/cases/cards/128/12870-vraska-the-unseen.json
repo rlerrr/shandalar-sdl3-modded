@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "card": "Vraska the Unseen",
+  "csvid": 12870,
+  "recipes": [
+    {
+      "family": "planeswalker_entry_damage",
+      "version": 2,
+      "params": {
+        "oracle_id": "0d2bbce0-8c27-4b82-ab62-51a0c3cfc9b0",
+        "type_line": "Legendary Planeswalker — Vraska",
+        "mana_cost": "{3}{B}{G}",
+        "loyalty": "5"
+      },
+      "oracle_text": "+1: Until your next turn, whenever a creature deals combat damage to Vraska, destroy that creature.\n−3: Destroy target nonland permanent.\n−7: Create three 1/1 black Assassin creature tokens with \"Whenever this token deals combat damage to a player, that player loses the game.\"",
+      "variants": [
+        "shock_0",
+        "shock_1",
+        "bolt_0",
+        "bolt_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

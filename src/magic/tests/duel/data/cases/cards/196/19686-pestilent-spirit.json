@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Pestilent Spirit",
+  "csvid": 19686,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "83930f98-5596-4713-998c-732d5ecedf72",
+        "type_line": "Creature \u2014 Spirit",
+        "power": "3",
+        "toughness": "2",
+        "keyword": "deathtouch"
+      },
+      "oracle_text": "Menace, deathtouch\nInstant and sorcery spells you control have deathtouch. (Any amount of damage they deal to a creature is enough to destroy it.)",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

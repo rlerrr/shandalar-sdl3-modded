@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Aura Fracture",
+  "csvid": 4795,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "3495d83a-b103-42be-8708-9ce971b352bd",
+        "mana_cost": "{2}{W}",
+        "type_line": "Enchantment",
+        "survives_destroy": false
+      },
+      "oracle_text": "Sacrifice a land: Destroy target enchantment.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

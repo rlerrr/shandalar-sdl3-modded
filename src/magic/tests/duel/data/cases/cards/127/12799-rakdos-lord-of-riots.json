@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Rakdos, Lord of Riots",
+  "csvid": 12799,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "143a269a-b9ee-48ba-bd7b-4aa46eb36778",
+        "type_line": "Legendary Creature \u2014 Demon",
+        "power": "6",
+        "toughness": "6",
+        "keyword": "trample"
+      },
+      "oracle_text": "You can't cast Rakdos unless an opponent lost life this turn.\nFlying, trample\nCreature spells you cast cost {1} less to cast for each 1 life your opponents have lost this turn.",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

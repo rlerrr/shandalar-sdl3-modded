@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "card": "Sarkhan Vol",
+  "csvid": 10053,
+  "recipes": [
+    {
+      "family": "planeswalker_entry_damage",
+      "version": 2,
+      "params": {
+        "oracle_id": "d902074a-2a2b-42b7-a1e5-750862c64fbe",
+        "type_line": "Legendary Planeswalker — Sarkhan",
+        "mana_cost": "{2}{R}{G}",
+        "loyalty": "4"
+      },
+      "oracle_text": "+1: Creatures you control get +1/+1 and gain haste until end of turn.\n−2: Gain control of target creature until end of turn. Untap that creature. It gains haste until end of turn.\n−6: Create five 4/4 red Dragon creature tokens with flying.",
+      "variants": [
+        "shock_0",
+        "shock_1",
+        "bolt_0",
+        "bolt_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

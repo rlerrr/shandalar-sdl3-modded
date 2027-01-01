@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Darkblade Agent",
+  "csvid": 19326,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "9a293c87-ad40-4c6c-9fa4-9a8b5f081ac9",
+        "type_line": "Creature — Human Assassin",
+        "mana_cost": "{1}{U}{B}"
+      },
+      "oracle_text": "As long as you've surveilled this turn, this creature has deathtouch and \"Whenever this creature deals combat damage to a player, you draw a card.\"",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

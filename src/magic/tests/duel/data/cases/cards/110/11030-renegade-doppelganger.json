@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Renegade Doppelganger",
+  "csvid": 11030,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "08528c5e-9a01-42a4-a00b-c1ec5eaae64d",
+        "type_line": "Creature — Shapeshifter",
+        "mana_cost": "{1}{U}"
+      },
+      "oracle_text": "Whenever another creature you control enters, you may have this creature become a copy of that creature until end of turn. (If it does, it loses this ability for the rest of the turn.)",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

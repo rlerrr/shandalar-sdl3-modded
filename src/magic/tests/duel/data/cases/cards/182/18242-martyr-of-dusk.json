@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Martyr of Dusk",
+  "csvid": 18242,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "794aaf8a-6d8e-41fb-acbe-a2b73d65d9d9",
+        "type_line": "Creature — Vampire Soldier",
+        "mana_cost": "{1}{W}"
+      },
+      "oracle_text": "When this creature dies, create a 1/1 white Vampire creature token with lifelink.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

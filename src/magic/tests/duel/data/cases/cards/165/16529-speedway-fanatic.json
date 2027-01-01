@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Speedway Fanatic",
+  "csvid": 16529,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "5e7e1b23-ac4b-4f95-9388-feb099d6779f",
+        "type_line": "Creature \u2014 Human Pilot",
+        "power": "2",
+        "toughness": "1",
+        "keyword": "haste"
+      },
+      "oracle_text": "Haste\nWhenever this creature crews a Vehicle, that Vehicle gains haste until end of turn.",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

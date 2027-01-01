@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Homarid Warrior",
+  "csvid": 1795,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "6facb0f6-fa49-4ce6-9f95-15bb3ce4bcf2",
+        "type_line": "Creature — Homarid Warrior",
+        "mana_cost": "{4}{U}"
+      },
+      "oracle_text": "{U}: This creature gains shroud until end of turn and doesn't untap during your next untap step. Tap it. (A creature with shroud can't be the target of spells or abilities.)",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

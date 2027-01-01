@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Static Orb",
+  "csvid": 3302,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "0004ebd0-dfd6-4276-b4a6-de0003e94237",
+        "mana_cost": "{3}",
+        "type_line": "Artifact",
+        "survives_destroy": false
+      },
+      "oracle_text": "As long as this artifact is untapped, players can't untap more than two permanents during their untap steps.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Hivestone",
+  "csvid": 8576,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "72aeed80-653b-4c53-ba65-a339aad14b9a",
+        "mana_cost": "{2}",
+        "type_line": "Artifact",
+        "survives_destroy": false
+      },
+      "oracle_text": "Creatures you control are Slivers in addition to their other creature types.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

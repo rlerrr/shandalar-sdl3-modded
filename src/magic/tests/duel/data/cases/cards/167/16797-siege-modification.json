@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Siege Modification",
+  "csvid": 16797,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "ac6cf9a7-732d-4ff0-9e88-aae97a2ff169",
+        "mana_cost": "{1}{R}{R}",
+        "target": "Grizzly Bears",
+        "own": false
+      },
+      "oracle_text": "Enchant creature or Vehicle\nAs long as enchanted permanent is a Vehicle, it's a creature in addition to its other types.\nEnchanted creature gets +3/+0 and has first strike.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

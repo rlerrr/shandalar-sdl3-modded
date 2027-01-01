@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Lurking Arynx",
+  "csvid": 14955,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "57303267-7e69-4bd3-8e1f-a528d41121a1",
+        "mana_cost": "{4}{G}",
+        "type_line": "Creature — Cat Beast",
+        "power": "3",
+        "toughness": "5"
+      },
+      "oracle_text": "Formidable — {2}{G}: Target creature blocks this creature this turn if able. Activate only if creatures you control have total power 8 or greater.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

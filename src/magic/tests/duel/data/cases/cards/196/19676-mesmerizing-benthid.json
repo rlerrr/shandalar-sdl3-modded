@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Mesmerizing Benthid",
+  "csvid": 19676,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "f36d3d87-5596-4c26-b8d0-f2979a166b57",
+        "type_line": "Creature — Octopus",
+        "mana_cost": "{3}{U}{U}"
+      },
+      "oracle_text": "When this creature enters, create two 0/2 blue Illusion creature tokens with \"Whenever this token blocks a creature, that creature doesn't untap during its controller's next untap step.\"\nThis creature has hexproof as long as you control an Illusion.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

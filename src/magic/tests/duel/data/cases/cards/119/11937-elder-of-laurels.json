@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Elder of Laurels",
+  "csvid": 11937,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "0431b67e-ce09-4009-ba5b-9fd41e6f1df4",
+        "mana_cost": "{2}{G}",
+        "type_line": "Creature — Human Advisor",
+        "power": "2",
+        "toughness": "3"
+      },
+      "oracle_text": "{3}{G}: Target creature gets +X/+X until end of turn, where X is the number of creatures you control.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

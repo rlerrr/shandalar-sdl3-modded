@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Eureka",
+  "csvid": 629,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "917f2b4b-79ec-4ded-b4c8-cbcf363cb23b",
+        "type_line": "Sorcery",
+        "mana_cost": "{2}{G}{G}"
+      },
+      "oracle_text": "Starting with you, each player may put a permanent card from their hand onto the battlefield. Repeat this process until no one puts a card onto the battlefield.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Crucible of Worlds",
+  "csvid": 7034,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "33c722cf-b4bf-431f-aefd-ee96241a7fbf",
+        "mana_cost": "{3}",
+        "type_line": "Artifact",
+        "survives_destroy": false
+      },
+      "oracle_text": "You may play lands from your graveyard.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

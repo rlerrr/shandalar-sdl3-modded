@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Volrath the Fallen",
+  "csvid": 4787,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "4e11c838-68a7-4c97-b064-a46833cf1d2f",
+        "mana_cost": "{3}{B}{B}{B}",
+        "type_line": "Legendary Creature — Phyrexian Shapeshifter",
+        "power": "6",
+        "toughness": "4"
+      },
+      "oracle_text": "{1}{B}, Discard a creature card: Volrath gets +X/+X until end of turn, where X is the discarded card's mana value.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

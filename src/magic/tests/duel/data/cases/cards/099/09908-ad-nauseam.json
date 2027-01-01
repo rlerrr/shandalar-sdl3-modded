@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Ad Nauseam",
+  "csvid": 9908,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "981b0e21-e5e6-4a1e-bfde-679d56623f7f",
+        "type_line": "Instant",
+        "mana_cost": "{3}{B}{B}"
+      },
+      "oracle_text": "Reveal the top card of your library and put that card into your hand. You lose life equal to its mana value. You may repeat this process any number of times.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Timber Protector",
+  "csvid": 9291,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "9bc8a69b-6065-4ef7-a580-adb1e7c72ef4",
+        "type_line": "Creature — Treefolk Warrior",
+        "mana_cost": "{4}{G}"
+      },
+      "oracle_text": "Other Treefolk creatures you control get +1/+1.\nOther Treefolk and Forests you control have indestructible.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

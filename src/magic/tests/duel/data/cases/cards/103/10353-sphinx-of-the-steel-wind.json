@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Sphinx of the Steel Wind",
+  "csvid": 10353,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "1c96772b-463c-4655-836b-cf6e9dc6319f",
+        "type_line": "Artifact Creature \u2014 Sphinx",
+        "power": "6",
+        "toughness": "6"
+      },
+      "oracle_text": "Flying, first strike, vigilance, lifelink, protection from red and from green",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Kill Switch",
+  "csvid": 4703,
+  "recipes": [
+    {
+      "family": "tap_ability_access",
+      "version": 2,
+      "params": {
+        "oracle_id": "0cd5eef6-6830-4c6d-8578-2726900c39a5",
+        "type_line": "Artifact",
+        "ability": "{2}, {T}: Tap all other artifacts. They don't untap during their controllers' untap steps for as long as this artifact remains tapped."
+      },
+      "oracle_text": "{2}, {T}: Tap all other artifacts. They don't untap during their controllers' untap steps for as long as this artifact remains tapped.",
+      "variants": [
+        "matrix_0",
+        "matrix_1",
+        "tapped_0",
+        "tapped_1",
+        "short_0",
+        "short_1"
+      ]
+    }
+  ]
+}

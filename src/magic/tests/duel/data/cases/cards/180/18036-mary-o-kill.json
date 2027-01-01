@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "card": "Mary O'Kill",
+  "csvid": 18036,
+  "recipes": [
+    {
+      "family": "hybrid_counter_payment",
+      "version": 2,
+      "params": {
+        "oracle_id": "e872821b-0f3f-49a5-a16c-a3eda9477187",
+        "type_line": "Legendary Creature — Human Villain",
+        "mana_cost": "{5}{B/R}",
+        "creature": true,
+        "payments": [
+          "{5}{R}",
+          "{5}{B}"
+        ]
+      },
+      "oracle_text": "{1}{B/R}: Switch a Killbot or Mary O'Kill in your hand with one on the battlefield. (If a creature is tapped, the switched creature is tapped. The same is true for untapped, attacking, blocking, enchanted, equipped, and targeted. Any counters on a creature are on the switched creature instead.)",
+      "variants": [
+        "split0_0",
+        "split0_1",
+        "split1_0",
+        "split1_1"
+      ]
+    }
+  ]
+}

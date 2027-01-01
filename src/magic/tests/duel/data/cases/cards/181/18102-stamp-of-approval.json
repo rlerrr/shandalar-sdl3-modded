@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Stamp of Approval",
+  "csvid": 18102,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "17482a65-dd29-4405-a48a-d73a48229e01",
+        "type_line": "Artifact",
+        "mana_cost": "{3}"
+      },
+      "oracle_text": "As this artifact enters, choose a watermark.\nCreatures you control with the chosen watermark get +1/+1.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "card": "Gideon, Champion of Justice",
+  "csvid": 12955,
+  "recipes": [
+    {
+      "family": "planeswalker_entry_damage",
+      "version": 2,
+      "params": {
+        "oracle_id": "5843bf12-27db-4e7d-81ee-98874bea72c7",
+        "type_line": "Legendary Planeswalker — Gideon",
+        "mana_cost": "{2}{W}{W}",
+        "loyalty": "4"
+      },
+      "oracle_text": "+1: Put a loyalty counter on Gideon for each creature target opponent controls.\n0: Until end of turn, Gideon becomes a Human Soldier creature with power and toughness each equal to the number of loyalty counters on him and gains indestructible. He's still a planeswalker. Prevent all damage that would be dealt to him this turn.\n−15: Exile all other permanents.",
+      "variants": [
+        "shock_0",
+        "shock_1",
+        "bolt_0",
+        "bolt_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

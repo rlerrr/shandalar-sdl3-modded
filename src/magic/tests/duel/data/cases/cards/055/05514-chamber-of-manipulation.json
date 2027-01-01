@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Chamber of Manipulation",
+  "csvid": 5514,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "010e0d5c-e751-4f67-b305-8a598cc1f0de",
+        "mana_cost": "{2}{U}{U}",
+        "target": "Forest",
+        "own": false
+      },
+      "oracle_text": "Enchant land\nEnchanted land has \"{T}, Discard a card: Gain control of target creature until end of turn.\"",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

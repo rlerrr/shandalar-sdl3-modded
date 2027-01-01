@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Transcendence",
+  "csvid": 5893,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "f9279f8f-3d19-4f5b-b194-cb8c65313b7e",
+        "type_line": "Enchantment",
+        "mana_cost": "{3}{W}{W}{W}"
+      },
+      "oracle_text": "You don't lose the game for having 0 or less life.\nWhen you have 20 or more life, you lose the game.\nWhenever you lose life, you gain 2 life for each 1 life you lost. (Damage dealt to you causes you to lose life.)",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

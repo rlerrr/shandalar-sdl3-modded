@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Organ Grinder",
+  "csvid": 5850,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "a9f279a5-c35f-4703-a583-050f2dffb28e",
+        "mana_cost": "{2}{B}",
+        "type_line": "Creature — Zombie",
+        "power": "3",
+        "toughness": "1"
+      },
+      "oracle_text": "{T}, Exile three cards from your graveyard: Target player loses 3 life.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

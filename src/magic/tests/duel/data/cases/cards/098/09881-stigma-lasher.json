@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Stigma Lasher",
+  "csvid": 9881,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "7e4a1286-cac6-491f-a32d-64fb98d35de2",
+        "mana_cost": "{R}{R}",
+        "type_line": "Creature — Elemental Shaman",
+        "power": "2",
+        "toughness": "2"
+      },
+      "oracle_text": "Wither (This deals damage to creatures in the form of -1/-1 counters.)\nWhenever this creature deals damage to a player, that player can't gain life for the rest of the game.",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Storm Fleet Spy",
+  "csvid": 17549,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "42081a57-b521-45c2-928d-0a0a4641818d",
+        "type_line": "Creature — Human Pirate",
+        "mana_cost": "{2}{U}"
+      },
+      "oracle_text": "Raid — When this creature enters, if you attacked this turn, draw a card.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

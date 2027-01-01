@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Ground Pounder",
+  "csvid": 17984,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "6cde5aa5-729f-40d3-a4c7-3516f9dbf7f5",
+        "type_line": "Creature — Goblin Warrior",
+        "mana_cost": "{1}{G}"
+      },
+      "oracle_text": "{3}{G}: Roll a six-sided die. This creature gets +X/+X until end of turn, where X is the result.\nWhenever you roll a 5 or higher on a die, this creature gains trample until end of turn.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

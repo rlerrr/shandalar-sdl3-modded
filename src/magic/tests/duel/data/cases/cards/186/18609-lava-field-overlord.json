@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Lava-Field Overlord",
+  "csvid": 18609,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "f19a8c7e-1552-4786-a403-dd51c5cb2a7d",
+        "type_line": "Creature — Dragon",
+        "mana_cost": "{7}{R}{R}"
+      },
+      "oracle_text": "Assist (Another player can pay up to {7} of this spell's cost.)\nFlying\nWhen this creature enters, it deals 4 damage to target creature an opponent controls.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

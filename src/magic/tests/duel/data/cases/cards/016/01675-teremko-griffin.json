@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Teremko Griffin",
+  "csvid": 1675,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "a00cb1fa-a196-4403-9008-532dbd15769e",
+        "mana_cost": "{3}{W}",
+        "type_line": "Creature — Griffin",
+        "power": "2",
+        "toughness": "2"
+      },
+      "oracle_text": "Flying; banding (Any creatures with banding, and up to one without, can attack in a band. Bands are blocked as a group. If any creatures with banding you control are blocking or being blocked by a creature, you divide that creature's combat damage, not its controller, among any of the creatures it's being blocked by or is blocking.)",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

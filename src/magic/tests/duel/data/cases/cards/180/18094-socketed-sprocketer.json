@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Socketed Sprocketer",
+  "csvid": 18094,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "c1b73bc0-770d-4b58-b077-b47cc82d2438",
+        "type_line": "Artifact Creature — Cyborg Knight",
+        "mana_cost": "{U}"
+      },
+      "oracle_text": "{T}: Uninstall all results from this creature, then roll a six-sided die. Install the result on this creature. (Put the die on this creature.)\nYou may uninstall a result from this creature to use it for a die you rolled.\nUninstall a 6 from this creature: Draw a card.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Broodwarden",
+  "csvid": 10885,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "14537413-3628-4152-b23f-78b0e9c416ac",
+        "mana_cost": "{3}{G}{G}",
+        "type_line": "Creature — Eldrazi Drone",
+        "power": "4",
+        "toughness": "4"
+      },
+      "oracle_text": "Eldrazi Spawn creatures you control get +2/+1.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

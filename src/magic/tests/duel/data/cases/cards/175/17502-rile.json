@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Rile",
+  "csvid": 17502,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "0c4e0e46-77f1-4ff6-afbc-1a67feceedfb",
+        "mana_cost": "{R}",
+        "target": "Grizzly Bears",
+        "own": true
+      },
+      "oracle_text": "Rile deals 1 damage to target creature you control. That creature gains trample until end of turn.\nDraw a card.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

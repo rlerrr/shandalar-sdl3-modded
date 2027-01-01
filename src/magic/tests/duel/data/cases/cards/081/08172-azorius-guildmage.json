@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Azorius Guildmage",
+  "csvid": 8172,
+  "recipes": [
+    {
+      "family": "hybrid_counter_payment",
+      "version": 2,
+      "params": {
+        "oracle_id": "16f61f69-cdde-4b6c-b855-c74db9038ceb",
+        "type_line": "Creature — Vedalken Wizard",
+        "mana_cost": "{W/U}{W/U}",
+        "creature": true,
+        "payments": [
+          "{U}{U}",
+          "{W}{U}",
+          "{W}{W}"
+        ]
+      },
+      "oracle_text": "{2}{W}: Tap target creature.\n{2}{U}: Counter target activated ability. (Mana abilities can't be targeted.)",
+      "variants": [
+        "split0_0",
+        "split0_1",
+        "split1_0",
+        "split1_1",
+        "split2_0",
+        "split2_1"
+      ]
+    }
+  ]
+}

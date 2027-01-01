@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Khalni Hydra",
+  "csvid": 10968,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "d4649dd8-9a30-4f7e-8b9d-8edee8b2dbd7",
+        "type_line": "Creature \u2014 Hydra",
+        "power": "8",
+        "toughness": "8",
+        "keyword": "trample"
+      },
+      "oracle_text": "This spell costs {G} less to cast for each green creature you control.\nTrample",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

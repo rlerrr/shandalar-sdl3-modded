@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Soaring Show-Off",
+  "csvid": 18634,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "5ca0f4f3-6133-4f53-9124-f63942796a07",
+        "type_line": "Creature \u2014 Bird Warrior",
+        "power": "2",
+        "toughness": "2"
+      },
+      "oracle_text": "Flying\nWhen this creature enters, each player draws a card.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

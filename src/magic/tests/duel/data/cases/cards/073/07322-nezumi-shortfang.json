@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Nezumi Shortfang",
+  "csvid": 7322,
+  "recipes": [
+    {
+      "family": "front_face_zones",
+      "version": 2,
+      "params": {
+        "oracle_id": "45c8e860-5ce5-4a1c-aebe-97ddffcb2f74",
+        "front": "Nezumi Shortfang",
+        "type_line": "Creature — Rat Rogue",
+        "mana_cost": "{1}{B}",
+        "power": "1",
+        "toughness": "1",
+        "counter": "exclude",
+        "removal": true
+      },
+      "oracle_text": "{1}{B}, {T}: Target opponent discards a card. Then if that player has no cards in hand, flip this creature.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1",
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

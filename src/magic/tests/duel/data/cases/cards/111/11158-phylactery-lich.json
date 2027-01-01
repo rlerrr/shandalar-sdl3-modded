@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Phylactery Lich",
+  "csvid": 11158,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "520c4d88-34b6-4a26-81ca-65eb8b10461c",
+        "type_line": "Creature — Zombie",
+        "mana_cost": "{B}{B}{B}"
+      },
+      "oracle_text": "Indestructible\nAs this creature enters, put a phylactery counter on an artifact you control.\nWhen you control no permanents with phylactery counters on them, sacrifice this creature.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

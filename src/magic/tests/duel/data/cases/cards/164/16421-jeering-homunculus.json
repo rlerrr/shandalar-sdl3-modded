@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Jeering Homunculus",
+  "csvid": 16421,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "146de263-fece-4a00-ab67-35dc934165d8",
+        "type_line": "Creature — Homunculus",
+        "mana_cost": "{1}{U}"
+      },
+      "oracle_text": "When this creature enters, you may goad target creature. (Until your next turn, that creature attacks each combat if able and attacks a player other than you if able.)",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

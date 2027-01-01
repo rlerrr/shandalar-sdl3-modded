@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Eladamri's Vineyard",
+  "csvid": 3130,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "faa085c3-705f-465d-9290-0e22276ad06d",
+        "mana_cost": "{G}",
+        "type_line": "Enchantment",
+        "survives_destroy": false
+      },
+      "oracle_text": "At the beginning of each player's first main phase, that player adds {G}{G}.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

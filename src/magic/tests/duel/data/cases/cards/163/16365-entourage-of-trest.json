@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Entourage of Trest",
+  "csvid": 16365,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "27b0bd3f-2c11-474a-8512-fe035a514905",
+        "type_line": "Creature — Elf Soldier",
+        "mana_cost": "{4}{G}"
+      },
+      "oracle_text": "When this creature enters, you become the monarch.\nThis creature can block an additional creature each combat as long as you're the monarch.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Biorhythm",
+  "csvid": 1510,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "447de961-106c-4189-83ce-ca63d487e1cd",
+        "type_line": "Sorcery",
+        "mana_cost": "{6}{G}{G}"
+      },
+      "oracle_text": "Each player's life total becomes the number of creatures they control.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

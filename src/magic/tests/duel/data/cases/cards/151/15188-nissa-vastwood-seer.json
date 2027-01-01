@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Nissa, Vastwood Seer",
+  "csvid": 15188,
+  "recipes": [
+    {
+      "family": "front_face_zones",
+      "version": 2,
+      "params": {
+        "oracle_id": "35754a21-9fba-4370-a254-292918a777ba",
+        "front": "Nissa, Vastwood Seer",
+        "type_line": "Legendary Creature — Elf Scout",
+        "mana_cost": "{2}{G}",
+        "power": "2",
+        "toughness": "2",
+        "counter": "exclude",
+        "removal": false
+      },
+      "oracle_text": "When Nissa enters, you may search your library for a basic Forest card, reveal it, put it into your hand, then shuffle.\nWhenever a land you control enters, if you control seven or more lands, exile Nissa, then return her to the battlefield transformed under her owner's control.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

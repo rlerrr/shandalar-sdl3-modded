@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "card": "Sarkhan, Dragonsoul",
+  "csvid": 18999,
+  "recipes": [
+    {
+      "family": "planeswalker_entry_damage",
+      "version": 2,
+      "params": {
+        "oracle_id": "c2c1e44c-2a19-466f-a6d5-4cb71a940b86",
+        "type_line": "Legendary Planeswalker — Sarkhan",
+        "mana_cost": "{4}{R}{R}",
+        "loyalty": "5"
+      },
+      "oracle_text": "+2: Sarkhan deals 1 damage to each opponent and each creature your opponents control.\n−3: Sarkhan deals 4 damage to target player or planeswalker.\n−9: Search your library for any number of Dragon creature cards, put them onto the battlefield, then shuffle.",
+      "variants": [
+        "shock_0",
+        "shock_1",
+        "bolt_0",
+        "bolt_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

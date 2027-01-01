@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Angel of Jubilation",
+  "csvid": 12304,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "36c2fc4c-7d8b-47c2-91c3-e356df60b219",
+        "type_line": "Creature \u2014 Angel",
+        "power": "3",
+        "toughness": "3"
+      },
+      "oracle_text": "Flying\nOther nonblack creatures you control get +1/+1.\nPlayers can't pay life or sacrifice creatures to cast spells or activate abilities.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

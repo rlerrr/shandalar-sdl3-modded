@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Sisters of Stone Death",
+  "csvid": 7961,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "38e64b15-47c0-4453-a51e-a53c1aebc8d0",
+        "mana_cost": "{4}{B}{B}{G}{G}",
+        "type_line": "Legendary Creature — Gorgon",
+        "power": "7",
+        "toughness": "5"
+      },
+      "oracle_text": "{G}: Target creature blocks Sisters of Stone Death this turn if able.\n{B}{G}: Exile target creature blocking or blocked by Sisters of Stone Death.\n{2}{B}: Put a creature card exiled with Sisters of Stone Death onto the battlefield under your control.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

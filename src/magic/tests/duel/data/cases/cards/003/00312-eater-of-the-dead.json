@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Eater of the Dead",
+  "csvid": 312,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "3c414ace-fd04-4fac-9379-24f5910f20e4",
+        "mana_cost": "{4}{B}",
+        "type_line": "Creature — Horror",
+        "power": "3",
+        "toughness": "4"
+      },
+      "oracle_text": "{0}: If this creature is tapped, exile target creature card from a graveyard and untap this creature.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

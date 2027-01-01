@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Dormant Sliver",
+  "csvid": 8769,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "2bc3d5b2-076f-4e01-87be-28d7eb70a2db",
+        "type_line": "Creature — Sliver",
+        "mana_cost": "{2}{G}{U}"
+      },
+      "oracle_text": "All Sliver creatures have defender.\nAll Slivers have \"When this permanent enters, draw a card.\"",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

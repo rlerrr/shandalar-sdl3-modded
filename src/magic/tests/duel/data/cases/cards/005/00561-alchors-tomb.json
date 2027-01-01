@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Alchor's Tomb",
+  "csvid": 561,
+  "recipes": [
+    {
+      "family": "tap_ability_access",
+      "version": 2,
+      "params": {
+        "oracle_id": "61473d8e-45f1-4753-918d-04918a466031",
+        "type_line": "Artifact",
+        "ability": "{2}, {T}: Target permanent you control becomes the color of your choice. (This effect lasts indefinitely.)"
+      },
+      "oracle_text": "{2}, {T}: Target permanent you control becomes the color of your choice. (This effect lasts indefinitely.)",
+      "variants": [
+        "matrix_0",
+        "matrix_1",
+        "tapped_0",
+        "tapped_1",
+        "short_0",
+        "short_1"
+      ]
+    }
+  ]
+}

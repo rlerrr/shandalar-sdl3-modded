@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Embermaw Hellion",
+  "csvid": 15118,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "01c39670-3677-49df-a4f6-e5062e0909d5",
+        "type_line": "Creature — Hellion",
+        "mana_cost": "{3}{R}{R}"
+      },
+      "oracle_text": "Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)\nIf another red source you control would deal damage to a permanent or player, it deals that much damage plus 1 to that permanent or player instead.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

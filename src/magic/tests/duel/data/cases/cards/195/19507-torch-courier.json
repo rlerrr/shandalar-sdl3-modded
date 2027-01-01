@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Torch Courier",
+  "csvid": 19507,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "34e2d6eb-aad4-4776-872e-cebab3938aa0",
+        "type_line": "Creature \u2014 Goblin",
+        "power": "1",
+        "toughness": "1",
+        "keyword": "haste"
+      },
+      "oracle_text": "Haste\nSacrifice this creature: Another target creature gains haste until end of turn.",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

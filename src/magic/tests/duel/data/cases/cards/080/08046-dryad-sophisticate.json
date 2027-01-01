@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Dryad Sophisticate",
+  "csvid": 8046,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "7cf59255-0ad7-4ca8-bc95-f3a8cc2643d5",
+        "type_line": "Creature — Dryad",
+        "mana_cost": "{1}{G}"
+      },
+      "oracle_text": "Nonbasic landwalk (This creature can't be blocked as long as defending player controls a nonbasic land.)",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

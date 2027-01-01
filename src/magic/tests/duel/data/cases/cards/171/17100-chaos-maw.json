@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Chaos Maw",
+  "csvid": 17100,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "04f0c489-3d1e-4ee4-a0ab-7983ae643ecb",
+        "type_line": "Creature — Hellion",
+        "mana_cost": "{5}{R}{R}"
+      },
+      "oracle_text": "When this creature enters, it deals 3 damage to each other creature.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

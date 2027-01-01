@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Surrak, the Hunt Caller",
+  "csvid": 15046,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "fa56a5fa-ef96-404c-8fb6-d1f5fcebb52e",
+        "mana_cost": "{2}{G}{G}",
+        "type_line": "Legendary Creature — Human Warrior",
+        "power": "5",
+        "toughness": "4"
+      },
+      "oracle_text": "Formidable — At the beginning of combat on your turn, if creatures you control have total power 8 or greater, target creature you control gains haste until end of turn. (It can attack and {T} no matter when it came under your control.)",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

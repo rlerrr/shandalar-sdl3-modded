@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Unravel the Aether",
+  "csvid": 13826,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "128e0bd1-ed1d-4f53-8dae-83ee95f6fa2a",
+        "mana_cost": "{1}{G}",
+        "target": "Ornithopter",
+        "own": false
+      },
+      "oracle_text": "Choose target artifact or enchantment. Its owner shuffles it into their library.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

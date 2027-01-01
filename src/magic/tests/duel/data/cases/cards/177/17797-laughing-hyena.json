@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Laughing Hyena",
+  "csvid": 17797,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "aff64135-00dd-44c9-acd8-72a946a6f0b1",
+        "type_line": "Creature — Hyena",
+        "mana_cost": "{1}{G}"
+      },
+      "oracle_text": "Gotcha — If an opponent laughs, you may say \"Gotcha!\" When you do, return this card from your graveyard to your hand.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

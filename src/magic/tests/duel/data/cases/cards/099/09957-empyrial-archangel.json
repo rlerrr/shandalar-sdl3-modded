@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Empyrial Archangel",
+  "csvid": 9957,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "3a105959-dfce-4202-b37f-ae635dfcb30b",
+        "type_line": "Creature \u2014 Angel",
+        "power": "5",
+        "toughness": "8"
+      },
+      "oracle_text": "Flying\nShroud (This creature can't be the target of spells or abilities.)\nAll damage that would be dealt to you is dealt to this creature instead.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

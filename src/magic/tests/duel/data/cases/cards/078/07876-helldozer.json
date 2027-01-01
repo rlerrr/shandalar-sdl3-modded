@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Helldozer",
+  "csvid": 7876,
+  "recipes": [
+    {
+      "family": "tap_ability_access",
+      "version": 2,
+      "params": {
+        "oracle_id": "d0b17b41-bf8e-4ffd-9301-8db745b01112",
+        "type_line": "Creature \u2014 Zombie Giant",
+        "ability": "{B}{B}{B}, {T}: Destroy target land. If that land was nonbasic, untap this creature."
+      },
+      "oracle_text": "{B}{B}{B}, {T}: Destroy target land. If that land was nonbasic, untap this creature.",
+      "variants": [
+        "matrix_0",
+        "matrix_1",
+        "tapped_0",
+        "tapped_1",
+        "fresh_0",
+        "fresh_1",
+        "short_0",
+        "short_1"
+      ]
+    }
+  ]
+}

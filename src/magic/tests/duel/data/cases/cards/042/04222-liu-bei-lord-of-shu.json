@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Liu Bei, Lord of Shu",
+  "csvid": 4222,
+  "recipes": [
+    {
+      "family": "conditional_stats_control",
+      "version": 2,
+      "params": {
+        "oracle_id": "f46416cc-0c3d-4d90-bdcb-910c5d4a2014",
+        "mana_cost": "{3}{W}{W}",
+        "power": 2,
+        "toughness": 4,
+        "witnesses": [
+          [
+            "Guan Yu, Sainted Warrior",
+            2,
+            2
+          ],
+          [
+            "Zhang Fei, Fierce Warrior",
+            2,
+            2
+          ]
+        ]
+      },
+      "oracle_text": "Horsemanship (This creature can't be blocked except by creatures with horsemanship.)\nLiu Bei gets +2/+2 as long as you control a permanent named Guan Yu, Sainted Warrior or a permanent named Zhang Fei, Fierce Warrior.",
+      "variants": [
+        "0_own_0",
+        "0_own_1",
+        "0_opposing_0",
+        "0_opposing_1",
+        "1_own_0",
+        "1_own_1",
+        "1_opposing_0",
+        "1_opposing_1"
+      ]
+    }
+  ]
+}

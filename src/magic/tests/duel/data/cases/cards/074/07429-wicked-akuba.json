@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Wicked Akuba",
+  "csvid": 7429,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "1cc00abb-b130-48a2-95f9-f1f986cd75d4",
+        "mana_cost": "{B}{B}",
+        "type_line": "Creature — Spirit",
+        "power": "2",
+        "toughness": "2"
+      },
+      "oracle_text": "{B}: Target player dealt damage by this creature this turn loses 1 life.",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

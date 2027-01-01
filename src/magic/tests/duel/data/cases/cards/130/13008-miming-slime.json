@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Miming Slime",
+  "csvid": 13008,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "50e7f705-c347-440b-8159-81a52bbfbdfb",
+        "type_line": "Sorcery",
+        "mana_cost": "{2}{G}"
+      },
+      "oracle_text": "Create an X/X green Ooze creature token, where X is the greatest power among creatures you control.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

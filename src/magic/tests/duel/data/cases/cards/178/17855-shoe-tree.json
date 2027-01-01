@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Shoe Tree",
+  "csvid": 17855,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "840bc263-92c0-41c2-bf5a-a811bc63fc7a",
+        "type_line": "Creature — Treefolk",
+        "mana_cost": "{4}{G}"
+      },
+      "oracle_text": "This creature enters with up to two shoe counters on it. Use your shoes as counters.\nThis creature gets +1/+1 for each shoe counter on it.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

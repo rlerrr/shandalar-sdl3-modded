@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Kjeldoran Gargoyle",
+  "csvid": 8396,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "b82d1104-8a54-4745-ba8b-eeddcb657338",
+        "type_line": "Creature \u2014 Gargoyle",
+        "power": "3",
+        "toughness": "3"
+      },
+      "oracle_text": "Flying, first strike\nWhenever this creature deals damage, you gain that much life.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

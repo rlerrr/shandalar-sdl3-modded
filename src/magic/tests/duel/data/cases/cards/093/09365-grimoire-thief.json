@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Grimoire Thief",
+  "csvid": 9365,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "a067233b-cff0-45ae-89d9-377e94fcf3b3",
+        "mana_cost": "{U}{U}",
+        "type_line": "Creature — Merfolk Rogue",
+        "power": "2",
+        "toughness": "2"
+      },
+      "oracle_text": "Whenever this creature becomes tapped, exile the top three cards of target opponent's library face down.\nYou may look at cards exiled with this creature.\n{U}, Sacrifice this creature: Turn all cards exiled with this creature face up. Counter all spells with those names.",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

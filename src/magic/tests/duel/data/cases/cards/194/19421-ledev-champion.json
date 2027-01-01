@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Ledev Champion",
+  "csvid": 19421,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "97b2aa77-122f-41e3-ba28-c7040dae0f01",
+        "mana_cost": "{1}{G}{W}",
+        "type_line": "Creature — Elf Knight",
+        "power": "2",
+        "toughness": "2"
+      },
+      "oracle_text": "Whenever this creature attacks, you may tap any number of untapped creatures you control. This creature gets +1/+1 until end of turn for each creature tapped this way.\n{3}{G}{W}: Create a 1/1 white Soldier creature token with lifelink.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Shelkin Brownie",
+  "csvid": 785,
+  "recipes": [
+    {
+      "family": "tap_ability_access",
+      "version": 2,
+      "params": {
+        "oracle_id": "507ce455-bd02-49f9-bf64-4b2d21ffe0ea",
+        "type_line": "Creature \u2014 Ouphe",
+        "ability": "{T}: Target creature loses all \"bands with other\" abilities until end of turn."
+      },
+      "oracle_text": "{T}: Target creature loses all \"bands with other\" abilities until end of turn.",
+      "variants": [
+        "matrix_0",
+        "matrix_1",
+        "tapped_0",
+        "tapped_1",
+        "fresh_0",
+        "fresh_1"
+      ]
+    }
+  ]
+}

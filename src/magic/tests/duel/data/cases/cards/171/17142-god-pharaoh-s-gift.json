@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "God-Pharaoh's Gift",
+  "csvid": 17142,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "9f2d2fda-f098-4375-8fe9-63f929e3928c",
+        "mana_cost": "{7}",
+        "type_line": "Artifact",
+        "survives_destroy": false
+      },
+      "oracle_text": "At the beginning of combat on your turn, you may exile a creature card from your graveyard. If you do, create a token that's a copy of that card, except it's a 4/4 black Zombie. It gains haste until end of turn.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

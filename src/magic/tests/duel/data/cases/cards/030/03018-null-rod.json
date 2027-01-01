@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Null Rod",
+  "csvid": 3018,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "2f83ca86-e23d-40f7-8085-6928d8cfef9b",
+        "mana_cost": "{2}",
+        "type_line": "Artifact",
+        "survives_destroy": false
+      },
+      "oracle_text": "Activated abilities of artifacts can't be activated.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

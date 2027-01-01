@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Hydroform",
+  "csvid": 12980,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "d8b6ea82-da4e-4763-84b1-4caa214ed945",
+        "mana_cost": "{G}{U}",
+        "target": "Forest",
+        "own": false
+      },
+      "oracle_text": "Target land becomes a 3/3 Elemental creature with flying until end of turn. It's still a land.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Gonti's Aether Heart",
+  "csvid": 16711,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "69428825-3c40-486d-b051-14e97a598ce6",
+        "type_line": "Legendary Artifact",
+        "mana_cost": "{6}"
+      },
+      "oracle_text": "Whenever Gonti's Aether Heart or another artifact you control enters, you get {E}{E} (two energy counters).\nPay eight {E}, Exile Gonti's Aether Heart: Take an extra turn after this one.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

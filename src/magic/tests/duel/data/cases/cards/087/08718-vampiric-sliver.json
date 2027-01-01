@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Vampiric Sliver",
+  "csvid": 8718,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "448037c0-20b5-4ca4-9d8f-2702b4697127",
+        "mana_cost": "{3}{B}",
+        "type_line": "Creature — Sliver",
+        "power": "3",
+        "toughness": "3"
+      },
+      "oracle_text": "All Sliver creatures have \"Whenever a creature dealt damage by this creature this turn dies, put a +1/+1 counter on this creature.\"",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

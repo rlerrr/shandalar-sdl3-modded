@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Dire Fleet Neckbreaker",
+  "csvid": 18190,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "bcf34a1c-162a-400c-b1db-9d1bb62bf7e9",
+        "type_line": "Creature — Orc Pirate",
+        "mana_cost": "{2}{B}{R}"
+      },
+      "oracle_text": "Attacking Pirates you control get +2/+0.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

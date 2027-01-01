@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Inspired Sphinx",
+  "csvid": 19140,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "61cceb14-9568-4a5e-9b56-07afa6407df2",
+        "type_line": "Creature \u2014 Sphinx",
+        "power": "5",
+        "toughness": "5"
+      },
+      "oracle_text": "Flying\nWhen this creature enters, draw cards equal to the number of opponents you have.\n{3}{U}: Create a 1/1 colorless Thopter artifact creature token with flying.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

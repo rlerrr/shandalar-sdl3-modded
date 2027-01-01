@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Price of Fame",
+  "csvid": 19461,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "45d5cd4c-7285-4507-8cbf-eace7a734f41",
+        "mana_cost": "{3}{B}",
+        "target": "Grizzly Bears",
+        "own": false
+      },
+      "oracle_text": "This spell costs {2} less to cast if it targets a legendary creature.\nDestroy target creature.\nSurveil 2. (Look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

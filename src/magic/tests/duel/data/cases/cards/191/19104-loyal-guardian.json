@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Loyal Guardian",
+  "csvid": 19104,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "de1cfa83-2049-48ab-b093-2f120a3ef4f2",
+        "type_line": "Creature \u2014 Rhino",
+        "power": "4",
+        "toughness": "4",
+        "keyword": "trample"
+      },
+      "oracle_text": "Trample\nLieutenant \u2014 At the beginning of combat on your turn, if you control your commander, put a +1/+1 counter on each creature you control.",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

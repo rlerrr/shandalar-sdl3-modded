@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Time of Heroes",
+  "csvid": 11063,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "fcfb96d7-9b3b-4f60-8714-eebe4d9c002b",
+        "mana_cost": "{1}{W}",
+        "type_line": "Enchantment",
+        "survives_destroy": false
+      },
+      "oracle_text": "Each creature you control with a level counter on it gets +2/+2.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

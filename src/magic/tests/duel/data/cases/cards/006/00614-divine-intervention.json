@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Divine Intervention",
+  "csvid": 614,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "0158a440-6573-4f12-958b-a5f0cf190d5b",
+        "type_line": "Enchantment",
+        "mana_cost": "{6}{W}{W}"
+      },
+      "oracle_text": "This enchantment enters with two intervention counters on it.\nAt the beginning of your upkeep, remove an intervention counter from this enchantment.\nWhen you remove the last intervention counter from this enchantment, the game is a draw.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

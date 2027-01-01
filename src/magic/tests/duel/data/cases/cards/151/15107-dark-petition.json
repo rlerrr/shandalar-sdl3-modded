@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Dark Petition",
+  "csvid": 15107,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "79acdb37-8d52-4bc8-a7be-a7e92b6166e5",
+        "type_line": "Sorcery",
+        "mana_cost": "{3}{B}{B}"
+      },
+      "oracle_text": "Search your library for a card, put that card into your hand, then shuffle.\nSpell mastery — If there are two or more instant and/or sorcery cards in your graveyard, add {B}{B}{B}.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

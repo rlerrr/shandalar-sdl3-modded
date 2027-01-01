@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Winding Constrictor",
+  "csvid": 16828,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "c9404d7d-a026-4082-9fcb-1ab571a136b5",
+        "type_line": "Creature — Snake",
+        "mana_cost": "{B}{G}"
+      },
+      "oracle_text": "If one or more counters would be put on an artifact or creature you control, that many plus one of each of those kinds of counters are put on that permanent instead.\nIf you would get one or more counters, you get that many plus one of each of those kinds of counters instead.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

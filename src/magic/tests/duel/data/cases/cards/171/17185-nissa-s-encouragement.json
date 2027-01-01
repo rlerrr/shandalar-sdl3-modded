@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Nissa's Encouragement",
+  "csvid": 17185,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "55e897e9-5c70-4e32-8f24-3e0fefa319cd",
+        "type_line": "Sorcery",
+        "mana_cost": "{4}{G}"
+      },
+      "oracle_text": "Search your library and graveyard for a card named Forest, a card named Brambleweft Behemoth, and a card named Nissa, Genesis Mage. Reveal those cards, put them into your hand, then shuffle.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "card": "Murkfiend Liege",
+  "csvid": 9828,
+  "recipes": [
+    {
+      "family": "hybrid_counter_payment",
+      "version": 2,
+      "params": {
+        "oracle_id": "61d28182-498f-4bbc-bb7a-c5e1ef872dda",
+        "type_line": "Creature — Horror",
+        "mana_cost": "{2}{G/U}{G/U}{G/U}",
+        "creature": true,
+        "payments": [
+          "{2}{U}{U}{U}",
+          "{2}{G}{U}{U}",
+          "{2}{G}{G}{U}",
+          "{2}{G}{G}{G}"
+        ]
+      },
+      "oracle_text": "Other green creatures you control get +1/+1.\nOther blue creatures you control get +1/+1.\nUntap all green and/or blue creatures you control during each other player's untap step.",
+      "variants": [
+        "split0_0",
+        "split0_1",
+        "split1_0",
+        "split1_1",
+        "split2_0",
+        "split2_1",
+        "split3_0",
+        "split3_1"
+      ]
+    }
+  ]
+}

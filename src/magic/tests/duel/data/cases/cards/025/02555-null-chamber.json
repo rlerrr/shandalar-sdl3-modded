@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Null Chamber",
+  "csvid": 2555,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "cb75aca6-dfc7-460d-b90c-80b7988f39a8",
+        "type_line": "World Enchantment",
+        "mana_cost": "{3}{W}"
+      },
+      "oracle_text": "As this enchantment enters, you and an opponent each choose a card name other than a basic land card name.\nSpells with the chosen names can't be cast and lands with the chosen names can't be played.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

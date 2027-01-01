@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "The First Eruption",
+  "csvid": 18534,
+  "recipes": [
+    {
+      "family": "saga_first_chapter",
+      "version": 2,
+      "params": {
+        "oracle_id": "df7a3868-4f03-452c-8307-1493977d42ef",
+        "mana_cost": "{2}{R}",
+        "type_line": "Enchantment — Saga"
+      },
+      "oracle_text": "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI — This Saga deals 1 damage to each creature without flying.\nII — Add {R}{R}.\nIII — Sacrifice a Mountain. If you do, this Saga deals 3 damage to each creature.",
+      "variants": [
+        "entry_0",
+        "entry_1",
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1"
+      ]
+    }
+  ]
+}

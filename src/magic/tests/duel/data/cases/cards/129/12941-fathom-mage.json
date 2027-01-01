@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Fathom Mage",
+  "csvid": 12941,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "93d0e129-e3b5-4aff-9e50-f34771ed00ff",
+        "type_line": "Creature — Human Wizard",
+        "mana_cost": "{2}{G}{U}"
+      },
+      "oracle_text": "Evolve (Whenever a creature you control enters, if that creature has greater power or toughness than this creature, put a +1/+1 counter on this creature.)\nWhenever a +1/+1 counter is put on this creature, you may draw a card.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

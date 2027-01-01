@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Ertai, the Corrupted",
+  "csvid": 5228,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "36934bd0-b275-4222-926c-b5a74cf0967d",
+        "mana_cost": "{2}{W}{U}{B}",
+        "type_line": "Legendary Creature — Phyrexian Human Wizard",
+        "power": "3",
+        "toughness": "4"
+      },
+      "oracle_text": "{U}, {T}, Sacrifice a creature or enchantment: Counter target spell.",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

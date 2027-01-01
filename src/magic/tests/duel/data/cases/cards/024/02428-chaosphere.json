@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Chaosphere",
+  "csvid": 2428,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "ed01d5d7-8f34-47b3-9ca8-d82c242d38b4",
+        "type_line": "World Enchantment",
+        "mana_cost": "{2}{R}"
+      },
+      "oracle_text": "Creatures with flying can block only creatures with flying.\nCreatures without flying have reach. (They can block creatures with flying.)",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

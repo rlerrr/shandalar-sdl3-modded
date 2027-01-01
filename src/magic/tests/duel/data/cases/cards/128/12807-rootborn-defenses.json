@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Rootborn Defenses",
+  "csvid": 12807,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "04046ae4-5c51-434b-930c-f3b1d348bf4b",
+        "type_line": "Instant",
+        "mana_cost": "{2}{W}"
+      },
+      "oracle_text": "Populate. Creatures you control gain indestructible until end of turn. (To populate, create a token that's a copy of a creature token you control.)",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

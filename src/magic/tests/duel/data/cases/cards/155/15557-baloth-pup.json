@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Baloth Pup",
+  "csvid": 15557,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "cb06cf58-3cc6-429a-9bb0-be4b1c53de30",
+        "type_line": "Creature — Beast",
+        "mana_cost": "{1}{G}"
+      },
+      "oracle_text": "This creature has trample as long as it has a +1/+1 counter on it.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

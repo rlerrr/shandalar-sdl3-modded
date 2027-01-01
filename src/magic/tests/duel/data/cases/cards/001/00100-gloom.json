@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Gloom",
+  "csvid": 100,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "4d022f53-b1fb-4071-afcc-0af3214fe604",
+        "type_line": "Enchantment",
+        "mana_cost": "{2}{B}"
+      },
+      "oracle_text": "White spells cost {3} more to cast.\nActivated abilities of white enchantments cost {3} more to activate.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

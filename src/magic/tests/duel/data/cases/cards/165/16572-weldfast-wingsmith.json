@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Weldfast Wingsmith",
+  "csvid": 16572,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "a05bcc3e-25d5-4111-820e-a097189afb7e",
+        "type_line": "Creature — Human Artificer",
+        "mana_cost": "{3}{U}"
+      },
+      "oracle_text": "Whenever an artifact you control enters, this creature gains flying until end of turn.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

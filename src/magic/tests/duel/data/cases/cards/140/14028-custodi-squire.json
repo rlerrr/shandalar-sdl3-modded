@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Custodi Squire",
+  "csvid": 14028,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "07c7193e-f591-4aee-a3cc-3a2c52a38f9b",
+        "type_line": "Creature \u2014 Spirit Cleric",
+        "power": "3",
+        "toughness": "3"
+      },
+      "oracle_text": "Flying\nWill of the council \u2014 When this creature enters, starting with you, each player votes for an artifact, creature, or enchantment card in your graveyard. Return each card with the most votes or tied for most votes to your hand.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

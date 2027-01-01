@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Bladewing's Thrall",
+  "csvid": 6482,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "f068a0f3-48bc-4d5d-be79-c23c0be11c27",
+        "type_line": "Creature — Zombie",
+        "mana_cost": "{2}{B}{B}"
+      },
+      "oracle_text": "This creature has flying as long as you control a Dragon.\nWhen a Dragon enters, you may return this card from your graveyard to the battlefield.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

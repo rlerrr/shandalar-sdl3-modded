@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Kalitas, Traitor of Ghet",
+  "csvid": 15623,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "e1cfd1cb-44a5-429f-a5c1-e6d29bad1c71",
+        "type_line": "Legendary Creature — Vampire Warrior",
+        "mana_cost": "{2}{B}{B}"
+      },
+      "oracle_text": "Lifelink\nIf a nontoken creature an opponent controls would die, instead exile that card and create a 2/2 black Zombie creature token.\n{2}{B}, Sacrifice another Vampire or Zombie: Put two +1/+1 counters on Kalitas.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

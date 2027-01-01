@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Lu Bu, Master-at-Arms",
+  "csvid": 4313,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "ff959f1f-0982-4761-a6b0-3044dff1d617",
+        "mana_cost": "{5}{R}",
+        "type_line": "Legendary Creature — Human Soldier Warrior",
+        "power": "4",
+        "toughness": "3"
+      },
+      "oracle_text": "Haste; horsemanship (This creature can't be blocked except by creatures with horsemanship.)",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

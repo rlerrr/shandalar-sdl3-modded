@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Orchard Elemental",
+  "csvid": 16466,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "189b7c2b-81df-41c3-94ae-6b32dbd48cec",
+        "type_line": "Creature — Elemental",
+        "mana_cost": "{5}{G}"
+      },
+      "oracle_text": "Council's dilemma — When this creature enters, starting with you, each player votes for sprout or harvest. Put two +1/+1 counters on this creature for each sprout vote. You gain 3 life for each harvest vote.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Akroma's Memorial",
+  "csvid": 1607,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "967e8b3f-8266-4d9a-a38b-d0e10184e1e4",
+        "type_line": "Legendary Artifact",
+        "mana_cost": "{7}"
+      },
+      "oracle_text": "Creatures you control have flying, first strike, vigilance, trample, haste, and protection from black and from red.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

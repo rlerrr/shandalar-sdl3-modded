@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Giant Trap Door Spider",
+  "csvid": 1948,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "2c87565b-3902-4b11-b894-6922f66008ba",
+        "mana_cost": "{1}{R}{G}",
+        "type_line": "Creature — Spider",
+        "power": "2",
+        "toughness": "3"
+      },
+      "oracle_text": "{1}{R}{G}, {T}: Exile this creature and target creature without flying that's attacking you.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

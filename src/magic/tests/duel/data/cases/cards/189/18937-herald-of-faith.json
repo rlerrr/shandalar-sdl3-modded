@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Herald of Faith",
+  "csvid": 18937,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "cb97da84-1d13-4795-b68a-2bf111a50067",
+        "type_line": "Creature \u2014 Angel",
+        "power": "4",
+        "toughness": "3"
+      },
+      "oracle_text": "Flying\nWhenever this creature attacks, you gain 2 life.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

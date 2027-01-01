@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Wonder",
+  "csvid": 6029,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "232284f7-c623-4895-9ab9-8b1a39926830",
+        "type_line": "Creature \u2014 Incarnation",
+        "power": "2",
+        "toughness": "2"
+      },
+      "oracle_text": "Flying\nAs long as this card is in your graveyard and you control an Island, creatures you control have flying.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

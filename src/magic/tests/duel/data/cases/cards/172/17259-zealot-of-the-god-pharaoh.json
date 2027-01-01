@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Zealot of the God-Pharaoh",
+  "csvid": 17259,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "2911d52f-7faf-455a-acdf-77269c9ee8ce",
+        "mana_cost": "{3}{R}",
+        "type_line": "Creature — Minotaur Archer",
+        "power": "4",
+        "toughness": "3"
+      },
+      "oracle_text": "{4}{R}: This creature deals 2 damage to target opponent or planeswalker.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

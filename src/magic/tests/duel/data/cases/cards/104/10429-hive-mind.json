@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Hive Mind",
+  "csvid": 10429,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "f97e405d-4c24-4d4d-9e19-e349c073113c",
+        "type_line": "Enchantment",
+        "mana_cost": "{5}{U}"
+      },
+      "oracle_text": "Whenever a player casts an instant or sorcery spell, each other player copies that spell. Each of those players may choose new targets for their copy.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

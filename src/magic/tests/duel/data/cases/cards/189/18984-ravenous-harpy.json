@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Ravenous Harpy",
+  "csvid": 18984,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "e9ccec56-ec2b-4ab8-b929-6e4795711db9",
+        "type_line": "Creature \u2014 Harpy",
+        "power": "1",
+        "toughness": "2"
+      },
+      "oracle_text": "Flying\n{1}, Sacrifice another creature: Put a +1/+1 counter on this creature.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

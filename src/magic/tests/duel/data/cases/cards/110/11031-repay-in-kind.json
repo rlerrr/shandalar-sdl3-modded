@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Repay in Kind",
+  "csvid": 11031,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "24b8177f-5697-4465-9305-cb84307972ae",
+        "type_line": "Sorcery",
+        "mana_cost": "{5}{B}{B}"
+      },
+      "oracle_text": "Each player's life total becomes the lowest life total among all players.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

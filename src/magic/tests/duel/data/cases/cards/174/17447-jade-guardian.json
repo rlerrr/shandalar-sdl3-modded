@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Jade Guardian",
+  "csvid": 17447,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "9128b952-bd36-4a3a-9566-34d999305991",
+        "type_line": "Creature — Merfolk Shaman",
+        "mana_cost": "{3}{G}"
+      },
+      "oracle_text": "Hexproof (This creature can't be the target of spells or abilities your opponents control.)\nWhen this creature enters, put a +1/+1 counter on target Merfolk you control.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

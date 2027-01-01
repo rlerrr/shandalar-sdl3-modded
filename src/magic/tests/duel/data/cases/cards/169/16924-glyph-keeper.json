@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Glyph Keeper",
+  "csvid": 16924,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "d22b7d4a-0ac7-4221-80fd-a47edad03b84",
+        "type_line": "Creature \u2014 Sphinx",
+        "power": "5",
+        "toughness": "3"
+      },
+      "oracle_text": "Flying\nWhenever this creature becomes the target of a spell or ability for the first time each turn, counter that spell or ability.\nEmbalm {5}{U}{U} ({5}{U}{U}, Exile this card from your graveyard: Create a token that's a copy of it, except it's a white Zombie Sphinx with no mana cost. Embalm only as a sorcery.)",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Chandra's Phoenix",
+  "csvid": 11789,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "65ddd04c-7207-4f6c-ae1b-c5e02a520a51",
+        "type_line": "Creature \u2014 Phoenix",
+        "power": "2",
+        "toughness": "2"
+      },
+      "oracle_text": "Flying\nHaste (This creature can attack and {T} as soon as it comes under your control.)\nWhenever an opponent is dealt damage by a red instant or sorcery spell you control or by a red planeswalker you control, return this card from your graveyard to your hand.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

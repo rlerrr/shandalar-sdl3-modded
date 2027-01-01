@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Diregraf Colossus",
+  "csvid": 15788,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "fd62ad01-601f-4250-bc2a-8ef3982e45c4",
+        "type_line": "Creature — Zombie Giant",
+        "mana_cost": "{2}{B}"
+      },
+      "oracle_text": "This creature enters with a +1/+1 counter on it for each Zombie card in your graveyard.\nWhenever you cast a Zombie spell, create a tapped 2/2 black Zombie creature token.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

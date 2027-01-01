@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Frontline Devastator",
+  "csvid": 17137,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "5ace15b8-f853-4c44-b9c7-d307367b612c",
+        "mana_cost": "{3}{R}",
+        "type_line": "Creature — Zombie Minotaur Warrior",
+        "power": "3",
+        "toughness": "3"
+      },
+      "oracle_text": "Afflict 2 (Whenever this creature becomes blocked, defending player loses 2 life.)\n{1}{R}: This creature gets +1/+0 until end of turn.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

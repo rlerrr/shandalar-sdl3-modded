@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Blood Mist",
+  "csvid": 16036,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "22188333-69b6-4685-b96b-b8a102ad5531",
+        "mana_cost": "{3}{R}",
+        "type_line": "Enchantment",
+        "survives_destroy": false
+      },
+      "oracle_text": "At the beginning of combat on your turn, target creature you control gains double strike until end of turn.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

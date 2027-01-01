@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Immortal Coil",
+  "csvid": 9988,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "c85fc672-12d8-4ab0-b18d-ccd590ac063c",
+        "type_line": "Artifact",
+        "mana_cost": "{2}{B}{B}"
+      },
+      "oracle_text": "{T}, Exile two cards from your graveyard: Draw a card.\nIf damage would be dealt to you, prevent that damage. Exile a card from your graveyard for each 1 damage prevented this way.\nWhen there are no cards in your graveyard, you lose the game.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

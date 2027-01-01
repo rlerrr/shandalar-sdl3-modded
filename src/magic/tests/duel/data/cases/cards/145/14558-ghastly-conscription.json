@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Ghastly Conscription",
+  "csvid": 14558,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "3bf20e68-0e19-4242-bfba-a8a1bb244685",
+        "mana_cost": "{5}{B}{B}",
+        "target": "player",
+        "own": false
+      },
+      "oracle_text": "Exile all creature cards from target player's graveyard in a face-down pile, shuffle that pile, then manifest those cards. (To manifest a card, put it onto the battlefield face down as a 2/2 creature. Turn it face up any time for its mana cost if it's a creature card.)",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

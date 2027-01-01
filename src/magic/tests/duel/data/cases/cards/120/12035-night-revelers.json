@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Night Revelers",
+  "csvid": 12035,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "56697773-8a04-49b6-8327-895e972da7e7",
+        "type_line": "Creature — Vampire",
+        "mana_cost": "{4}{R}"
+      },
+      "oracle_text": "This creature has haste as long as an opponent controls a Human.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

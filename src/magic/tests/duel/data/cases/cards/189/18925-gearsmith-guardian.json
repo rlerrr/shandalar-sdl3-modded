@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Gearsmith Guardian",
+  "csvid": 18925,
+  "recipes": [
+    {
+      "family": "conditional_stats_control",
+      "version": 2,
+      "params": {
+        "oracle_id": "0c0f7092-3fe6-4a6e-8b4e-803810b43e50",
+        "mana_cost": "{5}",
+        "power": 3,
+        "toughness": 5,
+        "witnesses": [
+          [
+            "Air Elemental",
+            2,
+            0
+          ]
+        ]
+      },
+      "oracle_text": "This creature gets +2/+0 as long as you control a blue creature.",
+      "variants": [
+        "0_own_0",
+        "0_own_1",
+        "0_opposing_0",
+        "0_opposing_1"
+      ]
+    }
+  ]
+}

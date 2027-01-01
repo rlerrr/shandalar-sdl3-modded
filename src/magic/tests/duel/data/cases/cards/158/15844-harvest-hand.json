@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Harvest Hand",
+  "csvid": 15844,
+  "recipes": [
+    {
+      "family": "front_face_zones",
+      "version": 2,
+      "params": {
+        "oracle_id": "ffd3c928-af42-4d69-8d22-a4c72f93b1c7",
+        "front": "Harvest Hand",
+        "type_line": "Artifact Creature — Scarecrow",
+        "mana_cost": "{3}",
+        "power": "2",
+        "toughness": "2",
+        "counter": "exclude",
+        "removal": true
+      },
+      "oracle_text": "When this creature dies, return it to the battlefield transformed under your control.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1",
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

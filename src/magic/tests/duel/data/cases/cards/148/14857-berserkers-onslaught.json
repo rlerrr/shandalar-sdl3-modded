@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Berserkers' Onslaught",
+  "csvid": 14857,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "85d2948c-1a79-418d-80c4-bc1012a4d313",
+        "mana_cost": "{3}{R}{R}",
+        "type_line": "Enchantment",
+        "survives_destroy": false
+      },
+      "oracle_text": "Attacking creatures you control have double strike.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

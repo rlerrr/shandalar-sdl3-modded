@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Senate Guildmage",
+  "csvid": 19733,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "76f1cc7a-084e-410d-92cb-b8f6ab8da4e9",
+        "mana_cost": "{W}{U}",
+        "type_line": "Creature — Human Wizard",
+        "power": "2",
+        "toughness": "2"
+      },
+      "oracle_text": "{W}, {T}: You gain 2 life.\n{U}, {T}: Draw a card, then discard a card.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

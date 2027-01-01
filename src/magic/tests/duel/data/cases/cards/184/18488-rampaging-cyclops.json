@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Rampaging Cyclops",
+  "csvid": 18488,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "cee8ad22-12a7-4da6-a7d9-e205ada16489",
+        "type_line": "Creature — Cyclops",
+        "mana_cost": "{3}{R}"
+      },
+      "oracle_text": "This creature gets -2/-0 as long as two or more creatures are blocking it.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Shocker",
+  "csvid": 3277,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "8981d1d1-e102-4a3d-96ad-3904c83d1611",
+        "mana_cost": "{1}{R}",
+        "type_line": "Creature — Insect",
+        "power": "1",
+        "toughness": "1"
+      },
+      "oracle_text": "Whenever this creature deals damage to a player, that player discards all the cards in their hand, then draws that many cards.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

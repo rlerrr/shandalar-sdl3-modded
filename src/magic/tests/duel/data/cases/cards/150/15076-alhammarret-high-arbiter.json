@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Alhammarret, High Arbiter",
+  "csvid": 15076,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "c2531360-61f8-4edc-886b-408811a0639d",
+        "type_line": "Legendary Creature \u2014 Sphinx",
+        "power": "5",
+        "toughness": "5"
+      },
+      "oracle_text": "Flying\nAs Alhammarret enters, each opponent reveals their hand. You choose the name of a nonland card revealed this way.\nYour opponents can't cast spells with the chosen name (as long as this creature is on the battlefield).",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Earl of Squirrel",
+  "csvid": 17954,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "edc4d1fb-f482-4f2b-985e-1e4d5941e574",
+        "type_line": "Creature — Squirrel Noble Advisor",
+        "mana_cost": "{4}{G}{G}"
+      },
+      "oracle_text": "Squirrellink (Damage dealt by this creature also causes you to create that many 1/1 green Squirrel creature tokens.)\nCreature tokens you control are Squirrels in addition to their other creature types.\nOther Squirrels you control get +1/+1.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

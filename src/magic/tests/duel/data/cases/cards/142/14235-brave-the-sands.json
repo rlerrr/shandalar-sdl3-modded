@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Brave the Sands",
+  "csvid": 14235,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "4e89bd75-f59d-4f08-be51-5660fbbba3c2",
+        "type_line": "Enchantment",
+        "mana_cost": "{1}{W}"
+      },
+      "oracle_text": "Creatures you control have vigilance.\nEach creature you control can block an additional creature each combat.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

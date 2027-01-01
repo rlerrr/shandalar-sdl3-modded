@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Dwarven Armorer",
+  "csvid": 1763,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "5bbd27b1-0afd-4d98-a73c-c348c8f08625",
+        "mana_cost": "{R}",
+        "type_line": "Creature — Dwarf",
+        "power": "0",
+        "toughness": "2"
+      },
+      "oracle_text": "{R}, {T}, Discard a card: Put a +0/+1 counter or a +1/+0 counter on target creature.",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

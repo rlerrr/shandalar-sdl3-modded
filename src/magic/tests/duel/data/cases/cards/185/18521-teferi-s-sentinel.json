@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Teferi's Sentinel",
+  "csvid": 18521,
+  "recipes": [
+    {
+      "family": "conditional_stats_control",
+      "version": 2,
+      "params": {
+        "oracle_id": "bf24c063-dd9a-4381-b94e-682b0cb0c03d",
+        "mana_cost": "{5}",
+        "power": 2,
+        "toughness": 6,
+        "witnesses": [
+          [
+            "Teferi, Temporal Archmage",
+            4,
+            0
+          ]
+        ]
+      },
+      "oracle_text": "As long as you control a Teferi planeswalker, this creature gets +4/+0.",
+      "variants": [
+        "0_own_0",
+        "0_own_1",
+        "0_opposing_0",
+        "0_opposing_1"
+      ]
+    }
+  ]
+}

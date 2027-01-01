@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Ballot Broker",
+  "csvid": 16294,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "e8df915f-f509-4c6c-9261-a5a16c3f06c5",
+        "mana_cost": "{2}{W}",
+        "type_line": "Creature — Human Advisor",
+        "power": "2",
+        "toughness": "3"
+      },
+      "oracle_text": "While voting, you may vote an additional time. (The votes can be for different choices or for the same choice.)",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

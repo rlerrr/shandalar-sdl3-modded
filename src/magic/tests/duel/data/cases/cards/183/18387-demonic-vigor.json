@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Demonic Vigor",
+  "csvid": 18387,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "00cb93a8-5d33-4c6a-9e2a-4b3560f76f3f",
+        "mana_cost": "{B}",
+        "target": "Grizzly Bears",
+        "own": false
+      },
+      "oracle_text": "Enchant creature\nEnchanted creature gets +1/+1.\nWhen enchanted creature dies, return that card to its owner's hand.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

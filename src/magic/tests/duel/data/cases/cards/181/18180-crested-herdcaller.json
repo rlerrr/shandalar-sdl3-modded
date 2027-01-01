@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Crested Herdcaller",
+  "csvid": 18180,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "86c0ddaa-6926-450d-949a-6c89f43c71c2",
+        "type_line": "Creature \u2014 Dinosaur",
+        "power": "3",
+        "toughness": "3",
+        "keyword": "trample"
+      },
+      "oracle_text": "Trample\nWhen this creature enters, create a 3/3 green Dinosaur creature token with trample.",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

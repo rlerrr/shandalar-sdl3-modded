@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Khorvath Brightflame",
+  "csvid": 18605,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "b96b1341-0c15-4816-be2d-5cc98b2afb63",
+        "type_line": "Legendary Creature \u2014 Dragon",
+        "power": "3",
+        "toughness": "4",
+        "keyword": "haste"
+      },
+      "oracle_text": "Partner with Sylvia Brightspear (When this creature enters, target player may put Sylvia into their hand from their library, then shuffle.)\nFlying, haste\nKnights your team controls have flying and haste.",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

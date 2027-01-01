@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Frontier Mastodon",
+  "csvid": 14554,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "ae81040b-572d-4906-bacc-e7bae16e1130",
+        "type_line": "Creature — Elephant",
+        "mana_cost": "{2}{G}"
+      },
+      "oracle_text": "Ferocious — This creature enters with a +1/+1 counter on it if you control a creature with power 4 or greater.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

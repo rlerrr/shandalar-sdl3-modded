@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "card": "Karn Liberated",
+  "csvid": 11625,
+  "recipes": [
+    {
+      "family": "planeswalker_entry_damage",
+      "version": 2,
+      "params": {
+        "oracle_id": "0ca233f4-1b7f-4807-ab6e-2b1f5439b3db",
+        "type_line": "Legendary Planeswalker — Karn",
+        "mana_cost": "{7}",
+        "loyalty": "6"
+      },
+      "oracle_text": "+4: Target player exiles a card from their hand.\n−3: Exile target permanent.\n−14: Restart the game, leaving in exile all non-Aura permanent cards exiled with Karn. Then put those cards onto the battlefield under your control.",
+      "variants": [
+        "shock_0",
+        "shock_1",
+        "bolt_0",
+        "bolt_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Iona, Shield of Emeria",
+  "csvid": 10571,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "5e816472-561d-43d1-ad28-80a829e2a91a",
+        "type_line": "Legendary Creature — Angel",
+        "mana_cost": "{6}{W}{W}{W}"
+      },
+      "oracle_text": "Flying\nAs Iona enters, choose a color.\nYour opponents can't cast spells of the chosen color.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

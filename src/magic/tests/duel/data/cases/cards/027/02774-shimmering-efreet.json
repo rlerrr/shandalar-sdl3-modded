@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Shimmering Efreet",
+  "csvid": 2774,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "34f52d00-301d-4065-a86b-8393b4c6e99d",
+        "type_line": "Creature \u2014 Efreet",
+        "power": "2",
+        "toughness": "2"
+      },
+      "oracle_text": "Flying\nPhasing (This phases in or out before you untap during each of your untap steps. While it's phased out, it's treated as though it doesn't exist.)\nWhenever this creature phases in, target creature phases out. (It phases in before its controller untaps during their next untap step.)",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

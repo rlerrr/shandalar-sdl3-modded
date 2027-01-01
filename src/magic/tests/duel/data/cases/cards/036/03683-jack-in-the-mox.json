@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Jack-in-the-Mox",
+  "csvid": 3683,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "86c3c5b5-fdc0-4562-ba7b-be84f6b027b6",
+        "type_line": "Artifact",
+        "mana_cost": "{0}"
+      },
+      "oracle_text": "{T}: Roll a six-sided die. This ability has the indicated effect.\n1 — Sacrifice this artifact and you lose 5 life.\n2 — Add {W}.\n3 — Add {U}.\n4 — Add {B}.\n5 — Add {R}.\n6 — Add {G}.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

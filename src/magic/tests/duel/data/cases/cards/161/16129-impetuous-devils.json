@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Impetuous Devils",
+  "csvid": 16129,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "01add64a-205d-4c0e-a393-89e7a1a0ea44",
+        "mana_cost": "{2}{R}{R}",
+        "type_line": "Creature — Devil",
+        "power": "6",
+        "toughness": "1"
+      },
+      "oracle_text": "Trample, haste\nWhen this creature attacks, up to one target creature defending player controls blocks it this combat if able.\nAt the beginning of the end step, sacrifice this creature.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

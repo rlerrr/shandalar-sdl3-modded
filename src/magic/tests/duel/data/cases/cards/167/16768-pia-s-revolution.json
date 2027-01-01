@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Pia's Revolution",
+  "csvid": 16768,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "edce515d-828e-49ae-8651-6d14f7470a62",
+        "type_line": "Enchantment",
+        "mana_cost": "{2}{R}"
+      },
+      "oracle_text": "Whenever a nontoken artifact is put into your graveyard from the battlefield, return that card to your hand unless target opponent has this enchantment deal 3 damage to them.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

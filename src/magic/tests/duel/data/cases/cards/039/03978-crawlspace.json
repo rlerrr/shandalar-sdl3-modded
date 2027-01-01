@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Crawlspace",
+  "csvid": 3978,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "2296370c-fe34-4df6-92a5-260f1634bede",
+        "mana_cost": "{3}",
+        "type_line": "Artifact",
+        "survives_destroy": false
+      },
+      "oracle_text": "No more than two creatures can attack you each combat.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

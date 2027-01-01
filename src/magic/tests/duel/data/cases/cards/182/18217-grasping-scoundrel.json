@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Grasping Scoundrel",
+  "csvid": 18217,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "d8c3298f-da96-46ee-8b46-ce1d0df95f62",
+        "type_line": "Creature — Human Pirate",
+        "mana_cost": "{B}"
+      },
+      "oracle_text": "This creature gets +1/+0 as long as it's attacking.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

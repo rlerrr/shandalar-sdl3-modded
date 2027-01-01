@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "card": "Kiora, the Crashing Wave",
+  "csvid": 13741,
+  "recipes": [
+    {
+      "family": "planeswalker_entry_damage",
+      "version": 2,
+      "params": {
+        "oracle_id": "58cc2097-f4b4-4695-9076-78666050cdb6",
+        "type_line": "Legendary Planeswalker — Kiora",
+        "mana_cost": "{2}{G}{U}",
+        "loyalty": "2"
+      },
+      "oracle_text": "+1: Until your next turn, prevent all damage that would be dealt to and dealt by target permanent an opponent controls.\n−1: Draw a card. You may play an additional land this turn.\n−5: You get an emblem with \"At the beginning of your end step, create a 9/9 blue Kraken creature token.\"",
+      "variants": [
+        "shock_0",
+        "shock_1",
+        "bolt_0",
+        "bolt_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

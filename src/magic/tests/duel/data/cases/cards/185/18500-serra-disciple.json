@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Serra Disciple",
+  "csvid": 18500,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "0f052d9f-5a40-4eb9-9d8a-e01dec1db191",
+        "type_line": "Creature \u2014 Bird Cleric",
+        "power": "1",
+        "toughness": "1",
+        "keyword": "first strike"
+      },
+      "oracle_text": "Flying, first strike\nWhenever you cast a historic spell, this creature gets +1/+1 until end of turn. (Artifacts, legendaries, and Sagas are historic.)",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

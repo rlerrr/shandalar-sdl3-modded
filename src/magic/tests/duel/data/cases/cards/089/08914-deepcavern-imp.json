@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Deepcavern Imp",
+  "csvid": 8914,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "1f295f2f-969a-4b82-98d1-7fe307ec83a7",
+        "type_line": "Creature \u2014 Imp Rebel",
+        "power": "2",
+        "toughness": "2"
+      },
+      "oracle_text": "Flying, haste\nEcho\u2014Discard a card. (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

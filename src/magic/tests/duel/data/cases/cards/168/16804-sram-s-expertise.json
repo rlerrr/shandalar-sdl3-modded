@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Sram's Expertise",
+  "csvid": 16804,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "5cd17347-5558-46f9-b8bb-ae5deeb1f229",
+        "type_line": "Sorcery",
+        "mana_cost": "{2}{W}{W}"
+      },
+      "oracle_text": "Create three 1/1 colorless Servo artifact creature tokens.\nYou may cast a spell with mana value 3 or less from your hand without paying its mana cost.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

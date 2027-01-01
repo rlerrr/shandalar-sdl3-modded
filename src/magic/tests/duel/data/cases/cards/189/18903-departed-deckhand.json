@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Departed Deckhand",
+  "csvid": 18903,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "a620a765-97ba-4687-acfd-4dec7da75d9f",
+        "type_line": "Creature — Spirit Pirate",
+        "mana_cost": "{1}{U}"
+      },
+      "oracle_text": "When this creature becomes the target of a spell, sacrifice it.\nThis creature can't be blocked except by Spirits.\n{3}{U}: Another target creature you control can't be blocked this turn except by Spirits.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

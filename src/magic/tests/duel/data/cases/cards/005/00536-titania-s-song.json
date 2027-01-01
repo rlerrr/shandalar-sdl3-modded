@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Titania's Song",
+  "csvid": 536,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "30ac0f06-3dd3-4827-8136-4cf8adbf9b12",
+        "type_line": "Enchantment",
+        "mana_cost": "{3}{G}"
+      },
+      "oracle_text": "Each noncreature artifact loses all abilities and becomes an artifact creature with power and toughness each equal to its mana value. If this enchantment leaves the battlefield, this effect continues until end of turn.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

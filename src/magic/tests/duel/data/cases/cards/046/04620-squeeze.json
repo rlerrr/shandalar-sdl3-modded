@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Squeeze",
+  "csvid": 4620,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "e18d8326-c3c3-43c2-ac13-6861c0ef3888",
+        "type_line": "Enchantment",
+        "mana_cost": "{3}{U}"
+      },
+      "oracle_text": "Sorcery spells cost {3} more to cast.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

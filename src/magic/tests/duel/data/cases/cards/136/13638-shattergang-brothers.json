@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Shattergang Brothers",
+  "csvid": 13638,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "7fb63d9a-8d90-4b43-8390-924de2d7e32c",
+        "mana_cost": "{1}{B}{R}{G}",
+        "type_line": "Legendary Creature — Goblin Artificer",
+        "power": "3",
+        "toughness": "3"
+      },
+      "oracle_text": "{2}{B}, Sacrifice a creature: Each other player sacrifices a creature.\n{2}{R}, Sacrifice an artifact: Each other player sacrifices an artifact.\n{2}{G}, Sacrifice an enchantment: Each other player sacrifices an enchantment.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

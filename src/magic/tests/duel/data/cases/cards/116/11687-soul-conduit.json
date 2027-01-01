@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Soul Conduit",
+  "csvid": 11687,
+  "recipes": [
+    {
+      "family": "tap_ability_access",
+      "version": 2,
+      "params": {
+        "oracle_id": "b48befc5-a9f2-4a64-a16d-c883b034ea9c",
+        "type_line": "Artifact",
+        "ability": "{6}, {T}: Two target players exchange life totals."
+      },
+      "oracle_text": "{6}, {T}: Two target players exchange life totals.",
+      "variants": [
+        "matrix_0",
+        "matrix_1",
+        "tapped_0",
+        "tapped_1",
+        "short_0",
+        "short_1"
+      ]
+    }
+  ]
+}

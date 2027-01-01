@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Stoic Angel",
+  "csvid": 1224,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "b50c865b-705f-489e-9ffc-ba8060ba262f",
+        "type_line": "Creature \u2014 Angel",
+        "power": "3",
+        "toughness": "4"
+      },
+      "oracle_text": "Flying, vigilance\nPlayers can't untap more than one creature during their untap steps.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

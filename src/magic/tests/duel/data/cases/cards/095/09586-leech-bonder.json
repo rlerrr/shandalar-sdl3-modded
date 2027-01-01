@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Leech Bonder",
+  "csvid": 9586,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "3f03d0e6-c7c0-484c-bb65-b8cbf0bd802b",
+        "type_line": "Creature — Merfolk Soldier",
+        "mana_cost": "{2}{U}"
+      },
+      "oracle_text": "This creature enters with two -1/-1 counters on it.\n{U}, {Q}: Move a counter from target creature onto a second target creature. ({Q} is the untap symbol.)",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

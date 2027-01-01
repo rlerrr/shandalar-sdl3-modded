@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Eidolon of Rhetoric",
+  "csvid": 13881,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "33017203-233e-498e-806e-94b1dccf5c35",
+        "type_line": "Enchantment Creature — Spirit",
+        "mana_cost": "{2}{W}"
+      },
+      "oracle_text": "Each player can't cast more than one spell each turn.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

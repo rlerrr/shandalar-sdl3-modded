@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Tetzimoc, Primal Death",
+  "csvid": 18313,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "7565c101-a479-4812-9d18-63918084bfca",
+        "type_line": "Legendary Creature \u2014 Elder Dinosaur",
+        "power": "6",
+        "toughness": "6",
+        "keyword": "deathtouch"
+      },
+      "oracle_text": "Deathtouch\n{B}, Reveal this card from your hand: Put a prey counter on target creature. Activate only during your turn.\nWhen Tetzimoc enters, destroy each creature your opponents control with a prey counter on it.",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

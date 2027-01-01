@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Fell Flagship",
+  "csvid": 17412,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "e5afa88a-8bde-47fe-a890-3759f807360f",
+        "type_line": "Artifact — Vehicle",
+        "mana_cost": "{3}"
+      },
+      "oracle_text": "Pirates you control get +1/+0.\nWhenever this Vehicle deals combat damage to a player, that player discards a card.\nCrew 3 (Tap any number of creatures you control with total power 3 or more: This Vehicle becomes an artifact creature until end of turn.)",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

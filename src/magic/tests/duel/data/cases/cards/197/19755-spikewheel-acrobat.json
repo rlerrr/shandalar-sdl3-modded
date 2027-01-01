@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Spikewheel Acrobat",
+  "csvid": 19755,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "e9b403db-8981-440f-a451-aa77ae3cf006",
+        "mana_cost": "{3}{R}",
+        "type_line": "Creature — Human Rogue",
+        "power": "5",
+        "toughness": "2"
+      },
+      "oracle_text": "Spectacle {2}{R} (You may cast this spell for its spectacle cost rather than its mana cost if an opponent lost life this turn.)",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

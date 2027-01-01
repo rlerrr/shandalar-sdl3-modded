@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Undercity Scavenger",
+  "csvid": 19784,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "5146ae31-9578-46e3-be78-eb90e4ba48cd",
+        "type_line": "Creature — Ogre Warrior",
+        "mana_cost": "{3}{B}"
+      },
+      "oracle_text": "When this creature enters, you may sacrifice another creature. If you do, put two +1/+1 counters on this creature, then scry 2.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

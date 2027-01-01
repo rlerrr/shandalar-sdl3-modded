@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Thran Weaponry",
+  "csvid": 4071,
+  "recipes": [
+    {
+      "family": "tap_ability_access",
+      "version": 2,
+      "params": {
+        "oracle_id": "1af303ef-dd76-4684-97a1-355b7eee53e4",
+        "type_line": "Artifact",
+        "ability": "{2}, {T}: All creatures get +2/+2 for as long as this artifact remains tapped."
+      },
+      "oracle_text": "Echo {4} (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)\nYou may choose not to untap this artifact during your untap step.\n{2}, {T}: All creatures get +2/+2 for as long as this artifact remains tapped.",
+      "variants": [
+        "matrix_0",
+        "matrix_1",
+        "tapped_0",
+        "tapped_1",
+        "short_0",
+        "short_1"
+      ]
+    }
+  ]
+}

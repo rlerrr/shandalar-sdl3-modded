@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Drudge Sentinel",
+  "csvid": 18392,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "71ecb454-3598-4860-bba1-b3932f906171",
+        "mana_cost": "{2}{B}",
+        "type_line": "Creature — Skeleton Warrior",
+        "power": "2",
+        "toughness": "1"
+      },
+      "oracle_text": "{3}: Tap this creature. It gains indestructible until end of turn. (Damage and effects that say \"destroy\" don't destroy it.)",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

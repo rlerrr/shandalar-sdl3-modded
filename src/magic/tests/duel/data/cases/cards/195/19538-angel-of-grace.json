@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Angel of Grace",
+  "csvid": 19538,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "fcfcac6b-6d26-4ffe-ae9e-b0ee7fa49787",
+        "type_line": "Creature — Angel",
+        "mana_cost": "{3}{W}{W}"
+      },
+      "oracle_text": "Flash\nFlying\nWhen this creature enters, until end of turn, damage that would reduce your life total to less than 1 reduces it to 1 instead.\n{4}{W}{W}, Exile this card from your graveyard: Your life total becomes 10.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

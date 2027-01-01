@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Diminishing Returns",
+  "csvid": 2271,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "f9b02a7c-c122-4282-90e2-81fcfa663193",
+        "type_line": "Sorcery",
+        "mana_cost": "{2}{U}{U}"
+      },
+      "oracle_text": "Each player shuffles their hand and graveyard into their library. You exile the top ten cards of your library. Then each player draws up to seven cards.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

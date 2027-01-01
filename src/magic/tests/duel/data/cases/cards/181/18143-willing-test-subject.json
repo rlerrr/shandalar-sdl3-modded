@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Willing Test Subject",
+  "csvid": 18143,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "a1630207-a661-40c4-8164-367a24dd92f0",
+        "type_line": "Creature — Spider Monkey Scientist",
+        "mana_cost": "{2}{G}"
+      },
+      "oracle_text": "Reach\nWhenever you roll a 4 or higher on a die, put a +1/+1 counter on this creature.\n{6}: Roll a six-sided die.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

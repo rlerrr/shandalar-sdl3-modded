@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Remorseless Punishment",
+  "csvid": 15668,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "42e07167-b490-46ad-9b5c-b483a4bb64e3",
+        "mana_cost": "{3}{B}{B}",
+        "target": "player",
+        "own": false
+      },
+      "oracle_text": "Target opponent loses 5 life unless that player discards two cards or sacrifices a creature or planeswalker of their choice. Repeat this process once.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

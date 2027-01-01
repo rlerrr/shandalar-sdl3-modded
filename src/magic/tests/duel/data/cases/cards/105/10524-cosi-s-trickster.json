@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Cosi's Trickster",
+  "csvid": 10524,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "372633d9-ac74-4630-a1ae-a1906bb2aed0",
+        "mana_cost": "{U}",
+        "type_line": "Creature — Merfolk Wizard",
+        "power": "1",
+        "toughness": "1"
+      },
+      "oracle_text": "Whenever an opponent shuffles their library, you may put a +1/+1 counter on this creature.",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

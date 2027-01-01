@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Bonded Horncrest",
+  "csvid": 17358,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "bf71c210-8fef-4eda-a943-8c52cbae6159",
+        "mana_cost": "{3}{R}",
+        "type_line": "Creature — Dinosaur",
+        "power": "5",
+        "toughness": "5"
+      },
+      "oracle_text": "This creature can't attack or block alone.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

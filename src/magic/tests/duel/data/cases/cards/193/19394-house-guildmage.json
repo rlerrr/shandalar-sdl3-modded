@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "House Guildmage",
+  "csvid": 19394,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "257cc8e9-55b4-4510-9d1f-5df8c1ae2061",
+        "mana_cost": "{U}{B}",
+        "type_line": "Creature — Human Wizard",
+        "power": "2",
+        "toughness": "2"
+      },
+      "oracle_text": "{1}{U}, {T}: Target creature doesn't untap during its controller's next untap step.\n{2}{B}, {T}: Surveil 2. (Look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Leyline of Singularity",
+  "csvid": 8083,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "bc9f159b-984d-4b9f-8904-b38b5cb79636",
+        "type_line": "Enchantment",
+        "mana_cost": "{2}{U}{U}"
+      },
+      "oracle_text": "If this card is in your opening hand, you may begin the game with it on the battlefield.\nAll nonland permanents are legendary.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

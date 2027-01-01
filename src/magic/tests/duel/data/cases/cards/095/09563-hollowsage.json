@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Hollowsage",
+  "csvid": 9563,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "4e1efd99-8bfc-4650-a430-a754578facbd",
+        "mana_cost": "{3}{B}",
+        "type_line": "Creature — Merfolk Wizard",
+        "power": "2",
+        "toughness": "2"
+      },
+      "oracle_text": "Whenever this creature becomes untapped, you may have target player discard a card.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

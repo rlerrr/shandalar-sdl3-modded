@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Falling Star",
+  "csvid": 632,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "f5ca7b13-8003-4361-b827-7095c89f2750",
+        "type_line": "Sorcery",
+        "mana_cost": "{2}{R}"
+      },
+      "oracle_text": "Flip Falling Star onto the playing area from a height of at least one foot. Falling Star deals 3 damage to each creature it lands on. Tap all creatures dealt damage by Falling Star. If Falling Star doesn't turn completely over at least once during the flip, it has no effect.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

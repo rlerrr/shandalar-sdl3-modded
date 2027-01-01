@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Balduvian Conjurer",
+  "csvid": 1864,
+  "recipes": [
+    {
+      "family": "tap_ability_access",
+      "version": 2,
+      "params": {
+        "oracle_id": "3eb21641-90e1-4865-b7be-a21d52b7b56b",
+        "type_line": "Creature \u2014 Human Wizard",
+        "ability": "{T}: Target snow land becomes a 2/2 creature until end of turn. It's still a land."
+      },
+      "oracle_text": "{T}: Target snow land becomes a 2/2 creature until end of turn. It's still a land.",
+      "variants": [
+        "matrix_0",
+        "matrix_1",
+        "tapped_0",
+        "tapped_1",
+        "fresh_0",
+        "fresh_1"
+      ]
+    }
+  ]
+}

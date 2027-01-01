@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Ivorytusk Fortress",
+  "csvid": 14293,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "10ae7744-5f98-4d6f-993a-ffb2a34b23e7",
+        "mana_cost": "{2}{W}{B}{G}",
+        "type_line": "Creature — Elephant",
+        "power": "5",
+        "toughness": "7"
+      },
+      "oracle_text": "Untap each creature you control with a +1/+1 counter on it during each other player's untap step.",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Oath of Gideon",
+  "csvid": 15651,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "ea168acc-22a1-4ba5-affd-fb813b93535a",
+        "type_line": "Legendary Enchantment",
+        "mana_cost": "{2}{W}"
+      },
+      "oracle_text": "When Oath of Gideon enters, create two 1/1 white Kor Ally creature tokens.\nEach planeswalker you control enters with an additional loyalty counter on it.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

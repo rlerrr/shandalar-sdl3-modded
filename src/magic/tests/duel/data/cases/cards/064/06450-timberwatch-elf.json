@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Timberwatch Elf",
+  "csvid": 6450,
+  "recipes": [
+    {
+      "family": "tap_ability_access",
+      "version": 2,
+      "params": {
+        "oracle_id": "50cee3ac-cba0-4abb-babf-de1928b1590e",
+        "type_line": "Creature \u2014 Elf",
+        "ability": "{T}: Target creature gets +X/+X until end of turn, where X is the number of Elves on the battlefield."
+      },
+      "oracle_text": "{T}: Target creature gets +X/+X until end of turn, where X is the number of Elves on the battlefield.",
+      "variants": [
+        "matrix_0",
+        "matrix_1",
+        "tapped_0",
+        "tapped_1",
+        "fresh_0",
+        "fresh_1"
+      ]
+    }
+  ]
+}

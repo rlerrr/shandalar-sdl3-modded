@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "card": "Garruk, Caller of Beasts",
+  "csvid": 13291,
+  "recipes": [
+    {
+      "family": "planeswalker_entry_damage",
+      "version": 2,
+      "params": {
+        "oracle_id": "8e2fbc26-5373-4fd7-8e9e-41af5bb9ff18",
+        "type_line": "Legendary Planeswalker — Garruk",
+        "mana_cost": "{4}{G}{G}",
+        "loyalty": "4"
+      },
+      "oracle_text": "+1: Reveal the top five cards of your library. Put all creature cards revealed this way into your hand and the rest on the bottom of your library in any order.\n−3: You may put a green creature card from your hand onto the battlefield.\n−7: You get an emblem with \"Whenever you cast a creature spell, you may search your library for a creature card, put it onto the battlefield, then shuffle.\"",
+      "variants": [
+        "shock_0",
+        "shock_1",
+        "bolt_0",
+        "bolt_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

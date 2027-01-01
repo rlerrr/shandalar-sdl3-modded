@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Devotee of Strength",
+  "csvid": 17118,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "a6d8f944-f516-49d7-9aa8-77b98e862d6a",
+        "mana_cost": "{2}{G}",
+        "type_line": "Creature — Snake Wizard",
+        "power": "3",
+        "toughness": "2"
+      },
+      "oracle_text": "{4}{G}: Target creature gets +2/+2 until end of turn.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Dinosaur Stampede",
+  "csvid": 17391,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "3d6af1ee-16d2-4b82-8d9f-6d956603a746",
+        "type_line": "Instant",
+        "mana_cost": "{2}{R}"
+      },
+      "oracle_text": "Attacking creatures get +2/+0 until end of turn. Dinosaurs you control gain trample until end of turn.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

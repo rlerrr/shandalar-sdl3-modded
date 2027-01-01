@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Pious Evangel",
+  "csvid": 15918,
+  "recipes": [
+    {
+      "family": "front_face_zones",
+      "version": 2,
+      "params": {
+        "oracle_id": "e2fc5069-374b-4feb-acd9-976ddf90e504",
+        "front": "Pious Evangel",
+        "type_line": "Creature — Human Cleric",
+        "mana_cost": "{2}{W}",
+        "power": "2",
+        "toughness": "2",
+        "counter": "exclude",
+        "removal": false
+      },
+      "oracle_text": "Whenever this creature or another creature you control enters, you gain 1 life.\n{2}, {T}, Sacrifice another permanent: Transform this creature.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

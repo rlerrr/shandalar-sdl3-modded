@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Riverwise Augur",
+  "csvid": 18278,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "eac79f15-3b63-457a-b6a8-f9237439c93c",
+        "type_line": "Creature — Merfolk Wizard",
+        "mana_cost": "{3}{U}"
+      },
+      "oracle_text": "When this creature enters, draw three cards, then put two cards from your hand on top of your library in any order.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

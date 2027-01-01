@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Tawnos, Urza's Apprentice",
+  "csvid": 19122,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "e835da40-f484-4d8b-98de-595cd23b51bc",
+        "type_line": "Legendary Creature \u2014 Human Artificer",
+        "power": "1",
+        "toughness": "3",
+        "keyword": "haste"
+      },
+      "oracle_text": "Haste\n{U}{R}, {T}: Copy target activated or triggered ability you control from an artifact source. You may choose new targets for the copy. (Mana abilities can't be targeted.)",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Nephalia Smuggler",
+  "csvid": 12434,
+  "recipes": [
+    {
+      "family": "tap_ability_access",
+      "version": 2,
+      "params": {
+        "oracle_id": "f96a2aa6-3259-4bb6-92cd-4d17215d04d0",
+        "type_line": "Creature \u2014 Human Rogue",
+        "ability": "{3}{U}, {T}: Exile another target creature you control, then return that card to the battlefield under your control."
+      },
+      "oracle_text": "{3}{U}, {T}: Exile another target creature you control, then return that card to the battlefield under your control.",
+      "variants": [
+        "matrix_0",
+        "matrix_1",
+        "tapped_0",
+        "tapped_1",
+        "fresh_0",
+        "fresh_1",
+        "short_0",
+        "short_1"
+      ]
+    }
+  ]
+}

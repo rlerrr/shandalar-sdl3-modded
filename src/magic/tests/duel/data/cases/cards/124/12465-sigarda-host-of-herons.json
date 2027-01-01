@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Sigarda, Host of Herons",
+  "csvid": 12465,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "e55104e2-4900-48de-b288-d3e6abd5e09e",
+        "type_line": "Legendary Creature \u2014 Angel",
+        "power": "5",
+        "toughness": "5"
+      },
+      "oracle_text": "Flying, hexproof\nSpells and abilities your opponents control can't cause you to sacrifice permanents.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

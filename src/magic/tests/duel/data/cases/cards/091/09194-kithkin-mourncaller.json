@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Kithkin Mourncaller",
+  "csvid": 9194,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "a21e773e-1f23-42af-a1bf-b92c84b7436e",
+        "mana_cost": "{2}{G}",
+        "type_line": "Creature — Kithkin Scout",
+        "power": "2",
+        "toughness": "2"
+      },
+      "oracle_text": "Whenever an attacking Kithkin or Elf is put into your graveyard from the battlefield, you may draw a card.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

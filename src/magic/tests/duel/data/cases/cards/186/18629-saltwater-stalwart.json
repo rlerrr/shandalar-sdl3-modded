@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Saltwater Stalwart",
+  "csvid": 18629,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "04472c4f-0df3-4de8-9cc2-882d95b822be",
+        "mana_cost": "{3}{U}",
+        "type_line": "Creature — Merfolk Warrior",
+        "power": "2",
+        "toughness": "4"
+      },
+      "oracle_text": "Whenever this creature deals damage to an opponent, target player draws a card.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

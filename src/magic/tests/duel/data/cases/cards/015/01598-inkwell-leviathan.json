@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Inkwell Leviathan",
+  "csvid": 1598,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "dbdd0963-b395-4cb8-ad9a-ed85a3e9f2e5",
+        "type_line": "Artifact Creature \u2014 Leviathan",
+        "power": "7",
+        "toughness": "11",
+        "keyword": "shroud"
+      },
+      "oracle_text": "Trample\nIslandwalk (This creature can't be blocked as long as defending player controls an Island.)\nShroud (This creature can't be the target of spells or abilities.)",
+      "variants": [
+        "friendly_0",
+        "friendly_1",
+        "opposing_0",
+        "opposing_1"
+      ]
+    }
+  ]
+}

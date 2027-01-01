@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Curse of Bounty",
+  "csvid": 17289,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "b6689782-08d8-48e1-a05d-cd040dfe85bc",
+        "mana_cost": "{1}{G}",
+        "target": "player",
+        "own": false
+      },
+      "oracle_text": "Enchant player\nWhenever enchanted player is attacked, untap all nonland permanents you control. Each opponent attacking that player untaps all nonland permanents they control.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

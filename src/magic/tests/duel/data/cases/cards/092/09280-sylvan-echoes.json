@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Sylvan Echoes",
+  "csvid": 9280,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "6d19e2bb-2e5f-4e55-bb86-de01ea35263d",
+        "type_line": "Enchantment",
+        "mana_cost": "{G}"
+      },
+      "oracle_text": "Whenever you clash and win, you may draw a card. (This ability triggers after the clash ends.)",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

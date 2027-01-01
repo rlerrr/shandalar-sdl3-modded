@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Trail of Mystery",
+  "csvid": 14412,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "0e09aaba-5c32-4a45-8a07-b69e873510ef",
+        "type_line": "Enchantment",
+        "mana_cost": "{1}{G}"
+      },
+      "oracle_text": "Whenever a face-down creature you control enters, you may search your library for a basic land card, reveal it, put it into your hand, then shuffle.\nWhenever a permanent you control is turned face up, if it's a creature, it gets +2/+2 until end of turn.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

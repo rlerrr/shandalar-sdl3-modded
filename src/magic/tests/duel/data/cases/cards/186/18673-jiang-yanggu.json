@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "card": "Jiang Yanggu",
+  "csvid": 18673,
+  "recipes": [
+    {
+      "family": "planeswalker_entry_damage",
+      "version": 2,
+      "params": {
+        "oracle_id": "b15c8f43-685d-4901-9cad-47bc6dc6346f",
+        "type_line": "Legendary Planeswalker — Yanggu",
+        "mana_cost": "{4}{G}",
+        "loyalty": "4"
+      },
+      "oracle_text": "+1: Target creature gets +2/+2 until end of turn.\n−1: If you don't control a creature named Mowu, create Mowu, a legendary 3/3 green Dog creature token.\n−5: Until end of turn, target creature gains trample and gets +X/+X, where X is the number of lands you control.",
+      "variants": [
+        "shock_0",
+        "shock_1",
+        "bolt_0",
+        "bolt_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

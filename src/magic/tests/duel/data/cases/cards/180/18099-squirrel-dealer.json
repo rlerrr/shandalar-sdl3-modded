@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Squirrel Dealer",
+  "csvid": 18099,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "82ee9fb6-d279-4eee-91e9-56c767e727a4",
+        "type_line": "Creature — Raccoon Lizard Bird",
+        "mana_cost": "{G}"
+      },
+      "oracle_text": "When this creature enters, ask a person outside the game \"Do you like Squirrels?\" If they do, create a 1/1 green Squirrel creature token.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

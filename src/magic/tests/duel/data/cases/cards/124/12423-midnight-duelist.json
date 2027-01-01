@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Midnight Duelist",
+  "csvid": 12423,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "e8e2e1e9-13a6-4cfd-b9ed-2080e984844d",
+        "type_line": "Creature — Human Soldier",
+        "mana_cost": "{W}"
+      },
+      "oracle_text": "Protection from Vampires",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

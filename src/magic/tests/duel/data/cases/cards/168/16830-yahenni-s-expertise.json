@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Yahenni's Expertise",
+  "csvid": 16830,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "692babfa-9b74-415e-a560-abae4ccb006b",
+        "type_line": "Sorcery",
+        "mana_cost": "{2}{B}{B}"
+      },
+      "oracle_text": "All creatures get -3/-3 until end of turn.\nYou may cast a spell with mana value 3 or less from your hand without paying its mana cost.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

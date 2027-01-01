@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Supreme Inquisitor",
+  "csvid": 6288,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "4460962e-c9cd-4cfd-b227-4278ee636206",
+        "mana_cost": "{3}{U}{U}",
+        "type_line": "Creature — Human Wizard",
+        "power": "1",
+        "toughness": "3"
+      },
+      "oracle_text": "Tap five untapped Wizards you control: Search target player's library for up to five cards and exile them. Then that player shuffles.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Damping Field",
+  "csvid": 489,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "6b2184ce-d6b1-411e-80ac-05a6e5993a39",
+        "mana_cost": "{2}{W}",
+        "type_line": "Enchantment",
+        "survives_destroy": false
+      },
+      "oracle_text": "Players can't untap more than one artifact during their untap steps.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

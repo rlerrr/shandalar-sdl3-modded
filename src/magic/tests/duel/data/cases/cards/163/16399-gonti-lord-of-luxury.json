@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Gonti, Lord of Luxury",
+  "csvid": 16399,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "d5be0ff6-39d9-4f9f-a028-e62dc38463f2",
+        "type_line": "Legendary Creature — Aetherborn Rogue",
+        "mana_cost": "{2}{B}{B}"
+      },
+      "oracle_text": "Deathtouch\nWhen Gonti enters, look at the top four cards of target opponent's library, exile one of them face down, then put the rest on the bottom of that library in a random order. You may cast that card for as long as it remains exiled, and mana of any type can be spent to cast that spell.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Lotus Vale",
+  "csvid": 3002,
+  "recipes": [
+    {
+      "family": "land_play_limits",
+      "version": 2,
+      "params": {
+        "oracle_id": "01fc5bb3-ebd7-4ab4-8aef-2ece1e1d9b7c",
+        "type_line": "Land",
+        "tapped": false,
+        "sacrifice": true,
+        "gain": 0
+      },
+      "oracle_text": "If this land would enter, sacrifice two untapped lands instead. If you do, put this land onto the battlefield. If you don't, put it into its owner's graveyard.\n{T}: Add three mana of any one color.",
+      "variants": [
+        "spent_0",
+        "spent_1",
+        "offturn_0",
+        "offturn_1",
+        "play_0",
+        "play_1"
+      ]
+    }
+  ]
+}

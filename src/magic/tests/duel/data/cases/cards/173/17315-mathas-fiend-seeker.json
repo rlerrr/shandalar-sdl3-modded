@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Mathas, Fiend Seeker",
+  "csvid": 17315,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "1e8d9d0c-185b-4149-9ec9-74a2f2fe8764",
+        "type_line": "Legendary Creature — Vampire",
+        "mana_cost": "{R}{W}{B}"
+      },
+      "oracle_text": "Menace\nAt the beginning of your end step, put a bounty counter on target creature an opponent controls. For as long as that creature has a bounty counter on it, it has \"When this creature dies, each opponent draws a card and gains 2 life.\"",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

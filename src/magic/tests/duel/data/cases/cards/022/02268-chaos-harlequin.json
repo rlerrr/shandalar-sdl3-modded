@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Chaos Harlequin",
+  "csvid": 2268,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "c8e96a51-24c9-4955-8bf0-6ef448fa8011",
+        "mana_cost": "{2}{R}{R}",
+        "type_line": "Creature — Human",
+        "power": "2",
+        "toughness": "4"
+      },
+      "oracle_text": "{R}: Exile the top card of your library. If that card is a land card, this creature gets -4/-0 until end of turn. Otherwise, this creature gets +2/+0 until end of turn.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

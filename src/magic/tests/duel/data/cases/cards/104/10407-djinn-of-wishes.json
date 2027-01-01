@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Djinn of Wishes",
+  "csvid": 10407,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "a34c3012-f787-4998-93c7-89c4decaa1ba",
+        "type_line": "Creature \u2014 Djinn",
+        "power": "4",
+        "toughness": "4"
+      },
+      "oracle_text": "Flying\nThis creature enters with three wish counters on it.\n{2}{U}{U}, Remove a wish counter from this creature: Reveal the top card of your library. You may play that card without paying its mana cost. If you don't, exile it.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

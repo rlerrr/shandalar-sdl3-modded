@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Niv-Mizzet, the Firemind",
+  "csvid": 8094,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "959acb66-84ca-4535-bca2-ad591895735e",
+        "type_line": "Legendary Creature \u2014 Dragon Wizard",
+        "power": "4",
+        "toughness": "4"
+      },
+      "oracle_text": "Flying\nWhenever you draw a card, Niv-Mizzet deals 1 damage to any target.\n{T}: Draw a card.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

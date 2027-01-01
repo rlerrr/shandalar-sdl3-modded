@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Shadow Alley Denizen",
+  "csvid": 13050,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "3dd2f3de-98cc-4263-bd16-b5803e48e892",
+        "type_line": "Creature — Vampire Rogue",
+        "mana_cost": "{B}"
+      },
+      "oracle_text": "Whenever another black creature you control enters, target creature gains intimidate until end of turn. (It can't be blocked except by artifact creatures and/or creatures that share a color with it.)",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Clambassadors",
+  "csvid": 17724,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "0b1fc8da-5fff-40a1-924e-5875c7b948a1",
+        "type_line": "Creature — Clamfolk",
+        "mana_cost": "{3}{U}"
+      },
+      "oracle_text": "Whenever this creature deals damage to a player, choose an artifact, creature, or land you control. That player gains control of that permanent.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

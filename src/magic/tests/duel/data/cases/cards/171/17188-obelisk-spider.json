@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Obelisk Spider",
+  "csvid": 17188,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "f7289e62-ce5e-4f11-8d64-9fb62531b578",
+        "type_line": "Creature \u2014 Spider",
+        "power": "1",
+        "toughness": "4",
+        "keyword": "reach"
+      },
+      "oracle_text": "Reach\nWhenever this creature deals combat damage to a creature, put a -1/-1 counter on that creature.\nWhenever you put one or more -1/-1 counters on a creature, each opponent loses 1 life and you gain 1 life.",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

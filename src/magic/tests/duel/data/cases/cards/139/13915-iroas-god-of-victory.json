@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Iroas, God of Victory",
+  "csvid": 13915,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "36041cf2-159f-4809-9377-930ac4db545f",
+        "type_line": "Legendary Enchantment Creature — God",
+        "mana_cost": "{2}{R}{W}"
+      },
+      "oracle_text": "Indestructible\nAs long as your devotion to red and white is less than seven, Iroas isn't a creature.\nCreatures you control have menace.\nPrevent all damage that would be dealt to attacking creatures you control.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

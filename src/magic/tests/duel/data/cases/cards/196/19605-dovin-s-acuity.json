@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Dovin's Acuity",
+  "csvid": 19605,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "898e480d-c44e-4080-910a-f53e4ee471e1",
+        "type_line": "Enchantment",
+        "mana_cost": "{1}{W}{U}"
+      },
+      "oracle_text": "When this enchantment enters, you gain 2 life and draw a card.\nWhenever you cast an instant spell during your main phase, you may return this enchantment to its owner's hand.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Erstwhile Trooper",
+  "csvid": 19353,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "a1640d9a-367f-4b90-bd4d-18f2c9244ccf",
+        "mana_cost": "{1}{B}{G}",
+        "type_line": "Creature — Zombie Soldier",
+        "power": "2",
+        "toughness": "2"
+      },
+      "oracle_text": "Discard a creature card: This creature gets +2/+2 and gains trample until end of turn. Activate only once each turn.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

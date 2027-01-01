@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Spirit Bonds",
+  "csvid": 14183,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "f41ea1b5-2c31-43fa-b142-244add1efd35",
+        "type_line": "Enchantment",
+        "mana_cost": "{1}{W}"
+      },
+      "oracle_text": "Whenever a nontoken creature you control enters, you may pay {W}. If you do, create a 1/1 white Spirit creature token with flying.\n{1}{W}, Sacrifice a Spirit: Target non-Spirit creature gains indestructible until end of turn. (Damage and effects that say \"destroy\" don't destroy it.)",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

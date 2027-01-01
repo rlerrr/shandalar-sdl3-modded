@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Poultrygeist",
+  "csvid": 17835,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "76407853-7103-4010-b198-33a04ece7b23",
+        "type_line": "Creature — Bird Spirit",
+        "mana_cost": "{2}{B}"
+      },
+      "oracle_text": "Flying\nWhenever a creature dies, you may roll a six-sided die. If you roll a 1, sacrifice this creature. Otherwise, put a +1/+1 counter on this creature.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

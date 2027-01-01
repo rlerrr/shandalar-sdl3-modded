@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Mausoleum Harpy",
+  "csvid": 18244,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "ba682da8-50f5-478f-99cc-60a57d229a04",
+        "type_line": "Creature \u2014 Harpy",
+        "power": "3",
+        "toughness": "3"
+      },
+      "oracle_text": "Flying\nAscend (If you control ten or more permanents, you get the city's blessing for the rest of the game.)\nWhenever another creature you control dies, if you have the city's blessing, put a +1/+1 counter on this creature.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

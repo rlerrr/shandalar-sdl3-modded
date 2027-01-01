@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Garruk Relentless",
+  "csvid": 11956,
+  "recipes": [
+    {
+      "family": "front_face_zones",
+      "version": 2,
+      "params": {
+        "oracle_id": "7cec9021-6f25-4fd8-b40e-adf4ffd3a7b8",
+        "front": "Garruk Relentless",
+        "type_line": "Legendary Planeswalker — Garruk",
+        "mana_cost": "{3}{G}",
+        "power": null,
+        "toughness": null,
+        "counter": "negate",
+        "removal": false
+      },
+      "oracle_text": "When Garruk has two or fewer loyalty counters on him, transform him.\n0: Garruk deals 3 damage to target creature. That creature deals damage equal to its power to him.\n0: Create a 2/2 green Wolf creature token.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

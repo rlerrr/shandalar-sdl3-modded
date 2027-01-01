@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Bloodstone Goblin",
+  "csvid": 18359,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "ec17b9db-dd80-4b46-a1b5-215f26bf6498",
+        "type_line": "Creature — Goblin Warrior",
+        "mana_cost": "{1}{R}"
+      },
+      "oracle_text": "Whenever you cast a spell, if that spell was kicked, this creature gets +1/+1 and gains menace until end of turn. (It can't be blocked except by two or more creatures.)",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

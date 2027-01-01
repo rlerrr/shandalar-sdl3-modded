@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Dowsing Dagger",
+  "csvid": 17397,
+  "recipes": [
+    {
+      "family": "front_face_zones",
+      "version": 2,
+      "params": {
+        "oracle_id": "df34a6ad-ae1c-4470-8c9e-49815bba1973",
+        "front": "Dowsing Dagger",
+        "type_line": "Artifact — Equipment",
+        "mana_cost": "{2}",
+        "power": null,
+        "toughness": null,
+        "counter": "annul",
+        "removal": false
+      },
+      "oracle_text": "When this Equipment enters, target opponent creates two 0/2 green Plant creature tokens with defender.\nEquipped creature gets +2/+1.\nWhenever equipped creature deals combat damage to a player, you may transform this Equipment.\nEquip {2}",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

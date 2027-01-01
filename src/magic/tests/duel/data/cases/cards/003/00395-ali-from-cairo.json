@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Ali from Cairo",
+  "csvid": 395,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "6517edb3-30e2-40ba-b6e4-4554b4bbb342",
+        "type_line": "Creature — Human",
+        "mana_cost": "{2}{R}{R}"
+      },
+      "oracle_text": "Damage that would reduce your life total to less than 1 reduces it to 1 instead.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Dagger of the Worthy",
+  "csvid": 17109,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "459d7385-11b9-4f81-a6c1-0a77d163a0e5",
+        "type_line": "Artifact — Equipment",
+        "mana_cost": "{2}"
+      },
+      "oracle_text": "Equipped creature gets +2/+0 and has afflict 1. (Whenever it becomes blocked, defending player loses 1 life.)\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

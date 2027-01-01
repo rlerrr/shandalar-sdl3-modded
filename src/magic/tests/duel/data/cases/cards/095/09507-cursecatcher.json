@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Cursecatcher",
+  "csvid": 9507,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "a59a23f2-158f-4dea-8593-75fe7b31b726",
+        "mana_cost": "{U}",
+        "type_line": "Creature — Merfolk Wizard",
+        "power": "1",
+        "toughness": "1"
+      },
+      "oracle_text": "Sacrifice this creature: Counter target instant or sorcery spell unless its controller pays {1}.",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

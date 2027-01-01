@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Volrath's Dungeon",
+  "csvid": 3581,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "a8b968ea-76f3-4ee7-9d53-d251d8a9faf6",
+        "type_line": "Enchantment",
+        "mana_cost": "{2}{B}{B}"
+      },
+      "oracle_text": "Pay 5 life: Destroy this enchantment. Any player may activate this ability but only during their turn.\nDiscard a card: Target player puts a card from their hand on top of their library. Activate only as a sorcery.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

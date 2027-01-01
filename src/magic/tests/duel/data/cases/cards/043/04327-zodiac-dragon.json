@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Zodiac Dragon",
+  "csvid": 4327,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "e5c2cf0f-c1c0-4fd6-9b5f-7d4aa25246a7",
+        "mana_cost": "{7}{R}{R}",
+        "type_line": "Creature — Dragon",
+        "power": "8",
+        "toughness": "8"
+      },
+      "oracle_text": "When this creature is put into your graveyard from the battlefield, you may return it to your hand.",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Preacher",
+  "csvid": 351,
+  "recipes": [
+    {
+      "family": "tap_ability_access",
+      "version": 2,
+      "params": {
+        "oracle_id": "d5ea9176-30c1-4152-9086-322f39245f46",
+        "type_line": "Creature \u2014 Human Cleric",
+        "ability": "{T}: For as long as this creature remains tapped, gain control of target creature of an opponent's choice they control."
+      },
+      "oracle_text": "You may choose not to untap this creature during your untap step.\n{T}: For as long as this creature remains tapped, gain control of target creature of an opponent's choice they control.",
+      "variants": [
+        "matrix_0",
+        "matrix_1",
+        "tapped_0",
+        "tapped_1",
+        "fresh_0",
+        "fresh_1"
+      ]
+    }
+  ]
+}

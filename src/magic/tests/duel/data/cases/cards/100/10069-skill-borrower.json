@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Skill Borrower",
+  "csvid": 10069,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "9e862e4a-254d-4d39-b2cf-4beed6db761f",
+        "type_line": "Artifact Creature — Human Wizard",
+        "mana_cost": "{2}{U}"
+      },
+      "oracle_text": "Play with the top card of your library revealed.\nAs long as the top card of your library is an artifact or creature card, this creature has all activated abilities of that card. (If any of the abilities use that card's name, use this creature's name instead.)",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

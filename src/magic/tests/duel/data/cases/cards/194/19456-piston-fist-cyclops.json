@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Piston-Fist Cyclops",
+  "csvid": 19456,
+  "recipes": [
+    {
+      "family": "hybrid_counter_payment",
+      "version": 2,
+      "params": {
+        "oracle_id": "790e3c9e-7d94-43f7-bc14-d83c7d4c889e",
+        "type_line": "Creature — Cyclops",
+        "mana_cost": "{1}{U/R}{U/R}",
+        "creature": true,
+        "payments": [
+          "{1}{R}{R}",
+          "{1}{U}{R}",
+          "{1}{U}{U}"
+        ]
+      },
+      "oracle_text": "Defender\nAs long as you've cast an instant or sorcery spell this turn, this creature can attack as though it didn't have defender.",
+      "variants": [
+        "split0_0",
+        "split0_1",
+        "split1_0",
+        "split1_1",
+        "split2_0",
+        "split2_1"
+      ]
+    }
+  ]
+}

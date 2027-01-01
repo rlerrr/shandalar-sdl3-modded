@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Goblin Wizard",
+  "csvid": 331,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "912c99a0-ee97-4bb9-8ab7-2e469d74fa03",
+        "type_line": "Creature — Goblin Wizard",
+        "mana_cost": "{2}{R}{R}"
+      },
+      "oracle_text": "{T}: You may put a Goblin permanent card from your hand onto the battlefield.\n{R}: Target Goblin gains protection from white until end of turn.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

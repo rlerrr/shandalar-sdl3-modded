@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Basandra, Battle Seraph",
+  "csvid": 11752,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "4a480736-4cdc-4e3a-a8cb-d1c726982f9f",
+        "type_line": "Legendary Creature \u2014 Angel",
+        "power": "4",
+        "toughness": "4"
+      },
+      "oracle_text": "Flying\nPlayers can't cast spells during combat.\n{R}: Target creature attacks this turn if able.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

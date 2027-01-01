@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Enhanced Surveillance",
+  "csvid": 19351,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "bfb5104b-01e3-4d37-ac93-1dc342121531",
+        "type_line": "Enchantment",
+        "mana_cost": "{1}{U}"
+      },
+      "oracle_text": "You may look at an additional two cards each time you surveil.\nExile this enchantment: Shuffle your graveyard into your library.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

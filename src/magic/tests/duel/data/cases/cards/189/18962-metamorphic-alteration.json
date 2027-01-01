@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Metamorphic Alteration",
+  "csvid": 18962,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "2518a4f2-607f-41bb-9389-2009138d6b09",
+        "mana_cost": "{1}{U}",
+        "target": "Grizzly Bears",
+        "own": false
+      },
+      "oracle_text": "Enchant creature\nAs this Aura enters, choose a creature.\nEnchanted creature is a copy of the chosen creature.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

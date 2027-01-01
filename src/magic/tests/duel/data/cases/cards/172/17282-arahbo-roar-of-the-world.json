@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Arahbo, Roar of the World",
+  "csvid": 17282,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "66944a11-40a1-4f3a-9f83-52324e0edfef",
+        "mana_cost": "{3}{G}{W}",
+        "type_line": "Legendary Creature — Cat Avatar",
+        "power": "5",
+        "toughness": "5"
+      },
+      "oracle_text": "Eminence — At the beginning of combat on your turn, if Arahbo is in the command zone or on the battlefield, another target Cat you control gets +3/+3 until end of turn.\nWhenever another Cat you control attacks, you may pay {1}{G}{W}. If you do, it gains trample and gets +X/+X until end of turn, where X is its power.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

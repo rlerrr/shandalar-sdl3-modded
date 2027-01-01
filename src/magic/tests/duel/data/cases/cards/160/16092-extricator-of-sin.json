@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Extricator of Sin",
+  "csvid": 16092,
+  "recipes": [
+    {
+      "family": "front_face_zones",
+      "version": 2,
+      "params": {
+        "oracle_id": "08b3328c-1d96-4a05-ae8b-f1b654084faa",
+        "front": "Extricator of Sin",
+        "type_line": "Creature — Human Cleric",
+        "mana_cost": "{2}{W}",
+        "power": "0",
+        "toughness": "3",
+        "counter": "exclude",
+        "removal": false
+      },
+      "oracle_text": "When this creature enters, you may sacrifice another permanent. If you do, create a 3/2 colorless Eldrazi Horror creature token.\nDelirium — At the beginning of your upkeep, if there are four or more card types among cards in your graveyard, transform this creature.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Future Sight",
+  "csvid": 6149,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "93a0e938-b916-47ec-9803-369e885e253c",
+        "type_line": "Enchantment",
+        "mana_cost": "{2}{U}{U}{U}"
+      },
+      "oracle_text": "Play with the top card of your library revealed.\nYou may play lands and cast spells from the top of your library.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

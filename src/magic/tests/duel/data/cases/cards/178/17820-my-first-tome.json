@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "My First Tome",
+  "csvid": 17820,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "2f301cc3-31f7-4728-94c4-4ae1bd0c439c",
+        "type_line": "Artifact — Book",
+        "mana_cost": "{3}"
+      },
+      "oracle_text": "{1}, {T}: Say the flavor text on a card in your hand. Target opponent guesses that card's name. You may reveal that card. If you do and they guessed wrong, you draw a card.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

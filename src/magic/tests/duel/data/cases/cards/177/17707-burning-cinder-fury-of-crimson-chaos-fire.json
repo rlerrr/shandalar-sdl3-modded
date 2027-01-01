@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Burning Cinder Fury of Crimson Chaos Fire",
+  "csvid": 17707,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "9716976e-1b52-4351-932e-b99fe206afbd",
+        "type_line": "Enchantment",
+        "mana_cost": "{3}{R}"
+      },
+      "oracle_text": "Whenever any player taps a permanent, that player chooses one of their opponents. The chosen player gains control of that permanent at the beginning of the next end step.\nAt the beginning of each player's end step, if that player didn't tap any nonland permanents that turn, this enchantment deals 3 damage to that player.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

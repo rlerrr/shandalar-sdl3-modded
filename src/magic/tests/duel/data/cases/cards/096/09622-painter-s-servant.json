@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Painter's Servant",
+  "csvid": 9622,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "baf93873-35e6-4bf2-bdcc-78a5206422fb",
+        "type_line": "Artifact Creature — Scarecrow",
+        "mana_cost": "{2}"
+      },
+      "oracle_text": "As this creature enters, choose a color.\nAll cards that aren't on the battlefield, spells, and permanents are the chosen color in addition to their other colors.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

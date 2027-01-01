@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "X",
+  "csvid": 18146,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "ef10c6c6-8e84-46f6-8e11-cd35a2b8fbf1",
+        "type_line": "Legendary Creature — Human Spy",
+        "mana_cost": "{U}{B}"
+      },
+      "oracle_text": "As long as X is in X's owner's opponent's hand, X's owner may cast X and activate X's abilities. That opponent can't cast X and plays with their hand revealed.\n{U}{B}, {T}: Put X into target opponent's hand.\n{3}{U}{B}: You may play a land or cast a spell from the hand X is in. If you cast a spell this way, you cast it without paying its mana cost.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

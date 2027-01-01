@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Twilight Drover",
+  "csvid": 7993,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "b0d60856-80f9-4c64-9768-28a0a690ecb1",
+        "type_line": "Creature — Spirit",
+        "mana_cost": "{2}{W}"
+      },
+      "oracle_text": "Whenever a creature token leaves the battlefield, put a +1/+1 counter on this creature.\n{2}{W}, Remove a +1/+1 counter from this creature: Create two 1/1 white Spirit creature tokens with flying.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

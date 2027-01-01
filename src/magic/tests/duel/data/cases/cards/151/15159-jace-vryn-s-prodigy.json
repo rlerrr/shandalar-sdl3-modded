@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Jace, Vryn's Prodigy",
+  "csvid": 15159,
+  "recipes": [
+    {
+      "family": "front_face_zones",
+      "version": 2,
+      "params": {
+        "oracle_id": "594f6881-c059-46f8-aa4e-7151d502de73",
+        "front": "Jace, Vryn's Prodigy",
+        "type_line": "Legendary Creature — Human Wizard",
+        "mana_cost": "{1}{U}",
+        "power": "0",
+        "toughness": "2",
+        "counter": "exclude",
+        "removal": true
+      },
+      "oracle_text": "{T}: Draw a card, then discard a card. If there are five or more cards in your graveyard, exile Jace, then return him to the battlefield transformed under his owner's control.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1",
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

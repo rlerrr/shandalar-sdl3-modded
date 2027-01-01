@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Rally to Battle",
+  "csvid": 19704,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "9d8d88dd-c266-4b7d-a756-ac2d8976ca89",
+        "type_line": "Instant",
+        "mana_cost": "{3}{W}"
+      },
+      "oracle_text": "Creatures you control get +1/+3 until end of turn. Untap them.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

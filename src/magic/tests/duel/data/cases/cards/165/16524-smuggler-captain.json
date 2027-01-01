@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Smuggler Captain",
+  "csvid": 16524,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "dc90b4aa-ba5e-4188-939d-b3920bd9ab0d",
+        "type_line": "Creature — Human Pirate",
+        "mana_cost": "{3}{B}"
+      },
+      "oracle_text": "Draft this card face up.\nAs you draft a card, you may reveal it, note its name, then turn this card face down.\nWhen this creature enters, you may search your library for a card with a name you noted for cards named Smuggler Captain, reveal it, put it into your hand, then shuffle.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

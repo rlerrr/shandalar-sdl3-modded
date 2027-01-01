@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Lobe Lobber",
+  "csvid": 18032,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "7671f563-dca5-480e-8454-211907e8e809",
+        "type_line": "Artifact — Equipment",
+        "mana_cost": "{2}"
+      },
+      "oracle_text": "Equipped creature has \"{T}: This creature deals 1 damage to target player or planeswalker. Roll a six-sided die. On a 5 or higher, untap it.\"\nEquip {2}",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

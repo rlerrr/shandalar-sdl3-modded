@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Charging War Boar",
+  "csvid": 19573,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "2b04b60b-0c4c-4fee-a54b-7052ca5190e1",
+        "type_line": "Creature \u2014 Boar",
+        "power": "3",
+        "toughness": "1",
+        "keyword": "haste"
+      },
+      "oracle_text": "Haste (This creature can attack and {T} as soon as it comes under your control.)\nAs long as you control a Domri planeswalker, this creature gets +1/+1 and has trample. (It can deal excess damage to the player or planeswalker it's attacking.)",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

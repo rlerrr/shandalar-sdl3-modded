@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Tromokratis",
+  "csvid": 13825,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "9aa2f27b-4c00-44c1-8bc4-014350f05b6d",
+        "type_line": "Legendary Creature — Kraken",
+        "mana_cost": "{5}{U}{U}"
+      },
+      "oracle_text": "Tromokratis has hexproof unless it's attacking or blocking.\nTromokratis can't be blocked unless all creatures defending player controls block it. (If any creature that player controls doesn't block this creature, it can't be blocked.)",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

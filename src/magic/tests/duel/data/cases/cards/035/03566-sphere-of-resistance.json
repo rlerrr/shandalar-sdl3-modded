@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Sphere of Resistance",
+  "csvid": 3566,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "09c96077-3804-4f12-a613-5bebc5e0413f",
+        "type_line": "Artifact",
+        "mana_cost": "{2}"
+      },
+      "oracle_text": "Spells cost {1} more to cast.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

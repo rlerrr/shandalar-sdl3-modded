@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Lurking Evil",
+  "csvid": 3822,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "81d6b42e-9c41-4d1e-bd28-4662e1fde572",
+        "type_line": "Enchantment",
+        "mana_cost": "{B}{B}{B}"
+      },
+      "oracle_text": "Pay half your life, rounded up: This enchantment becomes a 4/4 Phyrexian Horror creature with flying.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

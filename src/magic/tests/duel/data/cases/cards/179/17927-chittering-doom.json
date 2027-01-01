@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Chittering Doom",
+  "csvid": 17927,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "7db538a8-30ed-49d6-9104-d522da8f87ea",
+        "type_line": "Enchantment",
+        "mana_cost": "{3}{G}"
+      },
+      "oracle_text": "Whenever you roll a 4 or higher on a die, create a 1/1 green Squirrel creature token.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

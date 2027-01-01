@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Dwindle",
+  "csvid": 18914,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "48a8fce6-b493-4b1d-8ac8-2a4f4b4781b5",
+        "mana_cost": "{2}{U}",
+        "target": "Grizzly Bears",
+        "own": false
+      },
+      "oracle_text": "Enchant creature\nEnchanted creature gets -6/-0.\nWhen enchanted creature blocks, destroy it. (The attacking creature remains blocked.)",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

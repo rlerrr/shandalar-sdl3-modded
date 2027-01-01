@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Damping Matrix",
+  "csvid": 6645,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "10403a8c-2534-421e-8809-5fc019623452",
+        "mana_cost": "{3}",
+        "type_line": "Artifact",
+        "survives_destroy": false
+      },
+      "oracle_text": "Activated abilities of artifacts and creatures can't be activated unless they're mana abilities.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

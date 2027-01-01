@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Cleaver Riot",
+  "csvid": 12552,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "49f42896-90cd-4a05-bcca-12b19f780446",
+        "type_line": "Sorcery",
+        "mana_cost": "{4}{R}"
+      },
+      "oracle_text": "Creatures you control gain double strike until end of turn. (They deal both first-strike and regular combat damage.)",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

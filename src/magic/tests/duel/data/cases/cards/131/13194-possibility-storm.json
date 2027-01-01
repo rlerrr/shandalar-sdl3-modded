@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Possibility Storm",
+  "csvid": 13194,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "8586169f-cb8c-4424-ba64-a7c1cc00680e",
+        "type_line": "Enchantment",
+        "mana_cost": "{3}{R}{R}"
+      },
+      "oracle_text": "Whenever a player casts a spell from their hand, that player exiles it, then exiles cards from the top of their library until they exile a card that shares a card type with it. That player may cast that card without paying its mana cost. Then they put all cards exiled with this enchantment on the bottom of their library in a random order.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

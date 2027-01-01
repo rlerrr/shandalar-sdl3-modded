@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Diligent Excavator",
+  "csvid": 18389,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "a3866181-c127-45d6-8553-97e9f64a3ca5",
+        "type_line": "Creature — Human Artificer",
+        "mana_cost": "{1}{U}"
+      },
+      "oracle_text": "Whenever you cast a historic spell, target player mills two cards. (Artifacts, legendaries, and Sagas are historic.)",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

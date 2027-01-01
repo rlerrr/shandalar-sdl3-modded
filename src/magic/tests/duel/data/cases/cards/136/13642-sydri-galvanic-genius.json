@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Sydri, Galvanic Genius",
+  "csvid": 13642,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "4e92d36b-1a35-4fa9-87ea-10eace5a3cc7",
+        "mana_cost": "{W}{U}{B}",
+        "type_line": "Legendary Creature — Human Artificer",
+        "power": "2",
+        "toughness": "2"
+      },
+      "oracle_text": "{U}: Target noncreature artifact becomes an artifact creature with power and toughness each equal to its mana value until end of turn.\n{W}{B}: Target artifact creature gains deathtouch and lifelink until end of turn.",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

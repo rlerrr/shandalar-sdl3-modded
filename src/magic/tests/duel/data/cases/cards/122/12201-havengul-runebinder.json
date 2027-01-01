@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Havengul Runebinder",
+  "csvid": 12201,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "e91e7f62-0788-445e-ba93-2c9d233ec3ab",
+        "mana_cost": "{2}{U}{U}",
+        "type_line": "Creature — Human Wizard",
+        "power": "2",
+        "toughness": "2"
+      },
+      "oracle_text": "{2}{U}, {T}, Exile a creature card from your graveyard: Create a 2/2 black Zombie creature token, then put a +1/+1 counter on each Zombie creature you control.",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Carrion Call",
+  "csvid": 11220,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "8f1e8f25-ee23-40a6-a3f2-369bb960267f",
+        "type_line": "Instant",
+        "mana_cost": "{3}{G}"
+      },
+      "oracle_text": "Create two 1/1 green Phyrexian Insect creature tokens with infect. (They deal damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

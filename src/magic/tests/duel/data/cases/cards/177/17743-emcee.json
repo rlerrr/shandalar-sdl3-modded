@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Emcee",
+  "csvid": 17743,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "e37924d4-99be-4e8c-9ea8-e3cfe0e592cb",
+        "type_line": "Creature — Human Rogue",
+        "mana_cost": "{2}{W}"
+      },
+      "oracle_text": "Whenever another creature enters, you may stand up and say in a deep, booming voice, \"Presenting . . . \" and that creature's name. If you do, put a +1/+1 counter on that creature.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

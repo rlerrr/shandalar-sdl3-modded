@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Whisper Agent",
+  "csvid": 19530,
+  "recipes": [
+    {
+      "family": "hybrid_counter_payment",
+      "version": 2,
+      "params": {
+        "oracle_id": "2ed76a99-fe5c-4d68-b572-a30848055c8a",
+        "type_line": "Creature — Human Rogue",
+        "mana_cost": "{1}{U/B}{U/B}",
+        "creature": true,
+        "payments": [
+          "{1}{B}{B}",
+          "{1}{U}{B}",
+          "{1}{U}{U}"
+        ]
+      },
+      "oracle_text": "Flash\nWhen this creature enters, surveil 1. (Look at the top card of your library. You may put it into your graveyard.)",
+      "variants": [
+        "split0_0",
+        "split0_1",
+        "split1_0",
+        "split1_1",
+        "split2_0",
+        "split2_1"
+      ]
+    }
+  ]
+}

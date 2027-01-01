@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Kheru Mind-Eater",
+  "csvid": 17306,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "dfea918b-5702-4c12-ba36-e6aa4ace09c7",
+        "mana_cost": "{2}{B}",
+        "type_line": "Creature — Vampire",
+        "power": "1",
+        "toughness": "3"
+      },
+      "oracle_text": "Menace\nWhenever this creature deals combat damage to a player, that player exiles a card from their hand face down.\nYou may look at cards exiled with this creature, and you may play lands and cast spells from among those cards.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

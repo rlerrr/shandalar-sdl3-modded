@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Confusion in the Ranks",
+  "csvid": 6639,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "e477abb9-9b99-48a8-8c09-07b120b72540",
+        "type_line": "Enchantment",
+        "mana_cost": "{3}{R}{R}"
+      },
+      "oracle_text": "Whenever an artifact, creature, or enchantment enters, its controller chooses target permanent another player controls that shares a card type with it. Exchange control of those permanents.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Bishop of Rebirth",
+  "csvid": 17351,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "05058594-608f-4046-bf44-b736a7072f0a",
+        "type_line": "Creature \u2014 Vampire Cleric",
+        "power": "3",
+        "toughness": "4",
+        "keyword": "vigilance"
+      },
+      "oracle_text": "Vigilance\nWhenever this creature attacks, you may return target creature card with mana value 3 or less from your graveyard to the battlefield.",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

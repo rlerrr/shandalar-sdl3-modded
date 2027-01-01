@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Cream of the Crop",
+  "csvid": 9339,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "b61a87e3-dc98-4db9-abed-b47b677d81ab",
+        "type_line": "Enchantment",
+        "mana_cost": "{1}{G}"
+      },
+      "oracle_text": "Whenever a creature you control enters, you may look at the top X cards of your library, where X is that creature's power. If you do, put one of those cards on top of your library and the rest on the bottom of your library in any order.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

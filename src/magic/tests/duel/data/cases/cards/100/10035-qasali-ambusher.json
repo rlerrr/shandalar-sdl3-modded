@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Qasali Ambusher",
+  "csvid": 10035,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "cbd106fb-c9c5-4c5e-8801-619b7c8ff5a6",
+        "type_line": "Creature \u2014 Cat Warrior",
+        "power": "2",
+        "toughness": "3",
+        "keyword": "reach"
+      },
+      "oracle_text": "Reach\nIf a creature is attacking you and you control a Forest and a Plains, you may cast this creature without paying its mana cost and as though it had flash.",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Shadowstorm Vizier",
+  "csvid": 17021,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "b3e5b559-660c-4e14-9209-29efc07d3563",
+        "type_line": "Creature \u2014 Human Cleric",
+        "power": "1",
+        "toughness": "3"
+      },
+      "oracle_text": "Flying\nWhenever you cycle or discard a card, this creature gets +1/+1 until end of turn.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

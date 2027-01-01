@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Sunrise Seeker",
+  "csvid": 17554,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "db05f30f-2866-48ed-8a7d-264d94c0257a",
+        "type_line": "Creature — Human Scout",
+        "mana_cost": "{4}{W}"
+      },
+      "oracle_text": "Vigilance\nWhen this creature enters, it explores. (Reveal the top card of your library. Put that card into your hand if it's a land. Otherwise, put a +1/+1 counter on this creature, then put the card back or put it into your graveyard.)",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

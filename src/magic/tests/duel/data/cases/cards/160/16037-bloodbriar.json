@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Bloodbriar",
+  "csvid": 16037,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "7aef2a40-ae18-46d6-9873-0e5056345b81",
+        "mana_cost": "{2}{G}",
+        "type_line": "Creature — Plant Elemental",
+        "power": "2",
+        "toughness": "3"
+      },
+      "oracle_text": "Whenever you sacrifice another permanent, put a +1/+1 counter on this creature.",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

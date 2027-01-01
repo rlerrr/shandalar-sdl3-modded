@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Wood Elemental",
+  "csvid": 857,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "2b6da458-e075-4696-a74f-c8846e0cc370",
+        "type_line": "Creature — Elemental",
+        "mana_cost": "{3}{G}"
+      },
+      "oracle_text": "As this creature enters, sacrifice any number of untapped Forests.\nWood Elemental's power and toughness are each equal to the number of Forests sacrificed as it entered.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

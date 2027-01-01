@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Deadeye Navigator",
+  "csvid": 12339,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "ebef6d84-b724-4a84-bcde-8eb6dc06717d",
+        "type_line": "Creature — Spirit",
+        "mana_cost": "{4}{U}{U}"
+      },
+      "oracle_text": "Soulbond (You may pair this creature with another unpaired creature when either enters. They remain paired for as long as you control both of them.)\nAs long as Deadeye Navigator is paired with another creature, each of those creatures has \"{1}{U}: Exile this creature, then return it to the battlefield under your control.\"",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

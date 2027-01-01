@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Noble Elephant",
+  "csvid": 2553,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "99dd6f15-855f-431f-a3c8-31f1421af88f",
+        "mana_cost": "{3}{W}",
+        "type_line": "Creature — Elephant",
+        "power": "2",
+        "toughness": "2"
+      },
+      "oracle_text": "Trample; banding (Any creatures with banding, and up to one without, can attack in a band. Bands are blocked as a group. If any creatures with banding you control are blocking or being blocked by a creature, you divide that creature's combat damage, not its controller, among any of the creatures it's being blocked by or is blocking.)",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Knights of Thorn",
+  "csvid": 338,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "6d8e1a97-67bf-4260-888c-c10c498b98d8",
+        "type_line": "Creature — Human Knight",
+        "mana_cost": "{3}{W}"
+      },
+      "oracle_text": "Protection from red; banding (Any creatures with banding, and up to one without, can attack in a band. Bands are blocked as a group. If any creatures with banding you control are blocking or being blocked by a creature, you divide that creature's combat damage, not its controller, among any of the creatures it's being blocked by or is blocking.)",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

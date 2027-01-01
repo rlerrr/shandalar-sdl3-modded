@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Spire Phantasm",
+  "csvid": 16530,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "d5fc017a-7517-4737-ad5b-cc45f1e139ea",
+        "type_line": "Creature — Gargoyle Illusion",
+        "mana_cost": "{2}{U}{U}"
+      },
+      "oracle_text": "Reveal this card as you draft it. The next time a player drafts a card from this booster pack, guess that card's name. Then that player reveals the drafted card.\nFlying\nWhen this creature enters, if you guessed correctly for a card named Spire Phantasm, draw a card.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

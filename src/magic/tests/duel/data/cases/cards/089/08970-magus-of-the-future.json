@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Magus of the Future",
+  "csvid": 8970,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "10758aa7-0f64-499f-8010-514e8fc31b7e",
+        "mana_cost": "{2}{U}{U}{U}",
+        "type_line": "Creature — Human Wizard",
+        "power": "2",
+        "toughness": "3"
+      },
+      "oracle_text": "Play with the top card of your library revealed.\nYou may play lands and cast spells from the top of your library.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

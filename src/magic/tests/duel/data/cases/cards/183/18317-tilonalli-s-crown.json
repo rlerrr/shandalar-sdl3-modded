@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Tilonalli's Crown",
+  "csvid": 18317,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "fbc2f469-09a5-4641-b990-b483d5d15c0d",
+        "mana_cost": "{1}{R}",
+        "target": "Grizzly Bears",
+        "own": false
+      },
+      "oracle_text": "Enchant creature\nWhen this Aura enters, it deals 1 damage to enchanted creature.\nEnchanted creature gets +3/+0 and has trample.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

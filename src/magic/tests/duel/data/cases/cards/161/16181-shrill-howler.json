@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Shrill Howler",
+  "csvid": 16181,
+  "recipes": [
+    {
+      "family": "front_face_zones",
+      "version": 2,
+      "params": {
+        "oracle_id": "30c3f88f-11d3-4b5f-8936-bab1c65bd693",
+        "front": "Shrill Howler",
+        "type_line": "Creature — Werewolf Horror",
+        "mana_cost": "{2}{G}",
+        "power": "3",
+        "toughness": "1",
+        "counter": "exclude",
+        "removal": true
+      },
+      "oracle_text": "Creatures with power less than this creature's power can't block it.\n{5}{G}: Transform this creature.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1",
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

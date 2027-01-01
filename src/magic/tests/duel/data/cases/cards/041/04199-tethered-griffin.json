@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Tethered Griffin",
+  "csvid": 4199,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "909e1bff-237a-4259-9c0f-419185681782",
+        "mana_cost": "{W}",
+        "type_line": "Creature — Griffin",
+        "power": "2",
+        "toughness": "3",
+        "requires": "enchantments"
+      },
+      "oracle_text": "Flying\nWhen you control no enchantments, sacrifice this creature.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1",
+        "withdraw_0",
+        "withdraw_1"
+      ]
+    }
+  ]
+}

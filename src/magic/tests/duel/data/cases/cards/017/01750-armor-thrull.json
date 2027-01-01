@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Armor Thrull",
+  "csvid": 1750,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "35453c9e-e1ae-4fe9-926d-75724deb0555",
+        "mana_cost": "{2}{B}",
+        "type_line": "Creature — Thrull",
+        "power": "1",
+        "toughness": "3"
+      },
+      "oracle_text": "{T}, Sacrifice this creature: Put a +1/+2 counter on target creature.",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

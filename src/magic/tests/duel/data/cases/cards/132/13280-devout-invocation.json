@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Devout Invocation",
+  "csvid": 13280,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "fab491b0-b820-4027-996f-390c97df1e96",
+        "type_line": "Sorcery",
+        "mana_cost": "{6}{W}"
+      },
+      "oracle_text": "Tap any number of untapped creatures you control. Create a 4/4 white Angel creature token with flying for each creature tapped this way.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

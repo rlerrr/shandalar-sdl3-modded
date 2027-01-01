@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Silvergill Douser",
+  "csvid": 9259,
+  "recipes": [
+    {
+      "family": "tap_ability_access",
+      "version": 2,
+      "params": {
+        "oracle_id": "b24f2917-b96c-4348-b033-4926df3bd4b0",
+        "type_line": "Creature \u2014 Merfolk Wizard",
+        "ability": "{T}: Target creature gets -X/-0 until end of turn, where X is the number of Merfolk and/or Faeries you control."
+      },
+      "oracle_text": "{T}: Target creature gets -X/-0 until end of turn, where X is the number of Merfolk and/or Faeries you control.",
+      "variants": [
+        "matrix_0",
+        "matrix_1",
+        "tapped_0",
+        "tapped_1",
+        "fresh_0",
+        "fresh_1"
+      ]
+    }
+  ]
+}

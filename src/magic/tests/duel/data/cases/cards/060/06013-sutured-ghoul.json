@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Sutured Ghoul",
+  "csvid": 6013,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "8b4715b0-63d9-4ff8-a667-21a762518687",
+        "type_line": "Creature — Zombie",
+        "mana_cost": "{4}{B}{B}{B}"
+      },
+      "oracle_text": "Trample\nAs this creature enters, exile any number of creature cards from your graveyard.\nSutured Ghoul's power is equal to the total power of the exiled cards and its toughness is equal to their total toughness.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

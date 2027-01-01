@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Spectral Guardian",
+  "csvid": 2619,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "87d734bc-4e4d-4013-91ed-c6bf1dde824e",
+        "type_line": "Creature — Spirit",
+        "mana_cost": "{2}{W}{W}"
+      },
+      "oracle_text": "As long as this creature is untapped, noncreature artifacts have shroud. (They can't be the targets of spells or abilities.)",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

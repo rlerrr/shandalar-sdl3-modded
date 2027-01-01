@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Weldfast Engineer",
+  "csvid": 16825,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "74adb283-9bef-4a6f-9489-bcfcba53e8d7",
+        "mana_cost": "{1}{B}{R}",
+        "type_line": "Creature — Human Artificer",
+        "power": "3",
+        "toughness": "3"
+      },
+      "oracle_text": "At the beginning of combat on your turn, target artifact creature you control gets +2/+0 until end of turn.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

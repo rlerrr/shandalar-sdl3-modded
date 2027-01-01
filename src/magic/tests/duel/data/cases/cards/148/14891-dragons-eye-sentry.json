@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Dragon's Eye Sentry",
+  "csvid": 14891,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "661b23fc-78cd-44f7-ba53-0cb89ccca41f",
+        "type_line": "Creature \u2014 Human Monk",
+        "power": "1",
+        "toughness": "3",
+        "keyword": "defender"
+      },
+      "oracle_text": "Defender, first strike",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Nullstone Gargoyle",
+  "csvid": 7915,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "7b175a33-a05c-49fa-802a-36f7013c892a",
+        "type_line": "Artifact Creature — Gargoyle",
+        "mana_cost": "{9}"
+      },
+      "oracle_text": "Flying\nWhenever the first noncreature spell of a turn is cast, counter that spell.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

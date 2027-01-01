@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Memnarch",
+  "csvid": 6915,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "52d8e70b-7e94-4e17-811f-70afe39ff9bd",
+        "mana_cost": "{7}",
+        "type_line": "Legendary Artifact Creature — Wizard",
+        "power": "4",
+        "toughness": "5"
+      },
+      "oracle_text": "{1}{U}{U}: Target permanent becomes an artifact in addition to its other types. (This effect lasts indefinitely.)\n{3}{U}: Gain control of target artifact. (This effect lasts indefinitely.)",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

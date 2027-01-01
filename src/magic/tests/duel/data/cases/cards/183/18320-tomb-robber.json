@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Tomb Robber",
+  "csvid": 18320,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "cc5ffb09-3d08-4a52-a880-50c94df30c15",
+        "type_line": "Creature — Human Pirate",
+        "mana_cost": "{2}{B}"
+      },
+      "oracle_text": "Menace\n{1}, Discard a card: This creature explores. (Reveal the top card of your library. Put that card into your hand if it's a land. Otherwise, put a +1/+1 counter on this creature, then put the card back or put it into your graveyard.)",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

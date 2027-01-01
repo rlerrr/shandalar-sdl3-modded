@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Quest for the Goblin Lord",
+  "csvid": 10813,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "2e19baba-2d66-4e3a-b2bf-cb27dce89f44",
+        "type_line": "Enchantment",
+        "mana_cost": "{R}"
+      },
+      "oracle_text": "Whenever a Goblin you control enters, you may put a quest counter on this enchantment.\nAs long as this enchantment has five or more quest counters on it, creatures you control get +2/+0.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

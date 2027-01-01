@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Earnest Fellowship",
+  "csvid": 5553,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "26f87a39-29ed-4649-b5d8-204f6a40a41d",
+        "type_line": "Enchantment",
+        "mana_cost": "{1}{W}"
+      },
+      "oracle_text": "Each creature has protection from each of its colors.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

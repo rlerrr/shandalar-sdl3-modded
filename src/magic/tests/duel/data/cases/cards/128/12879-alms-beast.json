@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Alms Beast",
+  "csvid": 12879,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "b221939c-93e7-4ffc-b995-5b67e173ee15",
+        "mana_cost": "{2}{W}{B}",
+        "type_line": "Creature — Beast",
+        "power": "6",
+        "toughness": "6"
+      },
+      "oracle_text": "Creatures blocking or blocked by this creature have lifelink.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

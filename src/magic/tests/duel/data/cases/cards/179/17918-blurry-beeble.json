@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Blurry Beeble",
+  "csvid": 17918,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "c5dd0d07-d4c2-45ac-9009-27be40262ac3",
+        "type_line": "Artifact Creature — Cyborg Beeble",
+        "mana_cost": "{U}"
+      },
+      "oracle_text": "Blurry (This creature can be blocked only if defending player was wearing glasses as it was cast.)\nWhenever this creature deals combat damage to a player, you may draw a card. If you do, discard a card.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

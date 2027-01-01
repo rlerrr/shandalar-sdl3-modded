@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Cramped Bunker",
+  "csvid": 17936,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "a307ed2c-33e7-44b2-b65a-0eab552218bf",
+        "type_line": "Enchantment",
+        "mana_cost": "{4}{R}{G}"
+      },
+      "oracle_text": "At the beginning of each opponent's upkeep, that player moves a permanent they control to touch this enchantment and no other permanents. If the player can't, destroy each permanent they control that isn't touching this enchantment, then sacrifice it.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Oasis Ritualist",
+  "csvid": 17187,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "de89ef8f-ef6a-4f95-9c38-5debc06e1d74",
+        "mana_cost": "{3}{G}",
+        "type_line": "Creature — Snake Druid",
+        "power": "2",
+        "toughness": "4"
+      },
+      "oracle_text": "{T}: Add one mana of any color.\n{T}, Exert this creature: Add two mana of any one color. (An exerted creature won't untap during your next untap step.)",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

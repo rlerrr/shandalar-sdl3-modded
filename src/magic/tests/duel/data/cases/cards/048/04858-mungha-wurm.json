@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Mungha Wurm",
+  "csvid": 4858,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "fe6ff20b-5e4d-44d5-b011-c6e512169294",
+        "mana_cost": "{2}{G}{G}",
+        "type_line": "Creature — Wurm",
+        "power": "6",
+        "toughness": "5"
+      },
+      "oracle_text": "You can't untap more than one land during your untap step.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

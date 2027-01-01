@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Undergrowth Scavenger",
+  "csvid": 14193,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "42b17f78-d290-40ed-afac-f9362e526999",
+        "type_line": "Creature — Fungus Horror",
+        "mana_cost": "{3}{G}"
+      },
+      "oracle_text": "This creature enters with a number of +1/+1 counters on it equal to the number of creature cards in all graveyards.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

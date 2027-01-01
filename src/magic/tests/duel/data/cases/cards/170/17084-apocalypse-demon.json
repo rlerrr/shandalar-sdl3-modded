@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Apocalypse Demon",
+  "csvid": 17084,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "5b8084b2-0c3c-4a54-86dc-41f4fe513e99",
+        "type_line": "Creature — Demon",
+        "mana_cost": "{4}{B}{B}"
+      },
+      "oracle_text": "Flying\nApocalypse Demon's power and toughness are each equal to the number of cards in your graveyard.\nAt the beginning of your upkeep, tap this creature unless you sacrifice another creature.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

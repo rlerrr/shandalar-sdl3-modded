@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Filth",
+  "csvid": 5940,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "411484ac-a87d-49e8-a7ef-0cd055a872b6",
+        "type_line": "Creature — Incarnation",
+        "mana_cost": "{3}{B}"
+      },
+      "oracle_text": "Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)\nAs long as this card is in your graveyard and you control a Swamp, creatures you control have swampwalk.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

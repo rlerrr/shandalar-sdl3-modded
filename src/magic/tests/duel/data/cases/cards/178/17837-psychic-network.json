@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Psychic Network",
+  "csvid": 17837,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "c07da3e3-8a24-442a-bae0-f128531ff305",
+        "type_line": "Enchantment",
+        "mana_cost": "{U}"
+      },
+      "oracle_text": "Each player plays with the top card of their library held against their forehead, revealed to each other player.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

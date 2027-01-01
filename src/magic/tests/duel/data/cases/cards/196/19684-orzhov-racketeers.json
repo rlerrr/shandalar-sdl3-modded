@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Orzhov Racketeers",
+  "csvid": 19684,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "4f6c9cee-5af7-4b00-a2a4-2770dab0a2dc",
+        "mana_cost": "{4}{B}",
+        "type_line": "Creature — Human Rogue",
+        "power": "3",
+        "toughness": "2"
+      },
+      "oracle_text": "Whenever this creature deals combat damage to a player, that player discards a card.\nAfterlife 2 (When this creature dies, create two 1/1 white and black Spirit creature tokens with flying.)",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

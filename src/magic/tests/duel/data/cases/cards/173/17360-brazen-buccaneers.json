@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Brazen Buccaneers",
+  "csvid": 17360,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "c8afa4b5-01be-400a-836f-aa27e1ae1346",
+        "type_line": "Creature — Human Pirate",
+        "mana_cost": "{3}{R}"
+      },
+      "oracle_text": "Haste\nWhen this creature enters, it explores. (Reveal the top card of your library. Put that card into your hand if it's a land. Otherwise, put a +1/+1 counter on this creature, then put the card back or put it into your graveyard.)",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

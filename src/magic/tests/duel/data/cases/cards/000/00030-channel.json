@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Channel",
+  "csvid": 30,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "d1b815d1-2848-40d4-a555-66822d1becbc",
+        "type_line": "Sorcery",
+        "mana_cost": "{G}{G}"
+      },
+      "oracle_text": "Until end of turn, any time you could activate a mana ability, you may pay 1 life. If you do, add {C}.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

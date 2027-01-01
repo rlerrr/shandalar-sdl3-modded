@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Ainok Artillerist",
+  "csvid": 14665,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "860d0449-8032-458b-8335-30be238d6689",
+        "type_line": "Creature — Dog Archer",
+        "mana_cost": "{2}{G}"
+      },
+      "oracle_text": "This creature has reach as long as it has a +1/+1 counter on it. (It can block creatures with flying.)",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Pharika, God of Affliction",
+  "csvid": 13946,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "b7d05d00-1e69-4d11-bff0-c1ca2026aad6",
+        "type_line": "Legendary Enchantment Creature — God",
+        "mana_cost": "{1}{B}{G}"
+      },
+      "oracle_text": "Indestructible\nAs long as your devotion to black and green is less than seven, Pharika isn't a creature.\n{B}{G}: Exile target creature card from a graveyard. Its owner creates a 1/1 black and green Snake enchantment creature token with deathtouch.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

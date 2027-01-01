@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Yet Another Aether Vortex",
+  "csvid": 17897,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "77d1489b-e7c1-4185-9269-766ca554f0e8",
+        "type_line": "Enchantment",
+        "mana_cost": "{3}{R}{R}"
+      },
+      "oracle_text": "All creatures have haste.\nPlayers play with the top card of their libraries revealed.\nNoninstant, nonsorcery cards on top of a library are on the battlefield under their owner's control in addition to being in that library.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Brutal Hordechief",
+  "csvid": 14525,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "e70cac5e-674e-4df7-94c7-77f8801e3941",
+        "mana_cost": "{3}{B}",
+        "type_line": "Creature — Orc Warrior",
+        "power": "3",
+        "toughness": "3"
+      },
+      "oracle_text": "Whenever a creature you control attacks, defending player loses 1 life and you gain 1 life.\n{3}{R/W}{R/W}: Creatures your opponents control block this turn if able, and you choose how those creatures block.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

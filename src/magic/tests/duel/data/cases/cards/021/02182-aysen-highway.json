@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Aysen Highway",
+  "csvid": 2182,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "415bc26d-60fb-41ac-8006-7dd861671c14",
+        "mana_cost": "{3}{W}{W}{W}",
+        "type_line": "Enchantment",
+        "survives_destroy": false
+      },
+      "oracle_text": "White creatures have plainswalk. (They can't be blocked as long as defending player controls a Plains.)",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

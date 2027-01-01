@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Dirtcowl Wurm",
+  "csvid": 3123,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "608293f1-34aa-4e55-8389-73f975858de6",
+        "mana_cost": "{4}{G}",
+        "type_line": "Creature — Wurm",
+        "power": "3",
+        "toughness": "4"
+      },
+      "oracle_text": "Whenever an opponent plays a land, put a +1/+1 counter on this creature.",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

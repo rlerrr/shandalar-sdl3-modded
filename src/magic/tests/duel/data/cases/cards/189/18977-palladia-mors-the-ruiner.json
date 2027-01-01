@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Palladia-Mors, the Ruiner",
+  "csvid": 18977,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "4c2b10ba-1930-4da8-9570-c89b2e239e3e",
+        "type_line": "Legendary Creature \u2014 Elder Dragon",
+        "power": "6",
+        "toughness": "6"
+      },
+      "oracle_text": "Flying, vigilance, trample\nPalladia-Mors has hexproof as long as it hasn't dealt damage yet.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

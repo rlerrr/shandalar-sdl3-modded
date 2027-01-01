@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Rampaging Rendhorn",
+  "csvid": 19706,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "b867deb4-a088-492e-95fe-487071ebfe8d",
+        "type_line": "Creature — Beast",
+        "mana_cost": "{4}{G}"
+      },
+      "oracle_text": "Riot (This creature enters with your choice of a +1/+1 counter or haste.)",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

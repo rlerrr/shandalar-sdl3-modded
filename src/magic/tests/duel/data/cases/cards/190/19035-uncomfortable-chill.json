@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Uncomfortable Chill",
+  "csvid": 19035,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "d6596336-8177-4475-95b9-a21858563276",
+        "type_line": "Instant",
+        "mana_cost": "{2}{U}"
+      },
+      "oracle_text": "Creatures your opponents control get -2/-0 until end of turn.\nDraw a card.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

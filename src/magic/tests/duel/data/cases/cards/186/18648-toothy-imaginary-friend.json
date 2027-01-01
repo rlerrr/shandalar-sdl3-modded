@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Toothy, Imaginary Friend",
+  "csvid": 18648,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "41d6cce0-b852-4d0e-aee2-081df13dd9b8",
+        "type_line": "Legendary Creature — Illusion",
+        "mana_cost": "{3}{U}"
+      },
+      "oracle_text": "Partner with Pir, Imaginative Rascal (When this creature enters, target player may put Pir into their hand from their library, then shuffle.)\nWhenever you draw a card, put a +1/+1 counter on Toothy.\nWhen Toothy leaves the battlefield, draw a card for each +1/+1 counter on it.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Ramunap Hydra",
+  "csvid": 17201,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "a2dadaf5-eaa1-4c43-9e21-bb2334ceb918",
+        "type_line": "Creature \u2014 Snake Hydra",
+        "power": "3",
+        "toughness": "3",
+        "keyword": "reach"
+      },
+      "oracle_text": "Reach, vigilance, trample\nThis creature gets +1/+1 as long as you control a Desert.\nThis creature gets +1/+1 as long as there is a Desert card in your graveyard.",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

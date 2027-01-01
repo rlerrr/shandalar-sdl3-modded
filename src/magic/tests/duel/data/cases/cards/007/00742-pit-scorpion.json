@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Pit Scorpion",
+  "csvid": 742,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "4804fc42-588c-487a-8ff7-bcc16749fc1f",
+        "mana_cost": "{2}{B}",
+        "type_line": "Creature — Scorpion",
+        "power": "1",
+        "toughness": "1"
+      },
+      "oracle_text": "Whenever this creature deals damage to a player, that player gets a poison counter. (A player with ten or more poison counters loses the game.)",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

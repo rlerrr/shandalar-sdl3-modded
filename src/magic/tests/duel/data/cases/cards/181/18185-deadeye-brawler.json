@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Deadeye Brawler",
+  "csvid": 18185,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "a7c36b66-4f58-41af-b1c5-704ff0d9eac8",
+        "type_line": "Creature \u2014 Human Pirate",
+        "power": "2",
+        "toughness": "4",
+        "keyword": "deathtouch"
+      },
+      "oracle_text": "Deathtouch\nAscend (If you control ten or more permanents, you get the city's blessing for the rest of the game.)\nWhenever this creature deals combat damage to a player, if you have the city's blessing, draw a card.",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

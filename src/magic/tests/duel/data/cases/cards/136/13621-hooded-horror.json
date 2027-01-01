@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Hooded Horror",
+  "csvid": 13621,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "8267561e-bc25-4aaa-8242-f6d7ec88143e",
+        "type_line": "Creature — Horror",
+        "mana_cost": "{4}{B}"
+      },
+      "oracle_text": "This creature can't be blocked as long as defending player controls the most creatures or is tied for the most.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Lurking Predators",
+  "csvid": 10441,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "15fbb7b1-c62d-4f82-9f35-2c10299779f4",
+        "type_line": "Enchantment",
+        "mana_cost": "{4}{G}{G}"
+      },
+      "oracle_text": "Whenever an opponent casts a spell, reveal the top card of your library. If it's a creature card, put it onto the battlefield. Otherwise, you may put that card on the bottom of your library.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Erayo, Soratami Ascendant",
+  "csvid": 7634,
+  "recipes": [
+    {
+      "family": "front_face_zones",
+      "version": 2,
+      "params": {
+        "oracle_id": "d83bb32d-f409-421a-9d93-bd7ea3240b47",
+        "front": "Erayo, Soratami Ascendant",
+        "type_line": "Legendary Creature — Moonfolk Monk",
+        "mana_cost": "{1}{U}",
+        "power": "1",
+        "toughness": "1",
+        "counter": "exclude",
+        "removal": true
+      },
+      "oracle_text": "Flying\nWhenever the fourth spell of a turn is cast, flip Erayo.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1",
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

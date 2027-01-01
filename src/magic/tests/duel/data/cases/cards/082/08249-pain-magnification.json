@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Pain Magnification",
+  "csvid": 8249,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "659c749d-2852-4cce-9eba-7ea962f7af6d",
+        "mana_cost": "{1}{B}{R}",
+        "type_line": "Enchantment",
+        "survives_destroy": false
+      },
+      "oracle_text": "Whenever an opponent is dealt 3 or more damage by a single source, that player discards a card.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

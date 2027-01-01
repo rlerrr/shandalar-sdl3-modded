@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Skymarcher Aspirant",
+  "csvid": 18290,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "0b6db929-1b6a-4372-8146-aa047258b552",
+        "type_line": "Creature — Vampire Soldier",
+        "mana_cost": "{W}"
+      },
+      "oracle_text": "Ascend (If you control ten or more permanents, you get the city's blessing for the rest of the game.)\nThis creature has flying as long as you have the city's blessing.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

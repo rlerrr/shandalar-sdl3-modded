@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Sumala Woodshaper",
+  "csvid": 19494,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "5a44062b-f1db-4122-8570-1241a16cb895",
+        "type_line": "Creature — Elf Druid",
+        "mana_cost": "{2}{G}{W}"
+      },
+      "oracle_text": "When this creature enters, look at the top four cards of your library. You may reveal a creature or enchantment card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

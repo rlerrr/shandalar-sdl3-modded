@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "D'Avenant Trapper",
+  "csvid": 18378,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "745d37dd-d18e-47cc-81d0-8e61a07342f2",
+        "type_line": "Creature — Human Archer",
+        "mana_cost": "{2}{W}"
+      },
+      "oracle_text": "Whenever you cast a historic spell, tap target creature an opponent controls. (Artifacts, legendaries, and Sagas are historic.)",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

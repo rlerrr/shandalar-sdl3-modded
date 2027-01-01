@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Vodalian Knights",
+  "csvid": 1573,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "f6daa28f-e5ce-440c-8dc2-b36f59ae0d4f",
+        "mana_cost": "{1}{U}{U}",
+        "type_line": "Creature — Merfolk Knight",
+        "power": "2",
+        "toughness": "2",
+        "requires": "Islands"
+      },
+      "oracle_text": "First strike\nThis creature can't attack unless defending player controls an Island.\nWhen you control no Islands, sacrifice this creature.\n{U}: This creature gains flying until end of turn.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1",
+        "withdraw_0",
+        "withdraw_1"
+      ]
+    }
+  ]
+}

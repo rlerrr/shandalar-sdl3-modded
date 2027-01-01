@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Grudge Keeper",
+  "csvid": 14039,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "ffbf8459-fda2-4c1d-9841-c001c37d2141",
+        "mana_cost": "{1}{B}",
+        "type_line": "Creature — Zombie Wizard",
+        "power": "2",
+        "toughness": "1"
+      },
+      "oracle_text": "Whenever players finish voting, each opponent who voted for a choice you didn't vote for loses 2 life.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

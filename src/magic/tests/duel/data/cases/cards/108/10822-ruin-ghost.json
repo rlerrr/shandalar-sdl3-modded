@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Ruin Ghost",
+  "csvid": 10822,
+  "recipes": [
+    {
+      "family": "tap_ability_access",
+      "version": 2,
+      "params": {
+        "oracle_id": "169705c3-32c1-4628-b108-c37ca5f27e24",
+        "type_line": "Creature \u2014 Spirit",
+        "ability": "{W}, {T}: Exile target land you control, then return it to the battlefield under your control."
+      },
+      "oracle_text": "{W}, {T}: Exile target land you control, then return it to the battlefield under your control.",
+      "variants": [
+        "matrix_0",
+        "matrix_1",
+        "tapped_0",
+        "tapped_1",
+        "fresh_0",
+        "fresh_1",
+        "short_0",
+        "short_1"
+      ]
+    }
+  ]
+}

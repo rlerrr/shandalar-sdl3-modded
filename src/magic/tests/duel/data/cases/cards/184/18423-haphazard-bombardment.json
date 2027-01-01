@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Haphazard Bombardment",
+  "csvid": 18423,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "fc1eb1c9-b22b-41a1-8b13-94a0e758db0f",
+        "type_line": "Enchantment",
+        "mana_cost": "{5}{R}"
+      },
+      "oracle_text": "When this enchantment enters, choose four nonenchantment permanents you don't control and put an aim counter on each of them.\nAt the beginning of your end step, if two or more permanents you don't control have an aim counter on them, destroy one of those permanents at random.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Trusty Packbeast",
+  "csvid": 19033,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "12c7289f-da53-403a-a607-227f43c7e171",
+        "type_line": "Creature — Beast",
+        "mana_cost": "{2}{W}"
+      },
+      "oracle_text": "When this creature enters, return target artifact card from your graveyard to your hand.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

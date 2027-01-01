@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Chipper Chopper",
+  "csvid": 17926,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "71c01e90-eaf8-462e-abf9-a378dfae6a84",
+        "type_line": "Artifact Creature — Cyborg Rigger",
+        "mana_cost": "{3}{U}"
+      },
+      "oracle_text": "Flying\nWhen this creature enters, you may sacrifice another artifact. If you do, put two +1/+1 counters on this creature and it assembles a Contraption. (Put the top card of your Contraption deck face up onto one of your sprockets.)",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

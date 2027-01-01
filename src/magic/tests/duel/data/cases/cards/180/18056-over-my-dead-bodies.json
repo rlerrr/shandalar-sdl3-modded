@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Over My Dead Bodies",
+  "csvid": 18056,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "0e650466-5662-460c-8b36-b9e050cebd09",
+        "type_line": "Enchantment",
+        "mana_cost": "{4}{B}{B}"
+      },
+      "oracle_text": "Creature cards in graveyards can attack and block as though they were on the battlefield, can block or be blocked only by creature cards in graveyards, are Zombies in addition to their other types, and have undeathtouch. (If they would deal damage to a creature card, exile that creature card instead.)\nCreature cards in your graveyard have haste.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

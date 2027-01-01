@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Barl's Cage",
+  "csvid": 297,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "eb260cd3-9060-4a5e-bc60-a8ca13d542cc",
+        "mana_cost": "{4}",
+        "type_line": "Artifact",
+        "survives_destroy": false
+      },
+      "oracle_text": "{3}: Target creature doesn't untap during its controller's next untap step.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

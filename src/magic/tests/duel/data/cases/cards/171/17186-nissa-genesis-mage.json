@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "card": "Nissa, Genesis Mage",
+  "csvid": 17186,
+  "recipes": [
+    {
+      "family": "planeswalker_entry_damage",
+      "version": 2,
+      "params": {
+        "oracle_id": "ac905661-37c4-495a-ac76-96032c23a144",
+        "type_line": "Legendary Planeswalker — Nissa",
+        "mana_cost": "{5}{G}{G}",
+        "loyalty": "5"
+      },
+      "oracle_text": "+2: Untap up to two target creatures and up to two target lands.\n−3: Target creature gets +5/+5 until end of turn.\n−10: Look at the top ten cards of your library. You may put any number of creature and/or land cards from among them onto the battlefield. Put the rest on the bottom of your library in a random order.",
+      "variants": [
+        "shock_0",
+        "shock_1",
+        "bolt_0",
+        "bolt_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

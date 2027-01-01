@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Faerie Artisans",
+  "csvid": 16605,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "7dda40f2-7b5f-479c-86b6-8bc11fff9f4a",
+        "type_line": "Creature \u2014 Faerie Artificer",
+        "power": "2",
+        "toughness": "2"
+      },
+      "oracle_text": "Flying\nWhenever a nontoken creature an opponent controls enters, create a token that's a copy of that creature except it's an artifact in addition to its other types. Then exile all other tokens created with this creature.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

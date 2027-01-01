@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Elvish Branchbender",
+  "csvid": 9116,
+  "recipes": [
+    {
+      "family": "tap_ability_access",
+      "version": 2,
+      "params": {
+        "oracle_id": "6e9fe674-44c8-4ab4-a0ef-ae71d65bbcc0",
+        "type_line": "Creature \u2014 Elf Druid",
+        "ability": "{T}: Until end of turn, target Forest becomes an X/X Treefolk creature in addition to its other types, where X is the number of Elves you control."
+      },
+      "oracle_text": "{T}: Until end of turn, target Forest becomes an X/X Treefolk creature in addition to its other types, where X is the number of Elves you control.",
+      "variants": [
+        "matrix_0",
+        "matrix_1",
+        "tapped_0",
+        "tapped_1",
+        "fresh_0",
+        "fresh_1"
+      ]
+    }
+  ]
+}

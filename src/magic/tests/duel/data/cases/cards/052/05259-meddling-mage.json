@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Meddling Mage",
+  "csvid": 5259,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "a5d02339-9f6d-486e-87d8-5ec2274cf680",
+        "type_line": "Creature — Human Wizard",
+        "mana_cost": "{W}{U}"
+      },
+      "oracle_text": "As this creature enters, choose a nonland card name.\nSpells with the chosen name can't be cast.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Rites of Initiation",
+  "csvid": 5675,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "77aa591d-efb5-48b5-98aa-5c8912ede11b",
+        "type_line": "Instant",
+        "mana_cost": "{R}"
+      },
+      "oracle_text": "Discard any number of cards at random. Creatures you control get +1/+0 until end of turn for each card discarded this way.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Clay Pigeon",
+  "csvid": 17725,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "f6c81c1f-b07e-4be0-ac3c-100ce6cabe28",
+        "type_line": "Artifact Creature — Bird",
+        "mana_cost": "{3}"
+      },
+      "oracle_text": "Flying\n{1}, Throw this creature into the air at least two feet above your head while seated: If you catch this creature with one hand, prevent all damage a source of your choice would deal to you this turn and tap this creature. Otherwise, sacrifice it.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

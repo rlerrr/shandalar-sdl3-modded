@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Desperate Castaways",
+  "csvid": 17390,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "0432e07d-baf6-4c20-8646-08338c7dc950",
+        "mana_cost": "{1}{B}",
+        "type_line": "Creature — Human Pirate",
+        "power": "2",
+        "toughness": "3"
+      },
+      "oracle_text": "This creature can't attack unless you control an artifact.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

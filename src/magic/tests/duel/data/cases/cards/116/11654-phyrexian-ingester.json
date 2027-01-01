@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Phyrexian Ingester",
+  "csvid": 11654,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "ec9c35f2-6a68-45e7-a86e-9f5af9fe28fc",
+        "type_line": "Creature — Phyrexian Beast",
+        "mana_cost": "{6}{U}"
+      },
+      "oracle_text": "Imprint — When this creature enters, you may exile target nontoken creature.\nThis creature gets +X/+Y, where X is the exiled creature card's power and Y is its toughness.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Aura of Silence",
+  "csvid": 2936,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "e7faf8eb-e829-4109-8dfe-42865a23ba86",
+        "type_line": "Enchantment",
+        "mana_cost": "{1}{W}{W}"
+      },
+      "oracle_text": "Artifact and enchantment spells your opponents cast cost {2} more to cast.\nSacrifice this enchantment: Destroy target artifact or enchantment.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

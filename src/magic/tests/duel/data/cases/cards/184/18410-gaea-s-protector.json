@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Gaea's Protector",
+  "csvid": 18410,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "d91d5d22-9f94-4a41-9970-0a8ddd2f7711",
+        "mana_cost": "{3}{G}",
+        "type_line": "Creature — Elemental Warrior",
+        "power": "4",
+        "toughness": "2"
+      },
+      "oracle_text": "This creature must be blocked if able.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

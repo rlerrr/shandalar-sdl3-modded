@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Mirror Gallery",
+  "csvid": 7519,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "7c9c3060-ca9d-4868-84c6-2a95b0fa8885",
+        "mana_cost": "{5}",
+        "type_line": "Artifact",
+        "survives_destroy": false
+      },
+      "oracle_text": "The \"legend rule\" doesn't apply.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Mazirek, Kraul Death Priest",
+  "csvid": 15526,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "e0420f2c-d578-421e-ae75-e7dc5f70661a",
+        "type_line": "Legendary Creature \u2014 Insect Shaman",
+        "power": "2",
+        "toughness": "2"
+      },
+      "oracle_text": "Flying\nWhenever a player sacrifices another permanent, put a +1/+1 counter on each creature you control.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

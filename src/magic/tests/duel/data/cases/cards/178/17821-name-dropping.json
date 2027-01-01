@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Name Dropping",
+  "csvid": 17821,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "52e25e8c-8be4-463a-b6bf-e2cfa3d58018",
+        "type_line": "Enchantment",
+        "mana_cost": "{1}{G}"
+      },
+      "oracle_text": "Gotcha — If an opponent says a word that's in the name of a card in your graveyard, you may say \"Gotcha!\" When you do, return that card to your hand.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

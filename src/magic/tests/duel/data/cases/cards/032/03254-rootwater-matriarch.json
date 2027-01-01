@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Rootwater Matriarch",
+  "csvid": 3254,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "1d260526-db57-486d-b0bc-d523139a0148",
+        "type_line": "Creature — Merfolk",
+        "mana_cost": "{2}{U}{U}"
+      },
+      "oracle_text": "{T}: Gain control of target creature for as long as that creature is enchanted.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

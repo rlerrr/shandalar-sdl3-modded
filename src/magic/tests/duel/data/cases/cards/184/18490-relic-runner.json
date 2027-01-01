@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Relic Runner",
+  "csvid": 18490,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "69e4e5bf-f0e2-4ed1-8b17-c8c7a9381551",
+        "type_line": "Creature — Human Rogue",
+        "mana_cost": "{1}{U}"
+      },
+      "oracle_text": "This creature can't be blocked if you've cast a historic spell this turn. (Artifacts, legendaries, and Sagas are historic.)",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

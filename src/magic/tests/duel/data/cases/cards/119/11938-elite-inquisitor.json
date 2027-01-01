@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Elite Inquisitor",
+  "csvid": 11938,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "4f7e865b-6ab0-4361-b864-63c38cdb2fed",
+        "type_line": "Creature \u2014 Human Soldier",
+        "power": "2",
+        "toughness": "2",
+        "keyword": "vigilance"
+      },
+      "oracle_text": "First strike, vigilance\nProtection from Vampires, from Werewolves, and from Zombies",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

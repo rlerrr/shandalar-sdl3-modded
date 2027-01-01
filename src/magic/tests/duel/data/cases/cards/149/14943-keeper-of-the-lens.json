@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Keeper of the Lens",
+  "csvid": 14943,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "84b28100-ad70-4a78-b557-99f5ef6126a3",
+        "mana_cost": "{1}",
+        "type_line": "Artifact Creature — Golem",
+        "power": "1",
+        "toughness": "2"
+      },
+      "oracle_text": "You may look at face-down creatures you don't control any time.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

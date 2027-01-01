@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Bloodthirsty Ogre",
+  "csvid": 7168,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "9778dd66-6770-4230-9ee1-9b9419e322e6",
+        "type_line": "Creature — Ogre Warrior Shaman",
+        "mana_cost": "{2}{B}"
+      },
+      "oracle_text": "{T}: Put a devotion counter on this creature.\n{T}: Target creature gets -X/-X until end of turn, where X is the number of devotion counters on this creature. Activate only if you control a Demon.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

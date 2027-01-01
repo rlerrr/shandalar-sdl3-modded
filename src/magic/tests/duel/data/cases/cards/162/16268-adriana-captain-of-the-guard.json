@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Adriana, Captain of the Guard",
+  "csvid": 16268,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "de23275e-e9c1-4151-aed8-f79ead03d5d4",
+        "mana_cost": "{3}{R}{W}",
+        "type_line": "Legendary Creature — Human Knight",
+        "power": "4",
+        "toughness": "4"
+      },
+      "oracle_text": "Melee (Whenever this creature attacks, it gets +1/+1 until end of turn for each opponent you attacked this combat.)\nOther creatures you control have melee. (If a creature has multiple instances of melee, each triggers separately.)",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

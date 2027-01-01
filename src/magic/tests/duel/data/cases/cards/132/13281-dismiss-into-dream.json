@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Dismiss into Dream",
+  "csvid": 13281,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "b76566a9-f998-4a20-b073-4b60862843c9",
+        "type_line": "Enchantment",
+        "mana_cost": "{6}{U}"
+      },
+      "oracle_text": "Each creature your opponents control is an Illusion in addition to its other types and has \"When this creature becomes the target of a spell or ability, sacrifice it.\"",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

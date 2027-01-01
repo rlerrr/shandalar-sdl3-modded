@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Faerie Duelist",
+  "csvid": 19620,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "ccbf7141-69c9-407d-b68e-c1c63ddef213",
+        "type_line": "Creature — Faerie Rogue",
+        "mana_cost": "{1}{U}"
+      },
+      "oracle_text": "Flash\nFlying\nWhen this creature enters, target creature an opponent controls gets -2/-0 until end of turn.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

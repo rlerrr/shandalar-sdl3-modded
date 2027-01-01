@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Quarum Trench Gnomes",
+  "csvid": 754,
+  "recipes": [
+    {
+      "family": "tap_ability_access",
+      "version": 2,
+      "params": {
+        "oracle_id": "ce5e52c9-4cb1-42aa-8403-bcd143d68704",
+        "type_line": "Creature \u2014 Gnome",
+        "ability": "{T}: If target Plains is tapped for mana, it produces colorless mana instead of white mana. (This effect lasts indefinitely.)"
+      },
+      "oracle_text": "{T}: If target Plains is tapped for mana, it produces colorless mana instead of white mana. (This effect lasts indefinitely.)",
+      "variants": [
+        "matrix_0",
+        "matrix_1",
+        "tapped_0",
+        "tapped_1",
+        "fresh_0",
+        "fresh_1"
+      ]
+    }
+  ]
+}

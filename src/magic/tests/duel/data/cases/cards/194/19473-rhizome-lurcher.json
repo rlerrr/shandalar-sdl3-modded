@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Rhizome Lurcher",
+  "csvid": 19473,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "85e18895-d1d2-46c7-afd0-31da410c0438",
+        "type_line": "Creature — Fungus Zombie",
+        "mana_cost": "{2}{B}{G}"
+      },
+      "oracle_text": "Undergrowth — This creature enters with a number of +1/+1 counters on it equal to the number of creature cards in your graveyard.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

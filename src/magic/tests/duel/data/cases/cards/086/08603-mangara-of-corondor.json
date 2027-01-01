@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Mangara of Corondor",
+  "csvid": 8603,
+  "recipes": [
+    {
+      "family": "tap_ability_access",
+      "version": 2,
+      "params": {
+        "oracle_id": "7a5789b3-68a2-4079-8ec5-3b5e1d2c739b",
+        "type_line": "Legendary Creature \u2014 Human Wizard",
+        "ability": "{T}: Exile Mangara and target permanent."
+      },
+      "oracle_text": "{T}: Exile Mangara and target permanent.",
+      "variants": [
+        "matrix_0",
+        "matrix_1",
+        "tapped_0",
+        "tapped_1",
+        "fresh_0",
+        "fresh_1"
+      ]
+    }
+  ]
+}

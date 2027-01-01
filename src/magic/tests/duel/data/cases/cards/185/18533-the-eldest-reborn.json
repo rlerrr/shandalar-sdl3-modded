@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "The Eldest Reborn",
+  "csvid": 18533,
+  "recipes": [
+    {
+      "family": "saga_first_chapter",
+      "version": 2,
+      "params": {
+        "oracle_id": "44ed4c0c-a012-4895-a547-b04150553bba",
+        "mana_cost": "{4}{B}",
+        "type_line": "Enchantment — Saga"
+      },
+      "oracle_text": "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI — Each opponent sacrifices a creature or planeswalker of their choice.\nII — Each opponent discards a card.\nIII — Put target creature or planeswalker card from a graveyard onto the battlefield under your control.",
+      "variants": [
+        "entry_0",
+        "entry_1",
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1"
+      ]
+    }
+  ]
+}

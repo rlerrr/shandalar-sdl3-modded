@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Krenko, Mob Boss",
+  "csvid": 12584,
+  "recipes": [
+    {
+      "family": "tap_ability_access",
+      "version": 2,
+      "params": {
+        "oracle_id": "68418069-f615-40ef-ae0d-764192acae00",
+        "type_line": "Legendary Creature \u2014 Goblin Warrior",
+        "ability": "{T}: Create X 1/1 red Goblin creature tokens, where X is the number of Goblins you control."
+      },
+      "oracle_text": "{T}: Create X 1/1 red Goblin creature tokens, where X is the number of Goblins you control.",
+      "variants": [
+        "matrix_0",
+        "matrix_1",
+        "tapped_0",
+        "tapped_1",
+        "fresh_0",
+        "fresh_1"
+      ]
+    }
+  ]
+}

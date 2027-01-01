@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Crumbling Sanctuary",
+  "csvid": 4444,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "f9269fda-e1e6-4e10-9a64-26e8c0f38b0c",
+        "mana_cost": "{5}",
+        "type_line": "Artifact",
+        "survives_destroy": false
+      },
+      "oracle_text": "If damage would be dealt to a player, that player exiles that many cards from the top of their library instead.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

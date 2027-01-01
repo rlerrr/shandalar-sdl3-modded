@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Swiftblade Vindicator",
+  "csvid": 19498,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "44240b1e-c104-4eb4-8ab9-0d56607ba241",
+        "type_line": "Creature \u2014 Human Soldier",
+        "power": "1",
+        "toughness": "1",
+        "keyword": "vigilance"
+      },
+      "oracle_text": "Double strike (This creature deals both first-strike and regular combat damage.)\nVigilance (Attacking doesn't cause this creature to tap.)\nTrample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

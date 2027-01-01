@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "The Wretched",
+  "csvid": 815,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "27af77e5-6680-43d3-9202-40be9b5d14a0",
+        "type_line": "Creature — Demon",
+        "mana_cost": "{3}{B}{B}"
+      },
+      "oracle_text": "At end of combat, gain control of all creatures blocking this creature for as long as you control this creature.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

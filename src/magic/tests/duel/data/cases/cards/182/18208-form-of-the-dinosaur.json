@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Form of the Dinosaur",
+  "csvid": 18208,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "68af06fd-a715-47c6-b439-c9fcb1b01a1d",
+        "type_line": "Enchantment",
+        "mana_cost": "{4}{R}{R}"
+      },
+      "oracle_text": "When this enchantment enters, your life total becomes 15.\nAt the beginning of your upkeep, this enchantment deals 15 damage to target creature an opponent controls and that creature deals damage equal to its power to you.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

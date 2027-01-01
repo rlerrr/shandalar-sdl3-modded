@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Azor's Gateway",
+  "csvid": 18160,
+  "recipes": [
+    {
+      "family": "front_face_zones",
+      "version": 2,
+      "params": {
+        "oracle_id": "c0cbb347-b060-43ce-a9c5-8c835be3cf1b",
+        "front": "Azor's Gateway",
+        "type_line": "Legendary Artifact",
+        "mana_cost": "{2}",
+        "power": null,
+        "toughness": null,
+        "counter": "annul",
+        "removal": false
+      },
+      "oracle_text": "{1}, {T}: Draw a card, then exile a card from your hand. If cards with five or more different mana values are exiled with Azor's Gateway, you gain 5 life, untap Azor's Gateway, and transform it.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

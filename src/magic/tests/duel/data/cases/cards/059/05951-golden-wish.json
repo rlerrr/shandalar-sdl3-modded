@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Golden Wish",
+  "csvid": 5951,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "e5f25cbd-39e4-4806-8dba-9a552356696d",
+        "type_line": "Sorcery",
+        "mana_cost": "{3}{W}{W}"
+      },
+      "oracle_text": "You may reveal an artifact or enchantment card you own from outside the game and put it into your hand. Exile Golden Wish.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Stronghold Assassin",
+  "csvid": 3437,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "35826db0-b6ff-47b5-be16-c5b878d9e842",
+        "mana_cost": "{1}{B}{B}",
+        "type_line": "Creature — Phyrexian Zombie Assassin",
+        "power": "2",
+        "toughness": "1"
+      },
+      "oracle_text": "{T}, Sacrifice a creature: Destroy target nonblack creature.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

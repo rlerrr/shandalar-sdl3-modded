@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Cult Guildmage",
+  "csvid": 19592,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "c65f8949-5e37-4929-994a-ec037814bf63",
+        "mana_cost": "{B}{R}",
+        "type_line": "Creature — Human Shaman",
+        "power": "2",
+        "toughness": "2"
+      },
+      "oracle_text": "{3}{B}, {T}: Target player discards a card. Activate only as a sorcery.\n{R}, {T}: This creature deals 1 damage to target opponent or planeswalker.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

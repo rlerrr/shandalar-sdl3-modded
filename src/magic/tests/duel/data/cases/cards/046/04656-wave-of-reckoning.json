@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Wave of Reckoning",
+  "csvid": 4656,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "24f7143c-d43a-4120-baa0-0235b15d8186",
+        "type_line": "Sorcery",
+        "mana_cost": "{4}{W}"
+      },
+      "oracle_text": "Each creature deals damage to itself equal to its power.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

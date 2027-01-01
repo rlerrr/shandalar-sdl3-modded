@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Etali, Primal Storm",
+  "csvid": 18196,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "078def07-ae5d-4591-8db6-d156834aab97",
+        "type_line": "Legendary Creature — Elder Dinosaur",
+        "mana_cost": "{4}{R}{R}"
+      },
+      "oracle_text": "Whenever Etali attacks, exile the top card of each player's library, then you may cast any number of spells from among those cards without paying their mana costs.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

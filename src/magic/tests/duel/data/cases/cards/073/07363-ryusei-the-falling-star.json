@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Ryusei, the Falling Star",
+  "csvid": 7363,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "5e99ba3b-dc2b-4c3c-84ce-228d4772cfee",
+        "type_line": "Legendary Creature \u2014 Dragon Spirit",
+        "power": "5",
+        "toughness": "5"
+      },
+      "oracle_text": "Flying\nWhen Ryusei dies, it deals 5 damage to each creature without flying.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

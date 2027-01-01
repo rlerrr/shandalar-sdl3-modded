@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Awakened Amalgam",
+  "csvid": 18159,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "909d7e77-ad7c-4af2-88db-f22442cfa531",
+        "type_line": "Artifact Creature — Golem",
+        "mana_cost": "{4}"
+      },
+      "oracle_text": "Awakened Amalgam's power and toughness are each equal to the number of differently named lands you control.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Furnace of Rath",
+  "csvid": 1041,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "68715465-6cf9-4006-87e9-31f227fe9ed3",
+        "mana_cost": "{1}{R}{R}{R}",
+        "type_line": "Enchantment",
+        "survives_destroy": false
+      },
+      "oracle_text": "If a source would deal damage to a permanent or player, it deals double that damage to that permanent or player instead.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

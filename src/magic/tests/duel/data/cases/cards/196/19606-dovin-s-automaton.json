@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Dovin's Automaton",
+  "csvid": 19606,
+  "recipes": [
+    {
+      "family": "conditional_stats_control",
+      "version": 2,
+      "params": {
+        "oracle_id": "3d133b18-f1c7-48de-82a6-affb0514b96b",
+        "mana_cost": "{4}",
+        "power": 3,
+        "toughness": 3,
+        "witnesses": [
+          [
+            "Dovin Baan",
+            2,
+            2
+          ]
+        ]
+      },
+      "oracle_text": "As long as you control a Dovin planeswalker, this creature gets +2/+2 and has vigilance. (Attacking doesn't cause it to tap.)",
+      "variants": [
+        "0_own_0",
+        "0_own_1",
+        "0_opposing_0",
+        "0_opposing_1"
+      ]
+    }
+  ]
+}

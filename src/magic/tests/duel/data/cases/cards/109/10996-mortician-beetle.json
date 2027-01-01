@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Mortician Beetle",
+  "csvid": 10996,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "dc5c4a38-a415-466a-a7ea-dc04eee7f691",
+        "mana_cost": "{B}",
+        "type_line": "Creature — Insect",
+        "power": "1",
+        "toughness": "1"
+      },
+      "oracle_text": "Whenever a player sacrifices a creature, you may put a +1/+1 counter on this creature.",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

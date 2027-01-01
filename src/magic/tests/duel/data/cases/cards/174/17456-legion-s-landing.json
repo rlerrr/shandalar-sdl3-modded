@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Legion's Landing",
+  "csvid": 17456,
+  "recipes": [
+    {
+      "family": "front_face_zones",
+      "version": 2,
+      "params": {
+        "oracle_id": "f7d8b91b-6541-4d3e-af51-7e000eac69c1",
+        "front": "Legion's Landing",
+        "type_line": "Legendary Enchantment",
+        "mana_cost": "{W}",
+        "power": null,
+        "toughness": null,
+        "counter": "annul",
+        "removal": false
+      },
+      "oracle_text": "When Legion's Landing enters, create a 1/1 white Vampire creature token with lifelink.\nWhen you attack with three or more creatures, transform Legion's Landing.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

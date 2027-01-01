@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "High Tide",
+  "csvid": 1790,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "dc671205-f2fa-454f-9957-921a6069ad53",
+        "type_line": "Instant",
+        "mana_cost": "{U}"
+      },
+      "oracle_text": "Until end of turn, whenever a player taps an Island for mana, that player adds an additional {U}.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Hangman",
+  "csvid": 17995,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "8e8479e2-c073-46bd-ad58-f19f7cfa1f49",
+        "type_line": "Creature — Human Villain",
+        "mana_cost": "{B}"
+      },
+      "oracle_text": "As this creature enters, secretly note a word with six to eight letters.\n{1}: Target player who doesn't control this creature guesses the noted word or an unguessed letter in that word. If they guess wrong, put a +1/+1 counter on this creature. Any player may activate this ability.\nWhen a player guesses the noted word or all of its letters, sacrifice this creature.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

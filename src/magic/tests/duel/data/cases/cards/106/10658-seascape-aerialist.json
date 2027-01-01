@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Seascape Aerialist",
+  "csvid": 10658,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "877c6bb4-487c-4eea-b4af-f28fe1515fb6",
+        "type_line": "Creature — Merfolk Wizard Ally",
+        "mana_cost": "{4}{U}"
+      },
+      "oracle_text": "Whenever this creature or another Ally you control enters, you may have Ally creatures you control gain flying until end of turn.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

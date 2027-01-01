@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Wort, the Raidmother",
+  "csvid": 9728,
+  "recipes": [
+    {
+      "family": "hybrid_counter_payment",
+      "version": 2,
+      "params": {
+        "oracle_id": "d6b67c7e-3b24-4f60-8e3a-c6ca45229d7f",
+        "type_line": "Legendary Creature — Goblin Shaman",
+        "mana_cost": "{4}{R/G}{R/G}",
+        "creature": true,
+        "payments": [
+          "{4}{G}{G}",
+          "{4}{R}{G}",
+          "{4}{R}{R}"
+        ]
+      },
+      "oracle_text": "When Wort enters, create two 1/1 red and green Goblin Warrior creature tokens.\nEach red or green instant or sorcery spell you cast has conspire. (As you cast the spell, you may tap two untapped creatures you control that share a color with it. When you do, copy it and you may choose new targets for the copy.)",
+      "variants": [
+        "split0_0",
+        "split0_1",
+        "split1_0",
+        "split1_1",
+        "split2_0",
+        "split2_1"
+      ]
+    }
+  ]
+}

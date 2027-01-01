@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Cadaverous Bloom",
+  "csvid": 1586,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "fbb0f73b-5e30-4632-99c1-e49582e41f8d",
+        "type_line": "Enchantment",
+        "mana_cost": "{3}{B}{G}"
+      },
+      "oracle_text": "Exile a card from your hand: Add {B}{B} or {G}{G}.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Militia Bugler",
+  "csvid": 18964,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "edb6ae9e-a41c-4d82-97bf-4be00e98364c",
+        "type_line": "Creature — Human Soldier",
+        "mana_cost": "{2}{W}"
+      },
+      "oracle_text": "Vigilance (Attacking doesn't cause this creature to tap.)\nWhen this creature enters, look at the top four cards of your library. You may reveal a creature card with power 2 or less from among them and put it into your hand. Put the rest on the bottom of your library in a random order.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

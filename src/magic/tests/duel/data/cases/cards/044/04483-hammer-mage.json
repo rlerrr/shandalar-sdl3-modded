@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Hammer Mage",
+  "csvid": 4483,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "f642a43c-f8cc-44ee-ac6a-5d4b3fbc49af",
+        "mana_cost": "{1}{R}",
+        "type_line": "Creature — Human Spellshaper",
+        "power": "1",
+        "toughness": "1"
+      },
+      "oracle_text": "{X}{R}, {T}, Discard a card: Destroy all artifacts with mana value X or less.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

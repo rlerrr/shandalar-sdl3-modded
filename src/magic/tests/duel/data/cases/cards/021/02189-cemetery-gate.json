@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Cemetery Gate",
+  "csvid": 2189,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "443f8dd1-333d-42c4-a286-302a9496209a",
+        "type_line": "Creature \u2014 Wall",
+        "power": "0",
+        "toughness": "5",
+        "keyword": "defender"
+      },
+      "oracle_text": "Defender (This creature can't attack.)\nProtection from black",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

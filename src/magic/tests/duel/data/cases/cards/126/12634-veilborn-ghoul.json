@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Veilborn Ghoul",
+  "csvid": 12634,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "8381b04a-666b-4e33-b277-6db39fdfe905",
+        "type_line": "Creature — Zombie",
+        "mana_cost": "{4}{B}"
+      },
+      "oracle_text": "This creature can't block.\nWhenever a Swamp you control enters, you may return this card from your graveyard to your hand.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

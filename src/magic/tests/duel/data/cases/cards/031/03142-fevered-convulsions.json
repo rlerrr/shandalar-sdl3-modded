@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Fevered Convulsions",
+  "csvid": 3142,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "83f35293-39e9-4c78-9c9f-25a1fc905676",
+        "mana_cost": "{B}{B}",
+        "type_line": "Enchantment",
+        "survives_destroy": false
+      },
+      "oracle_text": "{2}{B}{B}: Put a -1/-1 counter on target creature.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

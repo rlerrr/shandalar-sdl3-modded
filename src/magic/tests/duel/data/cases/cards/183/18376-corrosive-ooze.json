@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Corrosive Ooze",
+  "csvid": 18376,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "416cca4a-b1b2-49d5-9cac-ec347056bdb0",
+        "mana_cost": "{1}{G}",
+        "type_line": "Creature — Ooze",
+        "power": "2",
+        "toughness": "2"
+      },
+      "oracle_text": "Whenever this creature blocks or becomes blocked by an equipped creature, destroy all Equipment attached to that creature at end of combat.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

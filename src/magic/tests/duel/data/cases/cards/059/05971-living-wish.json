@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Living Wish",
+  "csvid": 5971,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "b9d186f5-1c92-4539-a5b5-e7fbd4b726fe",
+        "type_line": "Sorcery",
+        "mana_cost": "{1}{G}"
+      },
+      "oracle_text": "You may reveal a creature or land card you own from outside the game and put it into your hand. Exile Living Wish.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

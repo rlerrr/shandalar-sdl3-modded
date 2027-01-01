@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Deflecting Palm",
+  "csvid": 14252,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "dc5dffc8-fac5-4956-bac4-1ad2cc16f6be",
+        "type_line": "Instant",
+        "mana_cost": "{R}{W}"
+      },
+      "oracle_text": "The next time a source of your choice would deal damage to you this turn, prevent that damage. If damage is prevented this way, Deflecting Palm deals that much damage to that source's controller.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Miss Demeanor",
+  "csvid": 17813,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "5c0a33bd-119d-40d1-99c0-02701b5ba9e8",
+        "type_line": "Creature — Lady of Proper Etiquette",
+        "mana_cost": "{3}{W}"
+      },
+      "oracle_text": "Flying, first strike\nAt the beginning of each other player's upkeep, you may compliment that player on their game play. If you don't, sacrifice this creature.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

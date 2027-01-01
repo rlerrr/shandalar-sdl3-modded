@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Bala Ged Thief",
+  "csvid": 10500,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "3a020ae9-279b-4c6c-8d3d-90d7b335fa3c",
+        "type_line": "Creature — Human Rogue Ally",
+        "mana_cost": "{3}{B}"
+      },
+      "oracle_text": "Whenever this creature or another Ally you control enters, target player reveals a number of cards from their hand equal to the number of Allies you control. You choose one of them. That player discards that card.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

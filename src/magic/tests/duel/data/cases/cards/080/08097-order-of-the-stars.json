@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Order of the Stars",
+  "csvid": 8097,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "66418c65-a15f-489e-8a2d-6cee1b5d977c",
+        "type_line": "Creature — Human Cleric",
+        "mana_cost": "{W}"
+      },
+      "oracle_text": "Defender (This creature can't attack.)\nAs this creature enters, choose a color.\nThis creature has protection from the chosen color.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

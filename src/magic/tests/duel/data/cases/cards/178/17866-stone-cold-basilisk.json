@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Stone-Cold Basilisk",
+  "csvid": 17866,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "fc3cf7b1-f63b-487f-b3fb-0fcb797326ef",
+        "type_line": "Creature — Basilisk",
+        "mana_cost": "{4}{G}"
+      },
+      "oracle_text": "Whenever this creature blocks or becomes blocked by a creature with fewer letters in its name, destroy that creature at end of combat. (Punctuation and spaces aren't letters.)\nWhenever an opponent reads this creature, that player is turned to stone until end of turn. Stoned players can't attack, block, cast spells, or activate abilities.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

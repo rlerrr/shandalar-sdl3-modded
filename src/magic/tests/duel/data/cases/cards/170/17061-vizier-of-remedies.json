@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Vizier of Remedies",
+  "csvid": 17061,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "79770e65-740a-44c7-bea2-a24e6a722c22",
+        "type_line": "Creature — Human Cleric",
+        "mana_cost": "{1}{W}"
+      },
+      "oracle_text": "If one or more -1/-1 counters would be put on a creature you control, that many -1/-1 counters minus one are put on it instead.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

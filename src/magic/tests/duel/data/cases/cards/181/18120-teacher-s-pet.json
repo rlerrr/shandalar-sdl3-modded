@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Teacher's Pet",
+  "csvid": 18120,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "e2794c12-c375-4e95-94ad-51901499c35f",
+        "type_line": "Creature — Cat Bird Scientist",
+        "mana_cost": "{1}{W}"
+      },
+      "oracle_text": "{2}{W}, Sacrifice this creature: Search your library for a card with augment, combine it with target host you control, then shuffle.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Cheatyface",
+  "csvid": 17716,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "d6202ce1-8dbc-4aa5-8d62-5fe4005fa3d9",
+        "type_line": "Creature — Efreet",
+        "mana_cost": "{U}{U}{U}"
+      },
+      "oracle_text": "If Cheatyface is in your hand, you may sneak Cheatyface onto the battlefield. If an opponent catches you right away, that player may exile Cheatyface.\nFlying",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

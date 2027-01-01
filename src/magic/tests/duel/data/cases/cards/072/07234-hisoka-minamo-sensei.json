@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Hisoka, Minamo Sensei",
+  "csvid": 7234,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "b69701d6-8e46-4184-991b-9f5e95a5e16d",
+        "mana_cost": "{2}{U}{U}",
+        "type_line": "Legendary Creature — Human Wizard",
+        "power": "1",
+        "toughness": "3"
+      },
+      "oracle_text": "{2}{U}, Discard a card: Counter target spell if it has the same mana value as the discarded card.",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

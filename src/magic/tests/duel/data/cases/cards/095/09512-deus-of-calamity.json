@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Deus of Calamity",
+  "csvid": 9512,
+  "recipes": [
+    {
+      "family": "hybrid_counter_payment",
+      "version": 2,
+      "params": {
+        "oracle_id": "f263f9d0-2ca9-4d3f-9b41-c67bdc73281a",
+        "type_line": "Creature — Spirit Avatar",
+        "mana_cost": "{R/G}{R/G}{R/G}{R/G}{R/G}",
+        "creature": true,
+        "payments": [
+          "{G}{G}{G}{G}{G}",
+          "{R}{G}{G}{G}{G}",
+          "{R}{R}{G}{G}{G}",
+          "{R}{R}{R}{G}{G}",
+          "{R}{R}{R}{R}{G}",
+          "{R}{R}{R}{R}{R}"
+        ]
+      },
+      "oracle_text": "Trample\nWhenever this creature deals 6 or more damage to an opponent, destroy target land that player controls.",
+      "variants": [
+        "split0_0",
+        "split0_1",
+        "split1_0",
+        "split1_1",
+        "split2_0",
+        "split2_1",
+        "split3_0",
+        "split3_1",
+        "split4_0",
+        "split4_1",
+        "split5_0",
+        "split5_1"
+      ]
+    }
+  ]
+}

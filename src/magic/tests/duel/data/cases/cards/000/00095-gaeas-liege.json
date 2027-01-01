@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Gaea's Liege",
+  "csvid": 95,
+  "recipes": [
+    {
+      "family": "tap_ability_access",
+      "version": 2,
+      "params": {
+        "oracle_id": "8d134a60-e1e5-4163-8bdc-36af91567185",
+        "type_line": "Creature \u2014 Avatar",
+        "ability": "{T}: Target land becomes a Forest until this creature leaves the battlefield."
+      },
+      "oracle_text": "As long as Gaea's Liege isn't attacking, its power and toughness are each equal to the number of Forests you control. As long as Gaea's Liege is attacking, its power and toughness are each equal to the number of Forests defending player controls.\n{T}: Target land becomes a Forest until this creature leaves the battlefield.",
+      "variants": [
+        "matrix_0",
+        "matrix_1",
+        "tapped_0",
+        "tapped_1",
+        "fresh_0",
+        "fresh_1"
+      ]
+    }
+  ]
+}

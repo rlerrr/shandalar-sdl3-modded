@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Aurelia, the Warleader",
+  "csvid": 12886,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "0f5a3a09-2f07-4774-9e0f-e99d9a444166",
+        "type_line": "Legendary Creature \u2014 Angel",
+        "power": "3",
+        "toughness": "4"
+      },
+      "oracle_text": "Flying, vigilance, haste\nWhenever Aurelia attacks for the first time each turn, untap all creatures you control. After this phase, there is an additional combat phase.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

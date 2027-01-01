@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Smothering Tithe",
+  "csvid": 19748,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "153376c9-dffd-458c-8ce3-a4c8269bc4e9",
+        "type_line": "Enchantment",
+        "mana_cost": "{3}{W}"
+      },
+      "oracle_text": "Whenever an opponent draws a card, that player may pay {2}. If the player doesn't, you create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

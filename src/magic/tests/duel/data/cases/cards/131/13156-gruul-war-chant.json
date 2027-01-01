@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Gruul War Chant",
+  "csvid": 13156,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "a9edb891-1a38-4b8a-8539-c459e8a52315",
+        "mana_cost": "{2}{R}{G}",
+        "type_line": "Enchantment",
+        "survives_destroy": false
+      },
+      "oracle_text": "Attacking creatures you control get +1/+0 and have menace.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

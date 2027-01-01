@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Fatal Frenzy",
+  "csvid": 8780,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "332ccaac-e3f2-4c49-824b-ebbef8a81447",
+        "mana_cost": "{2}{R}",
+        "target": "Grizzly Bears",
+        "own": true
+      },
+      "oracle_text": "Until end of turn, target creature you control gains trample and gets +X/+0, where X is its power. Sacrifice it at the beginning of the next end step.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

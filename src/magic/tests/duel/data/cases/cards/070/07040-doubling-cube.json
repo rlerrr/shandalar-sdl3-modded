@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Doubling Cube",
+  "csvid": 7040,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "9afd8f12-0796-4500-aaa3-10b4a46ef6ec",
+        "mana_cost": "{2}",
+        "type_line": "Artifact",
+        "survives_destroy": false
+      },
+      "oracle_text": "{3}, {T}: Double the amount of each type of unspent mana you have.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

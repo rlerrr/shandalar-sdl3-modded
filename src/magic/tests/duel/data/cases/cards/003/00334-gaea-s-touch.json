@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Gaea's Touch",
+  "csvid": 334,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "ddd053ea-5b91-4def-a003-2e297a170d99",
+        "type_line": "Enchantment",
+        "mana_cost": "{G}{G}"
+      },
+      "oracle_text": "{0}: You may put a basic Forest card from your hand onto the battlefield. Activate only as a sorcery and only once each turn.\nSacrifice this enchantment: Add {G}{G}.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

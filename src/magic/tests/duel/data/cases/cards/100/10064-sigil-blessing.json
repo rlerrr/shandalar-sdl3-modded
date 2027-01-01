@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Sigil Blessing",
+  "csvid": 10064,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "87b5d197-4400-47ff-89a7-9aeeb7c9a0b4",
+        "mana_cost": "{G}{W}",
+        "target": "Grizzly Bears",
+        "own": true
+      },
+      "oracle_text": "Until end of turn, target creature you control gets +3/+3 and other creatures you control get +1/+1.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

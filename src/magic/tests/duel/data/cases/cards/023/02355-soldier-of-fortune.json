@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Soldier of Fortune",
+  "csvid": 2355,
+  "recipes": [
+    {
+      "family": "tap_ability_access",
+      "version": 2,
+      "params": {
+        "oracle_id": "8b2367b3-3a8d-442f-8d58-6e4c03fa5a46",
+        "type_line": "Creature \u2014 Human Mercenary",
+        "ability": "{R}, {T}: Target player shuffles their library."
+      },
+      "oracle_text": "{R}, {T}: Target player shuffles their library.",
+      "variants": [
+        "matrix_0",
+        "matrix_1",
+        "tapped_0",
+        "tapped_1",
+        "fresh_0",
+        "fresh_1",
+        "short_0",
+        "short_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Duskborne Skymarcher",
+  "csvid": 17402,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "f7ff0046-8365-4ea4-9872-583d140f7b3f",
+        "mana_cost": "{W}",
+        "type_line": "Creature — Vampire Cleric",
+        "power": "1",
+        "toughness": "1"
+      },
+      "oracle_text": "Flying\n{W}, {T}: Target attacking Vampire gets +1/+1 until end of turn.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

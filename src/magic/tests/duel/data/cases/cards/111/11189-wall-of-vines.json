@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Wall of Vines",
+  "csvid": 11189,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "51ce0158-c9a5-4fa5-9704-46ab02f01b86",
+        "type_line": "Creature \u2014 Plant Wall",
+        "power": "0",
+        "toughness": "3",
+        "keyword": "defender"
+      },
+      "oracle_text": "Defender (This creature can't attack.)\nReach (This creature can block creatures with flying.)",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

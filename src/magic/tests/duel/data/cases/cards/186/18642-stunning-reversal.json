@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Stunning Reversal",
+  "csvid": 18642,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "3db00947-d568-45d7-82cd-b54b4fcb1312",
+        "type_line": "Instant",
+        "mana_cost": "{3}{B}"
+      },
+      "oracle_text": "The next time you would lose the game this turn, instead draw seven cards and your life total becomes 1.\nExile Stunning Reversal.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

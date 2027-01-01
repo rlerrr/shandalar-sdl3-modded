@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Choked Estuary",
+  "csvid": 15765,
+  "recipes": [
+    {
+      "family": "land_play_limits",
+      "version": 2,
+      "params": {
+        "oracle_id": "d473b507-8c33-4118-bc10-b0a268776074",
+        "type_line": "Land",
+        "tapped": true,
+        "sacrifice": false,
+        "gain": 0
+      },
+      "oracle_text": "As this land enters, you may reveal an Island or Swamp card from your hand. If you don't, this land enters tapped.\n{T}: Add {U} or {B}.",
+      "variants": [
+        "spent_0",
+        "spent_1",
+        "offturn_0",
+        "offturn_1",
+        "play_0",
+        "play_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

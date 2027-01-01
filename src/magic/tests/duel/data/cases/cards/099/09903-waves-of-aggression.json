@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Waves of Aggression",
+  "csvid": 9903,
+  "recipes": [
+    {
+      "family": "hybrid_counter_payment",
+      "version": 2,
+      "params": {
+        "oracle_id": "10991b1a-7dd3-4fbf-a4c8-200dc62fc605",
+        "type_line": "Sorcery",
+        "mana_cost": "{3}{R/W}{R/W}",
+        "creature": false,
+        "payments": [
+          "{3}{W}{W}",
+          "{3}{R}{W}",
+          "{3}{R}{R}"
+        ]
+      },
+      "oracle_text": "Untap all creatures that attacked this turn. After this main phase, there is an additional combat phase followed by an additional main phase.\nRetrace (You may cast this card from your graveyard by discarding a land card in addition to paying its other costs.)",
+      "variants": [
+        "split0_0",
+        "split0_1",
+        "split1_0",
+        "split1_1",
+        "split2_0",
+        "split2_1"
+      ]
+    }
+  ]
+}

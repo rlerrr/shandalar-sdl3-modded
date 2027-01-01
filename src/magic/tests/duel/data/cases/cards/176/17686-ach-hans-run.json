@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "\"Ach! Hans, Run!\"",
+  "csvid": 17686,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "a2c5ee76-6084-413c-bb70-45490d818374",
+        "type_line": "Enchantment",
+        "mana_cost": "{2}{R}{R}{G}{G}"
+      },
+      "oracle_text": "At the beginning of your upkeep, you may say \"Ach! Hans, run! It's the . . .\" and the name of a creature card. If you do, search your library for a card with that name, put it onto the battlefield, then shuffle. That creature gains haste. Exile it at the beginning of the next end step.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

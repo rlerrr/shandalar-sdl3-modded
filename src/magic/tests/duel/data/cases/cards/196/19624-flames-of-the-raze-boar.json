@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Flames of the Raze-Boar",
+  "csvid": 19624,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "da8dd2ee-0ce3-4ce6-abb9-7444cefcbe83",
+        "mana_cost": "{5}{R}",
+        "target": "Grizzly Bears",
+        "own": false
+      },
+      "oracle_text": "Flames of the Raze-Boar deals 4 damage to target creature an opponent controls. Then Flames of the Raze-Boar deals 2 damage to each other creature that player controls if you control a creature with power 4 or greater.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Territorial Gorger",
+  "csvid": 16544,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "fcf9c013-7a79-42b1-8aee-6d40ff475fbf",
+        "type_line": "Creature \u2014 Gremlin",
+        "power": "2",
+        "toughness": "2",
+        "keyword": "trample"
+      },
+      "oracle_text": "Trample\nWhenever you get one or more {E} (energy counters), this creature gets +2/+2 until end of turn.",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

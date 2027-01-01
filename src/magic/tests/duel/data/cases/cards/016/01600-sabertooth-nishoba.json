@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Sabertooth Nishoba",
+  "csvid": 1600,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "ce82aa79-bb50-47bc-84f5-eae30249c7a5",
+        "type_line": "Creature — Cat Beast Warrior",
+        "mana_cost": "{4}{G}{W}"
+      },
+      "oracle_text": "Trample, protection from blue and from red",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

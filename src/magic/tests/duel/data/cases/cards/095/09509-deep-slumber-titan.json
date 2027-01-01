@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Deep-Slumber Titan",
+  "csvid": 9509,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "d8f2c12c-d463-42dc-95f1-2daf68f99873",
+        "type_line": "Creature — Giant Warrior",
+        "mana_cost": "{2}{R}{R}"
+      },
+      "oracle_text": "This creature enters tapped.\nThis creature doesn't untap during your untap step.\nWhenever this creature is dealt damage, untap it.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

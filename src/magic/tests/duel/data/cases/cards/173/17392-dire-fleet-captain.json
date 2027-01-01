@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Dire Fleet Captain",
+  "csvid": 17392,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "68f1da0d-1143-457a-b709-1da3c060a45d",
+        "mana_cost": "{B}{R}",
+        "type_line": "Creature — Orc Pirate",
+        "power": "2",
+        "toughness": "2"
+      },
+      "oracle_text": "Whenever this creature attacks, it gets +1/+1 until end of turn for each other attacking Pirate.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

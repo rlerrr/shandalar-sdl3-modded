@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Shield of the Realm",
+  "csvid": 18504,
+  "recipes": [
+    {
+      "family": "permanent_removal_timing",
+      "version": 2,
+      "params": {
+        "oracle_id": "d669ed30-efe9-4455-813a-c747b123333f",
+        "mana_cost": "{2}",
+        "type_line": "Artifact — Equipment",
+        "survives_destroy": false
+      },
+      "oracle_text": "If a source would deal damage to equipped creature, prevent 2 of that damage.\nEquip {1}",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

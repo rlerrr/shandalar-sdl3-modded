@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Sylvia Brightspear",
+  "csvid": 18643,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "22a93a6d-fe58-4135-8ac2-6b92e9bb75a3",
+        "type_line": "Legendary Creature \u2014 Human Knight",
+        "power": "2",
+        "toughness": "2",
+        "keyword": "double strike"
+      },
+      "oracle_text": "Partner with Khorvath Brightflame (When this creature enters, target player may put Khorvath into their hand from their library, then shuffle.)\nDouble strike\nDragons your team controls have double strike.",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Corrosive Mentor",
+  "csvid": 9499,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "380a1fbf-68bc-4456-9a67-f01c0174944c",
+        "mana_cost": "{2}{B}",
+        "type_line": "Creature — Elemental Rogue",
+        "power": "1",
+        "toughness": "3"
+      },
+      "oracle_text": "Black creatures you control have wither. (They deal damage to creatures in the form of -1/-1 counters.)",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

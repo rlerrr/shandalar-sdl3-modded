@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Benevolent Unicorn",
+  "csvid": 2408,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "b437c963-def5-40d6-b567-ae9f1d2a0fa5",
+        "type_line": "Creature — Unicorn",
+        "mana_cost": "{1}{W}"
+      },
+      "oracle_text": "If a spell would deal damage to a permanent or player, it deals that much damage minus 1 to that permanent or player instead.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

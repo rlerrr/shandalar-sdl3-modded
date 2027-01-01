@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Tel-Jilad Archers",
+  "csvid": 6806,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "939203ec-3de4-44d8-932e-63a32e5f2d47",
+        "type_line": "Creature \u2014 Elf Archer",
+        "power": "2",
+        "toughness": "4",
+        "keyword": "reach"
+      },
+      "oracle_text": "Reach (This creature can block creatures with flying.)\nProtection from artifacts",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

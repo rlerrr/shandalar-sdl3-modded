@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Hellraiser Goblin",
+  "csvid": 12973,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "c30e89fa-8993-468d-b2ee-093c3950f520",
+        "mana_cost": "{2}{R}",
+        "type_line": "Creature — Goblin Berserker",
+        "power": "2",
+        "toughness": "2"
+      },
+      "oracle_text": "Creatures you control have haste and attack each combat if able.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Fleshformer",
+  "csvid": 10145,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "67b8b67d-fda3-4a62-9bfb-51a171638502",
+        "type_line": "Creature — Human Wizard",
+        "mana_cost": "{2}{B}"
+      },
+      "oracle_text": "{W}{U}{B}{R}{G}: This creature gets +2/+2 and gains fear until end of turn. Target creature gets -2/-2 until end of turn. Activate only during your turn. (A creature with fear can't be blocked except by artifact creatures and/or black creatures.)",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

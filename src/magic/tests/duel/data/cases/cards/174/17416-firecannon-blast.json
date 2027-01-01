@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Firecannon Blast",
+  "csvid": 17416,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "97bff952-3bc8-41d0-b03f-5c76f3c7e0a3",
+        "mana_cost": "{1}{R}{R}",
+        "target": "Grizzly Bears",
+        "own": false
+      },
+      "oracle_text": "Firecannon Blast deals 3 damage to target creature.\nRaid \u2014 Firecannon Blast deals 6 damage instead if you attacked this turn.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

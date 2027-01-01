@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Captivating Crew",
+  "csvid": 17365,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "1049bc06-83de-4ed6-ae38-f259e5038a95",
+        "mana_cost": "{3}{R}",
+        "type_line": "Creature — Human Pirate",
+        "power": "4",
+        "toughness": "3"
+      },
+      "oracle_text": "{3}{R}: Gain control of target creature an opponent controls until end of turn. Untap that creature. It gains haste until end of turn. Activate only as a sorcery.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

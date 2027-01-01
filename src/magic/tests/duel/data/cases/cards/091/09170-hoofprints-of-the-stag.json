@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Hoofprints of the Stag",
+  "csvid": 9170,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "17739f55-486b-46ea-8785-70cc2bd2d872",
+        "type_line": "Kindred Enchantment — Elemental",
+        "mana_cost": "{1}{W}"
+      },
+      "oracle_text": "Whenever you draw a card, you may put a hoofprint counter on this enchantment.\n{2}{W}, Remove four hoofprint counters from this enchantment: Create a 4/4 white Elemental creature token with flying. Activate only during your turn.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

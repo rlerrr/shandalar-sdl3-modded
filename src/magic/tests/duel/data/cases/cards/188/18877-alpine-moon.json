@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Alpine Moon",
+  "csvid": 18877,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "8b46b50c-f824-4c4e-86de-38065c6f9a64",
+        "type_line": "Enchantment",
+        "mana_cost": "{R}"
+      },
+      "oracle_text": "As this enchantment enters, choose a nonbasic land card name.\nLands your opponents control with the chosen name lose all land types and abilities, and they gain \"{T}: Add one mana of any color.\"",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

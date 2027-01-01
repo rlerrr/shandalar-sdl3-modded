@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Fungal Infection",
+  "csvid": 18408,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "04a8858e-9033-403e-9346-5a2ad1bdf680",
+        "mana_cost": "{B}",
+        "target": "Grizzly Bears",
+        "own": false
+      },
+      "oracle_text": "Target creature gets -1/-1 until end of turn. Create a 1/1 green Saproling creature token.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Telethopter",
+  "csvid": 3308,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "8202ff77-9afc-4e5b-895b-471bbfa67cce",
+        "mana_cost": "{4}",
+        "type_line": "Artifact Creature — Thopter",
+        "power": "3",
+        "toughness": "1"
+      },
+      "oracle_text": "Tap an untapped creature you control: This creature gains flying until end of turn.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

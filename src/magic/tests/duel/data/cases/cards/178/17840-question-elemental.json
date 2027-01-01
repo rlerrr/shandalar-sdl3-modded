@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Question Elemental?",
+  "csvid": 17840,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "b474623d-a929-4d07-990f-e75756e8c204",
+        "type_line": "Creature — Elemental?",
+        "mana_cost": "{2}{U}{U}"
+      },
+      "oracle_text": "Did you know this creature has flying?\nAre you aware that any time you say something that isn't a question, when a player points out this fact first, they gain control of this creature?",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

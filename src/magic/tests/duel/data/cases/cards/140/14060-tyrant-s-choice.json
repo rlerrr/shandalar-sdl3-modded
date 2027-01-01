@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Tyrant's Choice",
+  "csvid": 14060,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "ee7d2c2f-e32f-4be6-82ac-ff1e32055376",
+        "type_line": "Sorcery",
+        "mana_cost": "{1}{B}"
+      },
+      "oracle_text": "Will of the council — Starting with you, each player votes for death or torture. If death gets more votes, each opponent sacrifices a creature of their choice. If torture gets more votes or the vote is tied, each opponent loses 4 life.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

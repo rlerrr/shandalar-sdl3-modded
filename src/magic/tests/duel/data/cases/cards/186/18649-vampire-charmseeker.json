@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Vampire Charmseeker",
+  "csvid": 18649,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "993bc179-4e24-4161-866f-5e146cbdd2f5",
+        "type_line": "Creature — Vampire Wizard",
+        "mana_cost": "{6}{U}{B}"
+      },
+      "oracle_text": "Assist (Another player can pay up to {6} of this spell's cost.)\nFlying\nWhen this creature enters, return target instant, sorcery, or creature card from a graveyard to its owner's hand.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Menagerie Liberator",
+  "csvid": 16447,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "d91dd07a-93e1-4f88-b5f1-faa56df70ed0",
+        "mana_cost": "{3}{G}",
+        "type_line": "Creature — Human Warrior",
+        "power": "3",
+        "toughness": "2"
+      },
+      "oracle_text": "Trample\nMelee (Whenever this creature attacks, it gets +1/+1 until end of turn for each opponent you attacked this combat.)",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

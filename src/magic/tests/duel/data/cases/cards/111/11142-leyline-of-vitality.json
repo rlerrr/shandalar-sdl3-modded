@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Leyline of Vitality",
+  "csvid": 11142,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "cbf2b19e-32a3-489f-9979-ba2748c52845",
+        "type_line": "Enchantment",
+        "mana_cost": "{2}{G}{G}"
+      },
+      "oracle_text": "If this card is in your opening hand, you may begin the game with it on the battlefield.\nCreatures you control get +0/+1.\nWhenever a creature you control enters, you may gain 1 life.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

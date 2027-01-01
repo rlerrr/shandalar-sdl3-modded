@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Bloodtracker",
+  "csvid": 19079,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "fcf9ced2-867d-4bc5-b7b6-6153ed2cac97",
+        "type_line": "Creature \u2014 Vampire Wizard",
+        "power": "2",
+        "toughness": "2"
+      },
+      "oracle_text": "Flying\n{B}, Pay 2 life: Put a +1/+1 counter on this creature.\nWhen this creature leaves the battlefield, draw a card for each +1/+1 counter on it.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

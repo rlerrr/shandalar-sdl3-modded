@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Phyrexian Crusader",
+  "csvid": 11496,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "91760bdf-a82a-4f3d-b925-3bc81ffbd41f",
+        "type_line": "Creature \u2014 Phyrexian Zombie Knight",
+        "power": "2",
+        "toughness": "2",
+        "keyword": "first strike"
+      },
+      "oracle_text": "First strike, protection from red and from white\nInfect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

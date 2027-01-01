@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Council Guardian",
+  "csvid": 14025,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "4f212675-e34d-4387-a125-e17b25757083",
+        "type_line": "Creature — Giant Soldier",
+        "mana_cost": "{5}{W}"
+      },
+      "oracle_text": "Will of the council — When this creature enters, starting with you, each player votes for blue, black, red, or green. This creature gains protection from each color with the most votes or tied for most votes.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Spore Swarm",
+  "csvid": 18514,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "8fb599a7-2c61-446b-a7a7-cd5367f9b796",
+        "type_line": "Instant",
+        "mana_cost": "{3}{G}"
+      },
+      "oracle_text": "Create three 1/1 green Saproling creature tokens.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

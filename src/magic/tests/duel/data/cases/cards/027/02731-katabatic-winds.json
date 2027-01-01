@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Katabatic Winds",
+  "csvid": 2731,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "70446c56-07de-4d7f-94ae-4da88fba41cf",
+        "type_line": "Enchantment",
+        "mana_cost": "{2}{G}"
+      },
+      "oracle_text": "Phasing (This phases in or out before you untap during each of your untap steps. While it's phased out, it's treated as though it doesn't exist.)\nCreatures with flying can't attack or block, and their activated abilities with {T} in their costs can't be activated.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Cherished Hatchling",
+  "csvid": 18176,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "bd7111bc-9b8f-4c4b-b61c-7841a857ce6b",
+        "type_line": "Creature — Dinosaur",
+        "mana_cost": "{1}{G}"
+      },
+      "oracle_text": "When this creature dies, you may cast Dinosaur spells this turn as though they had flash, and whenever you cast a Dinosaur spell this turn, it gains \"When this creature enters, you may have it fight another target creature.\"",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

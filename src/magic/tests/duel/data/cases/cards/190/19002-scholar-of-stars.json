@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Scholar of Stars",
+  "csvid": 19002,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "0753aee4-33db-48c5-9854-16a9d91535b2",
+        "type_line": "Creature — Human Artificer",
+        "mana_cost": "{3}{U}"
+      },
+      "oracle_text": "When this creature enters, if you control an artifact, draw a card.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

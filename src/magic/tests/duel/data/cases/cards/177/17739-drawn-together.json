@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Drawn Together",
+  "csvid": 17739,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "712590a9-71ac-4a82-b9de-b256bf42a3be",
+        "type_line": "Enchantment",
+        "mana_cost": "{2}{W}{W}"
+      },
+      "oracle_text": "As this enchantment enters, choose an artist.\nCreatures with art by the chosen artist get +2/+2.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Silhana Wayfinder",
+  "csvid": 19738,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "dc858fc1-d97a-4cc5-af31-2c33d9639e1b",
+        "type_line": "Creature — Elf Scout",
+        "mana_cost": "{1}{G}"
+      },
+      "oracle_text": "When this creature enters, look at the top four cards of your library. You may reveal a creature or land card from among them and put it on top of your library. Put the rest on the bottom of your library in a random order.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

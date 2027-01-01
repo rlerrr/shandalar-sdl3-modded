@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Tsabo Tavoc",
+  "csvid": 5161,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "f98f1f71-99ec-4ffb-9d8e-acbab173f972",
+        "type_line": "Legendary Creature \u2014 Phyrexian Horror",
+        "power": "7",
+        "toughness": "4",
+        "keyword": "first strike"
+      },
+      "oracle_text": "First strike, protection from legendary creatures\n{B}{B}, {T}: Destroy target legendary creature. It can't be regenerated.",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Orcish Settlers",
+  "csvid": 3021,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "8b8d4ae0-0d18-4f06-a883-0edff494d06b",
+        "mana_cost": "{1}{R}",
+        "type_line": "Creature — Orc",
+        "power": "1",
+        "toughness": "1"
+      },
+      "oracle_text": "{X}{X}{R}, {T}, Sacrifice this creature: Destroy X target lands.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

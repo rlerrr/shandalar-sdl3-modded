@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Force of Savagery",
+  "csvid": 8928,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "26fbfab5-f479-49f2-b36b-a3ebf964741f",
+        "type_line": "Creature — Elemental",
+        "mana_cost": "{2}{G}"
+      },
+      "oracle_text": "Trample",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

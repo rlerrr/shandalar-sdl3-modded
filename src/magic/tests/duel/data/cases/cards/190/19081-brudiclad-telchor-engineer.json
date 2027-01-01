@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Brudiclad, Telchor Engineer",
+  "csvid": 19081,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "a7ac5d98-805e-4212-be94-333a0c0c44a7",
+        "mana_cost": "{4}{U}{R}",
+        "type_line": "Legendary Artifact Creature — Phyrexian Artificer",
+        "power": "4",
+        "toughness": "4"
+      },
+      "oracle_text": "Creature tokens you control have haste.\nAt the beginning of combat on your turn, create a 2/1 blue Phyrexian Myr artifact creature token. Then you may choose a token you control. If you do, each other token you control becomes a copy of that token.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Lesser Werewolf",
+  "csvid": 712,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "5542afeb-285f-4889-9d09-46ce20d0d189",
+        "type_line": "Creature — Werewolf",
+        "mana_cost": "{3}{B}"
+      },
+      "oracle_text": "{B}: If this creature's power is 1 or more, it gets -1/-0 until end of turn and put a -0/-1 counter on target creature blocking or blocked by this creature. Activate only during the declare blockers step.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

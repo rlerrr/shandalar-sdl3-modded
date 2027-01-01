@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Council's Judgment",
+  "csvid": 14026,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "acf4d685-a718-42f7-9a7a-dee069ae8db2",
+        "type_line": "Sorcery",
+        "mana_cost": "{1}{W}{W}"
+      },
+      "oracle_text": "Will of the council — Starting with you, each player votes for a nonland permanent you don't control. Exile each permanent with the most votes or tied for most votes.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

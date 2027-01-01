@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Kin-Tree Invocation",
+  "csvid": 14307,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "fbb74ff8-7381-4de9-bf62-e5d181a187bc",
+        "type_line": "Sorcery",
+        "mana_cost": "{B}{G}"
+      },
+      "oracle_text": "Create an X/X black and green Spirit Warrior creature token, where X is the greatest toughness among creatures you control.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

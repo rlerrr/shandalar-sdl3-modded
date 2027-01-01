@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Oketra's Avenger",
+  "csvid": 17189,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "8f064160-3afe-408a-85b4-b335eae8571c",
+        "mana_cost": "{1}{W}",
+        "type_line": "Creature — Human Warrior",
+        "power": "3",
+        "toughness": "1"
+      },
+      "oracle_text": "You may exert this creature as it attacks. When you do, prevent all combat damage that would be dealt to it this turn. (An exerted creature won't untap during your next untap step.)",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

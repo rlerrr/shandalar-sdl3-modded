@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Overt Operative",
+  "csvid": 18057,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "391df15f-e346-46aa-8987-56dfb18c1844",
+        "type_line": "Creature — Human Ninja Rigger",
+        "mana_cost": "{3}{B}"
+      },
+      "oracle_text": "Menace\nWhenever this creature deals combat damage to a player, it assembles a Contraption. (Put the top card of your Contraption deck face up onto one of your sprockets.)",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

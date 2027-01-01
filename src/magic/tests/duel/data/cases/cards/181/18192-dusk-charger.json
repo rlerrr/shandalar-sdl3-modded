@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Dusk Charger",
+  "csvid": 18192,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "e0190e13-89f6-4b51-a277-bf3eb842963e",
+        "type_line": "Creature — Horse",
+        "mana_cost": "{3}{B}"
+      },
+      "oracle_text": "Ascend (If you control ten or more permanents, you get the city's blessing for the rest of the game.)\nThis creature gets +2/+2 as long as you have the city's blessing.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

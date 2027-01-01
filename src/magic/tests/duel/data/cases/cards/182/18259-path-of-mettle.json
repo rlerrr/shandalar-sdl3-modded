@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Path of Mettle",
+  "csvid": 18259,
+  "recipes": [
+    {
+      "family": "front_face_zones",
+      "version": 2,
+      "params": {
+        "oracle_id": "db9ea3f9-c723-422f-98cc-a3ef7ca2c290",
+        "front": "Path of Mettle",
+        "type_line": "Legendary Enchantment",
+        "mana_cost": "{R}{W}",
+        "power": null,
+        "toughness": null,
+        "counter": "annul",
+        "removal": false
+      },
+      "oracle_text": "When Path of Mettle enters, it deals 1 damage to each creature that doesn't have first strike, double strike, vigilance, or haste.\nWhenever you attack with at least two creatures that have first strike, double strike, vigilance, and/or haste, transform Path of Mettle.",
+      "variants": [
+        "annul_0",
+        "annul_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

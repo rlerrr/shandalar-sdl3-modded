@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Goblin S.W.A.T. Team",
+  "csvid": 17771,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "5eb27694-c4bd-4843-9eb6-68cefb9ceab9",
+        "type_line": "Creature — Goblin Warrior",
+        "mana_cost": "{3}{R}"
+      },
+      "oracle_text": "Say \"Goblin S.W.A.T. Team\": Put a +1/+1 counter on this creature unless an opponent swats the table within five seconds. Activate only once each turn.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

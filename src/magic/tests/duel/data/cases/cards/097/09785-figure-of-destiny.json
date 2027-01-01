@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "card": "Figure of Destiny",
+  "csvid": 9785,
+  "recipes": [
+    {
+      "family": "hybrid_counter_payment",
+      "version": 2,
+      "params": {
+        "oracle_id": "cd51cc2d-0d39-4aba-b0ea-70e8118149bc",
+        "type_line": "Creature — Kithkin",
+        "mana_cost": "{R/W}",
+        "creature": true,
+        "payments": [
+          "{W}",
+          "{R}"
+        ]
+      },
+      "oracle_text": "{R/W}: This creature becomes a Kithkin Spirit with base power and toughness 2/2.\n{R/W}{R/W}{R/W}: If this creature is a Spirit, it becomes a Kithkin Spirit Warrior with base power and toughness 4/4.\n{R/W}{R/W}{R/W}{R/W}{R/W}{R/W}: If this creature is a Warrior, it becomes a Kithkin Spirit Warrior Avatar with base power and toughness 8/8, flying, and first strike.",
+      "variants": [
+        "split0_0",
+        "split0_1",
+        "split1_0",
+        "split1_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Reincarnation",
+  "csvid": 766,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "d6bf5e22-8d33-43a9-8824-435068e0a87a",
+        "mana_cost": "{1}{G}{G}",
+        "target": "Grizzly Bears",
+        "own": false
+      },
+      "oracle_text": "Choose target creature. When that creature dies this turn, return a creature card from its owner's graveyard to the battlefield under the control of that creature's owner.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

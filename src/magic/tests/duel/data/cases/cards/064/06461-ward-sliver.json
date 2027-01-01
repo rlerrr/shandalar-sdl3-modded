@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Ward Sliver",
+  "csvid": 6461,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "7c259e83-1d85-4267-a2e6-1a0fbacae3fe",
+        "type_line": "Creature — Sliver",
+        "mana_cost": "{4}{W}"
+      },
+      "oracle_text": "As this creature enters, choose a color.\nAll Slivers have protection from the chosen color.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

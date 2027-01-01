@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Stonybrook Angler",
+  "csvid": 9273,
+  "recipes": [
+    {
+      "family": "tap_ability_access",
+      "version": 2,
+      "params": {
+        "oracle_id": "d29d28c8-4ba9-4fcc-b0d7-5d7b3de89b82",
+        "type_line": "Creature \u2014 Merfolk Wizard",
+        "ability": "{1}{U}, {T}: You may tap or untap target creature."
+      },
+      "oracle_text": "{1}{U}, {T}: You may tap or untap target creature.",
+      "variants": [
+        "matrix_0",
+        "matrix_1",
+        "tapped_0",
+        "tapped_1",
+        "fresh_0",
+        "fresh_1",
+        "short_0",
+        "short_1"
+      ]
+    }
+  ]
+}

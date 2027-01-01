@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Kess, Dissident Mage",
+  "csvid": 17305,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "f5092c14-eec4-472c-999c-ba96c36b2fbb",
+        "type_line": "Legendary Creature \u2014 Human Wizard",
+        "power": "3",
+        "toughness": "4"
+      },
+      "oracle_text": "Flying\nOnce during each of your turns, you may cast an instant or sorcery spell from your graveyard. If a spell cast this way would be put into your graveyard, exile it instead.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

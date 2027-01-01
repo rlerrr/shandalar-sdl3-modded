@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "card": "Huatli, Radiant Champion",
+  "csvid": 18223,
+  "recipes": [
+    {
+      "family": "planeswalker_entry_damage",
+      "version": 2,
+      "params": {
+        "oracle_id": "5ab5b82a-83e1-44d7-b8c3-9cd7accc1ca4",
+        "type_line": "Legendary Planeswalker — Huatli",
+        "mana_cost": "{2}{G}{W}",
+        "loyalty": "3"
+      },
+      "oracle_text": "+1: Put a loyalty counter on Huatli for each creature you control.\n−1: Target creature gets +X/+X until end of turn, where X is the number of creatures you control.\n−8: You get an emblem with \"Whenever a creature you control enters, you may draw a card.\"",
+      "variants": [
+        "shock_0",
+        "shock_1",
+        "bolt_0",
+        "bolt_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

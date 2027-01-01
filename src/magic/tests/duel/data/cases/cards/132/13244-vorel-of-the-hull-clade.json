@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Vorel of the Hull Clade",
+  "csvid": 13244,
+  "recipes": [
+    {
+      "family": "tap_ability_access",
+      "version": 2,
+      "params": {
+        "oracle_id": "3001f971-c4db-4176-89b5-e7f4a8890c0f",
+        "type_line": "Legendary Creature \u2014 Human Merfolk",
+        "ability": "{G}{U}, {T}: Double the number of each kind of counter on target artifact, creature, or land."
+      },
+      "oracle_text": "{G}{U}, {T}: Double the number of each kind of counter on target artifact, creature, or land.",
+      "variants": [
+        "matrix_0",
+        "matrix_1",
+        "tapped_0",
+        "tapped_1",
+        "fresh_0",
+        "fresh_1",
+        "short_0",
+        "short_1"
+      ]
+    }
+  ]
+}

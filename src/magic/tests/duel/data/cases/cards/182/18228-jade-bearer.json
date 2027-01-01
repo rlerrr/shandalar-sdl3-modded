@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Jade Bearer",
+  "csvid": 18228,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "72ddbc9b-f584-433f-9d2d-6e4c374129c4",
+        "type_line": "Creature — Merfolk Shaman",
+        "mana_cost": "{G}"
+      },
+      "oracle_text": "When this creature enters, put a +1/+1 counter on another target Merfolk you control.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

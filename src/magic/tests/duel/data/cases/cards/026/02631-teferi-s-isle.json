@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Teferi's Isle",
+  "csvid": 2631,
+  "recipes": [
+    {
+      "family": "land_play_limits",
+      "version": 2,
+      "params": {
+        "oracle_id": "ce55657d-d82f-4528-a83e-5cad7de111fd",
+        "type_line": "Legendary Land",
+        "tapped": true,
+        "sacrifice": false,
+        "gain": 0
+      },
+      "oracle_text": "Phasing (This phases in or out before you untap during each of your untap steps. While it's phased out, it's treated as though it doesn't exist.)\nTeferi's Isle enters tapped.\n{T}: Add {U}{U}.",
+      "variants": [
+        "spent_0",
+        "spent_1",
+        "offturn_0",
+        "offturn_1",
+        "play_0",
+        "play_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1"
+      ]
+    }
+  ]
+}

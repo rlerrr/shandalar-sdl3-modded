@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Masterful Ninja",
+  "csvid": 18037,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "ca43218e-b7ad-442a-a546-52bcd86c3974",
+        "type_line": "Creature — Troll Ninja",
+        "mana_cost": "{2}{B}"
+      },
+      "oracle_text": "Haste\nReveal this card from your hand: Masterful Ninja is on the battlefield and in your hand until end of turn.\n{1}{B}: This creature gets +1/+1 until end of turn.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

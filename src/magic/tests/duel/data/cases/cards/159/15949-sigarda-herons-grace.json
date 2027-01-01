@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Sigarda, Heron's Grace",
+  "csvid": 15949,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "79b56cf8-d573-40cf-b797-6b4eef2bed23",
+        "type_line": "Legendary Creature \u2014 Angel",
+        "power": "4",
+        "toughness": "5"
+      },
+      "oracle_text": "Flying\nYou and Humans you control have hexproof.\n{2}, Exile a card from your graveyard: Create a 1/1 white Human Soldier creature token.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

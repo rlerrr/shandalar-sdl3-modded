@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Copper Gnomes",
+  "csvid": 3731,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "4fd6d9af-4d53-4e10-bc23-672454803099",
+        "mana_cost": "{2}",
+        "type_line": "Artifact Creature — Gnome",
+        "power": "1",
+        "toughness": "1"
+      },
+      "oracle_text": "{4}, Sacrifice this creature: You may put an artifact card from your hand onto the battlefield.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

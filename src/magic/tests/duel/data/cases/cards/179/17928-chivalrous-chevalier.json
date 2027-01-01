@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Chivalrous Chevalier",
+  "csvid": 17928,
+  "recipes": [
+    {
+      "family": "flying_interactions",
+      "version": 2,
+      "params": {
+        "oracle_id": "c9eef620-4731-4e23-8a96-0f6570741808",
+        "type_line": "Artifact Creature \u2014 Cyborg Knight",
+        "power": "3",
+        "toughness": "3"
+      },
+      "oracle_text": "Flying\nWhen this creature enters, return a creature you control to its owner's hand unless you compliment an opponent.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "shift_0",
+        "shift_1"
+      ]
+    }
+  ]
+}

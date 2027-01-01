@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Tenacious Hunter",
+  "csvid": 17236,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "8c7436fa-4802-405b-ba45-4e14f14a3d8e",
+        "type_line": "Creature — Crocodile",
+        "mana_cost": "{2}{G}{G}"
+      },
+      "oracle_text": "As long as a creature has a -1/-1 counter on it, this creature has vigilance and deathtouch.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

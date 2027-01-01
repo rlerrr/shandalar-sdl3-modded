@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Sway of the Stars",
+  "csvid": 7569,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "c4fccdd5-5b51-46b9-9937-9167c108743d",
+        "type_line": "Sorcery",
+        "mana_cost": "{8}{U}{U}"
+      },
+      "oracle_text": "Each player shuffles their hand, graveyard, and all permanents they own into their library, then draws seven cards. Each player's life total becomes 7.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

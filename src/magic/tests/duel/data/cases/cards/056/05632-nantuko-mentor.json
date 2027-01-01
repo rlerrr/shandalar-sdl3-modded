@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Nantuko Mentor",
+  "csvid": 5632,
+  "recipes": [
+    {
+      "family": "tap_ability_access",
+      "version": 2,
+      "params": {
+        "oracle_id": "b79378e7-99db-403f-8f63-4d71ebdb3f6c",
+        "type_line": "Creature \u2014 Insect Druid",
+        "ability": "{2}{G}, {T}: Target creature gets +X/+X until end of turn, where X is that creature's power."
+      },
+      "oracle_text": "{2}{G}, {T}: Target creature gets +X/+X until end of turn, where X is that creature's power.",
+      "variants": [
+        "matrix_0",
+        "matrix_1",
+        "tapped_0",
+        "tapped_1",
+        "fresh_0",
+        "fresh_1",
+        "short_0",
+        "short_1"
+      ]
+    }
+  ]
+}

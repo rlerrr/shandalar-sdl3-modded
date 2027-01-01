@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Voidstone Gargoyle",
+  "csvid": 8876,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "1a1a6548-26ef-49f4-9e6d-b98bea1bd149",
+        "type_line": "Creature — Gargoyle",
+        "mana_cost": "{3}{W}{W}"
+      },
+      "oracle_text": "Flying\nAs this creature enters, choose a nonland card name.\nSpells with the chosen name can't be cast.\nActivated abilities of sources with the chosen name can't be activated.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Unstable Shapeshifter",
+  "csvid": 3321,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "6a71deb3-6659-47ea-8687-136cf75fa381",
+        "type_line": "Creature — Shapeshifter",
+        "mana_cost": "{3}{U}"
+      },
+      "oracle_text": "Whenever another creature enters, this creature becomes a copy of that creature, except it has this ability.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

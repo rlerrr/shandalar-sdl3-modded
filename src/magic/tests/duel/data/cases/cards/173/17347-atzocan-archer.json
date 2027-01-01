@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Atzocan Archer",
+  "csvid": 17347,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "aed10a6c-ef93-46a7-a5d7-c9cd2a4fd91a",
+        "type_line": "Creature — Human Archer",
+        "mana_cost": "{2}{G}"
+      },
+      "oracle_text": "Reach\nWhen this creature enters, you may have it fight another target creature. (Each deals damage equal to its power to the other.)",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Free-Range Chicken",
+  "csvid": 17760,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "e2177cdd-da89-4f7d-a161-788fa33451f9",
+        "type_line": "Creature — Bird",
+        "mana_cost": "{3}{G}"
+      },
+      "oracle_text": "{1}{G}: Roll two six-sided dice. If both results are the same, this creature gets +X/+X until end of turn, where X is that result. If the total of those results is equal to any other total you have rolled this turn for this ability, sacrifice it. (For example, if you roll two 3s, it gets +3/+3. If you roll a 4 and a 2 for this ability later that turn, sacrifice it.)",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

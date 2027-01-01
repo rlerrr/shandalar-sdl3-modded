@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Bloodmist Infiltrator",
+  "csvid": 19561,
+  "recipes": [
+    {
+      "family": "creature_exile_power",
+      "version": 2,
+      "params": {
+        "oracle_id": "dcebce37-02eb-4b5d-86be-42b4a0287624",
+        "mana_cost": "{2}{B}",
+        "type_line": "Creature — Vampire",
+        "power": "3",
+        "toughness": "1"
+      },
+      "oracle_text": "Whenever this creature attacks, you may sacrifice another creature. If you do, this creature can't be blocked this turn.",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "exile_0",
+        "exile_1",
+        "boost_0",
+        "boost_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

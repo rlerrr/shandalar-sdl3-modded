@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Sun-Collared Raptor",
+  "csvid": 18305,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "9debaed0-b605-4778-9977-216d194ecdeb",
+        "type_line": "Creature — Dinosaur",
+        "mana_cost": "{1}{R}"
+      },
+      "oracle_text": "Trample\n{2}{R}: This creature gets +3/+0 until end of turn.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

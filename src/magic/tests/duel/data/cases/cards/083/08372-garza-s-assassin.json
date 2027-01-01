@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Garza's Assassin",
+  "csvid": 8372,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "9660b7c4-7b04-4ec3-b867-299c141f77e6",
+        "mana_cost": "{B}{B}{B}",
+        "type_line": "Creature — Human Assassin",
+        "power": "2",
+        "toughness": "2"
+      },
+      "oracle_text": "Sacrifice this creature: Destroy target nonblack creature.\nRecover—Pay half your life, rounded up. (When another creature is put into your graveyard from the battlefield, you may pay half your life, rounded up. If you do, return this card from your graveyard to your hand. Otherwise, exile this card.)",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Wake Thrasher",
+  "csvid": 9901,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "f2d1e991-e13a-43c7-85aa-d53dd14822e6",
+        "mana_cost": "{2}{U}",
+        "type_line": "Creature — Merfolk Soldier",
+        "power": "1",
+        "toughness": "1"
+      },
+      "oracle_text": "Whenever a permanent you control becomes untapped, this creature gets +1/+1 until end of turn.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}

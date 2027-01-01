@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Show and Tell",
+  "csvid": 3900,
+  "recipes": [
+    {
+      "family": "noncreature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "b83a3ba0-249e-4c39-bbf0-cb005413f7d2",
+        "type_line": "Sorcery",
+        "mana_cost": "{2}{U}"
+      },
+      "oracle_text": "Each player may put an artifact, creature, enchantment, or land card from their hand onto the battlefield.",
+      "variants": [
+        "negate_0",
+        "negate_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Stocking Tiger",
+  "csvid": 16252,
+  "recipes": [
+    {
+      "family": "creature_counter_destinations",
+      "version": 2,
+      "params": {
+        "oracle_id": "4dc780cc-9961-445f-93bc-54ec80789bce",
+        "type_line": "Artifact Creature — Cat Construct",
+        "mana_cost": "{5}"
+      },
+      "oracle_text": "Stocking Tiger enters with a sealed Magic booster pack under it.\nWhen Stocking Tiger deals combat damage to a player, unwrap the booster pack and put it into your hand.",
+      "variants": [
+        "exclude_0",
+        "exclude_1",
+        "remand_0",
+        "remand_1",
+        "lapse_0",
+        "lapse_1",
+        "dissipate_0",
+        "dissipate_1"
+      ]
+    }
+  ]
+}

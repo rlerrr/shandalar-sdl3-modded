@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Sanctum Spirit",
+  "csvid": 18494,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "1e640846-8f50-4a94-b7aa-f228124290d3",
+        "type_line": "Creature \u2014 Spirit",
+        "power": "3",
+        "toughness": "2",
+        "keyword": "lifelink"
+      },
+      "oracle_text": "Lifelink\nDiscard a historic card: This creature gains indestructible until end of turn. (Artifacts, legendaries, and Sagas are historic.)",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

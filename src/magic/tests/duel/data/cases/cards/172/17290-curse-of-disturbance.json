@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Curse of Disturbance",
+  "csvid": 17290,
+  "recipes": [
+    {
+      "family": "single_target_responses",
+      "version": 2,
+      "params": {
+        "oracle_id": "6cbd36d9-de47-41b0-9ef4-a72ca01adccd",
+        "mana_cost": "{2}{B}",
+        "target": "player",
+        "own": false
+      },
+      "oracle_text": "Enchant player\nWhenever enchanted player is attacked, create a 2/2 black Zombie creature token. Each opponent attacking that player does the same.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "illegal_0",
+        "illegal_1"
+      ]
+    }
+  ]
+}

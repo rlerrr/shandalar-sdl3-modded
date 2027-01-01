@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Silas Renn, Seeker Adept",
+  "csvid": 16630,
+  "recipes": [
+    {
+      "family": "combat_keyword_removal",
+      "version": 2,
+      "params": {
+        "oracle_id": "0dc78b1e-581e-4f28-bf35-e2082553d6a9",
+        "type_line": "Legendary Artifact Creature \u2014 Human",
+        "power": "2",
+        "toughness": "2",
+        "keyword": "deathtouch"
+      },
+      "oracle_text": "Deathtouch\nWhenever Silas Renn deals combat damage to a player, choose target artifact card in your graveyard. You may cast that card this turn.\nPartner (You can have two commanders if both have partner.)",
+      "variants": [
+        "printed_0",
+        "printed_1",
+        "frog_0",
+        "frog_1"
+      ]
+    }
+  ]
+}

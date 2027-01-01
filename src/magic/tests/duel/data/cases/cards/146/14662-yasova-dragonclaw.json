@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Yasova Dragonclaw",
+  "csvid": 14662,
+  "recipes": [
+    {
+      "family": "creature_toughness_thresholds",
+      "version": 2,
+      "params": {
+        "oracle_id": "75dc0995-f89e-4a2c-b30b-9b5a07c21183",
+        "mana_cost": "{2}{G}",
+        "type_line": "Legendary Creature — Human Warrior",
+        "power": "4",
+        "toughness": "2"
+      },
+      "oracle_text": "Trample\nAt the beginning of combat on your turn, you may pay {1}{U/R}{U/R}. If you do, gain control of target creature an opponent controls with power less than Yasova Dragonclaw's power until end of turn, untap that creature, and it gains haste until end of turn.",
+      "variants": [
+        "bolt_0",
+        "bolt_1",
+        "gasp_0",
+        "gasp_1",
+        "rescue_0",
+        "rescue_1",
+        "interrupt_0",
+        "interrupt_1"
+      ]
+    }
+  ]
+}
