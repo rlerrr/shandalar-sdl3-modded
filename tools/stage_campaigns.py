@@ -4,15 +4,21 @@ import json
 from pathlib import Path
 import re
 import sys
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 from zipfile import ZipFile
+
+
+def download(url):
+    # The public R2 endpoint rejects the default Python-urllib user agent.
+    request = Request(url, headers={"User-Agent": "Shandalar-Campaign-Stager/1.0"})
+    with urlopen(request, timeout=120) as response:
+        return response.read()
 
 
 def stage(root, base_url):
     folder = root / "mods"
     folder.mkdir(parents=True, exist_ok=True)
-    with urlopen(base_url + "/mods.json", timeout=60) as response:
-        manifest = response.read()
+    manifest = download(base_url + "/mods.json")
     entries = json.loads(manifest)["mods"]
     if not entries:
         raise ValueError("Empty campaign catalog")
@@ -21,8 +27,7 @@ def stage(root, base_url):
         if not re.fullmatch(r"[A-Za-z0-9_-]{1,64}\.zip", name):
             raise ValueError(f"Invalid campaign filename: {name}")
         path = folder / name
-        with urlopen(f"{base_url}/{name}", timeout=120) as response:
-            data = response.read()
+        data = download(f"{base_url}/{name}")
         if len(data) != entry["bytes"]:
             raise ValueError(f"Unexpected size for {name}")
         path.write_bytes(data)

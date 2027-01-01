@@ -67,9 +67,11 @@ jobs:
             --endpoint-url "https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com" \
             --region auto --no-progress --only-show-errors \
             --exclude 'cardartmanalink/*' \
-            --exclude 'mods/*'
-      - name: Stage only published campaigns from the public catalog
-        run: python3 tools/stage_campaigns.py source-data
+            --exclude 'mods/*' \
+            --include 'mods/*.zip' \
+            --include 'mods/mods.json'
+          test -s source-data/mods/mods.json
+          compgen -G 'source-data/mods/*.zip' > /dev/null
       - name: Generate printings.bin from the release card database and Scryfall
         run: |
           test -s source-data/cards.dat
