@@ -631,6 +631,14 @@ int shandalar_win32_sdl_compositor_process_event(SDL_Renderer *renderer,
 
   if (!renderer || !event)
     return 0;
+  if (event->type == SDL_EVENT_RENDER_DEVICE_RESET && renderer == g_renderer) {
+    for (WindowTexture *entry = g_textures; entry; entry = entry->next) {
+      if (entry->texture)
+        SDL_DestroyTexture(entry->texture);
+      entry->texture = NULL;
+    }
+    return 1;
+  }
   if (event->type != SDL_EVENT_MOUSE_MOTION &&
       event->type != SDL_EVENT_MOUSE_BUTTON_DOWN &&
       event->type != SDL_EVENT_MOUSE_BUTTON_UP &&

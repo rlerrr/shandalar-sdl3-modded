@@ -27,6 +27,7 @@ int adventure_menu_cache_row(int entry, int state, const struct DIBSurface *page
                              int x, int y, int width, int height);
 // Only the opening menu retains the software layer across presentations.
 void adventure_menu_invalidate(void);
+void adventure_menu_device_reset(void);
 int adventure_menu_frame_cached(void);
 void adventure_menu_frame_uploaded(void);
 void adventure_menu_render(void);

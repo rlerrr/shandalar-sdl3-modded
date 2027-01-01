@@ -89,6 +89,8 @@ static SDL_Texture *g_texture;
 static uint32_t *g_rgba;
 static int g_texture_width;
 static int g_texture_height;
+static SDL_AtomicInt g_device_reset;
+static SDL_WindowID g_window_id;
 static int g_facemaker_host_active;
 static int g_deckbuilder_host_active;
 static int g_duel_host_active;
@@ -562,10 +564,26 @@ static BOOL pump_duel_ui(BOOL wait)
   return g_duel_host_active;
 }
 
+// A nested screen can consume the event before Adventure regains control.
+// Event watches may run off-thread, so defer SDL work to the next present.
+static bool SDLCALL watch_device_reset(void *userdata, SDL_Event *event)
+{
+  (void)userdata;
+  if (event->type == SDL_EVENT_RENDER_DEVICE_RESET &&
+      (!event->render.windowID || event->render.windowID == g_window_id))
+    SDL_SetAtomicInt(&g_device_reset, 1);
+  return true;
+}
+
 static int ensure_framebuffer(int width, int height)
 {
   if (width <= 0 || height <= 0)
     return 0;
+  if (SDL_SetAtomicInt(&g_device_reset, 0))
+  {
+    adventure_menu_device_reset();
+    g_texture_width = g_texture_height = 0;
+  }
   if (g_texture && g_texture_width == width && g_texture_height == height)
     return 1;
   adventure_menu_invalidate();
@@ -793,7 +811,7 @@ void shandalar_host_pump(void)
   {
     handle_window_close(&event);
 
-    if (event.type == SDL_EVENT_RENDER_DEVICE_RESET || event.type == SDL_EVENT_RENDER_TARGETS_RESET)
+    if (event.type == SDL_EVENT_RENDER_TARGETS_RESET)
       adventure_menu_invalidate();
     // A dialog can close before the matching release or key repeat arrives.
     if (event.type == SDL_EVENT_MOUSE_BUTTON_DOWN || event.type == SDL_EVENT_MOUSE_BUTTON_UP)
@@ -1105,6 +1123,9 @@ int main(int argc, char **argv)
   }
   SDL_SetRenderLogicalPresentation(g_renderer, global_screen_width, global_screen_height,
                                    SDL_LOGICAL_PRESENTATION_LETTERBOX);
+  g_window_id = SDL_GetWindowID(g_window);
+  if (!SDL_AddEventWatch(watch_device_reset, NULL))
+    return 1;
   if (!ensure_framebuffer(global_screen_width, global_screen_height))
     return 1;
   adventure_renderer_set(g_renderer);
@@ -1125,6 +1146,7 @@ int main(int argc, char **argv)
   shandalar_win32_reset();
   shandalar_win32_mm_timers_reset();
   global_main_hdc = NULL;
+  SDL_RemoveEventWatch(watch_device_reset, NULL);
   SDL_free(g_rgba);
   SDL_DestroyTexture(g_texture);
   statwin_set_renderer(NULL);

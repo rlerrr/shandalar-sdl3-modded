@@ -7,8 +7,16 @@ static SDL_Renderer *renderer;
 // The largest screen has ten save slots and a cancel button.
 enum { MENU_ENTRIES = 11, MENU_STATES = 4 };
 
-typedef struct MenuRegion {
+// Scratch pages and sprite banks can be reused as soon as a menu opens.
+// Keep the decoded pixels until the entry is forgotten or the menu closes.
+typedef struct MenuImage {
+  SDL_Surface *pixels;
   SDL_Texture *texture;
+  bool transparent;
+} MenuImage;
+
+typedef struct MenuRegion {
+  MenuImage image;
   SDL_FRect bounds;
 } MenuRegion;
 
@@ -16,9 +24,9 @@ static struct {
   bool active;
   bool frame_cached;
   uint32_t palette[256];
-  SDL_Texture *textures[MENU_STATES];
+  MenuImage icons[MENU_STATES];
   struct {
-    SDL_Texture *texture;
+    MenuImage *icon;
     int x, y, size;
     MenuRegion states[MENU_STATES];
     MenuRegion *row;
@@ -27,13 +35,37 @@ static struct {
   uint32_t caret_color;
 } menu;
 
+static void release_texture(MenuImage *image)
+{
+  if (image->texture)
+    SDL_DestroyTexture(image->texture);
+  image->texture = NULL;
+}
+
+static void free_image(MenuImage *image)
+{
+  release_texture(image);
+  SDL_DestroySurface(image->pixels);
+  SDL_zero(*image);
+}
+
+void adventure_menu_device_reset(void)
+{
+  adventure_menu_invalidate();
+  for (int state = 0; state < MENU_STATES; ++state)
+  {
+    release_texture(&menu.icons[state]);
+    for (int i = 0; i < MENU_ENTRIES; ++i)
+      release_texture(&menu.entries[i].states[state].image);
+  }
+}
+
 void adventure_menu_forget(int entry)
 {
   if ((unsigned)entry >= MENU_ENTRIES)
     return;
   for (int i = 0; i < MENU_STATES; ++i)
-    if (menu.entries[entry].states[i].texture)
-      SDL_DestroyTexture(menu.entries[entry].states[i].texture);
+    free_image(&menu.entries[entry].states[i].image);
   SDL_zero(menu.entries[entry]);
 }
 
@@ -42,8 +74,7 @@ void adventure_menu_clear(void)
   for (int i = 0; i < MENU_ENTRIES; ++i)
     adventure_menu_forget(i);
   for (int i = 0; i < MENU_STATES; ++i)
-    if (menu.textures[i])
-      SDL_DestroyTexture(menu.textures[i]);
+    free_image(&menu.icons[i]);
   SDL_zero(menu);
 }
 
@@ -159,19 +190,25 @@ SDL_Surface *adventure_button_sprite(const EncodedImage *sprite, const uint32_t 
   return decode_sprite(sprite, palette, 0, NULL);
 }
 
-SDL_Texture *adventure_sprite_texture(SDL_Renderer *target, const EncodedImage *sprite,
-                                      const uint32_t *palette, int opaque_raw)
+static SDL_Texture *upload_texture(SDL_Renderer *target, SDL_Surface *surface, bool transparent)
 {
-  SDL_Surface *surface = decode_sprite(sprite, palette, opaque_raw, NULL);
   if (!surface)
     return NULL;
   SDL_Texture *texture = SDL_CreateTextureFromSurface(target, surface);
   if (texture && (!SDL_SetTextureScaleMode(texture, SDL_SCALEMODE_NEAREST) ||
-                  !SDL_SetTextureBlendMode(texture, SDL_BLENDMODE_BLEND)))
+                  !SDL_SetTextureBlendMode(texture, transparent ? SDL_BLENDMODE_BLEND : SDL_BLENDMODE_NONE)))
   {
     SDL_DestroyTexture(texture);
     texture = NULL;
   }
+  return texture;
+}
+
+SDL_Texture *adventure_sprite_texture(SDL_Renderer *target, const EncodedImage *sprite,
+                                      const uint32_t *palette, int opaque_raw)
+{
+  SDL_Surface *surface = decode_sprite(sprite, palette, opaque_raw, NULL);
+  SDL_Texture *texture = upload_texture(target, surface, true);
   SDL_DestroySurface(surface);
   return texture;
 }
@@ -445,6 +482,19 @@ int adventure_page_sprite_scaled(const DIBSurface *page, SDL_Rect clip,
   return blit_sprite(page, clip, target, sprite, 0, 0);
 }
 
+// Takes ownership, including on failure so callers can use their fallback.
+static bool store_image(MenuImage *image, SDL_Surface *pixels, bool transparent)
+{
+  SDL_Texture *texture = upload_texture(renderer, pixels, transparent);
+  if (!texture)
+  {
+    SDL_DestroySurface(pixels);
+    return false;
+  }
+  *image = (MenuImage){pixels, texture, transparent};
+  return true;
+}
+
 void adventure_menu_load(EncodedImage *const sprites[4],
                          const uint32_t palette[256])
 {
@@ -455,18 +505,18 @@ void adventure_menu_load(EncodedImage *const sprites[4],
   SDL_memcpy(menu.palette, palette, sizeof(menu.palette));
   if (sprites)
     for (int i = 0; i < MENU_STATES; ++i)
-      menu.textures[i] = adventure_sprite_texture(renderer, sprites[i], palette, 0);
+      store_image(&menu.icons[i], adventure_button_sprite(sprites[i], palette), true);
 }
 
 int adventure_menu_place(int entry, int state, int x, int y, int size)
 {
-  if ((unsigned)entry >= 4 || (unsigned)state >= 4)
+  if ((unsigned)entry >= MENU_ENTRIES || (unsigned)state >= MENU_STATES)
     return 0;
-  menu.entries[entry].texture = menu.textures[state];
+  menu.entries[entry].icon = menu.icons[state].pixels ? &menu.icons[state] : NULL;
   menu.entries[entry].x = x;
   menu.entries[entry].y = y;
   menu.entries[entry].size = size;
-  return menu.textures[state] != NULL;
+  return menu.entries[entry].icon != NULL;
 }
 
 static int valid_slot(int entry, int state)
@@ -479,23 +529,15 @@ int adventure_menu_select_row(int entry, int state)
   if (!valid_slot(entry, state))
     return 0;
   MenuRegion *row = &menu.entries[entry].states[state];
-  menu.entries[entry].row = row->texture ? row : NULL;
-  return row->texture != NULL;
+  menu.entries[entry].row = row->image.pixels ? row : NULL;
+  return row->image.pixels != NULL;
 }
 
 static int store_region(int entry, int state, SDL_Surface *surface, SDL_Rect dst, int transparent)
 {
-  SDL_Texture *texture = SDL_CreateTextureFromSurface(renderer, surface);
-  if (!texture)
-    return 0;
-  if (!SDL_SetTextureScaleMode(texture, SDL_SCALEMODE_NEAREST) ||
-      !SDL_SetTextureBlendMode(texture, transparent ? SDL_BLENDMODE_BLEND : SDL_BLENDMODE_NONE))
-  {
-    SDL_DestroyTexture(texture);
-    return 0;
-  }
   MenuRegion *row = &menu.entries[entry].states[state];
-  row->texture = texture;
+  if (!store_image(&row->image, surface, transparent))
+    return 0;
   SDL_RectToFRect(&dst, &row->bounds);
   menu.entries[entry].row = row;
   return 1;
@@ -537,9 +579,7 @@ int adventure_menu_region(int entry, int state, const DIBSurface *page,
   SDL_Surface *surface = adventure_page_region(page, src, menu.palette, transparent);
   if (!surface)
     return 0;
-  int ok = store_region(entry, state, surface, dst, transparent);
-  SDL_DestroySurface(surface);
-  return ok;
+  return store_region(entry, state, surface, dst, transparent);
 }
 
 int adventure_menu_cache_row(int entry, int state, const DIBSurface *page,
@@ -553,7 +593,8 @@ int adventure_menu_button(int entry, int state, SDL_Surface *surface, SDL_Rect d
 {
   if (!valid_slot(entry, state) || !surface)
     return 0;
-  return adventure_menu_select_row(entry, state) || store_region(entry, state, surface, dst, 1);
+  return adventure_menu_select_row(entry, state) ||
+         store_region(entry, state, SDL_DuplicateSurface(surface), dst, 1);
 }
 
 void adventure_menu_caret(int x, int y, int width, int color)
@@ -577,18 +618,27 @@ void adventure_menu_frame_uploaded(void)
   menu.frame_cached = menu.active;
 }
 
+static void render_image(MenuImage *image, const SDL_FRect *bounds)
+{
+  // Re-upload only visible states. A transient failure retries next frame.
+  if (!image->texture)
+    image->texture = upload_texture(renderer, image->pixels, image->transparent);
+  if (image->texture)
+    SDL_RenderTexture(renderer, image->texture, NULL, bounds);
+}
+
 void adventure_menu_render(void)
 {
   for (int i = 0; i < MENU_ENTRIES; ++i)
   {
-    const MenuRegion *row = menu.entries[i].row;
+    MenuRegion *row = menu.entries[i].row;
     if (row)
-      SDL_RenderTexture(renderer, row->texture, NULL, &row->bounds);
-    if (!menu.entries[i].texture)
+      render_image(&row->image, &row->bounds);
+    if (!menu.entries[i].icon)
       continue;
     float size = (float)menu.entries[i].size;
     SDL_FRect dst = {(float)menu.entries[i].x, (float)menu.entries[i].y, size, size};
-    SDL_RenderTexture(renderer, menu.entries[i].texture, NULL, &dst);
+    render_image(menu.entries[i].icon, &dst);
   }
   if (menu.caret.w > 0)
   {

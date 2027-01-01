@@ -353,6 +353,20 @@ int main(int argc, char **argv)
   CHECK(pixels[2 * stride + 1] == palette[1]);
   CHECK(pixels[3 * stride + 3] == palette[2]);
   CHECK(pixels[3 * stride + 4] == palette[0]);
+  // Losing the device must not lose the current row, shared icons, or the
+  // unselected state. The scratch page has already been reused.
+  CHECK(adventure_menu_place(4, 0, 5, 0, 4));
+  indices[3][3] = 0;
+  adventure_menu_device_reset();
+  CHECK(!adventure_menu_frame_cached());
+  adventure_menu_frame_uploaded();
+  CHECK(SDL_RenderClear(renderer));
+  adventure_menu_render();
+  CHECK(SDL_FlushRenderer(renderer));
+  CHECK(pixels[2 * stride + 1] == palette[1] && pixels[2 * stride + 6] == palette[1]);
+  CHECK(pixels[3 * stride + 3] == palette[2]);
+  adventure_menu_forget(4);
+  indices[3][3] = 2;
   CHECK(adventure_menu_select_row(0, 0));
   adventure_menu_render();
   CHECK(SDL_FlushRenderer(renderer));
@@ -609,6 +623,16 @@ int main(int argc, char **argv)
   CHECK(SDL_FlushRenderer(renderer));
   CHECK(pixels[0] == 0xff112233 && pixels[1] == palette[2]);
   CHECK(pixels[7 * stride + 6] == palette[2]);
+  // The caller already destroyed its button surface. Reset twice before
+  // presenting, then check button, keyed swatch and caret over fresh blue.
+  adventure_menu_device_reset();
+  adventure_menu_device_reset();
+  CHECK(SDL_SetRenderDrawColor(renderer, 0, 0, 255, 255));
+  CHECK(SDL_RenderClear(renderer));
+  adventure_menu_render();
+  CHECK(SDL_FlushRenderer(renderer));
+  CHECK(pixels[0] == 0xff112233 && pixels[1] == palette[2]);
+  CHECK(pixels[stride + 2] == 0xff0000ff && pixels[7 * stride + 6] == palette[2]);
   adventure_menu_clear();
   CHECK(!adventure_menu_select_row(10, 1));
   SDL_SetRenderDrawColor(renderer, 0, 0, 255, 255);

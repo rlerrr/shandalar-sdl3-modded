@@ -2387,6 +2387,12 @@ extern "C" int shandalar_win32_imgui_process_event(SDL_Renderer *renderer,
 {
   SDL_Event logical_event;
   if (!event || !ImGui::GetCurrentContext()) return 0;
+  if (event->type == SDL_EVENT_RENDER_DEVICE_RESET && renderer == g_renderer) {
+    // NewFrame recreates the font atlas. Window images are uploaded on demand.
+    ImGui_ImplSDLRenderer3_DestroyDeviceObjects();
+    shandalar_win32_sdl_compositor_process_event(renderer, event);
+    return 1;
+  }
   logical_event = *event;
   if (event->type == SDL_EVENT_MOUSE_MOTION)
     SDL_RenderCoordinatesFromWindow(renderer, event->motion.x, event->motion.y,
