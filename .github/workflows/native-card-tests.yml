@@ -2,13 +2,19 @@ name: Native card tests
 
 on:
   workflow_dispatch:
+    inputs:
+      coverage:
+        description: Collect native code coverage and upload an HTML report (slower)
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
 jobs:
   cards:
-    runs-on: windows-2025-vs2026
+    # LLVM 21's win32 package includes the i386 profiler and needs the VS2022 STL.
+    runs-on: ${{ inputs.coverage && 'windows-2022' || 'windows-2025-vs2026' }}
     timeout-minutes: 360
     env:
       PYTHONUTF8: '1'
@@ -36,12 +42,19 @@ jobs:
           done
 
       # The VS 14.52 STL requires Clang 22+ even when the runner ships older LLVM.
-      - name: Set up LLVM 22.1.8
+      - name: Set up LLVM
         shell: pwsh
         run: |
-          $version = '22.1.8'
-          $sha256 = '16e5709785fef73c854646241c4a92c5cd574318d1b33c63330dd7721903e55c'
-          $name = "LLVM-$version-win64.exe"
+          if ('${{ inputs.coverage }}' -eq 'true') {
+            $version = '21.1.8'
+            $arch = 'win32'
+            $sha256 = '0492c5c292e515ebbbc2533671e54c5895fe209e534812313f64257407233181'
+          } else {
+            $version = '22.1.8'
+            $arch = 'win64'
+            $sha256 = '16e5709785fef73c854646241c4a92c5cd574318d1b33c63330dd7721903e55c'
+          }
+          $name = "LLVM-$version-$arch.exe"
           $url = "https://github.com/llvm/llvm-project/releases/download/llvmorg-$version/$name"
           $installer = Join-Path $env:RUNNER_TEMP $name
           $llvm = Join-Path $env:RUNNER_TEMP "llvm-$version"
@@ -53,15 +66,22 @@ jobs:
           7z x $installer "-o$llvm" -y -bso0
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           if (!(Test-Path "$llvm\bin\clang-cl.exe")) { throw 'Missing clang-cl.exe' }
+          if ($arch -eq 'win32') {
+            foreach ($tool in 'llvm-profdata', 'llvm-cov') {
+              if (!(Test-Path "$llvm\bin\$tool.exe")) { throw "Missing $tool.exe" }
+            }
+          }
           "LLVM_BIN=$llvm\bin" >> $env:GITHUB_ENV
 
-      - name: Build with LLVM and the VS2026 STL
+      - name: Build native card tests
         shell: cmd
+        env:
+          VS_RANGE: ${{ inputs.coverage && '[17.0,18.0)' || '[18.0,19.0)' }}
         run: |
           set "VS_INSTALL="
-          for /f "usebackq tokens=*" %%i in (`call "%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -version "[18.0,19.0)" -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set "VS_INSTALL=%%i"
+          for /f "usebackq tokens=*" %%i in (`call "%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -version "%VS_RANGE%" -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set "VS_INSTALL=%%i"
           if not defined VS_INSTALL (
-            echo Visual Studio 2026 C++ tools are required. >&2
+            echo Required Visual Studio C++ tools not found. >&2
             exit /b 1
           )
           call "%VS_INSTALL%\Common7\Tools\VsDevCmd.bat" -arch=x86 -host_arch=x64
@@ -87,6 +107,7 @@ jobs:
             -DSHANDALAR_BUILD_SHANDALAR=ON ^
             -DSHANDALAR_BUILD_DECK=OFF ^
             -DSHANDALAR_BUILD_TESTS=ON ^
+            -DSHANDALAR_DUEL_COVERAGE=${{ inputs.coverage && 'ON' || 'OFF' }} ^
             -DSHANDALAR_DUEL_REGISTER_CASES=OFF ^
             -DSHANDALAR_BUILD_DUEL_TESTS=ON
           if errorlevel 1 exit /b %errorlevel%
@@ -96,7 +117,14 @@ jobs:
       - name: Run full native card catalog
         id: suite
         timeout-minutes: 300
-        run: cmake --build build --target duel_tests_batched
+        shell: pwsh
+        run: |
+          if ('${{ inputs.coverage }}' -eq 'true') {
+            # Reuse a bounded profile pool across thousands of batch and retry processes.
+            $profiles = New-Item -ItemType Directory -Path build/profiles -Force
+            $env:LLVM_PROFILE_FILE = Join-Path $profiles.FullName '%8m.profraw'
+          }
+          cmake --build build --target duel_tests_batched
 
       - name: Summarize card results
         if: always() && steps.suite.outcome != 'skipped'
@@ -130,4 +158,49 @@ jobs:
         with:
           name: native-card-results
           path: ${{ env.RESULTS }}/
+          if-no-files-found: warn
+
+      - name: Generate LLVM code coverage
+        if: always() && inputs.coverage && steps.suite.outcome != 'skipped'
+        shell: python
+        run: |
+          import json, os, subprocess
+          from pathlib import Path
+
+          llvm = Path(os.environ["LLVM_BIN"])
+          binary = Path(os.environ["RESULTS"]).parent / "duel_card_tests.exe"
+          profiles = sorted(Path("build/profiles").glob("*.profraw"))
+          if not profiles:
+              raise SystemExit("No LLVM profiles were recorded by the test suite.")
+          merged = Path("build/duel.profdata")
+          subprocess.run([llvm / "llvm-profdata.exe", "merge", "-sparse", *profiles, "-o", merged], check=True)
+          output = Path("build/coverage")
+          output.mkdir(exist_ok=True)
+          args = [binary, f"-instr-profile={merged}", "-ignore-filename-regex=[/\\\\]tests[/\\\\]",
+                  Path("src").resolve()]
+          cov = llvm / "llvm-cov.exe"
+          summary = output / "summary.json"
+          with summary.open("wb") as stream:
+              subprocess.run([cov, "export", "-summary-only", *args], stdout=stream, check=True)
+          totals = json.loads(summary.read_bytes())["data"][0]["totals"]
+          if not totals["lines"]["count"]:
+              raise SystemExit("LLVM found no instrumented project sources.")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as report:
+              print("\n## Native code coverage\n", file=report)
+              if not (Path(os.environ["RESULTS"]) / "summary-shard-0.json").exists():
+                  print("**Partial coverage:** the test suite did not finish.\n", file=report)
+              print("Instrumented files under `src/`, excluding test directories.\n", file=report)
+              print("| Metric | Covered | Total | Coverage |\n|---|---:|---:|---:|", file=report)
+              for key in ("lines", "functions", "branches", "regions"):
+                  row = totals[key]
+                  print(f"| {key.title()} | {row['covered']:,} | {row['count']:,} | {row['percent']:.2f}% |", file=report)
+              print("\nDownload **native-card-coverage** and open `html/index.html` for per-file results.", file=report)
+          subprocess.run([cov, "show", "-format=html", f"-output-dir={output / 'html'}",
+                          "-num-threads=2", *args], check=True)
+
+      - uses: actions/upload-artifact@v7
+        if: always() && inputs.coverage && steps.suite.outcome != 'skipped'
+        with:
+          name: native-card-coverage
+          path: build/coverage/
           if-no-files-found: warn
