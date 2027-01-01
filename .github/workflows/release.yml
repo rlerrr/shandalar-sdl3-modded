@@ -68,6 +68,8 @@ jobs:
             --region auto --no-progress --only-show-errors \
             --exclude 'cardartmanalink/*' \
             --exclude 'mods/*'
+      - name: Stage only published campaigns from the public catalog
+        run: python3 tools/stage_campaigns.py source-data
       - name: Generate printings.bin from the release card database and Scryfall
         run: |
           test -s source-data/cards.dat
@@ -77,8 +79,9 @@ jobs:
           python3 tools/pack_game_data.py --stage game-data source-data
           test -s game-data/cards.dat
           test -s game-data/printings.bin
-          if find game-data -type d \( -iname cardartmanalink -o -iname mods \) -print -quit | grep -q .; then
-            echo "::error::Unexpected CardArtManalink or mods directory"
+          diff -qr source-data/mods game-data/mods
+          if find game-data -type d -iname cardartmanalink -print -quit | grep -q .; then
+            echo "::error::Unexpected CardArtManalink directory"
             exit 1
           fi
       - uses: actions/upload-artifact@v7

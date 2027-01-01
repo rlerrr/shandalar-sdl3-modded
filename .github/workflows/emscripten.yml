@@ -35,6 +35,9 @@ jobs:
       - name: Install dependencies
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ninja-build
 
+      - name: Stage published campaigns for the opening menu
+        run: python3 tools/stage_campaigns.py assets
+
       - name: Configure CMake
         run: |
           emcmake cmake -S "${{ github.workspace }}" \
